@@ -1,4 +1,4 @@
-"""Interactive project briefs grounded in local Markdown and text notes."""
+"""Draft project briefs and check Python syntax locally."""
 
 import argparse
 from collections import Counter
@@ -7,6 +7,8 @@ import math
 import os
 from pathlib import Path
 import re
+import stat
+import sys
 import tempfile
 from urllib.parse import quote
 
@@ -236,6 +238,35 @@ def run_brief(root, output):
             print(f"Brief error: {error}")
 
 
+def check_python(path):
+    # Nonblocking open keeps a named pipe from waiting for a writer.
+    with open(path, "rb", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK)) as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise ValueError(f"{path}: provide a regular Python source file.")
+        source = stream.read(1024 * 1024 + 1)
+    if len(source) > 1024 * 1024:
+        raise ValueError(f"{path}: choose a Python source file of at most 1 MiB.")
+    # Different Python versions raise ValueError or SyntaxError for NUL.
+    null = source.find(b"\0")
+    if null >= 0:
+        line = 1 + source.count(b"\n", 0, null)
+        print(f"{path}:{line}: SyntaxError: remove the null byte from the source.", file=sys.stderr)
+        return 1
+    try:
+        # Bytes preserve Python's encoding declaration and BOM handling.
+        # Discard the code object without evaluating it or writing a .pyc.
+        compile(source, str(path), "exec", dont_inherit=True)
+    except SyntaxError as error:
+        line = error.lineno or 1
+        column = f":{error.offset}" if error.offset and error.offset > 0 else ""
+        print(f"{path}:{line}{column}: {type(error).__name__}: {error.msg}", file=sys.stderr)
+        return 1
+    except RecursionError:
+        raise ValueError(f"{path}: simplify deeply nested expressions and retry.") from None
+    print(f"{path}: syntax OK")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(prog="axiom", description=__doc__)
     parser.add_argument("--version", action="version", version="Axiom 2.5.0")
@@ -243,8 +274,12 @@ def main():
     brief = commands.add_parser("brief", help="draft a cited project brief from local notes")
     brief.add_argument("notes", type=Path)
     brief.add_argument("--output", "-o", type=Path, required=True, help="new Markdown file")
+    check = commands.add_parser("check-python", help="check Python syntax without running the file")
+    check.add_argument("source", type=Path, help="Python source file (up to 1 MiB)")
     args = parser.parse_args()
     try:
+        if args.command == "check-python":
+            return check_python(args.source)
         return run_brief(args.notes, args.output)
     except (OSError, ValueError) as error:
         parser.exit(2, f"axiom: {error}\n")

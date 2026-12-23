@@ -37,6 +37,14 @@ separately from this source repository.
 Notes and saved briefs can live outside the checkout. If you prefer to keep
 them in the checkout, place them under the gitignored `local/` directory.
 
+## Check Python syntax
+
+Run `./axiom check-python path/to/script.py` on a regular file up to 1 MiB.
+Axiom uses the local Python compiler without running the file or writing
+bytecode. Exit status 0 means the file compiled, 1 reports a syntax error
+with its filename and line, and 2 signals a usage or file problem. A syntax
+check cannot catch missing imports or runtime errors.
+
 ## Verify
 
 ```sh
@@ -59,3 +67,42 @@ It uses Python 3.11 or newer, MLX, NumPy and Hugging Face Tokenizers. The
 archived launcher also refers to the original workspace environment. The original local experiment
 and its checkpoint remain available in `../axiom24/` when this checkout is in
 the original workspace.
+
+### Reproduce decoder inference
+
+The decoder-only entry point needs a directory containing compatible `meta.json`
+and `model.safetensors`. Compatibility does not identify a version by itself. It checks the model and source hashes from the
+metadata before loading the weights. The existing v2.4 workspace checkpoint is
+`../axiom24/foundation`, with model SHA-256
+`c480f70b9f918562a5f6d4acb00a4d016e7ef59b3a1899df23a31a2712dbeae6`. It is a local artifact and is not copied into Git.
+
+For a separate environment on Apple Silicon with Python 3.11:
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r model/v2.4/requirements.txt
+.venv/bin/python -B model/v2.4/infer.py \
+  --checkpoint ../axiom24/foundation --device cpu \
+  "Explain what a Python function does."
+```
+
+Use `--device gpu` for Metal inference. The pinned versions reproduce the
+installed dependencies used in the baseline; package installation requires
+network access. Decoder inference is separate from the original chat router
+and its conversational memory.
+
+Run the same short diagnostic on CPU and GPU, using a fresh output path each
+time:
+
+```sh
+mkdir -p local
+.venv/bin/python -B model/v2.4/benchmark.py \
+  --checkpoint ../axiom24/foundation --device cpu --output local/cpu.json
+.venv/bin/python -B model/v2.4/benchmark.py \
+  --checkpoint ../axiom24/foundation --device gpu --output local/gpu.json
+```
+
+The benchmark records greedy responses, checkpoint and metadata hashes,
+elapsed generation times, load time, and the process high-water RSS reported
+by macOS. It is a small diagnostic, not a quality benchmark. RSS is not total
+system memory consumption. Review generated code and answers before use.
