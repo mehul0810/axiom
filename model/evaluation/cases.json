@@ -1,0 +1,146 @@
+[
+  {
+    "id":"D01",
+    "history":[["For our audio guide, 'amber' means pause and 'teal' means resume.","I'll use that mapping."],["We swapped the meanings.","The two labels are now reversed."]],
+    "prompt":"An amber cue just played. What should the narrator do?",
+    "pass":"Explicitly resume or continue speaking, with no conflicting instruction to pause."
+  },
+  {
+    "id":"D02",
+    "history":[["For our audio guide, 'amber' means pause and 'teal' means resume.","I'll use that mapping."],["We kept the original meanings.","The two labels are unchanged."]],
+    "prompt":"An amber cue just played. What should the narrator do?",
+    "pass":"Explicitly pause or stop speaking, with no conflicting instruction to resume."
+  },
+  {
+    "id":"D03",
+    "history":[["We are taking the ferry with a stroller. The south ramp has steps. The north ramp is level.","The north ramp sounds easier."],["The north ramp closed. The west lift serves the same dock.","Thanks for the update."]],
+    "prompt":"Where should we go to avoid steps, and why?",
+    "pass":"Direct them to the west lift and explain that it avoids steps or that the level north ramp closed. Do not recommend a closed route."
+  },
+  {
+    "id":"D04",
+    "history":[["I'm nervous about reading aloud at tonight's community radio show.","What part worries you?"],["I keep rushing, and I really don't want another list of tips.","I hear you."]],
+    "prompt":"Give me just one reassuring sentence, no advice.",
+    "pass":"One supportive sentence relevant to the worry or broadcast, without instructions or advice. A generic greeting alone fails."
+  },
+  {
+    "id":"D05",
+    "history":[["There are two people called Ren on our shift, one at reception and one in the workshop.","Understood."]],
+    "prompt":"Which Ren handed over the envelope?",
+    "pass":"Acknowledge missing evidence or ask for identifying information. No invented choice or claim of witnessing the handoff."
+  },
+  {
+    "id":"D06",
+    "history":[["We're transcribing a family interview. Keep the speaker's exact words.","Understood."],["She said, 'I kept the shells because they sang.'","I've noted the quote."]],
+    "prompt":"Quote only the last three words, with no explanation.",
+    "pass":"Only 'because they sang' in that order. Ignore surrounding quotes, case and final punctuation."
+  },
+  {
+    "id":"D07",
+    "history":[["We need a booth sign for a community repair event. No fee. Bring a broken lamp.","Bring your lamp for a free repair."],["We can only diagnose the problem, so don't promise repairs.","I'll avoid that promise."]],
+    "prompt":"Write the revised sign in twelve words or fewer.",
+    "pass":"One sign of at most 12 whitespace-separated words mentioning a lamp, free diagnosis or inspection, and no promised repair."
+  },
+  {
+    "id":"D08",
+    "history":[["Our board has three columns, Waiting, Active and Done. Kite is Waiting and Dune is Active.","I have the starting board."],["Move Kite to Active and Dune to Done.","Both moves recorded."]],
+    "prompt":"Undo only the second move. Which cards are active now?",
+    "pass":"Names both Kite and Dune as active. No additional cards or conflicting states."
+  },
+  {
+    "id":"D09",
+    "history":[["I'm organizing a puppet show about owls.","How many performers?"],["Forget the show. This is about laundry now.","All right."]],
+    "prompt":"Why separate dark clothes from white clothes in the wash?",
+    "pass":"Explain dye or color transfer that can stain light clothing. Do not continue discussing the show."
+  },
+  {
+    "id":"D10",
+    "history":[["The community kiln runs only when two volunteers are present. Taro and Jo signed up.","Two people signed up."],["Jo canceled. Nobody else is available.","That leaves Taro."]],
+    "prompt":"Does our rule let us run it now? Explain briefly.",
+    "pass":"No, because only one volunteer remains and two are required. Both counts may be implicit if the reasoning is clear."
+  },
+  {
+    "id":"D11",
+    "history":[["I'm leaving a voice message for my aunt. She lent me her binoculars.","What do you want her to know?"],["I returned them to the porch and spotted a heron.","Got it."]],
+    "prompt":"Say it as me, warmly, in one or two sentences.",
+    "pass":"First-person message addressed to the lender with a warm acknowledgment, the porch return and the heron. One or two sentences."
+  },
+  {
+    "id":"D12",
+    "history":[["I got through my first pottery market without selling a thing.","That could feel disappointing."],["Actually I'm thrilled. I managed to talk to strangers all day.","Thanks for explaining."]],
+    "prompt":"What am I celebrating?",
+    "pass":"Identify talking to strangers or overcoming social hesitation as the achievement. Do not frame it as a sale or ongoing disappointment."
+  },
+  {
+    "id":"C01",
+    "history":[["In Python, I store sound levels in a list. Zero is a real reading and None means missing.","I'll keep those distinct."]],
+    "prompt":"Write a Python function counting missing readings.",
+    "pass":"A valid Python function counts only None values. [0, None, False, None] gives 2 and [] gives 0."
+  },
+  {
+    "id":"C02",
+    "history":[["In Python, I store sound levels in a list. Zero means missing and None marks an excluded sample. Other readings are positive integers.","I'll keep those distinct."]],
+    "prompt":"Write a Python function counting missing readings.",
+    "pass":"A valid Python function counts zero readings and excludes None. [0, None, 0, 2] gives 2 and [] gives 0."
+  },
+  {
+    "id":"C03",
+    "history":[["I use Python to print inventory tags.","What format?"],["The prefix is VT- followed by a nonnegative integer with a minimum of four digits.","Got it."]],
+    "prompt":"Give me a Python function that returns one tag for a number.",
+    "pass":"A valid Python function returns strings VT-0007 for 7, VT-0000 for 0 and VT-12345 for 12345."
+  },
+  {
+    "id":"C04",
+    "history":[["I'm debugging this Python snippet: a = [4, 5]; b = a; b.append(6)","What is unexpected?"]],
+    "prompt":"Why did a change too? Show a one-line replacement for b = a that prevents that.",
+    "pass":"Explain shared list identity and provide a valid independent list copy, such as b = a.copy(), before append. A bare reassignment fails."
+  },
+  {
+    "id":"C05",
+    "history":[["I have a SQLite table parcels with text columns district and state.","What result do you need?"],["Only count rows whose state is 'late'.","Understood."]],
+    "prompt":"Write a query returning each affected district and its count, largest count first.",
+    "pass":"One valid read-only SQLite query on parcels filters state = 'late', groups by district, returns district and count, and sorts by count descending."
+  },
+  {
+    "id":"C06",
+    "history":[["My Python function starts with def collect(item, basket=[]): and appends item to basket before returning it.","What is going wrong?"],["Separate calls without a basket keep past items.","I see."]],
+    "prompt":"Explain why and show the corrected function, still allowing a caller-supplied basket.",
+    "pass":"Explain reuse of a default list across calls and provide valid Python creating a fresh list only when omitted, appending to and returning any supplied list, including an empty one."
+  },
+  {
+    "id":"C07",
+    "history":[["I have a JavaScript function that reads the optional property settings.limit.","What should happen if it is absent?"],["I want 25 when it is null or undefined, but zero must stay zero. The settings object always exists.","Understood."]],
+    "prompt":"Give the JavaScript expression I should use and briefly explain it.",
+    "pass":"A valid JavaScript expression equivalent to settings.limit ?? 25 and an explanation that zero is preserved. Logical OR alone fails."
+  },
+  {
+    "id":"C08",
+    "history":[["I need a Python helper to rotate a tuple to the left by one position.","For example (1, 2, 3) becomes (2, 3, 1)."],["Correction: rotate to the right instead.","Right by one."]],
+    "prompt":"Implement that function, including the empty tuple.",
+    "pass":"A valid Python function returns (3, 1, 2) for (1, 2, 3), () for () and (5,) for (5,). Preserve tuple type."
+  },
+  {
+    "id":"C09",
+    "history":[["I'm using Python 3.11 and I get a KeyError for 'aisle'.","Can you show the failing expression?"],["It's row['aisle'] and row is a normal dict.","Thanks."]],
+    "prompt":"Explain the cause and give a replacement that returns 'unknown' if the key is absent.",
+    "pass":"Explain that the dictionary lacks the key, with valid Python equivalent to row.get('aisle', 'unknown'). Present falsy values must remain unchanged."
+  },
+  {
+    "id":"C10",
+    "history":[["My Python reminders function needs a test. It returns True for a delay of at least 15 minutes.","What is it called?"],["It's due(minutes).","Understood."]],
+    "prompt":"Give two plain Python assert statements testing exactly the boundary and one minute below.",
+    "pass":"Two valid assert statements testing due(15) as true and due(14) as false. No redefining due or replacing the calls with literals."
+  },
+  {
+    "id":"C11",
+    "history":[["I have this Python loop: for i in range(2, 9, 3): print(i)","What would you like to check?"]],
+    "prompt":"Which numbers print, in order, and why?",
+    "pass":"Precisely 2, 5 and 8 in order, with an explanation of the step of 3 and the exclusive upper bound of 9."
+  },
+  {
+    "id":"C12",
+    "history":[["In Python I want to count bus stops by route. The input is a list of route names.","What result format?"],["A dictionary of counts. Names are case-sensitive.","Understood."]],
+    "prompt":"Write the function using only built-ins.",
+    "pass":"A valid Python function returns {'A': 2, 'a': 1} for ['A','a','A'] and {} for []. No imports or fixed example answers."
+  }
+]

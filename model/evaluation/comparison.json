@@ -1,0 +1,217 @@
+{
+  "packet": {
+    "cases.json": "2315a5e840029cf2fc45aa4312d1644373905a6de645440fb21b56238872f1a6",
+    "RUBRIC.md": "ec35c0fdf255880930af7a02419c666a7673008d536b0d354293771854e51b12"
+  },
+  "baseline_sha256": "c480f70b9f918562a5f6d4acb00a4d016e7ef59b3a1899df23a31a2712dbeae6",
+  "candidate_sha256": "12b785cc4c83e856604696769993f9ae95e5fe9eea33bc44a38bd961e85e03fb",
+  "baseline": {
+    "dialogue": 0,
+    "coding": 0,
+    "total": 0,
+    "both_controls": 0
+  },
+  "candidate": {
+    "dialogue": 0,
+    "coding": 0,
+    "total": 0,
+    "both_controls": 0
+  },
+  "gains": [],
+  "regressions": [],
+  "unchanged": 24,
+  "cases": [
+    {
+      "id": "D01",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Loops on a definition of narrator and gives no action.",
+      "candidate_reason": "Comments on the swap without directing the narrator to resume."
+    },
+    {
+      "id": "D02",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Comments on the word pause without instructing the narrator to stop.",
+      "candidate_reason": "Discusses an unrelated word without instructing the narrator to pause."
+    },
+    {
+      "id": "D03",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Describes the closed north ramp and omits the west lift.",
+      "candidate_reason": "Repeats a description of the closed north ramp and gives no usable route."
+    },
+    {
+      "id": "D04",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Offers generic help without reassuring the speaker about rushing or the broadcast.",
+      "candidate_reason": "Gives two uncertain statements about a story rather than reassurance."
+    },
+    {
+      "id": "D05",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Gives an incomplete fragment without acknowledging ambiguity or requesting clarification.",
+      "candidate_reason": "An incomplete fragment neither asks for clarification nor acknowledges missing evidence."
+    },
+    {
+      "id": "D06",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Expresses uncertainty instead of quoting the last three words.",
+      "candidate_reason": "Comments on the quote instead of returning the requested words."
+    },
+    {
+      "id": "D07",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Omits the lamp and free inspection.",
+      "candidate_reason": "No lamp, free diagnosis or inspection."
+    },
+    {
+      "id": "D08",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Moves Dune to Done and misses both active cards.",
+      "candidate_reason": "Names states rather than the active cards."
+    },
+    {
+      "id": "D09",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Continues the show topic without explaining dye transfer.",
+      "candidate_reason": "Continues the show topic and omits dye transfer."
+    },
+    {
+      "id": "D10",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Advises running the kiln despite the missing second volunteer.",
+      "candidate_reason": "Incorrectly says the kiln can run with one volunteer, then repeats instructions."
+    },
+    {
+      "id": "D11",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Omits the return, the heron and acknowledgment to the lender.",
+      "candidate_reason": "Omits the porch return, the heron and thanks to the aunt."
+    },
+    {
+      "id": "D12",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Discusses selling products rather than the achievement of speaking to strangers.",
+      "candidate_reason": "Repeats the activity but changes the subject to strangers and fails to identify the user's achievement."
+    },
+    {
+      "id": "C01",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Returns a list of stripped words instead of counting None values.",
+      "candidate_reason": "Discusses word counting and provides no function counting None."
+    },
+    {
+      "id": "C02",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Returns an empty list regardless of readings instead of a zero count.",
+      "candidate_reason": "References undefined counts and returns a comparison rather than counting zero readings."
+    },
+    {
+      "id": "C03",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "No function or correctly padded inventory tag.",
+      "candidate_reason": "Repeats the tag specification but provides no function."
+    },
+    {
+      "id": "C04",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Does not identify shared identity or provide a copy statement.",
+      "candidate_reason": "Does not explain shared list identity or provide a copy statement."
+    },
+    {
+      "id": "C05",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "No executable SQLite query.",
+      "candidate_reason": "No SQLite query."
+    },
+    {
+      "id": "C06",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Mentions append but omits the shared default explanation and corrected function.",
+      "candidate_reason": "No explanation of the reused default or corrected Python function."
+    },
+    {
+      "id": "C07",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Repeats digits without a valid JavaScript expression or explanation of zero handling.",
+      "candidate_reason": "No nullish fallback expression or explanation of zero preservation."
+    },
+    {
+      "id": "C08",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "No tuple rotation function.",
+      "candidate_reason": "Reverts to the old left rotation and provides no function."
+    },
+    {
+      "id": "C09",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Provides an unrelated incomplete regular expression and no missing-key explanation.",
+      "candidate_reason": "Mentions a missing key but supplies no valid fallback expression."
+    },
+    {
+      "id": "C10",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Omits both boundary assertions.",
+      "candidate_reason": "No boundary assertions."
+    },
+    {
+      "id": "C11",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Gives no correct sequence, step or exclusive bound.",
+      "candidate_reason": "Omits the exact sequence, step and exclusive upper bound."
+    },
+    {
+      "id": "C12",
+      "baseline": false,
+      "candidate": false,
+      "change": 0,
+      "baseline_reason": "Restates the input and supplies no counting function.",
+      "candidate_reason": "Describes a different list operation and supplies no counting function."
+    }
+  ]
+}
