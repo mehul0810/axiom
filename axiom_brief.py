@@ -271,6 +271,7 @@ def main():
     parser = argparse.ArgumentParser(prog="axiom", description=__doc__)
     parser.add_argument("--version", action="version", version="Axiom 2.5.0")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("chat", help="chat locally with Qwen3.5 4B")
     brief = commands.add_parser("brief", help="draft a cited project brief from local notes")
     brief.add_argument("notes", type=Path)
     brief.add_argument("--output", "-o", type=Path, required=True, help="new Markdown file")
@@ -278,6 +279,8 @@ def main():
     check.add_argument("source", type=Path, help="Python source file (up to 1 MiB)")
     args = parser.parse_args()
     try:
+        if args.command == "chat":
+            parser.exit(2, "Use ./axiom chat to start the local backend.\n")
         if args.command == "check-python":
             return check_python(args.source)
         return run_brief(args.notes, args.output)

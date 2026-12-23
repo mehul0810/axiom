@@ -1,10 +1,65 @@
 # Axiom v2.5
 
-Axiom is an Apple Silicon personal intelligence project. This repository starts
-with its first local workflow: turning a folder of project notes into a cited
-Markdown brief that you can revise before saving.
+Axiom is an Apple Silicon personal intelligence project. Its local chat
+uses the Qwen3.5 4B 4-bit model selected in the
+[backend comparison](model/qwen_eval/RESULTS.md). The decoder weights are
+pretrained Qwen weights. The earlier Axiom model experiments remain available
+in this workspace.
 
-## Try it in Terminal
+## Chat with Axiom
+
+From the repository directory, run:
+
+```sh
+./axiom chat
+```
+
+Type messages at the prompt. Use `/clear` to clear the session, `/help` for
+commands and `/quit` to exit. The default GPU backend streams responses.
+`./axiom chat --device cpu` selects CPU inference. On this M1 Max, a short
+CPU-only smoke test took more than a minute, while GPU chat responded promptly.
+MLX startup may still require Metal access in a restricted environment. You can set
+`--max-tokens` from 1 to 1,024; the default is 384.
+
+Chat keeps its history in memory for this session. The total context limit is
+2,048 tokens, including the space reserved for the next response. When needed,
+Axiom omits the oldest complete exchanges and reports that. A message that
+cannot fit on its own is rejected. Individual messages are limited to 65,536
+characters. Chat uses local model files and offline
+inference. It handles text; web search, persistent memory and tool execution
+are separate capabilities.
+
+### Set up chat on this Mac
+
+The current checkout already has the model and Python environment under
+ignored `local/`. For a fresh checkout on a compatible Apple Silicon Mac,
+create a Python 3.11 environment and download the pinned model snapshot:
+
+```sh
+python3.11 -m venv local/qwen-env
+local/qwen-env/bin/python -m pip install -r model/qwen_eval/requirements-chat.txt
+HF_HOME="$PWD/local/qwen-hf" local/qwen-env/bin/python - <<'PYMODEL'
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    "mlx-community/Qwen3.5-4B-4bit",
+    revision="0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+    local_dir="local/qwen-models/qwen35-4b",
+    allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
+)
+PYMODEL
+./axiom chat
+```
+
+The pinned dependency versions were tested on macOS 27 with an M1 Max.
+Downloading requires network access and approximately 3.1 GB of disk space.
+Chat verifies the downloaded snapshot before loading it. To use a different
+compatible Python environment for chat, set `AXIOM_CHAT_PYTHON` to its Python
+executable.
+
+## Project briefs
+
+Use a folder of local project notes to draft a brief.
 
 Requires Python 3.10 or newer. From the repository directory:
 
