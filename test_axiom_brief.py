@@ -55,6 +55,20 @@ class BriefCLI(unittest.TestCase):
         for original in vendor.read_text(encoding="utf-8").splitlines()[2:4]:
             self.assertIn("> " + original, draft)
 
+    def test_competing_passages_from_the_same_note_remain_visible(self):
+        self.note(
+            "owners.md",
+            "# Shift plan\nOwner: Mira.\nOpen the gate at noon.\nRain is forecast.\n"
+            "The new owner is Pablo.\n",
+        )
+        result = self.run_cli("owner\n/save\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        draft = self.output.read_text()
+        self.assertIn("Owner: Mira.", draft)
+        self.assertIn("The new owner is Pablo.", draft)
+        self.assertIn("owners.md#L2-L4", draft)
+        self.assertIn("owners.md#L5", draft)
+
     def test_unknown_topic_does_not_use_unrelated_notes(self):
         self.note("crew.txt", "The forklift was collected on Monday.\n")
         result = self.run_cli("insurance premium\n/save\n")

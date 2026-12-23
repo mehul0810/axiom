@@ -154,14 +154,12 @@ def render(root, output, requirement):
         if not ranked:
             lines.extend(["No matching evidence in the indexed notes.", ""])
             continue
-        cited_paths = set()
         seen = set()
         for score, passage in ranked:
             if score < ranked[0][0] * 0.75:
                 break
-            if passage.path in cited_paths or passage.body in seen:
+            if passage.body in seen:
                 continue
-            cited_paths.add(passage.path)
             seen.add(passage.body)
             relative = passage.path.relative_to(root).as_posix()
             anchor = f"L{passage.first}" if passage.first == passage.last else f"L{passage.first}-L{passage.last}"
@@ -170,7 +168,7 @@ def render(root, output, requirement):
             excerpt = ["> " + re.sub(r"([\\\x60*_{}\[\]<>#|!~])", r"\\\1", line)
                        for line in passage.body.splitlines()]
             lines.extend([*excerpt, "", f"Source: [{label}#{anchor}]({quote(target)}#{anchor})", ""])
-            if len(cited_paths) == 2:
+            if len(seen) == 2:
                 break
     return "\n".join(lines)
 

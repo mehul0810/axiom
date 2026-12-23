@@ -22,7 +22,7 @@ Requires Python 3.10 or newer. From the repository directory:
 
 Use specific words from the notes and separate topics with commas. The
 workflow recursively reads up to 200 UTF-8 Markdown or text notes, each up to
-128 KiB. It quotes up to two matching notes per topic and reports missing
+128 KiB. It quotes up to two matching excerpts per topic and reports missing
 evidence. Each citation includes the note path and line numbers. Relative
 links point from the saved brief to the source files. Line navigation depends
 on your Markdown viewer.
