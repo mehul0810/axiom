@@ -4,3 +4,12 @@ __pycache__/
 .DS_Store
 /local/
 /brief.md
+
+# Local model checkpoints and datasets
+*.safetensors
+*.npz
+*.npy
+*.jsonl
+*.pt
+*.pth
+*.ckpt

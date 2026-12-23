@@ -31,7 +31,7 @@ The workflow uses lexical retrieval and extractive excerpts. It can miss
 synonyms and return passages that share words with the request. When notes
 disagree, review the sources to decide which applies. This command runs
 locally on the CPU with Python's standard library. It uses no model weights
-or network calls. Earlier Axiom chat experiments and checkpoints live
+or network calls. Runnable earlier Axiom chat experiments and checkpoints live
 separately from this source repository.
 
 Notes and saved briefs can live outside the checkout. If you prefer to keep
@@ -42,3 +42,20 @@ them in the checkout, place them under the gitignored `local/` directory.
 ```sh
 python3 -B -m unittest -v
 ```
+
+## Model and training source
+
+The `model/v2.4/` directory preserves the latest existing neural model
+experiment, including its architecture, tokenizer, configuration, inference,
+training and evaluation scripts. Its decoder has 65,389,057 parameters and a
+2,048-token context. This is the existing v2.4 experiment; the v2.5 brief
+workflow above uses lexical retrieval independently of the neural model.
+
+The scripts were developed in the original local Axiom workspace and refer
+to earlier version directories and workspace-specific data paths. The trained
+checkpoint, datasets and earlier version dependencies are not included here,
+so this directory alone is not a self-contained chat or training installation.
+It uses Python 3.11 or newer, MLX, NumPy and Hugging Face Tokenizers. The
+archived launcher also refers to the original workspace environment. The original local experiment
+and its checkpoint remain available in `../axiom24/` when this checkout is in
+the original workspace.

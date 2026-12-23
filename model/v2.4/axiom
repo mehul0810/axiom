@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+export AXIOM_CALLER_DIR="$PWD"
+cd "$(dirname "$0")"
+python="${AXIOM_PYTHON:-../../work/bench/env/bin/python}"
+exec "$python" -B cli.py "$@"
