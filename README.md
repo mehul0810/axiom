@@ -225,5 +225,7 @@ model, build and version-control directories during search, reads files up to
 8 KB per request, and stops after nine model actions. It does not use a language
 server, persistent agent memory, parallel agents, system-wide memory pressure
 monitoring, or the Neural Engine. Each search scans at most 1,200 text files
-and 16 MiB, and skips common credential filenames. Model/tool turns do not share the interactive
-chat's in-session prompt cache.
+and 16 MiB. The initial project file list inspects at most 1,200 filesystem
+entries, including unsupported files, and marks the list when capped. Both
+operations skip common credential filenames. Model/tool turns do not share the
+interactive chat's in-session prompt cache.

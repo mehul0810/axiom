@@ -20,6 +20,7 @@ MAX_PATCH_BYTES = 12000
 MAX_READ_BYTES = 8000
 MAX_SEARCH_BYTES = 16 * 1024 * 1024
 MAX_SEARCH_FILES = 1200
+MAX_INDEX_ENTRIES = 1200
 MAX_OUTPUT_TOKENS = 384
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "local", "__pycache__", ".pytest_cache", "dist", "build", "target"}
 SKIP_NAMES = {".env", ".env.local", "credentials.json", "secrets.json", "id_rsa", "id_ed25519"}
@@ -334,20 +335,46 @@ def parse_action(text, finish):
 def project_files(root, limit=60):
     root = Path(root).resolve(strict=True)
     result = []
-    for base, dirs, files in os.walk(root, followlinks=False):
-        dirs[:] = sorted(d for d in dirs if d.lower() not in SKIP_DIRS and not (Path(base) / d).is_symlink())
-        for filename in sorted(files):
-            path = Path(base) / filename
-            if path.is_symlink() or path.name.lower() in SKIP_NAMES or path.suffix.lower() not in TEXT_SUFFIXES:
-                continue
-            try:
-                if stat.S_ISREG(path.lstat().st_mode):
-                    result.append(model_safe_text(path.relative_to(root).as_posix()))
-            except OSError:
-                continue
+    pending = [root]
+    scanned = 0
+    while pending:
+        directory = pending.pop()
+        subdirectories, filenames = [], []
+        try:
+            with os.scandir(directory) as entries:
+                for entry in entries:
+                    if scanned >= MAX_INDEX_ENTRIES:
+                        return result + ["[file list capped]"]
+                    scanned += 1
+                    try:
+                        if entry.is_symlink():
+                            continue
+                        if entry.is_dir(follow_symlinks=False):
+                            if entry.name.lower() not in SKIP_DIRS:
+                                subdirectories.append(Path(entry.path))
+                        elif entry.is_file(follow_symlinks=False) and entry.name.lower() not in SKIP_NAMES and Path(entry.name).suffix.lower() in TEXT_SUFFIXES:
+                            filenames.append(Path(entry.path))
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+        for path in sorted(filenames, key=lambda item: item.name):
+            result.append(model_safe_text(path.relative_to(root).as_posix()))
             if len(result) >= limit:
                 return result + ["[file list capped]"]
+        pending.extend(reversed(sorted(subdirectories, key=lambda item: item.name)))
     return result
+
+
+def validate_request(root, task, max_steps):
+    root = Path(root).resolve(strict=True)
+    if not root.is_dir() or any(part.lower() == ".git" for part in root.parts):
+        raise ValueError("Project must be an existing directory outside .git.")
+    if not isinstance(task, str) or not task.strip() or len(task) > MAX_TASK_CHARS or any(m in task for m in ROLE_MARKERS):
+        raise ValueError(f"Task must be 1 to {MAX_TASK_CHARS} characters without reserved role markers.")
+    if not 1 <= max_steps <= MAX_STEPS:
+        raise ValueError("Invalid agent step limit.")
+    return root
 
 def make_prompt(tokenizer, task, events, repair_text=None, output_tokens=MAX_OUTPUT_TOKENS, project_files=()):
     base_user = "Coding task: " + task
@@ -431,13 +458,7 @@ def infer_action(model, tokenizer, generate, ids, plan):
 
 def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None,
           planner=None, test_runner=run_test, max_steps=MAX_STEPS):
-    root = Path(root).resolve(strict=True)
-    if not root.is_dir() or any(part.lower() == ".git" for part in root.parts):
-        raise ValueError("Project must be an existing directory outside .git.")
-    if not task.strip() or len(task) > MAX_TASK_CHARS or any(m in task for m in ROLE_MARKERS):
-        raise ValueError(f"Task must be 1 to {MAX_TASK_CHARS} characters without reserved role markers.")
-    if not 1 <= max_steps <= MAX_STEPS:
-        raise ValueError("Invalid agent step limit.")
+    root = validate_request(root, task, max_steps)
     events, repaired, failure_context, touched, read_snapshots = [], False, None, set(), {}
     files = project_files(root)
     steps = 0
@@ -580,28 +601,34 @@ def main():
     if args.test is not None and not args.apply:
         parser.error("--test requires --apply")
     try:
+        root = validate_request(args.project, args.task, args.steps)
         test_args = shlex.split(args.test) if args.test is not None else None
         if test_args is not None and (not test_args or not test_args[0]):
             raise ValueError("Test command is empty.")
-        os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
-        sys.path.insert(0, str(Path(__file__).resolve().parent / "model" / "qwen_eval"))
-        from speed import verify_model
-        from axiom_resources import plan_turn
-        import mlx.core as mx
-        mx.set_default_device(getattr(mx, args.device))
-        from mlx_lm import load, stream_generate
-        model_path, _ = verify_model("qwen35-4b")
-        model, tokenizer = load(str(model_path), lazy=False, trust_remote_code=False,
-                                tokenizer_config={"trust_remote_code": False, "local_files_only": True})
-        mx.eval(model.parameters())
-        return agent(model, tokenizer, stream_generate, args.project, args.task, apply=args.apply,
-                     test_args=test_args, planner=plan_turn, max_steps=args.steps)
+        model, tokenizer, generate, planner = load_backend(args)
+        return agent(model, tokenizer, generate, root, args.task, apply=args.apply,
+                     test_args=test_args, planner=planner, max_steps=args.steps)
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         print(f"Axiom agent: {error}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:
         print("\nAxiom agent interrupted.", file=sys.stderr)
         return 130
+
+
+def load_backend(args):
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "model" / "qwen_eval"))
+    from speed import verify_model
+    from axiom_resources import plan_turn
+    import mlx.core as mx
+    mx.set_default_device(getattr(mx, args.device))
+    from mlx_lm import load, stream_generate
+    model_path, _ = verify_model("qwen35-4b")
+    model, tokenizer = load(str(model_path), lazy=False, trust_remote_code=False,
+                            tokenizer_config={"trust_remote_code": False, "local_files_only": True})
+    mx.eval(model.parameters())
+    return model, tokenizer, stream_generate, plan_turn
 
 
 if __name__ == "__main__":

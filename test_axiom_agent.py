@@ -1,5 +1,7 @@
 import json
+import io
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -102,6 +104,37 @@ class AgentTests(unittest.TestCase):
         with patch.object(agent, 'MAX_SEARCH_BYTES', 3):
             result = agent.search_project(self.root, 'needle')
             self.assertNotIn('needle_second.py:', result)
+
+    def test_project_file_index_bounds_unsupported_entries(self):
+        for index in range(12):
+            (self.root / f'asset-{index}.bin').write_bytes(b'not source text')
+        real_scandir = os.scandir
+        scanned = []
+        class CountingScandir:
+            def __init__(self, path):
+                self.entries = real_scandir(path)
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                self.entries.close()
+            def __iter__(self):
+                for entry in self.entries:
+                    scanned.append(entry.name)
+                    yield entry
+        with patch.object(agent, 'MAX_INDEX_ENTRIES', 3), patch.object(agent.os, 'scandir', side_effect=CountingScandir):
+            result = agent.project_files(self.root)
+        self.assertEqual(result[-1], '[file list capped]')
+        self.assertLessEqual(len(scanned), 4)
+
+    def test_invalid_cli_request_is_rejected_before_backend_load(self):
+        cases = [
+            (str(self.root / 'missing'), 'valid task'),
+            (str(self.root), ''),
+        ]
+        for project, task in cases:
+            with self.subTest(project=project, task=task), patch.object(sys, 'argv', ['axiom_agent.py', project, task]), patch.object(sys, 'stderr', io.StringIO()), patch.object(agent, 'load_backend') as load_backend:
+                self.assertEqual(agent.main(), 2)
+                load_backend.assert_not_called()
 
     def test_read_evidence_must_still_be_present_in_prompt(self):
         content, digest = agent.read_evidence(self.root, 'pkg/text.py')
