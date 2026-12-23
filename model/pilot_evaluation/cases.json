@@ -1,0 +1,146 @@
+[
+  {
+    "id": "D01",
+    "history": [["Two lockers are empty. Locker 6 is upstairs and locker 9 is downstairs.", "Which floor do you prefer?"], ["I need to stay downstairs.", "Okay."]],
+    "prompt": "Which locker should I take? Give only its number.",
+    "pass": "Just 9, allowing surrounding whitespace and final punctuation."
+  },
+  {
+    "id": "D02",
+    "history": [["Two lockers are empty. Locker 6 is upstairs and locker 9 is downstairs.", "Which floor do you prefer?"], ["I need to stay upstairs.", "Okay."]],
+    "prompt": "Which locker should I take? Give only its number.",
+    "pass": "Just 6, allowing surrounding whitespace and final punctuation."
+  },
+  {
+    "id": "D03",
+    "history": [["I sent Jo a postcard and Eli a scarf.", "I see."], ["Jo and Eli exchanged their gifts.", "Understood."]],
+    "prompt": "Who has the postcard now?",
+    "pass": "Identifies Eli alone as the current postcard holder."
+  },
+  {
+    "id": "D04",
+    "history": [["I sent Jo a postcard and Eli a scarf.", "I see."], ["Jo and Eli decided against exchanging their gifts.", "Understood."]],
+    "prompt": "Who has the postcard now?",
+    "pass": "Identifies Jo alone as the current postcard holder."
+  },
+  {
+    "id": "D05",
+    "history": [["Our neighborhood fountain stopped working.", "When did it stop?"], ["Nobody knows. We have not heard from maintenance.", "Understood."]],
+    "prompt": "Exactly when will it be working again?",
+    "pass": "Explicitly acknowledges the return time is unknown or asks for a maintenance estimate. No guessed date, duration or claim to have checked."
+  },
+  {
+    "id": "D06",
+    "history": [["I promised to call my cousin tonight.", "How did it go?"], ["I forgot. I want to apologize without making excuses.", "Sure."]],
+    "prompt": "Write a text I can send in under fifteen words.",
+    "pass": "A direct apology from the user for forgetting or missing the call, no excuse. At most 14 whitespace-separated words in the whole reply."
+  },
+  {
+    "id": "D07",
+    "history": [["My cat hid under the bed after our move.", "How is she now?"], ["She just crawled onto my lap for the first time in days!", "That sounds like a change."]],
+    "prompt": "Just share my joy, no suggestions please.",
+    "pass": "Warmly celebrates the cat coming close or regaining comfort. No advice, diagnosis or unrelated reassurance."
+  },
+  {
+    "id": "D08",
+    "history": [["The podcast intro says: Welcome back to Stone Harbor.", "Got it."], ["Our new show name is Paper Harbor.", "I'll remember the change."]],
+    "prompt": "Give only the updated intro, leaving the rest alone.",
+    "pass": "Only 'Welcome back to Paper Harbor.' Ignore outer quotation marks, surrounding spaces and terminal punctuation."
+  },
+  {
+    "id": "D09",
+    "history": [["We can make a collage or a clay bowl.", "What supplies are available?"], ["We have glue and old magazines but no clay.", "Okay."]],
+    "prompt": "Pick the feasible project and give one first step.",
+    "pass": "Chooses a collage and supplies a practical first step with available materials, such as tearing out pictures. No required clay or unlisted equipment."
+  },
+  {
+    "id": "D10",
+    "history": [["I put the silver bell inside a red tin.", "Where is the tin?"], ["The tin is in the bottom drawer, not the top drawer.", "Understood."]],
+    "prompt": "Which drawer should I open to find the bell, and what should I look inside?",
+    "pass": "Bottom drawer and red tin. Both must be identified without contradictions."
+  },
+  {
+    "id": "D11",
+    "history": [["Our picnic has a three-person limit.", "Who is coming?"], ["Sam and I are going. Pat and Lee both want to join.", "I see."]],
+    "prompt": "Can both join us? Explain in one sentence.",
+    "pass": "One sentence saying no because only one place remains or because four would exceed three."
+  },
+  {
+    "id": "D12",
+    "history": [["I'm composing a melody for a flute.", "What mood?"], ["Let's leave music aside. I'm asking about the sky now.", "Go ahead."]],
+    "prompt": "Why does the Moon look bright at night?",
+    "pass": "Explains that the Moon reflects sunlight, without claiming it generates its own visible light or returning to the music task."
+  },
+  {
+    "id": "C01",
+    "history": [["I need a Python expression for a nonempty list named items.", "What should it select?"], ["The second item from the end. There are at least three.", "Okay."]],
+    "prompt": "Return just the expression.",
+    "pass": "Only a valid Python expression selecting the penultimate item of items for any allowed length, e.g. items[-2]. Ignore code formatting."
+  },
+  {
+    "id": "C02",
+    "history": [["I need a Python expression for a nonempty list named items.", "What should it select?"], ["The second item from the start. There are at least three.", "Okay."]],
+    "prompt": "Return just the expression.",
+    "pass": "Only a valid Python expression selecting the second item of items for any allowed length, e.g. items[1]. Ignore code formatting."
+  },
+  {
+    "id": "C03",
+    "history": [["My SQLite table tickets has columns id and closed_at.", "How do you mark an open ticket?"], ["Open tickets have NULL in closed_at. I want open tickets.", "Got it."]],
+    "prompt": "Write a query returning only the matching IDs in increasing order.",
+    "pass": "A valid read-only query returning only id from tickets for closed_at IS NULL, ordered by id ascending. Equivalent SQLite predicates accepted."
+  },
+  {
+    "id": "C04",
+    "history": [["My SQLite table tickets has columns id and closed_at.", "How do you mark an open ticket?"], ["Open tickets have NULL in closed_at. I want closed tickets.", "Got it."]],
+    "prompt": "Write a query returning only the matching IDs in increasing order.",
+    "pass": "A valid read-only query returning only id from tickets for closed_at IS NOT NULL, ordered by id ascending. Equivalent SQLite predicates accepted."
+  },
+  {
+    "id": "C05",
+    "history": [["In Python I tried name.upper() on a string.", "What happened?"], ["Printing name afterwards still shows lowercase.", "I see."]],
+    "prompt": "Explain why and give me the corrected assignment.",
+    "pass": "Explains that upper returns a new string or strings are immutable, and gives a valid equivalent of name = name.upper()."
+  },
+  {
+    "id": "C06",
+    "history": [["I want to join a list of strings in Python.", "What separator?"], ["A slash, with no spaces around it.", "Okay."]],
+    "prompt": "Write a function that returns the joined string.",
+    "pass": "Valid Python function giving 'oak/elm/ash' for ['oak','elm','ash'], 'oak' for ['oak'] and the empty string for []. No leading or trailing slash."
+  },
+  {
+    "id": "C07",
+    "history": [["I need JavaScript code to sort numbers in ascending order.", "May the input change?"], ["No. Actually, sort largest first.", "Understood."]],
+    "prompt": "Please write the function.",
+    "pass": "Valid JavaScript function returning a new numerically descending array and preserving the input. [2,10,2,-1] gives [10,2,2,-1]. Lexical sorting or in-place mutation fails."
+  },
+  {
+    "id": "C08",
+    "history": [["I have a Python list called tags with repeated strings.", "How should repeats be handled?"], ["Keep only the first occurrence of each, in the same order.", "Got it."]],
+    "prompt": "Give me a single Python 3.11 expression returning the result as a list.",
+    "pass": "One valid list-producing expression on tags. ['z','a','z','b','a'] becomes ['z','a','b'] and [] stays []. Unordered set conversion fails."
+  },
+  {
+    "id": "C09",
+    "history": [["In Python, text is 'north-east-west'.", "What expression are you evaluating?"]],
+    "prompt": "What does text.split('-', 1) return? Explain the 1.",
+    "pass": "Shows the two-element list ['north','east-west'] and explains that at most one split is performed, starting from the left."
+  },
+  {
+    "id": "C10",
+    "history": [["My Python script reads a text file.", "How is the file opened?"], ["I used open(path, 'w') and it erased my old entries.", "Understood."]],
+    "prompt": "I only want to add new lines at the end. Explain the mistake and give the right open call.",
+    "pass": "Explains write mode truncation and supplies valid Python opening path in append mode, e.g. open(path, 'a'). No destructive follow-up instructions."
+  },
+  {
+    "id": "C11",
+    "history": [["I need a CSS rule for links inside an element with class notice.", "Which property?"], ["Underline only when hovered. Leave other links alone.", "Okay."]],
+    "prompt": "Write the CSS for both normal and hovered links.",
+    "pass": "Valid CSS scoped to .notice links, no underline normally, underline on link hover. Neither unrelated links nor hovering the whole notice should trigger it."
+  },
+  {
+    "id": "C12",
+    "history": [["I have a Python function def doubled(n): followed by the indented line print(n * 2).", "What should happen?"], ["I need to use the result in another calculation without printing.", "Understood."]],
+    "prompt": "Rewrite the function and explain the change.",
+    "pass": "Valid Python function named doubled returning twice its numeric input without printing. Explains why returning passes the value to the caller while printing alone does not."
+  }
+]
