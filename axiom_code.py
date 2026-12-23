@@ -97,7 +97,7 @@ def safe_text(text):
     return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", "�", text)
 
 
-def run_test(root, args, timeout=60):
+def run_test(root, args, timeout=60, capture=False):
     print("Running user-supplied test (without a shell):", safe_text(shlex.join(args)), flush=True)
     try:
         proc = subprocess.Popen(args, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -131,10 +131,11 @@ def run_test(root, args, timeout=60):
                 pass
             proc.wait()
             raise
-        print(safe_text(bytes(captured[:16000]).decode("utf-8", "replace")), end="\n")
+        output_text = safe_text(bytes(captured[:16000]).decode("utf-8", "replace"))
+        print(output_text, end="\n")
         if len(captured) > 16000:
             print("[Test output truncated]")
-        return result
+        return (result, output_text) if capture else result
     except OSError as error:
         print(f"Could not run test: {error}", file=sys.stderr)
         return 127

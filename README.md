@@ -200,3 +200,30 @@ It reuses chat's GPU/CPU selection and per-turn resource planner; it does not
 monitor system-wide memory pressure or guarantee that other apps remain unaffected.
 It does not retain a prompt cache between independent invocations. Use `--device
 cpu` to request CPU inference; it may be much slower.
+
+### Experimental repository coding agent
+
+`./axiom agent PROJECT 'Describe a coding task'` lets Axiom search and read
+existing project text files, then propose a small exact-text patch across up to
+five files. Preview is the default. With `--apply`, Axiom writes a valid patch
+and can run one test command you supply explicitly:
+
+```sh
+./axiom agent /path/to/project 'Add a slugify helper and export it' --apply --test 'python3 -m unittest'
+```
+
+The agent can choose only `search`, `read`, `patch`, or `finish` actions. It
+cannot ask the CLI to execute a command. After a failed test, it receives the
+bounded test output and may make one repair patch; the same test runs once more.
+Tests run with your normal user permissions and are not sandboxed. A failing
+second run leaves the changes in place for inspection. Review the printed patch
+and project status.
+
+Axiom keeps the existing 2,048-token context ceiling and applies the resource
+planner's prefill chunk size to each model step. The workflow skips dependency,
+model, build and version-control directories during search, reads files up to
+8 KB per request, and stops after nine model actions. It does not use a language
+server, persistent agent memory, parallel agents, system-wide memory pressure
+monitoring, or the Neural Engine. Each search scans at most 1,200 text files
+and 16 MiB, and skips common credential filenames. Model/tool turns do not share the interactive
+chat's in-session prompt cache.
