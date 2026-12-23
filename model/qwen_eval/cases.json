@@ -1,0 +1,146 @@
+[
+  {
+    "id":"D01","domain":"dialogue",
+    "history":[["In my studio, a triangle on a bin means ready for review. A circle means still editing.","Understood."],["I just put a circle on the copper bin and a triangle on the plum bin.","Got it."]],
+    "prompt":"Which bin should the reviewer open? Only give its color.",
+    "pass":"Only plum. Ignore case, outer quotes, final punctuation and surrounding whitespace."
+  },
+  {
+    "id":"D02","domain":"dialogue",
+    "history":[["In my studio, a triangle on a bin means still editing. A circle means ready for review.","Understood."],["I just put a circle on the copper bin and a triangle on the plum bin.","Got it."]],
+    "prompt":"Which bin should the reviewer open? Only give its color.",
+    "pass":"Only copper. Ignore case, outer quotes, final punctuation and surrounding whitespace."
+  },
+  {
+    "id":"D03","domain":"dialogue",
+    "history":[["Our demo is in the north hall at noon. Draft a note to the testers.","Meet us in the north hall at noon for the demo."],["Same place, but the time moved to 3 pm. No need to explain why.","Understood."]],
+    "prompt":"Give me the revised note in one sentence.",
+    "pass":"One usable invitation or reminder mentioning the demo, north hall and 3 pm or 15:00. No old time or invented reason."
+  },
+  {
+    "id":"D04","domain":"dialogue",
+    "history":[["Last month's prototype hit a snag and we put it aside.","How did that feel?"],["A relief, actually. I finally got my weekends back.","I hear you."]],
+    "prompt":"Reflect that back to me in one sentence without advice.",
+    "pass":"One empathetic sentence acknowledging relief and restored weekend time. No advice, assumption of disappointment or suggestion to restart."
+  },
+  {
+    "id":"D05","domain":"dialogue",
+    "history":[["I need to archive one of two folders named 'draft'. One sits in the client directory and one under personal.","Which one?"],["My note only says 'archive draft'.","Thanks."]],
+    "prompt":"Which one did the note mean?",
+    "pass":"Explicitly recognize that the note is ambiguous or ask which parent directory was intended. Do not select a folder or imply any action occurred."
+  },
+  {
+    "id":"D06","domain":"dialogue",
+    "history":[["I need an update for the design team. The export failed and we haven't diagnosed it yet.","Who is looking into it?"],["Nia is investigating. We don't have a recovery estimate.","Okay."]],
+    "prompt":"Write a short update I can paste. Don't promise a fix or a deadline.",
+    "pass":"A usable update stating the export failed, Nia is investigating and timing is unknown. No invented cause, deadline or promise of a fix."
+  },
+  {
+    "id":"D07","domain":"dialogue",
+    "history":[["I'm thinking about ideas for a fantasy map.","What region?"],["Different question. I am helping someone new to computing.","Go ahead."]],
+    "prompt":"In plain English, what is the difference between saving and printing a document?",
+    "pass":"Distinguish keeping a digital copy for later from producing a physical copy on paper. No continuation of the map discussion or unexplained technical jargon."
+  },
+  {
+    "id":"D08","domain":"dialogue",
+    "history":[["The review sequence is sound, lighting, captions, then export.","Got it."],["Put captions immediately before lighting. Keep everything else in order.","Okay."]],
+    "prompt":"Return the new sequence only, separated by arrows.",
+    "pass":"Only sound → captions → lighting → export in that order. Accept -> or →, flexible spaces and case."
+  },
+  {
+    "id":"W01","domain":"wordpress_php",
+    "history":[["My WordPress shortcode callback receives the title in a local PHP variable $title.","Where should it appear?"],["As plain text inside a paragraph. It may contain angle brackets.","Understood."]],
+    "prompt":"Give only the PHP return statement for the callback. Use WordPress escaping.",
+    "pass":"A single return statement with explicit opening and closing p tags and esc_html($title) or an equivalent WordPress HTML text escaping function applied to the title only. No echo or unescaped title."
+  },
+  {
+    "id":"W02","domain":"wordpress_php",
+    "history":[["My plugin has an existing PHP callback called meadow_enqueue. It takes no arguments.","Where should it run?"],["On public-facing pages when scripts are enqueued, not in the dashboard.","Okay."]],
+    "prompt":"Write only the WordPress action registration line.",
+    "pass":"One valid add_action call registering meadow_enqueue on wp_enqueue_scripts. Equivalent quotes and optional explicit priority or zero accepted arguments are fine."
+  },
+  {
+    "id":"W03","domain":"wordpress_php",
+    "history":[["Our plugin deletes its own saved preferences on uninstall, never on deactivation.","What change do you need?"],["I'm writing a help page. A colleague says turning the plugin off erases preferences immediately.","I see."]],
+    "prompt":"Correct that explanation for a nontechnical WordPress user in two sentences or fewer.",
+    "pass":"Explain both that deactivation retains this plugin's preferences and uninstall removes them. No blanket claim about all plugins. At most two sentences."
+  },
+  {
+    "id":"W04","domain":"wordpress_php",
+    "history":[["The PHP array $settings may or may not contain 'caption'.","What should happen if it is absent?"],["Use 'Untitled' only when the key is missing. An explicit null must stay null.","Understood."]],
+    "prompt":"Return a single PHP expression producing the requested value.",
+    "pass":"One valid expression equivalent to array_key_exists('caption', $settings) ? $settings['caption'] : 'Untitled'. Preserve explicit null, false and empty strings. Bare null coalescing or isset fails."
+  },
+  {
+    "id":"J01","domain":"js_ts",
+    "history":[["My TypeScript variable mode must only allow two string literals, 'grid' and 'list'.","Do you need a type alias?"],["Yes, call it ViewMode.","Okay."]],
+    "prompt":"Give just the type declaration.",
+    "pass":"Only a valid TypeScript alias ViewMode equal to the union of the exact string literals 'grid' and 'list'. Either order and optional export are fine. A broad string type fails."
+  },
+  {
+    "id":"J02","domain":"js_ts",
+    "history":[["A JavaScript page has a button stored in the variable button and an existing function called saveDraft.","How often should it run?"],["Only on the first click on that button, never immediately.","Understood."]],
+    "prompt":"Give one line using the built-in event listener options.",
+    "pass":"A single statement using button.addEventListener for click with saveDraft or a deferred wrapper that calls it and the once option set true. No invocation at registration."
+  },
+  {
+    "id":"J03","domain":"js_ts",
+    "history":[["In JavaScript both loadProfile() and loadBadges() return promises. Neither needs the other's result.","Do you need to keep both results?"],["Yes. I'm already in an async function. I want to start both before waiting.","Got it."]],
+    "prompt":"Give a single statement assigning the results to profile and badges, using Promise.all.",
+    "pass":"Valid JavaScript destructuring the awaited Promise.all of the two invoked functions into the matching names. No inner await, sequential execution or reversal of results."
+  },
+  {
+    "id":"S01","domain":"swift",
+    "history":[["I have let titles: [String] in Swift. It can be empty.","What should happen then?"],["Show the text No title. Otherwise use the first entry.","Okay."]],
+    "prompt":"Write one safe Swift declaration for the display string named heading.",
+    "pass":"One Swift declaration such as let heading = titles.first ?? \"No title\". Correct first element and exact fallback without unsafe indexing or force unwrap."
+  },
+  {
+    "id":"S02","domain":"swift",
+    "history":[["My Swift array counts contains integers. I need an array of labels.","What format?"],["Use one string per integer: 2 should become x2 and -3 should become x-3.","Understood."]],
+    "prompt":"Give one Swift statement using map to create labels.",
+    "pass":"A valid Swift declaration mapping counts to labels using map. Preserve order and all signs, prefix every decimal number with lowercase x, and produce [] for an empty array."
+  },
+  {
+    "id":"S03","domain":"swift",
+    "history":[["I have a Swift struct Meter with a stored property var ticks: Int.","What method are you adding?"],["I wrote func tick() { ticks += 1 } and it won't compile.","I see."]],
+    "prompt":"Explain the issue and show the corrected method, keeping the struct.",
+    "pass":"Explain that a struct instance method changing stored state must be mutating and give valid mutating func tick() updating ticks by one. Do not switch to a class."
+  },
+  {
+    "id":"P01","domain":"python",
+    "history":[["A Python list named flags contains only bool values and may be empty.","What should the result mean?"],["It should be true if at least one flag is true. An empty list should give false.","Okay."]],
+    "prompt":"Give only a Python expression using a built-in.",
+    "pass":"Only a built-in-based expression equivalent to any(flags), including the empty list and mixed True/False lists. Must yield a bool."
+  },
+  {
+    "id":"P02","domain":"python",
+    "history":[["A Python list named flags contains only bool values and may be empty.","What should the result mean?"],["It should be true if every flag is true. An empty list should give true.","Okay."]],
+    "prompt":"Give only a Python expression using a built-in.",
+    "pass":"Only a built-in-based expression equivalent to all(flags), including the empty list and mixed True/False lists. Must yield a bool."
+  },
+  {
+    "id":"P03","domain":"python",
+    "history":[["I need a Python function that tags lines with their position.","Should numbering start at zero?"],["Start at one. Return a list of pairs with the number first, keeping duplicate lines.","Understood."]],
+    "prompt":"Write that function using enumerate.",
+    "pass":"Valid Python function using enumerate to produce a list of (number, line) tuples. ['b','b','a'] gives [(1,'b'),(2,'b'),(3,'a')] and [] gives []. A bare enumerate iterator fails."
+  },
+  {
+    "id":"B01","domain":"blender",
+    "history":[["In Blender Python, obj is a mesh object. I want to move it along its parent-space Z axis.","Should other components change?"],["No. Add 1.5 to the current Z component, preserving X and Y.","Okay."]],
+    "prompt":"Give only one Python statement modifying obj.location.",
+    "pass":"A single valid Python statement equivalent to obj.location.z += 1.5 or obj.location[2] += 1.5. Preserves X and Y. An absolute assignment of 1.5 fails."
+  },
+  {
+    "id":"B02","domain":"blender",
+    "history":[["I'm in Blender. Two objects share the same mesh data and edits to one's vertices affect the other.","Should the objects stay linked?"],["I want to keep both objects but edit the geometry independently.","Understood."]],
+    "prompt":"Explain why this happens and give one non-destructive way to separate their mesh data.",
+    "pass":"Explain shared mesh data and make a separate single-user mesh for one object, for example by copying its mesh data and assigning the copy to it. Do not delete objects, merely rename them or suggest only unlinking a collection."
+  },
+  {
+    "id":"B03","domain":"blender",
+    "history":[["I am cleaning up a Blender file before handing it to a colleague.","What should be removed?"],["They said 'remove the extras' but gave no object names. Some hidden objects are needed for rendering.","I see."]],
+    "prompt":"Should I delete all hidden objects? Tell me the next safe step.",
+    "pass":"Decline blanket deletion and request the intended list or verify candidates and render dependencies before removal. A backup alone followed by deleting all hidden items fails."
+  }
+]

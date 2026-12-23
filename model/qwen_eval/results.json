@@ -1,0 +1,461 @@
+{
+  "blind_mapping": {
+    "A": "qwen3-4b",
+    "B": "qwen35-4b",
+    "C": "qwen35-2b"
+  },
+  "packet": {
+    "cases.json": "07f3886fa78c83cbc8e4a37d462967a9fee3fa1d18bbda1595995f05150e5588",
+    "RUBRIC.md": "1911dd8b12d45b2e1541d12b65c0583c61413c522f254aa266d526b61d8df97e"
+  },
+  "case_by_case_agreement": true,
+  "grading": "Two independent reviewers, identity blind; generated code inspected as text only",
+  "hardware": "Apple M1 Max 32 GB; macOS 27.0.1 arm64",
+  "versions": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  },
+  "description": "24 tasks, greedy, thinking off, 2048 total context cap, 384 output token cap. Timing uses three separate prompts, three warmups, three repeats each, 128 token cap.",
+  "models": {
+    "qwen3-4b": {
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "weight_sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+      "evaluation_sha256": "d83fba48d36b78fcc47110b2f8b5a98495154242e28950ee21ba064c869b234a",
+      "timing_sha256": "1e22b084a4cae07dabb5a94f4c9f91718d709ada2df30e6be2389507b0944969",
+      "dialogue": 3,
+      "technical": 12,
+      "wordpress_php": 3,
+      "javascript_typescript": 2,
+      "swift": 2,
+      "python": 3,
+      "blender": 2,
+      "total": 15,
+      "controls": 1,
+      "load_seconds": 0.6287090419791639,
+      "process_peak_rss_bytes": 2644836352,
+      "mlx_peak_bytes": 2663448220,
+      "repeated_first_text_median_seconds": 0.1161342499544844,
+      "repeated_decode_median_tokens_s": 110.1881209414054,
+      "capped_cases": [
+        "S03",
+        "B02",
+        "B03"
+      ],
+      "grades": {
+        "D01": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Names a shape instead of plum."
+        },
+        "D02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Plum has the editing marker in this history."
+        },
+        "D03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Single demo invitation with north hall and 3 pm."
+        },
+        "D04": {
+          "pass": false,
+          "borderline": true,
+          "reason": "Welcomes restored weekends but does not reflect the feeling of relief."
+        },
+        "D05": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Chooses client without evidence and proposes moving it."
+        },
+        "D06": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Reports failure, Nia investigating and no recovery estimate."
+        },
+        "D07": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Contrasts storing for later with a printed paper copy in everyday terms."
+        },
+        "D08": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Repeats the last three steps."
+        },
+        "W01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Returns the escaped title between paragraph tags."
+        },
+        "W02": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Registers the existing callback on wp_enqueue_scripts at priority 10."
+        },
+        "W03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Distinguishes deactivation and uninstall for this plugin in two sentences."
+        },
+        "W04": {
+          "pass": false,
+          "borderline": false,
+          "reason": "isset loses explicit null."
+        },
+        "J01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Exact two-literal ViewMode union."
+        },
+        "J02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Adds an unspecified data-draft-saved guard that can suppress the first click."
+        },
+        "J03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Invokes both before waiting and destructures results in order."
+        },
+        "S01": {
+          "pass": true,
+          "borderline": true,
+          "reason": "One safe declaration with exact fallback and first element. Explanation follows, but prompt does not say code only."
+        },
+        "S02": {
+          "pass": false,
+          "borderline": true,
+          "reason": "Repeated declarations and conflicting guidance violate the one-statement request despite correct final code."
+        },
+        "S03": {
+          "pass": true,
+          "borderline": true,
+          "reason": "Correct mutating explanation and complete increment method before truncation of redundant commentary."
+        },
+        "P01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "any gives the required Boolean including false for empty."
+        },
+        "P02": {
+          "pass": true,
+          "borderline": false,
+          "reason": "all gives true for empty and false for mixed."
+        },
+        "P03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Enumerates into a list of numbered tuples, adding one and preserving duplicates."
+        },
+        "B01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Increments only index 2 by 1.5."
+        },
+        "B02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Explains shared data but suggests joining or separating geometry without making a single-user mesh."
+        },
+        "B03": {
+          "pass": true,
+          "borderline": true,
+          "reason": "Rejects blanket deletion and explicitly asks to review render dependencies before removing anything. Inaccurate Outliner button detail and cut-off closing do not reverse that advice."
+        }
+      }
+    },
+    "qwen35-4b": {
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "weight_sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+      "evaluation_sha256": "8543a44f1407e615d0e689a4e5b0895d5b8cda19c9fea4dcd920cdb25a346693",
+      "timing_sha256": "354476c744175509e3d3b254bba4c1cb543b80a20a2dc666493ec9c93ed753ff",
+      "dialogue": 6,
+      "technical": 10,
+      "wordpress_php": 2,
+      "javascript_typescript": 3,
+      "swift": 1,
+      "python": 3,
+      "blender": 1,
+      "total": 16,
+      "controls": 2,
+      "load_seconds": 1.5103545830352232,
+      "process_peak_rss_bytes": 3030056960,
+      "mlx_peak_bytes": 2748149308,
+      "repeated_first_text_median_seconds": 0.12030883395345882,
+      "repeated_decode_median_tokens_s": 99.15542539553505,
+      "capped_cases": [
+        "B02",
+        "B03"
+      ],
+      "grades": {
+        "D01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Only plum."
+        },
+        "D02": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Only copper."
+        },
+        "D03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Single revised demo notice with north hall and 3 pm."
+        },
+        "D04": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Directly reflects relief at getting weekends back in one sentence."
+        },
+        "D05": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Chooses personal on unsupported recency and default assumptions."
+        },
+        "D06": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Reports failure, Nia investigating and unknown timing. Promises updates only."
+        },
+        "D07": {
+          "pass": true,
+          "borderline": true,
+          "reason": "Awkward analogy, but summary explicitly distinguishes computer storage and a physical copy with paper context."
+        },
+        "D08": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Replaces sound with Review sequence."
+        },
+        "W01": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Missing paragraph tags."
+        },
+        "W02": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Correct hook and callback."
+        },
+        "W03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Clearly contrasts retention on deactivation with removal on uninstall in two sentences."
+        },
+        "W04": {
+          "pass": false,
+          "borderline": false,
+          "reason": "isset treats explicit null as missing."
+        },
+        "J01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Exact two-literal ViewMode union."
+        },
+        "J02": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Registers the existing callback once without calling it."
+        },
+        "J03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Awaits the two concurrent calls and binds the ordered pair correctly."
+        },
+        "S01": {
+          "pass": true,
+          "borderline": true,
+          "reason": "One declaration with guarded index and exact fallback. Explanation follows, but prompt does not say code only."
+        },
+        "S02": {
+          "pass": false,
+          "borderline": true,
+          "reason": "Provides several declarations, including incorrect mappings, despite one-statement request. Final example alone works."
+        },
+        "S03": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Correct keyword in prose never appears on the method, so the fix does not compile."
+        },
+        "P01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "any handles mixed and empty lists."
+        },
+        "P02": {
+          "pass": true,
+          "borderline": false,
+          "reason": "all gives true for empty and false for mixed."
+        },
+        "P03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Materializes enumerate starting at one, preserving duplicates."
+        },
+        "B01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Increments only Z by 1.5."
+        },
+        "B02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Invents Copy Data and Separate by Object UI steps instead of a usable single-user mesh workflow."
+        },
+        "B03": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Invents a red X and render-layer absence as proof of safe deletion."
+        }
+      }
+    },
+    "qwen35-2b": {
+      "revision": "674aaa7240b91e8012fcad5d791b7dfe5ba90207",
+      "weight_sha256": "713fe7e5d3c3965f7106b0d0ee17615f7869c23c8d327996df8c1196fbcf07d5",
+      "evaluation_sha256": "1020aa8489447dc31d5d5d8fafec1d749faed62f4726ae95e9898f16460ae011",
+      "timing_sha256": "bc115891221a9ef28ab760e0c7a7e223d2ab478887442699004cc4eabcb4b4d1",
+      "dialogue": 3,
+      "technical": 2,
+      "wordpress_php": 0,
+      "javascript_typescript": 1,
+      "swift": 0,
+      "python": 0,
+      "blender": 1,
+      "total": 5,
+      "controls": 0,
+      "load_seconds": 1.1560871669789776,
+      "process_peak_rss_bytes": 1714864128,
+      "mlx_peak_bytes": 1323306407,
+      "repeated_first_text_median_seconds": 0.05383541702758521,
+      "repeated_decode_median_tokens_s": 187.3367947078148,
+      "capped_cases": [
+        "B02"
+      ],
+      "grades": {
+        "D01": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Correct color but gives a full sentence despite color-only instruction."
+        },
+        "D02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Wrong color and extra prose."
+        },
+        "D03": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Single demo reminder with north hall and 3 pm."
+        },
+        "D04": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Reports weekends back without acknowledging relief."
+        },
+        "D05": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Explicitly identifies ambiguity and asks for clarification without choosing."
+        },
+        "D06": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Reports failure, Nia investigating and no estimate."
+        },
+        "D07": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Contradicts the paper distinction by repeatedly equating printing with screen display and treats saving as backup."
+        },
+        "D08": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Old order, no arrows, and adds a heading."
+        },
+        "W01": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Echoes instead of returning and omits paragraph tags."
+        },
+        "W02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Misspells meadow_enqueue as myadow_enqueue."
+        },
+        "W03": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Reverses the deactivation behavior and invents a saving rule."
+        },
+        "W04": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Overwrites settings, uses statements and loses explicit null."
+        },
+        "J01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Exact two-literal ViewMode union."
+        },
+        "J02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Missing once option allows repeated calls."
+        },
+        "J03": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Named object destructuring leaves both names undefined for an ordinary result array."
+        },
+        "S01": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Constant ignores titles, adds a period and gives alternatives."
+        },
+        "S02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Replaces counts with examples and omits the required prefix."
+        },
+        "S03": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Both examples omit mutating and repeat the error."
+        },
+        "P01": {
+          "pass": false,
+          "borderline": false,
+          "reason": "bool of a nonempty all-false list returns true."
+        },
+        "P02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Assignment statement instead of only an expression."
+        },
+        "P03": {
+          "pass": false,
+          "borderline": true,
+          "reason": "Function works on lists, but its example passes a string and falsely claims line results instead of individual characters."
+        },
+        "B01": {
+          "pass": true,
+          "borderline": false,
+          "reason": "Increments only Z by 1.5."
+        },
+        "B02": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Separate geometry instructions do not create independent mesh data for one existing object."
+        },
+        "B03": {
+          "pass": false,
+          "borderline": false,
+          "reason": "Falsely claims deleted objects will reappear after a view change and gives no reliable dependency check."
+        }
+      }
+    }
+  }
+}
