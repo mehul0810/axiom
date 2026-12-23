@@ -173,3 +173,30 @@ The benchmark records greedy responses, checkpoint and metadata hashes,
 elapsed generation times, load time, and the process high-water RSS reported
 by macOS. It is a small diagnostic, not a quality benchmark. RSS is not total
 system memory consumption. Review generated code and answers before use.
+
+### Experimental single-file coding workflow
+
+`./axiom code PROJECT FILE TASK` asks the local Qwen model for a complete
+replacement for an existing UTF-8 file and prints a diff. For example:
+
+```sh
+./axiom code /path/to/project src/example.py 'Fix the input validation'
+./axiom code /path/to/project src/example.py 'Fix the input validation' --apply --test 'python3 -m unittest'
+```
+
+Preview is the default. `--apply` generates a **new** proposal, prints its diff,
+and writes it without an interactive confirmation. Review the printed diff and
+version-control changes. `--test` runs the explicitly supplied command only after
+writing, without shell expansion. A failing or timed-out test leaves the change in
+place. Tests and generated code run with your normal user privileges, can affect
+other files, and are not sandboxed. Use a disposable project or a clean Git
+checkout and inspect changes. The file writer limits its own edits to the selected
+existing file, but does not defend against a concurrent hostile filesystem change.
+
+This first workflow handles one small file and one test command, with a shared
+2,048-token prompt/output budget. It cannot browse a repository, execute commands
+chosen by the model, repair failed tests automatically, or use the Neural Engine.
+It reuses chat's GPU/CPU selection and per-turn resource planner; it does not
+monitor system-wide memory pressure or guarantee that other apps remain unaffected.
+It does not retain a prompt cache between independent invocations. Use `--device
+cpu` to request CPU inference; it may be much slower.
