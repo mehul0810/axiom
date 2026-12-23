@@ -1,0 +1,570 @@
+{
+  "model": "qwen35-4b",
+  "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+  "snapshot": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+  "python": "3.11.17",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "device": "Apple M1 Max",
+  "cap": 16,
+  "versions": {
+    "mlx": "0.33.0",
+    "mlx-metal": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  },
+  "source_sha256": {
+    "cache_benchmark.py": "1b73fcf96e8689c8922cf164123a49f7ff2468ed93919387c868d1e8906d3393",
+    "speed.py": "9d5716d756307ebb2e09003079201cc111a6d597d2d5384c12e8436484ac20b2",
+    "axiom_cache.py": "2075c6c96f3412bfa8c41ed2b54bfa6d9d195cf42fcd8b04f207d3b64e0d4e32",
+    "axiom_chat.py": "d5b3e8b39484dc0b303e5c316ff13949f72559c7129fe54339455a264fe323ad"
+  },
+  "runs": [
+    {
+      "step": 2048,
+      "warmups": [
+        {
+          "cached": false,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 3683.37,
+              "total_ms": 3792.55,
+              "peak_bytes": 3603173898,
+              "active_bytes": 2368544266
+            },
+            {
+              "prompt": 1034,
+              "reused": 0,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 3765.29,
+              "total_ms": 3823.47,
+              "peak_bytes": 3631637102,
+              "active_bytes": 2368544266
+            }
+          ]
+        },
+        {
+          "cached": true,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 3806.02,
+              "total_ms": 3870.67,
+              "peak_bytes": 3609559648,
+              "active_bytes": 2454003210
+            },
+            {
+              "prompt": 1034,
+              "reused": 1010,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 367.17,
+              "total_ms": 424.65,
+              "peak_bytes": 2611176485,
+              "active_bytes": 2462129674
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "cached": false,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 3713.18,
+              "total_ms": 3789.05,
+              "peak_bytes": 3603223142,
+              "active_bytes": 2368544266
+            },
+            {
+              "prompt": 1034,
+              "reused": 0,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 3902.3,
+              "total_ms": 3952.11,
+              "peak_bytes": 3631620718,
+              "active_bytes": 2368560650
+            }
+          ]
+        },
+        {
+          "cached": true,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 4018.67,
+              "total_ms": 4094.29,
+              "peak_bytes": 3609559648,
+              "active_bytes": 2454003210
+            },
+            {
+              "prompt": 1034,
+              "reused": 1010,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 216.4,
+              "total_ms": 262.55,
+              "peak_bytes": 2611194789,
+              "active_bytes": 2462146058
+            }
+          ]
+        },
+        {
+          "cached": true,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 4038.02,
+              "total_ms": 4085.38,
+              "peak_bytes": 3609592686,
+              "active_bytes": 2454003210
+            },
+            {
+              "prompt": 1034,
+              "reused": 1010,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 357.83,
+              "total_ms": 412.45,
+              "peak_bytes": 2611160053,
+              "active_bytes": 2462129674
+            }
+          ]
+        },
+        {
+          "cached": false,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 3750.59,
+              "total_ms": 3839.29,
+              "peak_bytes": 3603223142,
+              "active_bytes": 2368544266
+            },
+            {
+              "prompt": 1034,
+              "reused": 0,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 3944.23,
+              "total_ms": 3986.5,
+              "peak_bytes": 3631620718,
+              "active_bytes": 2368544266
+            }
+          ]
+        },
+        {
+          "cached": false,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 3825.51,
+              "total_ms": 3889.3,
+              "peak_bytes": 3603272294,
+              "active_bytes": 2368544266
+            },
+            {
+              "prompt": 1034,
+              "reused": 0,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 3902.85,
+              "total_ms": 3961.88,
+              "peak_bytes": 3631637102,
+              "active_bytes": 2368544266
+            }
+          ]
+        },
+        {
+          "cached": true,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 3958.53,
+              "total_ms": 4022.16,
+              "peak_bytes": 3609559648,
+              "active_bytes": 2454003210
+            },
+            {
+              "prompt": 1034,
+              "reused": 1010,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 417.14,
+              "total_ms": 456.03,
+              "peak_bytes": 2611176485,
+              "active_bytes": 2462129674
+            }
+          ]
+        }
+      ],
+      "summary": [
+        {
+          "cached": false,
+          "turn": 1,
+          "median_ttft_ms": 3750.59,
+          "median_total_ms": 3839.29,
+          "max_peak_bytes": 3603272294,
+          "max_active_bytes": 2368544266
+        },
+        {
+          "cached": false,
+          "turn": 2,
+          "median_ttft_ms": 3902.85,
+          "median_total_ms": 3961.88,
+          "max_peak_bytes": 3631637102,
+          "max_active_bytes": 2368560650
+        },
+        {
+          "cached": true,
+          "turn": 1,
+          "median_ttft_ms": 4018.67,
+          "median_total_ms": 4085.38,
+          "max_peak_bytes": 3609592686,
+          "max_active_bytes": 2454003210
+        },
+        {
+          "cached": true,
+          "turn": 2,
+          "median_ttft_ms": 357.83,
+          "median_total_ms": 412.45,
+          "max_peak_bytes": 2611194789,
+          "max_active_bytes": 2462146058
+        }
+      ]
+    },
+    {
+      "step": 128,
+      "warmups": [
+        {
+          "cached": false,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 5147.93,
+              "total_ms": 5209.01,
+              "peak_bytes": 2873637106,
+              "active_bytes": 2368544266
+            },
+            {
+              "prompt": 1034,
+              "reused": 0,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 5569.92,
+              "total_ms": 5647.73,
+              "peak_bytes": 2876949738,
+              "active_bytes": 2368544266
+            }
+          ]
+        },
+        {
+          "cached": true,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 4276.16,
+              "total_ms": 4298.26,
+              "peak_bytes": 2873633010,
+              "active_bytes": 2453626378
+            },
+            {
+              "prompt": 1034,
+              "reused": 1010,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 100.18,
+              "total_ms": 117.1,
+              "peak_bytes": 2610865237,
+              "active_bytes": 2461883914
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "cached": false,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 1514.83,
+              "total_ms": 1537.21,
+              "peak_bytes": 2873635058,
+              "active_bytes": 2368544266
+            },
+            {
+              "prompt": 1034,
+              "reused": 0,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 1528.66,
+              "total_ms": 1550.26,
+              "peak_bytes": 2876949738,
+              "active_bytes": 2368560650
+            }
+          ]
+        },
+        {
+          "cached": true,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 1522.49,
+              "total_ms": 1544.43,
+              "peak_bytes": 2873633010,
+              "active_bytes": 2453626378
+            },
+            {
+              "prompt": 1034,
+              "reused": 1010,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 98.84,
+              "total_ms": 115.64,
+              "peak_bytes": 2610865141,
+              "active_bytes": 2461900298
+            }
+          ]
+        },
+        {
+          "cached": true,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 1523.56,
+              "total_ms": 1545.31,
+              "peak_bytes": 2873616626,
+              "active_bytes": 2453626378
+            },
+            {
+              "prompt": 1034,
+              "reused": 1010,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 99.01,
+              "total_ms": 115.77,
+              "peak_bytes": 2610865141,
+              "active_bytes": 2461851146
+            }
+          ]
+        },
+        {
+          "cached": false,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 1507.27,
+              "total_ms": 1529.4,
+              "peak_bytes": 2873618674,
+              "active_bytes": 2368544266
+            },
+            {
+              "prompt": 1034,
+              "reused": 0,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 1527.91,
+              "total_ms": 1549.49,
+              "peak_bytes": 2876933354,
+              "active_bytes": 2368560650
+            }
+          ]
+        },
+        {
+          "cached": false,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 1506.2,
+              "total_ms": 1528.36,
+              "peak_bytes": 2873635058,
+              "active_bytes": 2368544266
+            },
+            {
+              "prompt": 1034,
+              "reused": 0,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 1528.32,
+              "total_ms": 1549.87,
+              "peak_bytes": 2876933354,
+              "active_bytes": 2368560650
+            }
+          ]
+        },
+        {
+          "cached": true,
+          "turns": [
+            {
+              "prompt": 1017,
+              "reused": 0,
+              "tokens": [
+                50981,
+                248046
+              ],
+              "ttft_ms": 1521.4,
+              "total_ms": 1542.98,
+              "peak_bytes": 2873633010,
+              "active_bytes": 2453626378
+            },
+            {
+              "prompt": 1034,
+              "reused": 1010,
+              "tokens": [
+                82875,
+                248046
+              ],
+              "ttft_ms": 98.81,
+              "total_ms": 115.63,
+              "peak_bytes": 2610865141,
+              "active_bytes": 2461851146
+            }
+          ]
+        }
+      ],
+      "summary": [
+        {
+          "cached": false,
+          "turn": 1,
+          "median_ttft_ms": 1507.27,
+          "median_total_ms": 1529.4,
+          "max_peak_bytes": 2873635058,
+          "max_active_bytes": 2368544266
+        },
+        {
+          "cached": false,
+          "turn": 2,
+          "median_ttft_ms": 1528.32,
+          "median_total_ms": 1549.87,
+          "max_peak_bytes": 2876949738,
+          "max_active_bytes": 2368560650
+        },
+        {
+          "cached": true,
+          "turn": 1,
+          "median_ttft_ms": 1522.49,
+          "median_total_ms": 1544.43,
+          "max_peak_bytes": 2873633010,
+          "max_active_bytes": 2453626378
+        },
+        {
+          "cached": true,
+          "turn": 2,
+          "median_ttft_ms": 98.84,
+          "median_total_ms": 115.64,
+          "max_peak_bytes": 2610865141,
+          "max_active_bytes": 2461900298
+        }
+      ]
+    }
+  ]
+}

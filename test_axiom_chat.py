@@ -121,6 +121,59 @@ class ChatTests(unittest.TestCase):
             self.assertEqual(axiom_chat.chat(None, tokenizer, generate, 384), 0)
         self.assertEqual([m["content"] for m in tokenizer.messages[1]], ["second"])
 
+    def test_status_and_planned_prefill_without_cache(self):
+        tokenizer = Tokenizer()
+        received = []
+        plan = SimpleNamespace(reason="high load", status="load high", prefill_step_size=128)
+
+        def generate(*args, **kwargs):
+            received.append(kwargs)
+            yield SimpleNamespace(text="ok", finish_reason="stop")
+
+        out = io.StringIO()
+        with patch("builtins.input", side_effect=["/status", "hello", "/quit"]), \
+                contextlib.redirect_stdout(out):
+            axiom_chat.chat(None, tokenizer, generate, 384, planner=lambda _: plan)
+        self.assertIn("load high", out.getvalue())
+        self.assertEqual(received[0]["prefill_step_size"], 128)
+        self.assertEqual(received[0]["max_tokens"], 384)
+
+    def test_cache_transaction_and_reset(self):
+        class Cache:
+            def __init__(self):
+                self.commits = self.discards = self.clears = 0
+                self.options = []
+
+            def stream(self, model, tokenizer, generate, ids, max_tokens, messages, **kwargs):
+                self.options.append(kwargs)
+                yield SimpleNamespace(text="ok", finish_reason="stop")
+
+            def commit(self):
+                self.commits += 1
+
+            def discard(self):
+                self.discards += 1
+
+            def clear(self):
+                self.clears += 1
+
+        cache = Cache()
+        plan = SimpleNamespace(reason="", status="ok", prefill_step_size=128)
+        with patch("builtins.input", side_effect=["hello", "/clear", "/quit"]), \
+                contextlib.redirect_stdout(io.StringIO()):
+            axiom_chat.chat(None, Tokenizer(), None, 384, cache=cache, planner=lambda _: plan)
+        self.assertEqual((cache.commits, cache.discards, cache.clears), (1, 1, 1))
+        self.assertEqual(cache.options[0]["prefill_step_size"], 128)
+
+    def test_status_interrupt_recovers(self):
+        def interrupted(_):
+            raise KeyboardInterrupt
+
+        out = io.StringIO()
+        with patch("builtins.input", side_effect=["/status", "/quit"]), contextlib.redirect_stdout(out):
+            self.assertEqual(axiom_chat.chat(None, Tokenizer(), None, 384, planner=interrupted), 0)
+        self.assertIn("Resource check stopped.", out.getvalue())
+
     def test_chat_help_and_missing_environment(self):
         help_run = subprocess.run([AXIOM, "--help"], capture_output=True, text=True)
         self.assertEqual(help_run.returncode, 0)

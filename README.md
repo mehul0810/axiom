@@ -14,8 +14,8 @@ From the repository directory, run:
 ./axiom chat
 ```
 
-Type messages at the prompt. Use `/clear` to clear the session, `/help` for
-commands and `/quit` to exit. The default GPU backend streams responses.
+Type messages at the prompt. Use `/clear` to clear the session, `/status`
+for resource readings, `/help` for commands and `/quit` to exit. The default GPU backend streams responses.
 `./axiom chat --device cpu` selects CPU inference. On this M1 Max, a short
 CPU-only smoke test took more than a minute, while GPU chat responded promptly.
 MLX startup may still require Metal access in a restricted environment. You can set
@@ -28,6 +28,18 @@ cannot fit on its own is rejected. Individual messages are limited to 65,536
 characters. Chat uses local model files and offline
 inference. It handles text; web search, persistent memory and tool execution
 are separate capabilities.
+
+Axiom caches one validated prompt prefix in session memory and clears it on
+`/clear`. It samples thermal state, low power mode, CPU load and the MLX
+process working set before each turn. When a valid reading signals pressure,
+it reduces prompt processing chunk size while retaining the requested output
+limit. `/status` displays the readings; unavailable values are shown as
+unknown. This is best-effort adaptation and does not measure overall system
+memory pressure or guarantee the responsiveness of other apps.
+
+The [Core ML experiment](model/coreml_probe/README.md) tests Neural Engine
+eligibility for an isolated block of an earlier Axiom model. It does not
+establish Neural Engine execution or accelerate Qwen chat.
 
 ### Set up chat on this Mac
 

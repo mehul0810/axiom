@@ -47,10 +47,10 @@ def prepare_prompt(tokenizer, history, text, max_tokens):
         removed += 1
 
 
-def chat(model, tokenizer, generate, max_tokens):
+def chat(model, tokenizer, generate, max_tokens, cache=None, planner=None):
     history = []
     print("Axiom chat · Qwen3.5 4B · 2048-token context")
-    print("Session memory only. Commands: /clear, /help, /quit")
+    print("Session memory only. Commands: /clear, /status, /help, /quit")
     while True:
         try:
             text = input("you > ").strip()
@@ -67,20 +67,38 @@ def chat(model, tokenizer, generate, max_tokens):
             return 0
         if text == "/clear":
             history.clear()
+            if cache is not None:
+                cache.clear()
             print("Conversation cleared.")
             continue
         if text == "/help":
-            print("/clear clears this session. /quit exits. Messages are not saved.")
+            print("/clear clears this session. /status shows resource readings. /quit exits.")
+            continue
+        if text == "/status":
+            try:
+                print(planner(max_tokens).status if planner is not None else "Resource monitor unavailable.")
+            except KeyboardInterrupt:
+                print("\nResource check stopped.")
             continue
 
         try:
+            plan = planner(max_tokens) if planner is not None else None
+            if plan is not None and plan.reason:
+                print(f"Resource-aware prompt processing: {plan.reason}.")
             ids, retained, removed = prepare_prompt(tokenizer, history, text, max_tokens)
             if removed:
                 print(f"Context limit: omitting {removed} older conversation turn(s) from this reply.")
             print("axiom > ", end="", flush=True)
             pieces = []
             finish = None
-            stream = generate(model, tokenizer, prompt=ids, max_tokens=max_tokens)
+            if cache is None:
+                options = {"prefill_step_size": plan.prefill_step_size} if plan is not None else {}
+                stream = generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, **options)
+            else:
+                messages = [*retained, {"role": "user", "content": text}]
+                stream = cache.stream(model, tokenizer, generate, ids, max_tokens, messages,
+                                      trimmed=bool(removed),
+                                      prefill_step_size=plan.prefill_step_size if plan is not None else 2048)
             try:
                 for response in stream:
                     piece = CONTROL.sub("", response.text)
@@ -102,6 +120,8 @@ def chat(model, tokenizer, generate, max_tokens):
             if any(marker in answer for marker in ROLE_MARKERS):
                 print("The response contained a reserved chat marker. The turn was not saved.")
                 continue
+            if cache is not None:
+                cache.commit()
             history = [
                 *retained,
                 {"role": "user", "content": text},
@@ -111,6 +131,9 @@ def chat(model, tokenizer, generate, max_tokens):
             print("\nGeneration stopped. The turn was not saved.")
         except (OSError, RuntimeError, ValueError) as error:
             print(f"\nAxiom: {error}", file=sys.stderr)
+        finally:
+            if cache is not None:
+                cache.discard()
 
 
 def main():
@@ -129,6 +152,8 @@ def main():
     sys.path.insert(0, str(ROOT / "model" / "qwen_eval"))
     try:
         from speed import verify_model
+        from axiom_cache import PromptCache
+        from axiom_resources import plan_turn
         import mlx.core as mx
 
         # MLX-LM creates its generation stream when imported. Select the device
@@ -144,7 +169,7 @@ def main():
             tokenizer_config={"trust_remote_code": False, "local_files_only": True},
         )
         mx.eval(model.parameters())
-        return chat(model, tokenizer, stream_generate, args.max_tokens)
+        return chat(model, tokenizer, stream_generate, args.max_tokens, PromptCache(), plan_turn)
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         parser.exit(2, f"Axiom chat: {error}\nSee README.md for local setup.\n")
 
