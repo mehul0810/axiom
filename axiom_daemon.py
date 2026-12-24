@@ -149,30 +149,15 @@ def main():
     parser.add_argument("--socket", default=str(DEFAULT_SOCKET))
     args = parser.parse_args()
 
-    os.environ["HF_HUB_OFFLINE"] = "1"
-    os.environ["TRANSFORMERS_OFFLINE"] = "1"
-    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-    os.environ["TOKENIZERS_PARALLELISM"] = "false"
-
+    import sys
+    _src = str(ROOT / "src")
+    if _src not in sys.path:
+        sys.path.insert(0, _src)
+    from axiom.runtime.backend import make_mlx_backend
     from axiom_models import resolve_model_path
-    import mlx.core as mx
-    mx.set_default_device(getattr(mx, args.device))
-    from mlx_lm import load, stream_generate
 
     key, model_path, _ = resolve_model_path(args.model)
-
-    def loader():
-        m, t = load(
-            str(model_path), lazy=False, trust_remote_code=False,
-            tokenizer_config={"trust_remote_code": False, "local_files_only": True},
-        )
-        mx.eval(m.parameters())
-        return m, t
-
-    def unloader():
-        gc.collect()
-        if hasattr(mx, "clear_cache"):
-            mx.clear_cache()
+    loader, unloader, stream_generate = make_mlx_backend(model_path, device=args.device)
 
     def generator(model, tokenizer, messages, max_tokens, enable_thinking=False):
         ids = tokenizer.apply_chat_template(

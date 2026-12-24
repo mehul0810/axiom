@@ -12,6 +12,12 @@ import json
 import subprocess
 import sys
 
+_SRC = str(Path(__file__).resolve().parent / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
+
+from axiom.runtime.backend import configure_offline_env, make_mlx_backend
+from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom_models import list_models, resolve_model_path
 from axiom_profiles import select_context_profile
 from axiom_reasoning import choose_thinking
@@ -157,54 +163,6 @@ def resolve_local_script(raw_path, default_name="last_script.py"):
     if target.is_symlink():
         raise ValueError("Refusing to use a symlinked script path.")
     return target
-
-
-def find_blender():
-    found = shutil.which("blender")
-    if found:
-        return found
-    mac_app = Path("/Applications/Blender.app/Contents/MacOS/Blender")
-    if mac_app.is_file() and os.access(mac_app, os.X_OK):
-        return str(mac_app)
-    return None
-
-
-def check_python_file(path):
-    """Compile a Python file without executing it or writing bytecode."""
-    try:
-        py_compile.compile(str(path), doraise=True)
-        return True, f"Syntax OK: {path}"
-    except py_compile.PyCompileError as error:
-        return False, f"Syntax error: {error.msg}"
-    except OSError as error:
-        return False, f"Could not check {path}: {error}"
-
-
-def run_blender_script(path, timeout=60):
-    """Run a saved Python script in headless Blender with no shell."""
-    blender = find_blender()
-    if not blender:
-        return False, "Blender was not found (checked PATH and /Applications/Blender.app)."
-    if not path.is_file():
-        return False, f"Script not found: {path}"
-    cmd = [blender, "--background", "--python", str(path), "--python-exit-code", "1"]
-    try:
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=False,
-        )
-    except subprocess.TimeoutExpired:
-        return False, f"Blender timed out after {timeout} seconds."
-    except OSError as error:
-        return False, f"Could not launch Blender: {error}"
-    output = (result.stderr or "") + ("\n" + result.stdout if result.stdout else "")
-    tail = "\n".join(output.strip().splitlines()[-25:])
-    if result.returncode == 0:
-        return True, f"Blender OK ({path})." + (f"\n{tail}" if tail else "")
-    return False, f"Blender failed (exit {result.returncode})." + (f"\n{tail}" if tail else "")
 
 
 def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None, context_limit=None, enable_thinking=False):
@@ -649,42 +607,16 @@ def main():
     if not 1 <= args.max_tokens <= MAX_OUTPUT_TOKENS:
         parser.error(f"--max-tokens must be between 1 and {MAX_OUTPUT_TOKENS}.")
 
-    # Set these before importing Hugging Face or MLX-LM.
-    os.environ["HF_HUB_OFFLINE"] = "1"
-    os.environ["TRANSFORMERS_OFFLINE"] = "1"
-    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-    os.environ["TOKENIZERS_PARALLELISM"] = "false"
+    configure_offline_env()
     sys.path.insert(0, str(ROOT / "model" / "qwen_eval"))
     try:
-        from speed import verify_model
         from axiom_cache import PromptCache
         from axiom_resources import plan_turn
         from axiom_threads import ThreadStore
-        import mlx.core as mx
-
-        # MLX-LM creates its generation stream when imported. Select the device
-        # first so the CPU option does not silently generate on the GPU.
-        mx.set_default_device(getattr(mx, args.device))
-        from mlx_lm import load, stream_generate
 
         model_key, model_path, model_spec = resolve_model_path(args.model)
         model_max_ctx = int(model_spec.get("max_context", CONTEXT))
-
-        def load_backend():
-            loaded_model, loaded_tokenizer = load(
-                str(model_path),
-                lazy=False,
-                trust_remote_code=False,
-                tokenizer_config={"trust_remote_code": False, "local_files_only": True},
-            )
-            mx.eval(loaded_model.parameters())
-            return loaded_model, loaded_tokenizer
-
-        def release_backend():
-            gc.collect()
-            if hasattr(mx, "clear_cache"):
-                mx.clear_cache()
-
+        load_backend, release_backend, stream_generate = make_mlx_backend(model_path, device=args.device)
         model, tokenizer = load_backend()
         store = ThreadStore(THREADS_DB)
         return chat(

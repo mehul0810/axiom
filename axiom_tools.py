@@ -3,16 +3,19 @@
 import json
 import os
 from pathlib import Path
-import py_compile
 import re
-import shutil
-import subprocess
+import sys
+
+_SRC = str(Path(__file__).resolve().parent / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
+
+from axiom.tools.checks import check_python_file as _shared_check_python, run_blender_script as _shared_run_blender
+from axiom.tools.safety import SKIP_DIRS, SKIP_NAMES, safe_target as _safe_target
 
 MAX_TOOL_STEPS = 4
 MAX_READ_BYTES = 16384
 MAX_SEARCH_HITS = 16
-SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "local", "__pycache__", "dist", "build"}
-SKIP_NAMES = {".env", ".env.local", "credentials.json", "secrets.json", "id_rsa", "id_ed25519"}
 TOOL_FENCE = re.compile(r"```(?:json)?\s*\n(\{.*?\})\s*\n```", re.DOTALL | re.IGNORECASE)
 
 TOOL_SPEC_TEXT = (
@@ -87,36 +90,6 @@ def parse_tool_call(text):
     return obj
 
 
-def _safe_target(root, raw_path, allow_local=False):
-    root = Path(root).resolve()
-    rel = Path(raw_path)
-    if rel.is_absolute() or any(part == ".." or part.lower() == ".git" for part in rel.parts):
-        raise ValueError("Path must be relative and stay inside the workspace.")
-    if rel.name.lower() in SKIP_NAMES:
-        raise ValueError("Refusing to access credential file.")
-    if not allow_local and any(part in SKIP_DIRS for part in rel.parts[:-1]):
-        raise ValueError("Path is inside an excluded directory.")
-    current = root
-    for part in rel.parts:
-        current = current / part
-        if current.is_symlink():
-            raise ValueError("Symlink paths are not allowed.")
-    resolved_parent = current.parent.resolve()
-    if resolved_parent != root and root not in resolved_parent.parents:
-        raise ValueError("Resolved path escapes the workspace.")
-    return current
-
-
-def _find_blender():
-    found = shutil.which("blender")
-    if found:
-        return found
-    mac_app = Path("/Applications/Blender.app/Contents/MacOS/Blender")
-    if mac_app.is_file() and os.access(mac_app, os.X_OK):
-        return str(mac_app)
-    return None
-
-
 def execute_tool(call, root, permission_mode="ask", confirm=None, vision_fn=None):
     """Validate permission and execute one structured tool call."""
     tool = call["tool"]
@@ -177,30 +150,15 @@ def execute_tool(call, root, permission_mode="ask", confirm=None, vision_fn=None
         target = _safe_target(root, call["path"], allow_local=True)
         if not target.is_file():
             return {"ok": False, "error": f"Script not found: {call['path']}"}
-        try:
-            py_compile.compile(str(target), doraise=True)
-            return {"ok": True, "output": f"Syntax OK: {call['path']}"}
-        except py_compile.PyCompileError as error:
-            return {"ok": False, "error": f"Syntax error: {error.msg}"}
+        ok, msg = _shared_check_python(target)
+        return {"ok": ok, "output" if ok else "error": msg}
 
     if tool == "run_blender":
         target = _safe_target(root, call["path"], allow_local=True)
         if not target.is_file():
             return {"ok": False, "error": f"Script not found: {call['path']}"}
-        blender = _find_blender()
-        if not blender:
-            return {"ok": False, "error": "Blender not found on PATH or /Applications/Blender.app."}
-        try:
-            res = subprocess.run(
-                [blender, "--background", "--python", str(target), "--python-exit-code", "1"],
-                capture_output=True, text=True, timeout=60, check=False,
-            )
-        except subprocess.TimeoutExpired:
-            return {"ok": False, "error": "Blender timed out after 60s."}
-        tail = "\n".join(((res.stderr or "") + "\n" + (res.stdout or "")).strip().splitlines()[-25:])
-        if res.returncode == 0:
-            return {"ok": True, "output": f"Blender OK ({call['path']}).\n{tail}".strip()}
-        return {"ok": False, "error": f"Blender failed (exit {res.returncode}).\n{tail}".strip()}
+        ok, msg = _shared_run_blender(target)
+        return {"ok": ok, "output" if ok else "error": msg}
 
     if tool == "inspect_image":
         target = _safe_target(root, call["path"], allow_local=True)
