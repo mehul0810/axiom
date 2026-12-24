@@ -248,6 +248,7 @@ class ChatTests(unittest.TestCase):
             {"role": "user", "content": "Create a red cricket ball"},
             {"role": "assistant", "content": "Wrote bpy script"},
         ])
+        self.assertIn("Goal:", summary)
         self.assertIn("Create a red cricket ball", summary)
         self.assertTrue(axiom_chat.has_unclosed_fence("```python\nx = 1"))
         self.assertFalse(axiom_chat.has_unclosed_fence("```python\nx = 1\n```"))

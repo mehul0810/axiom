@@ -5,7 +5,6 @@ import gc
 import os
 import select
 from pathlib import Path
-import py_compile
 import re
 import shutil
 import json
@@ -114,24 +113,42 @@ def build_system_prompt(text, history=(), summary="", cwd=None, tools_enabled=Fa
 
 
 def compact_dropped_turns(existing_summary, dropped_messages):
-    """Deterministically compress dropped turns into a compact rolling summary."""
+    """Compress dropped turns into structured Goal / Decisions / Constraints / Artifacts."""
+    buckets = {"Goal": [], "Decisions": [], "Constraints": [], "Artifacts": []}
+    for line in (existing_summary or "").splitlines():
+        for key in buckets:
+            prefix = f"{key}: "
+            if line.startswith(prefix):
+                val = line[len(prefix):].strip()
+                if val and val not in buckets[key]:
+                    buckets[key].append(val)
+    for msg in dropped_messages:
+        role = msg.get("role", "")
+        text = " ".join(str(msg.get("content", "")).split())
+        if not text:
+            continue
+        lower = text.casefold()
+        snippet = text[:120]
+        if role == "user":
+            if not buckets["Goal"]:
+                buckets["Goal"].append(snippet)
+            if any(w in lower for w in ("must", "never", "only", "do not", "don't", "without", "keep")):
+                if snippet not in buckets["Constraints"]:
+                    buckets["Constraints"].append(snippet)
+        elif role == "assistant":
+            if any(w in lower for w in ("prefer", "use ", "switched", "chose", "decided", "fixed")):
+                if snippet not in buckets["Decisions"]:
+                    buckets["Decisions"].append(snippet)
+        for token in text.split():
+            cleaned = token.strip("`',.;:()\"")
+            if "/" in cleaned or cleaned.endswith((".py", ".php", ".js", ".ts", ".swift", ".md", ".png")):
+                if len(cleaned) <= 80 and cleaned not in buckets["Artifacts"]:
+                    buckets["Artifacts"].append(cleaned)
     lines = []
-    if existing_summary.strip():
-        lines.extend(line for line in existing_summary.splitlines() if line.strip())
-    for i in range(0, len(dropped_messages), 2):
-        user_msg = dropped_messages[i].get("content", "")
-        asst_msg = dropped_messages[i + 1].get("content", "") if i + 1 < len(dropped_messages) else ""
-        u_short = " ".join(user_msg.split())[:100]
-        a_short = " ".join(asst_msg.split())[:100]
-        if u_short:
-            entry = f"- Asked: {u_short}"
-            if a_short:
-                entry += f" -> {a_short}"
-            lines.append(entry)
-    compacted = "\n".join(lines)
-    if len(compacted) > MAX_SUMMARY_CHARS:
-        compacted = "\n".join(lines[-6:])[:MAX_SUMMARY_CHARS]
-    return compacted
+    for key in ("Goal", "Decisions", "Constraints", "Artifacts"):
+        if buckets[key]:
+            lines.append(f"{key}: " + "; ".join(buckets[key][-3:]))
+    return "\n".join(lines)[:MAX_SUMMARY_CHARS]
 
 
 def has_unclosed_fence(text):
@@ -232,15 +249,20 @@ def _stream_reply(
         print(f"Resource-aware prompt processing: {plan.reason} (profile={chosen['profile']}, {chosen['context']} tokens).")
     enable_thinking = choose_thinking(text, thinking_mode)
     system_prompt = build_system_prompt(text, history, summary=summary, cwd=cwd, tools_enabled=tools_enabled)
+    clean_history = [{"role": m["role"], "content": m["content"]} for m in history]
     ids, retained, removed = prepare_prompt(
-        tokenizer, history, text, max_tokens,
+        tokenizer, clean_history, text, max_tokens,
         system_prompt=system_prompt,
         context_limit=chosen["context"],
         enable_thinking=enable_thinking,
     )
+    compacted_upto = None
     if removed:
         dropped = history[: removed * 2]
         summary = compact_dropped_turns(summary, dropped)
+        last_dropped_id = dropped[-1].get("id")
+        if last_dropped_id:
+            compacted_upto = last_dropped_id
         print(f"Context limit: compacted {removed} older conversation turn(s) into thread summary.")
     print("axiom > ", end="", flush=True)
     pieces = []
@@ -284,7 +306,7 @@ def _stream_reply(
         stream.close()
     print()
     answer = "".join(pieces).strip()
-    return answer, finish, retained, summary
+    return answer, finish, retained, summary, compacted_upto
 
 
 def _read_input(prompt, timeout=0):
@@ -326,16 +348,16 @@ def chat(
     summary = ""
     if store is not None:
         if thread_id is None:
-            thread_id = store.create("New task")
+            thread_id = store.create("New task", cwd=str(Path.cwd()))
         elif not store.exists(thread_id):
             raise ValueError(f"Thread not found: {thread_id}")
         loaded = store.load(thread_id)
         history = loaded["messages"]
         summary = loaded["summary"]
         permission_mode = loaded.get("permission_mode") or permission_mode
-        thread_cwd = Path(loaded["cwd"]) if loaded.get("cwd") else ROOT
+        thread_cwd = Path(loaded["cwd"]) if loaded.get("cwd") else Path.cwd()
     else:
-        thread_cwd = ROOT
+        thread_cwd = Path.cwd()
 
     last_answer = history[-1]["content"] if history and history[-1]["role"] == "assistant" else ""
     last_truncated = False
@@ -376,7 +398,7 @@ def chat(
         nonlocal history, summary, last_answer, last_truncated
         if not ensure_model():
             return False
-        answer, finish, retained, new_summary = _stream_reply(
+        answer, finish, retained, new_summary, compacted_upto = _stream_reply(
             model, tokenizer, generate, history, prompt_text, max_tokens, summary, cache, planner,
             profile_mode=profile_mode, model_max_context=model_max_context,
             thinking_mode=thinking_mode, tools_enabled=tools_enabled, cwd=thread_cwd,
@@ -402,7 +424,7 @@ def chat(
             {"role": "assistant", "content": answer},
         ]
         if store is not None and thread_id is not None:
-            store.append_turn(thread_id, prompt_text, answer, summary=summary)
+            store.append_turn(thread_id, prompt_text, answer, summary=summary, compacted_upto_id=compacted_upto)
         if last_truncated and allow_auto_continue and auto_continue and has_unclosed_fence(combined):
             print("[Auto-continuing unclosed code block...]")
             return run_turn(CONTINUE_PROMPT, is_continue=True, allow_auto_continue=False)
@@ -523,7 +545,7 @@ def chat(
             target_id = text[len("/thread "):].strip()
             try:
                 if target_id == "new":
-                    thread_id = store.create("New task")
+                    thread_id = store.create("New task", cwd=str(Path.cwd()))
                 else:
                     store.load(target_id)
                     thread_id = target_id
@@ -532,6 +554,8 @@ def chat(
                 summary = loaded["summary"]
                 last_answer = history[-1]["content"] if history and history[-1]["role"] == "assistant" else ""
                 last_truncated = False
+                last_script = None
+                thread_cwd = Path(loaded["cwd"]) if loaded.get("cwd") else Path.cwd()
                 if cache is not None:
                     cache.clear()
                 print(f"Switched to thread {thread_id} ({len(history)} messages).")
@@ -559,7 +583,7 @@ def chat(
                 print("No fenced Python code block found in the last reply.")
                 continue
             try:
-                target = resolve_local_script(arg)
+                target = resolve_local_script(arg, default_name=f"thread_{thread_id}_script.py" if thread_id else "last_script.py")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(code, encoding="utf-8")
                 last_script = target
@@ -570,7 +594,7 @@ def chat(
         if text.startswith("/check"):
             arg = text[len("/check"):].strip()
             try:
-                target = resolve_local_script(arg) if arg else (last_script or resolve_local_script(""))
+                target = resolve_local_script(arg, default_name=f"thread_{thread_id}_script.py" if thread_id else "last_script.py") if arg else (last_script or resolve_local_script(""))
                 if not target.is_file():
                     print(f"Script not found: {target}. Use /save first.")
                     continue
@@ -581,7 +605,7 @@ def chat(
         if text.startswith("/blender"):
             arg = text[len("/blender"):].strip()
             try:
-                target = resolve_local_script(arg) if arg else (last_script or resolve_local_script(""))
+                target = resolve_local_script(arg, default_name=f"thread_{thread_id}_script.py" if thread_id else "last_script.py") if arg else (last_script or resolve_local_script(""))
                 print(f"Running headless Blender on {target} ...")
                 repair_loop(target, run_blender_script, "Blender")
             except ValueError as error:
@@ -611,6 +635,7 @@ def main():
     parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
     parser.add_argument("--thread", help="Resume an existing saved thread ID")
+    parser.add_argument("--project", default=None, help="Active project directory for AGENTS.md scope (default: current directory)")
     parser.add_argument("--no-auto-continue", action="store_true", help="Disable auto-continue for unclosed code fences")
     parser.add_argument("--model", default=None, help="Model key from models.json registry")
     parser.add_argument("--profile", choices=("auto", "low", "normal", "high"), default="auto", help="Context ceiling profile (4K/8K/16K)")

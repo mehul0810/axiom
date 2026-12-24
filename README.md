@@ -42,8 +42,9 @@ CPU-only smoke test took more than a minute, while GPU chat responded promptly.
 MLX startup may still require Metal access in a restricted environment. You can set
 `--max-tokens` from 1 to 1,024; the default is 384.
 
-Chat keeps its history in memory for this session. The total context limit is
-2,048 tokens, including the space reserved for the next response. When needed,
+Chat keeps its history in memory for this session. The default context limit is
+8,192 tokens (`--profile low` 4K, `normal` 8K, `high` 16K), including the space
+reserved for the next response. When needed,
 Axiom omits the oldest complete exchanges and reports that. A message that
 cannot fit on its own is rejected. Individual messages are limited to 65,536
 characters. Chat uses local model files and offline
@@ -226,7 +227,7 @@ Tests run with your normal user permissions and are not sandboxed. A failing
 second run leaves the changes in place for inspection. Review the printed patch
 and project status.
 
-Axiom keeps the existing 2,048-token context ceiling and applies the resource
+Axiom uses the 8,192-token context ceiling and applies the resource
 planner's prefill chunk size to each model step. The workflow skips dependency,
 model, build and version-control directories during search, reads files up to
 8 KB per request, and stops after nine model actions. It does not use a language

@@ -32,6 +32,7 @@ class ThreadStore:
                     id TEXT PRIMARY KEY,
                     title TEXT NOT NULL,
                     summary TEXT NOT NULL DEFAULT '',
+                    compacted_upto_id INTEGER NOT NULL DEFAULT 0,
                     cwd TEXT NOT NULL DEFAULT '',
                     permission_mode TEXT NOT NULL DEFAULT 'ask',
                     created_at TEXT NOT NULL,
@@ -54,6 +55,8 @@ class ThreadStore:
                 con.execute("ALTER TABLE threads ADD COLUMN cwd TEXT NOT NULL DEFAULT ''")
             if "permission_mode" not in cols:
                 con.execute("ALTER TABLE threads ADD COLUMN permission_mode TEXT NOT NULL DEFAULT 'ask'")
+            if "compacted_upto_id" not in cols:
+                con.execute("ALTER TABLE threads ADD COLUMN compacted_upto_id INTEGER NOT NULL DEFAULT 0")
 
     def create(self, title="New task", cwd="", permission_mode="ask"):
         thread_id = uuid.uuid4().hex[:8]
@@ -63,7 +66,8 @@ class ThreadStore:
             raise ValueError("permission_mode must be 'ask' or 'auto'.")
         with self._connect() as con:
             con.execute(
-                "INSERT INTO threads (id, title, summary, cwd, permission_mode, created_at, updated_at) VALUES (?, ?, '', ?, ?, ?, ?)",
+                "INSERT INTO threads (id, title, summary, compacted_upto_id, cwd, permission_mode, created_at, updated_at) "
+                "VALUES (?, ?, '', 0, ?, ?, ?, ?)",
                 (thread_id, clean_title, str(cwd), permission_mode, now, now),
             )
         return thread_id
@@ -90,23 +94,64 @@ class ThreadStore:
     def load(self, thread_id):
         with self._connect() as con:
             meta = con.execute(
-                "SELECT id, title, summary, cwd, permission_mode, created_at, updated_at FROM threads WHERE id = ?",
+                "SELECT id, title, summary, compacted_upto_id, cwd, permission_mode, created_at, updated_at "
+                "FROM threads WHERE id = ?",
                 (thread_id,),
             ).fetchone()
             if meta is None:
                 raise ValueError(f"Thread not found: {thread_id}")
+            watermark = int(meta["compacted_upto_id"] or 0)
             rows = con.execute(
-                "SELECT role, content FROM messages WHERE thread_id = ? ORDER BY id ASC",
-                (thread_id,),
+                "SELECT id, role, content FROM messages WHERE thread_id = ? AND id > ? ORDER BY id ASC",
+                (thread_id, watermark),
             ).fetchall()
         return {
             "id": meta["id"],
             "title": meta["title"],
             "summary": meta["summary"],
+            "compacted_upto_id": watermark,
             "cwd": meta["cwd"],
             "permission_mode": meta["permission_mode"],
-            "messages": [{"role": r["role"], "content": r["content"]} for r in rows],
+            "messages": [{"role": r["role"], "content": r["content"], "id": r["id"]} for r in rows],
         }
+
+    def append_turn(self, thread_id, user_text, assistant_text, summary=None, compacted_upto_id=None):
+        now = _now()
+        with self._connect() as con:
+            meta = con.execute("SELECT title FROM threads WHERE id = ?", (thread_id,)).fetchone()
+            if meta is None:
+                raise ValueError(f"Thread not found: {thread_id}")
+            cur_u = con.execute(
+                "INSERT INTO messages (thread_id, role, content, created_at) VALUES (?, 'user', ?, ?)",
+                (thread_id, user_text, now),
+            )
+            cur_a = con.execute(
+                "INSERT INTO messages (thread_id, role, content, created_at) VALUES (?, 'assistant', ?, ?)",
+                (thread_id, assistant_text, now),
+            )
+            title = meta["title"]
+            if title == "New task":
+                title = " ".join(user_text.split())[:60] or title
+            if summary is None and compacted_upto_id is None:
+                con.execute("UPDATE threads SET title = ?, updated_at = ? WHERE id = ?", (title, now, thread_id))
+            elif compacted_upto_id is None:
+                con.execute(
+                    "UPDATE threads SET title = ?, summary = ?, updated_at = ? WHERE id = ?",
+                    (title, summary, now, thread_id),
+                )
+            else:
+                con.execute(
+                    "UPDATE threads SET title = ?, summary = ?, compacted_upto_id = ?, updated_at = ? WHERE id = ?",
+                    (title, summary if summary is not None else "", int(compacted_upto_id), now, thread_id),
+                )
+        return cur_u.lastrowid, cur_a.lastrowid
+
+    def advance_compaction(self, thread_id, summary, upto_id):
+        with self._connect() as con:
+            con.execute(
+                "UPDATE threads SET summary = ?, compacted_upto_id = MAX(compacted_upto_id, ?), updated_at = ? WHERE id = ?",
+                (summary, int(upto_id), _now(), thread_id),
+            )
 
     def set_permission_mode(self, thread_id, mode):
         if mode not in ("ask", "auto"):
@@ -117,39 +162,11 @@ class ThreadStore:
                 (mode, _now(), thread_id),
             )
 
-    def append_turn(self, thread_id, user_text, assistant_text, summary=None):
-        now = _now()
-        with self._connect() as con:
-            meta = con.execute("SELECT title FROM threads WHERE id = ?", (thread_id,)).fetchone()
-            if meta is None:
-                raise ValueError(f"Thread not found: {thread_id}")
-            con.execute(
-                "INSERT INTO messages (thread_id, role, content, created_at) VALUES (?, 'user', ?, ?)",
-                (thread_id, user_text, now),
-            )
-            con.execute(
-                "INSERT INTO messages (thread_id, role, content, created_at) VALUES (?, 'assistant', ?, ?)",
-                (thread_id, assistant_text, now),
-            )
-            title = meta["title"]
-            if title == "New task":
-                title = " ".join(user_text.split())[:60] or title
-            if summary is None:
-                con.execute(
-                    "UPDATE threads SET title = ?, updated_at = ? WHERE id = ?",
-                    (title, now, thread_id),
-                )
-            else:
-                con.execute(
-                    "UPDATE threads SET title = ?, summary = ?, updated_at = ? WHERE id = ?",
-                    (title, summary, now, thread_id),
-                )
-
     def clear_thread(self, thread_id):
         now = _now()
         with self._connect() as con:
             con.execute("DELETE FROM messages WHERE thread_id = ?", (thread_id,))
             con.execute(
-                "UPDATE threads SET summary = '', updated_at = ? WHERE id = ?",
+                "UPDATE threads SET summary = '', compacted_upto_id = 0, updated_at = ? WHERE id = ?",
                 (now, thread_id),
             )
