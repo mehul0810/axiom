@@ -17,6 +17,8 @@ import threading
 import time
 from types import SimpleNamespace
 import uuid
+from axiom_resources import ModelSlot, Planner, add_power_option
+from axiom_profiles import PROFILES
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_SOCKET = ROOT / "local" / "axiom.sock"
@@ -123,7 +125,10 @@ class SharedModelServer:
     """Keep all model operations on the serving thread and controls on the listener."""
 
     def __init__(self, loader, unloader, generator, idle_timeout=120,
-                 stream_generator=None, model_key="unknown", model_id="", device="gpu"):
+                 stream_generator=None, model_key="unknown", model_id="", device="gpu",
+                 slot=None, planner=None):
+        self._slot = slot
+        self._planner = planner
         self._loader = loader
         self._unloader = unloader
         self._generator = generator
@@ -149,12 +154,15 @@ class SharedModelServer:
             return False
         self._model = self._tokenizer = None
         self._unloader()
+        if self._slot is not None:
+            self._slot.release()
         return True
 
     def check_idle(self):
-        if self.idle_timeout > 0 and self._active is None:
+        if self._active is None and self.is_loaded():
             with self._lock:
-                if time.monotonic() - self._last_used >= self.idle_timeout:
+                expired = self.idle_timeout > 0 and time.monotonic() - self._last_used >= self.idle_timeout
+                if expired or (self._slot is not None and self._slot.idle_reason()):
                     return self._unload_locked()
         return False
 
@@ -162,7 +170,7 @@ class SharedModelServer:
         _check_identity(self._identity, request.get("expected", {}))
         op = request.get("op")
         if op == "ping":
-            return {"ok": True, "op": "ping", **self._identity}
+            return {"ok": True, "op": "ping", "coordination": self._slot is not None, **self._identity}
         if op == "status":
             loaded, busy = self.is_loaded(), self._active is not None
             return {
@@ -212,7 +220,26 @@ class SharedModelServer:
                 if self._stop.is_set() or self._cancel.is_set():
                     return {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
                 if self._model is None:
-                    self._model, self._tokenizer = self._loader()
+                    if self._slot is not None:
+                        self._slot.acquire()
+                    try:
+                        if self._planner:
+                            self._planner.before_load()
+                        if self._cancel.is_set() or self._stop.is_set():
+                            if self._slot is not None:
+                                self._slot.release()
+                            return {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
+                        self._model, self._tokenizer = self._loader()
+                    except BaseException:
+                        if self._slot is not None:
+                            self._slot.release()
+                        raise
+                if self._planner:
+                    plan = self._planner(max_tokens).check()
+                    options["prefill_step_size"] = min(plan.prefill_step_size, options.get("prefill_step_size", 2048))
+                    if plan.profile == "low" or req.get("eco") is True:
+                        options["context_limit"] = PROFILES["low"]["context"]
+                        options["prefill_step_size"] = min(options["prefill_step_size"], PROFILES["low"]["prefill_step_size"])
                 args = (self._model, self._tokenizer, messages, max_tokens)
                 if self._stream_generator is None:
                     stream = (self._generator(*args, **options),)
@@ -319,6 +346,9 @@ class SharedModelServer:
             finally:
                 if req["op"] != "unload":
                     self._pending.pop(req["request_id"], None)
+                    if self._slot is not None and (self._slot.requested() or req.get("eco") is True
+                                                   or getattr(self._planner, "mode", None) == "eco"):
+                        self._unload_locked()
             if streaming:
                 response["event"] = "done"
             try:
@@ -376,6 +406,8 @@ def ensure_daemon(socket_path=DEFAULT_SOCKET, model=None, device="gpu", idle_tim
         if not info.get("ok") or info.get("op") != "ping":
             raise RuntimeError("Unexpected response from daemon socket.")
         _check_identity(info, expected)
+        if model_path and not info.get("coordination"):
+            raise RuntimeError("This daemon predates model coordination. Restart it or omit --use-daemon.")
         return True
 
     if running():
@@ -418,6 +450,8 @@ def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=N
         }
         if "prefill_step_size" in kwargs:
             req["prefill_step_size"] = kwargs["prefill_step_size"]
+        if kwargs.get("eco"):
+            req["eco"] = True
         with socket.socket(socket.AF_UNIX) as cli:
             cli.settimeout(180)
             cli.connect(str(socket_path))
@@ -454,6 +488,7 @@ def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=N
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    add_power_option(parser)
     parser.add_argument("--model", metavar="KEY", help="Installed chat model (default: configured chat model)")
     parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
     parser.add_argument("--idle-timeout", type=int, default=120)
@@ -474,10 +509,15 @@ def main():
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         parser.exit(2, f"Axiom daemon: {error}\n")
 
-    def iter_generator(model, tokenizer, messages, max_tokens, enable_thinking=False, prefill_step_size=2048):
+    def iter_generator(model, tokenizer, messages, max_tokens, enable_thinking=False,
+                       prefill_step_size=2048, context_limit=None):
         ids = encode_chat(tokenizer, messages, enable_thinking=enable_thinking)
-        if len(ids) + max_tokens > int(spec.get("max_context", 8192)):
-            raise ValueError("Prompt and response exceed the selected model's context.")
+        ceiling = int(spec.get("max_context", 8192))
+        if context_limit:
+            ceiling = min(ceiling, context_limit)
+        if len(ids) + max_tokens > ceiling:
+            raise ValueError(f"Prompt and response exceed the daemon's {ceiling}-token context. "
+                             "Shorten the prompt or retry with --profile low.")
         for r in stream_generate(
             model, tokenizer, prompt=ids, max_tokens=max_tokens, logits_processors=processors,
             prefill_step_size=prefill_step_size,
@@ -491,6 +531,7 @@ def main():
         stream_generator=iter_generator,
         model_key=key,
         model_id=model_id, device=args.device,
+        slot=ModelSlot(), planner=Planner(args.power),
     ).serve(args.socket)
     return 0
 

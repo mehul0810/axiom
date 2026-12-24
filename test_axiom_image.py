@@ -18,6 +18,11 @@ class ImageTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name).resolve()
+        locks = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.enterContext(patch("axiom_resources.ROOT", locks))
+        self.enterContext(patch("axiom_resources.memory_sample", return_value=(65, 0)))
+        self.enterContext(patch("axiom_resources._power", return_value=("nominal", False)))
+        self.enterContext(patch("axiom_resources._load", return_value=0))
         self.output = self.root / "preview.png"
         self.folder = self.root / "snapshot"
         self.folder.mkdir()

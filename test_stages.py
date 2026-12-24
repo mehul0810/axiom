@@ -43,7 +43,8 @@ class StageTests(unittest.TestCase):
             subprocess.run(["git", "-C", str(repo), "commit", "-m", "init"], check=True, capture_output=True)
 
             (repo / "a.txt").write_text("unsaved work\n", encoding="utf-8")
-            with patch.object(sys, "argv", ["axiom", str(repo), "edit", "--worktree", str(wt)]), \
+            with patch("axiom_resources.ROOT", Path(tmp).resolve()), \
+                 patch.object(sys, "argv", ["axiom", str(repo), "edit", "--worktree", str(wt)]), \
                  patch.object(axiom_agent, "resolve_model_path", return_value=("fixture", repo, {"max_context": 8192})), \
                  patch.object(axiom_agent, "load_backend", return_value=(None,) * 4), \
                  patch.object(axiom_agent, "agent", return_value=0) as agent:

@@ -40,6 +40,10 @@ class ModelCommands(unittest.TestCase):
         defaults.write_text(json.dumps(overrides))
         stack = contextlib.ExitStack()
         self.addCleanup(stack.close)
+        stack.enter_context(patch("axiom_resources.ROOT", self.root))
+        stack.enter_context(patch("axiom_resources.memory_sample", return_value=(65, 0)))
+        stack.enter_context(patch("axiom_resources._power", return_value=("nominal", False)))
+        stack.enter_context(patch("axiom_resources._load", return_value=0))
         stack.enter_context(contextlib.redirect_stdout(self.out))
         stack.enter_context(contextlib.redirect_stderr(self.err))
         stack.enter_context(patch.multiple(models, LOCAL=self.root, DEFAULTS=defaults,
@@ -128,7 +132,7 @@ class ModelCommands(unittest.TestCase):
             generate = serve.call_args.kwargs["stream_generator"]
             with self.assertRaisesRegex(ValueError, "context"):
                 list(generate(None, tok, [], 100))
-        with patch.object(bench, "resolve_model_path", self.resolve), \
+        with patch.object(bench, "resolve_model_path", self.resolve), patch.object(bench, "model_session"), \
                 patch.object(bench, "make_mlx_backend", return_value=backend) as load, \
                 patch.object(bench, "make_repetition_processors"), patch.object(bench, "TASKS", bench.TASKS[:1]):
             self.assertEqual(bench.run_model_bench(), 1)

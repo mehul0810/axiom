@@ -49,7 +49,7 @@ any task that still points to it.
 | Task | Built-in model | Where the choice applies |
 | --- | --- | --- |
 | `chat` | `qwen35-4b` | Interactive chat and the shared `daemon` |
-| `code` | `qwen35-4b` | Single-file edits and `evals/model_bench.py` |
+| `code` | `qwen35-4b` | Single-file edits and both model benchmarks |
 | `agent` | `qwen35-4b` | Repository coding agent |
 | `image` | `flux2-klein-4b-q4` | Generate a PNG from a prompt |
 | `vision` | `qwen35-4b` | Inspect an image with `vision` or chat's `inspect_image` tool |
@@ -123,8 +123,7 @@ the selection is unknown, review it and give an explicit path or save again.
 
 The normal profile allows 8,192 tokens including the response. The low and
 high profiles allow 4,096 and 16,384 respectively, capped by the model.
-The default `auto` profile selects normal or low based on available resource
-readings. Chat summarizes older complete exchanges to fit the current turn.
+The default `auto` profile adapts to the power mode and available readings. Chat summarizes older complete exchanges to fit the current turn.
 It rejects messages over 65,536 characters or too large to fit on their own.
 
 Local chat caches one prompt prefix in memory. `/unload` releases the model
@@ -134,9 +133,41 @@ server refuses unload. If the selected model, snapshot or device differs
 from the running server, use a matching configuration or omit `--use-daemon`.
 Cancellation takes effect between generated tokens.
 
-Axiom samples thermal state, low power mode, CPU load and MLX process memory
-to adjust prompt processing. These readings are estimates of resource usage
-and do not guarantee system responsiveness.
+### Memory and power modes
+
+Use `--power` with `chat`, `daemon`, `code`, `agent`, `image` or `vision`.
+The setting lasts for one invocation. Axiom keeps your model selection.
+
+| Mode | Chat context with `--profile auto` | Behavior |
+| --- | --- | --- |
+| `eco` | Up to 4,096 tokens | Process the prompt in 128-token chunks and release chat weights after the reply. |
+| `balanced` (default) | Up to 8,192 tokens | Keep the model available between turns while resources permit. |
+| `performance` | Up to 16,384 tokens | Allow longer chat context when the model and system have room. |
+
+```sh
+./axiom doctor
+./axiom chat --power eco
+./axiom agent ./project 'Review the checkout totals' --power balanced
+```
+
+Use `/status` in chat to see current readings. Axiom samples thermal state,
+Low Power Mode, CPU load, MLX working set, system memory and swap. It
+reduces prompt chunks and context under pressure, including when swap
+grows by 128 MiB within 30 seconds in a session. The low profile caps
+even an explicit high profile and limits image generation to 262,144 pixels
+(e.g. 512 × 512). Critical thermal state or a reported memory-free
+percentage below 8 pauses new inference. Shorten a prompt, free memory
+or retry later. These readings are estimates. They cannot guarantee
+responsiveness or fit on a 16 GB Mac.
+
+A single installation coordinates model loads across Terminal windows.
+When another task requests memory, idle chat or daemon sessions release
+weights and reload on the next turn. Active inference finishes normally.
+A waiting command gives up after eight seconds and can be retried.
+`--idle-timeout 0` disables the timer only. Separate installations, older
+processes and other apps do not participate. Restart older sessions after
+updating. MLX uses the selected GPU or CPU. Axiom does not run inference
+on the Neural Engine.
 
 ### Set up chat on this Mac
 
@@ -202,6 +233,16 @@ generation on Metal and tests code produced by the configured `code` model. Miss
 runtimes appear as skips. An incomplete live model benchmark exits nonzero.
 Verification runs locally. See [SETUP.md](SETUP.md) for requirements.
 
+For a broader model evaluation, run the [100-task benchmark](evals/README.md).
+Use a fresh output path. Run the reference solutions first to check the
+environment, then measure the installed model. An incomplete or failing
+suite returns a nonzero exit status. The optional report contains model replies.
+
+```sh
+./axiom bench --check
+./axiom bench --output local/workflows.json
+```
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
@@ -213,69 +254,78 @@ decoder, training code and Core ML probe in the `archive/scratch-experiments`
 tag. The current chat, code and agent commands use installed MLX models.
 The brief command uses lexical retrieval.
 
-## Experimental single-file coding workflow
+## Review and apply a coding change
 
-`./axiom code PROJECT FILE TASK` asks the selected coding model for a complete
-replacement for an existing UTF-8 file and prints a diff. For example:
+Use `code` to replace one existing UTF-8 file up to 12,000 bytes.
+Use `agent` to search a project and propose exact edits to as many as
+five files in one patch. Both commands default to a preview.
 
-```sh
-./axiom code /path/to/project src/example.py 'Fix the input validation'
-./axiom code /path/to/project src/example.py 'Fix the input validation' --apply --test 'python3 -m unittest'
-```
-
-Preview is the default. `--apply` generates a **new** proposal, prints its diff,
-and writes it without an interactive confirmation. Review the printed diff and
-version-control changes. `--test` runs the explicitly supplied command only after
-writing, without shell expansion. A failing or timed-out test leaves the change in
-place. Tests and generated code run with your normal user privileges, can affect
-other files, and are not sandboxed. Use a disposable project or a clean Git
-checkout and inspect changes. The file writer limits its own edits to the selected
-existing file, but does not defend against a concurrent hostile filesystem change.
-
-This workflow handles one small file and one test command, with up to
-8,192 tokens for input and output combined, capped by the selected model.
-It cannot browse a repository, execute commands
-chosen by the model, repair failed tests automatically, or use the Neural Engine.
-It reuses chat's GPU/CPU selection and per-turn resource planner; it does not
-monitor system-wide memory pressure or guarantee that other apps remain unaffected.
-It does not retain a prompt cache between independent invocations. Use `--device
-cpu` to request CPU inference; it may be much slower.
-
-## Experimental repository coding agent
-
-`./axiom agent PROJECT 'Describe a coding task'` lets Axiom search and read
-existing project text files, then propose a small exact-text patch across up to
-five files. Preview is the default. With `--apply`, Axiom writes a valid patch
-and can run one test command you supply explicitly:
+Add `--save-proposal` to keep the change for approval. For example, run
+one of the following commands with your own paths and task.
 
 ```sh
-./axiom agent /path/to/project 'Add a slugify helper and export it' --apply --test 'python3 -m unittest'
+./axiom code ./project settings.php 'Preserve null when an option exists' --save-proposal
+./axiom agent ./project 'Add a shipping total helper and export it' --save-proposal
 ```
 
-To keep the original checkout untouched by the agent's patch, pass
-`--worktree /path/to/new-directory`. Use the repository root as PROJECT and
-a new directory outside it. Axiom creates a detached checkout of HEAD,
-excludes uncommitted files and keeps the checkout for review. The test
-command still runs with your normal user permissions.
+Copy the full 64-character proposal ID. You can review, apply and undo
+that exact proposal in separate sessions without loading a model again.
 
-The agent can choose `search`, `read`, `patch`, `ask_user` or `finish`. It
-cannot ask the CLI to execute a command. After a failed test, it receives the
-bounded test output and may make one repair patch; the same test runs once more.
-Tests run with your normal user permissions and are not sandboxed. A failing
-second run leaves the changes in place for inspection. Review the printed patch
-and project status.
+```sh
+./axiom patch show ./project ID
+./axiom patch apply ./project ID --test 'python3 -m unittest' --test 'python3 -m doctest shipping.py'
+./axiom patch undo ./project ID
+```
 
-Axiom caps the agent context at 8,192 tokens or the model limit, whichever
-is smaller. It applies the resource
-planner's prefill chunk size to each model step. The workflow skips dependency,
-model, build and version-control directories during search, reads files up to
-8 KB per request, and stops after nine model actions. It does not use a language
-server, persistent agent memory, parallel agents, system-wide memory pressure
-monitoring, or the Neural Engine. Each search scans at most 1,200 text files
-and 16 MiB. The initial project file list inspects at most 1,200 filesystem
-entries, including unsupported files, and marks the list when capped. Both
-operations skip common credential filenames. Model/tool turns do not share the
-interactive chat's in-session prompt cache.
+- Saving stores the original and proposed file contents in a private
+  `local/proposals/` directory under the Axiom installation. They remain
+  there after undo. Keep the directory private. A normal preview saves nothing.
+- Apply checks the proposal digest, project identity, target contents and
+  permissions before writing. Changed files, unsafe paths and new-file
+  collisions stop the operation. Review a fresh proposal if a target changed.
+- To propose new text files and parent directories, use
+  `agent --save-proposal --allow-create`. Review all new paths. Undo checks
+  the applied state before restoring originals, removing created files and
+  removing directories it created if still empty.
+- Pass up to five explicit `--test` commands. They run in order after
+  application, without shell expansion, and stop at the first failure.
+  A failed check leaves the reviewed changes in place for inspection or
+  undo. Undo covers the proposal only. It cannot reverse test side effects.
+- Writes are staged with rollback on handled errors. Keep a backup for
+  crashes and avoid concurrent writers. These checks do not defend against
+  a hostile process racing filesystem operations.
+
+### How the agent works
+
+Axiom includes a bounded excerpt from the project root's `AGENTS.md`
+(fallback `CLAUDE.md`) and relevant bundled skill notes as untrusted hints.
+The agent ranks likely files using symbol names, imports and WordPress
+hooks. It must read existing targets before proposing edits. The map
+samples up to 1,200 indexed entries, skipping sources over 8 KB and common
+credential names. Treat this as a search aid. Keep secrets out of the
+project and review each diff.
+
+The agent has up to nine model actions. It can search, read, patch, ask
+for clarification or finish. It cannot choose commands to run. Each search
+scans at most 1,200 text files and 16 MiB. The context ceiling for `code`
+and `agent` is 8,192 tokens, subject to the installed model and current
+resource limits. Python and JSON candidates get syntax checks. Axiom
+also checks for some missing Python exports between edited files.
+Run the project's own tests to verify behavior.
+
+For an isolated preview, `agent --worktree /path/to/new-directory`
+creates a detached checkout of the project repository's HEAD. This
+excludes uncommitted files. The checkout remains available for review
+and any saved proposal belongs to that checkout.
+
+### Apply immediately
+
+The existing `--apply` option generates and writes a fresh change without
+waiting for approval. It cannot reuse a previous preview. With `agent
+--apply`, a failed test can trigger one model repair using bounded test
+output followed by another run of the supplied checks. A timeout or a
+command that cannot launch stops the run. The single-file `code` command
+does not attempt repairs.
 
 ## Chat flags & slash commands
 
@@ -290,6 +340,7 @@ interactive chat's in-session prompt cache.
 | `--tools` | off | Enable structured JSON tool calling (`search_files`, `read_file`, `save_script`, `check_python`, `run_blender`, `inspect_image`, `ask_user`) |
 | `--project DIR` | current directory for new threads | Select project files and instructions. Must match the stored directory on resume. |
 | `--auto` | off | On a new thread, auto-approve `save_script` and `run_blender` tool calls |
+| `--power` | `balanced` | Use `eco`, `balanced` or `performance` for this session |
 | `--profile` | `auto` | Context ceiling profile: `low` (4K), `normal` (8K), `high` (16K), or `auto` |
 | `--thinking` | `off` | Adaptive reasoning toggle: `off`, `on`, or `auto` |
 | `--idle-timeout` | `120` | Seconds idle before unloading model weights (`0` disables) |
@@ -311,5 +362,5 @@ after importing `os`, then render with `write_still=True`. Chat reports a new
 checks each iteration's private preview before replacing the previous file.
 The export limit is 128 supported files totalling at most 512 MiB per run.
 
-The `--test` commands you provide to `code` and `agent` run with your normal
+The `--test` commands you provide to `code`, `agent` and `patch apply` run with your normal
 user permissions. Only use them with a project and test command you trust.

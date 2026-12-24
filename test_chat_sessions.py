@@ -30,6 +30,7 @@ class SessionTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
+        self.enterContext(patch("axiom_resources.ROOT", self.root))
         self.store = ThreadStore(self.root / "threads.db")
         self.tok = Tokenizer()
 

@@ -7,16 +7,26 @@ PROFILES = {
 }
 
 
+def preferred_profile(mode):
+    return {"eco": "low", "balanced": "normal", "performance": "high"}[mode]
+
+
+def session_ceiling(requested, power, model_max_context):
+    """Maximum cache capacity for a session, before a turn's pressure adjustment."""
+    profile = preferred_profile(power) if requested == "auto" or power == "eco" else requested
+    return select_context_profile(profile, model_max_context=model_max_context)["context"]
+
+
 def select_context_profile(requested="auto", resource_plan=None, model_max_context=16384):
     """Choose a validated context profile name, token ceiling, and prefill step."""
     if requested != "auto":
         if requested not in PROFILES:
             raise ValueError(f"Unknown context profile '{requested}'. Choose auto, low, normal, or high.")
-        chosen = requested
+        chosen = "low" if getattr(resource_plan, "profile", None) == "low" else requested
     elif resource_plan is not None and getattr(resource_plan, "reason", ""):
         chosen = "low"
     else:
-        chosen = "normal"
+        chosen = getattr(resource_plan, "profile", "normal")
     spec = PROFILES[chosen]
     ceiling = min(spec["context"], int(model_max_context))
     step = spec["prefill_step_size"]

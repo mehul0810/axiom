@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 import axiom_models
+from axiom_resources import add_power_option, model_session
 
 IMAGES = axiom_models.LOCAL / "images"
 
@@ -72,6 +73,7 @@ def main(argv=None):
     parser.add_argument("--model", help="Installed image model, otherwise the image default")
     parser.add_argument("--output", help="New PNG path (default: local/images/axiom-<seed>.png)")
     parser.add_argument("--seed", type=int, help="0–4294967295 (default: random)")
+    add_power_option(parser)
     for dimension in ("width", "height"):
         parser.add_argument(f"--{dimension}", type=int, default=512, help="256–1024, multiple of 16 (default: 512)")
     args = parser.parse_args(argv)
@@ -91,10 +93,16 @@ def main(argv=None):
         key, folder, spec = axiom_models.resolve_model_path(args.model, capability="image")
         if args.output is None:
             IMAGES.mkdir(parents=True, exist_ok=True)
-        model = _load_model(folder, spec["bits"])
-        result = model.generate_image(prompt=args.prompt, seed=seed, width=args.width, height=args.height,
-                                      num_inference_steps=4, guidance=1.0)
-        _save_png(result.image, target, (args.width, args.height))
+        with model_session("image", args.power) as plan:
+            if plan.profile == "low" and args.width * args.height > 512 * 512:
+                raise ValueError(f"{plan.reason}. Choose at most 262144 pixels (e.g. 512x512) or retry later.")
+            model = _load_model(folder, spec["bits"])
+            try:
+                result = model.generate_image(prompt=args.prompt, seed=seed, width=args.width, height=args.height,
+                                              num_inference_steps=4, guidance=1.0)
+                _save_png(result.image, target, (args.width, args.height))
+            finally:
+                del model
     except KeyboardInterrupt:
         print("Image generation interrupted.", file=sys.stderr)
         return 130

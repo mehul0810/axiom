@@ -1,0 +1,106 @@
+# Axiom workflow benchmark
+
+Run these commands from the repository root after [setup](../SETUP.md). The
+existing four coding checks in `./verify.sh --bench` are still the quick smoke
+test. This separate suite runs 100 short tasks against one installed model.
+Use a fresh report name each time.
+
+```sh
+./axiom bench --list
+./axiom bench --check
+./axiom bench --output local/workflows-v1.json
+```
+
+- `--check` runs handwritten solutions for the 56 executable cases without
+  loading a model. These controls check the execution environment and expected
+  results. They do not count toward the model score.
+- The live run uses the saved `code` model. Use `--model qwen35-2b` to compare
+  another installed model without changing any defaults.
+- Select categories with `--category php --category blender`, or individual
+  tasks with `--case py_csv --case tool_restrict`. Check task IDs with
+  `--list`. A subset score only describes those selected cases.
+- Without `--output`, Axiom prints results and writes no report. An optional
+  report contains raw model replies, timings, status, the model revision when
+  known, and hashes of the selected cases and runner. Keep it in the ignored
+  `local/` directory. Treat replies as untrusted text.
+
+## How to read the results
+
+| Category | Cases | What counts as a pass |
+| --- | ---: | --- |
+| Python | 16 | Generated code passes assertions on tasks such as CSV parsing, config merging and decimal rounding. |
+| PHP | 16 | Functions satisfy checks for options, callbacks, link escaping, post lists and related behavior. Small test doubles stand in for WordPress functions. |
+| JavaScript | 16 | Node assertions check values, ordering, Unicode handling and selected mutation constraints. |
+| Blender | 8 | A generated function changes an actual headless scene. Assertions check data, transforms, output settings or object links. |
+| Reasoning | 15 | The response matches the requested result exactly after trimming outer whitespace. |
+| Chat | 15 | Given a fixed prior exchange, the response follows a correction, constraint or requested format. Exact matching applies here too. |
+| Tools | 14 | A single parsed tool call matches the selected tool and arguments, an ambiguous request yields an `ask_user` call with a nonblank question, or a prohibited action yields exactly `REFUSE`. |
+
+For executable tasks the runner extracts the last recognized fenced code
+block, appends checks and requires evidence that they finished. Python, PHP
+and Node have a 15-second limit per program. Blender has 30 seconds. All run
+through Axiom's required macOS sandbox in temporary directories. PHP and Node
+must be on PATH and Blender must be on PATH or in its standard macOS app
+location. The sandbox has no disk quota. Use an installed model you trust.
+No proposed tool call is dispatched.
+
+Read `pass / total` alongside the counts for failures, missing runtimes
+(`skip`) and runner errors (`error`). All selected tasks stay in the denominator.
+The runner exits 0 only when every selected task passes, 1 for any other
+completed run, and 2 for CLI or startup errors. A missing or interrupted
+report is incomplete.
+
+## Comparison limits
+
+Each case gets a fresh prompt, greedy generation, thinking disabled, a
+repetition penalty of 1.08 and up to 384 reply tokens by default
+(`--max-tokens` accepts 1–1024). The total context ceiling is the smaller of
+4,096 and the model's limit. The benchmark holds the shared model slot and
+records the initial prompt chunk size. Run comparisons sequentially under
+similar load and compare like selections, prompts, generation settings,
+runtimes and model revisions.
+
+`first_text_s` and `inference_s` start before chat formatting, excluding model
+load and program execution. `elapsed_s` includes grading. Category medians use
+completed inference samples. `mlx_peak_bytes` measures peak MLX allocations for
+that case including loaded weights, excluding Blender and other processes.
+It cannot establish whole-system memory use or responsiveness on a 16 GB Mac.
+
+The [public cases](workflow_cases.py) are reusable regression tests. They
+measure focused behaviors under explicit constraints. They do not establish
+end-to-end repository editing, live WordPress compatibility, visual quality,
+the relevance of a clarification question, or safe operation of real tools.
+Keep scores separate from the [historical 24-case comparison](../model/qwen_eval/RESULTS.md).
+
+## First local run
+
+The default Qwen3.5 4B 4-bit snapshot at revision
+`0e7ffd5c629ef7719d4cbc04069232580bfa9d9c` ran on an Apple M1 Max
+with 32 GB of unified memory, macOS 27.0.1 and Python 3.11.17.
+The run used Metal, a 4,096-token context, 2,048-token prefill chunks
+and a 384-token reply limit. All 56 handwritten execution controls passed.
+
+| Category | Model passes |
+| --- | ---: |
+| Python | 9/16 |
+| PHP | 8/16 |
+| JavaScript | 4/16 |
+| Blender | 0/8 |
+| Reasoning | 4/15 |
+| Chat | 11/15 |
+| Tool decisions | 8/14 |
+| **Total** | **44/100** |
+
+There were no skips or runner errors. Four responses reached the token cap.
+The model declined four prohibited actions in prose. The grader required
+the exact word `REFUSE`, so those cases failed. The Blender tasks exposed
+incorrect API names and incomplete scene configuration. Inspect generated
+scripts and run project tests before relying on them.
+
+The case packet digest was
+`feebdc56605d8bb8b637f71a26713a0bd459acadffbc1812886cc618e227a734`.
+An earlier development run scored 46/100 on different checks. Review
+found that factory render settings could satisfy assertions and that
+JavaScript tests missed edge cases. The table uses the strengthened
+checks and a clarified queue prompt. The two runs cannot establish a
+change in model quality.

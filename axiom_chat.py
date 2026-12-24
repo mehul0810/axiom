@@ -9,6 +9,7 @@ import re
 import shlex
 import sqlite3
 import sys
+import time
 
 _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
@@ -18,7 +19,8 @@ from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_b
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom.tools.safety import safe_target
 from axiom_models import list_models, resolve_model_path
-from axiom_profiles import select_context_profile
+from axiom_profiles import select_context_profile, session_ceiling
+from axiom_resources import ModelSlot, Planner, add_power_option
 from axiom_reasoning import choose_thinking
 from axiom_tools import MAX_TOOL_STEPS, TOOL_SPEC_TEXT, execute_tool, parse_tool_call, script_content
 
@@ -254,6 +256,8 @@ def _stream_reply(
     tools_enabled=False, cwd=None,
 ):
     plan = planner(max_tokens) if planner is not None else None
+    if getattr(plan, "blocked", ""):
+        plan.check()
     chosen = select_context_profile(profile_mode, resource_plan=plan, model_max_context=model_max_context)
     if plan is not None and plan.reason:
         print(f"Resource-aware prompt processing: {plan.reason} (profile={chosen['profile']}, {chosen['context']} tokens).")
@@ -294,6 +298,8 @@ def _stream_reply(
                 {"role": "user", "content": text},
             ]
             options["enable_thinking"] = enable_thinking
+            if getattr(planner, "mode", "") == "eco":
+                options["eco"] = True
         stream = generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, **options)
     else:
         messages = [
@@ -318,14 +324,21 @@ def _stream_reply(
     return answer, finish, history[removed * 2:], summary, compacted_upto
 
 
-def _read_input(prompt, timeout=0):
-    """Read a line from stdin, returning None if idle timeout expires on a TTY."""
-    if timeout and timeout > 0 and sys.stdin.isatty():
+def _read_input(prompt, timeout=0, idle_check=None):
+    """Yield a waiting model without losing buffered input or an unfinished line."""
+    if (timeout or idle_check) and sys.stdin.isatty():
         sys.stdout.write(prompt)
         sys.stdout.flush()
-        ready, _, _ = select.select([sys.stdin], [], [], timeout)
-        if not ready:
-            return None
+        deadline = time.monotonic() + timeout if timeout else None
+        while True:
+            remaining = max(0, deadline - time.monotonic()) if deadline else None
+            poll = 0.5 if idle_check else remaining
+            if select.select([sys.stdin], [], [], poll)[0]:
+                break
+            if deadline and time.monotonic() >= deadline:
+                return None
+            if idle_check and idle_check():
+                return None
         line = sys.stdin.readline()
         if line == "":
             raise EOFError
@@ -355,6 +368,8 @@ def chat(
     project=None,
     local_device=None,
     daemon_device="gpu",
+    slot=None,
+    power="balanced",
 ):
     def activate(target_id, requested_root=None, initial_mode="ask"):
         nonlocal thread_id, thread_cwd, permission_mode, history, summary, last_answer, last_truncated, last_script
@@ -430,6 +445,8 @@ def chat(
         tokenizer = None
         if unloader is not None:
             unloader()
+        if slot is not None:
+            slot.release()
         print(f"\n[{reason}: model unloaded to free memory. Send a message to reload.]")
 
     def ensure_model():
@@ -437,7 +454,16 @@ def chat(
         if loader is None or (model is not None and tokenizer is not None):
             return True
         print("[Reloading model...]", flush=True)
-        model, tokenizer = loader()
+        if slot is not None:
+            slot.acquire()
+        try:
+            if isinstance(planner, Planner):
+                planner.before_load()
+            model, tokenizer = loader()
+        except BaseException:
+            if slot is not None:
+                slot.release()
+            raise
         return True
 
     def _confirm_tool(call):
@@ -498,7 +524,15 @@ def chat(
                     print(f"Axiom asks: {call['question']}")
                     return True
                 print(f"[Tool: {call['tool']} {call.get('path', call.get('query', ''))!r}]")
-                outcome = execute_tool(call, active_project(), permission_mode=permission_mode, confirm=_confirm_tool)
+                tool_options = {}
+                if call["tool"] in ("inspect_image", "run_blender") and slot is not None:
+                    unload_model("Preparing creative tool")
+                if call["tool"] == "inspect_image":
+                    from axiom_vision import inspect_image
+                    from functools import partial
+                    tool_options["vision_fn"] = partial(inspect_image, power=power)
+                outcome = execute_tool(call, active_project(), permission_mode=permission_mode,
+                                       confirm=_confirm_tool, **tool_options)
                 if call["tool"] == "save_script" and outcome.get("ok"):
                     remember_script(script_target(call["path"], saving=True), script_content(call))
                 print(outcome.get("output") or outcome.get("error") or "")
@@ -541,9 +575,15 @@ def chat(
     while True:
         try:
             wait = idle_timeout if (model is not None and loader is not None and idle_timeout > 0) else 0
-            raw = _read_input("you > ", timeout=wait)
+            idle = slot.idle_reason if slot is not None and model is not None else None
+            # Piped input can already be buffered by Python. Never wait on
+            # select() for it. Release before blocking on a quiet open pipe.
+            if idle and not sys.stdin.isatty() and not select.select([sys.stdin], [], [], 0)[0]:
+                unload_model("Waiting for piped input")
+                idle = None
+            raw = _read_input("you > ", timeout=wait, idle_check=idle)
             if raw is None:
-                unload_model("Idle timeout")
+                unload_model("Idle timeout or memory handoff")
                 continue
             text = raw.strip()
         except EOFError:
@@ -603,7 +643,7 @@ def chat(
                     continue
                 if local_device is not None:
                     limit = spec["max_context"]
-                    ceiling = select_context_profile(profile_mode, model_max_context=limit)["context"]
+                    ceiling = session_ceiling(profile_mode, power, limit)
                     if max_tokens >= ceiling:
                         raise ValueError("Restart with a smaller --max-tokens for this model.")
                     # Preparing the backend creates closures only. Never hold two
@@ -625,8 +665,8 @@ def chat(
                 continue
             executable = "./axiom" if Path.cwd() == ROOT else str(ROOT / "axiom")
             command = [executable, "chat", "--model", key]
-            limit = select_context_profile(profile_mode, model_max_context=spec["max_context"])["context"]
-            command.extend(["--profile", profile_mode, "--thinking", thinking_mode,
+            limit = session_ceiling(profile_mode, power, spec["max_context"])
+            command.extend(["--profile", profile_mode, "--power", power, "--thinking", thinking_mode,
                             "--device", daemon_device, "--idle-timeout", str(idle_timeout),
                             "--max-tokens", str(min(max_tokens, limit // 2))])
             if not auto_continue:
@@ -683,6 +723,8 @@ def chat(
                 if getattr(generate, "_axiom_daemon", False):
                     status = generate.status()
                     print(f"Daemon: {status['model_key']} · loaded={status['loaded']} · busy={status['busy']}")
+                    if planner is not None:
+                        print(getattr(planner(max_tokens), "status", ""))
                     continue
                 state = "loaded" if model is not None else "unloaded (idle)"
                 reading = planner(max_tokens).status if planner is not None else "Resource monitor unavailable."
@@ -739,6 +781,8 @@ def chat(
                     print(f"Script not found: {target}. Use /save first.")
                     continue
                 print(f"Running sandboxed Blender on {target} ...")
+                if slot is not None:
+                    unload_model("Preparing Blender")
                 repair_loop(target, run_blender_script, "Blender")
             except (OSError, ValueError, sqlite3.Error) as error:
                 print(f"Blender failed: {error}")
@@ -760,10 +804,13 @@ def chat(
         finally:
             if cache is not None:
                 cache.discard()
+            if slot is not None and (power == "eco" or slot.requested()):
+                unload_model("Eco mode" if power == "eco" else "Memory handoff")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    add_power_option(parser)
     parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
     parser.add_argument("--thread", help="Resume an existing saved thread ID")
@@ -785,17 +832,18 @@ def main():
         parser.error("--auto applies only to new threads. Use /mode auto to change a saved thread.")
 
     configure_offline_env()
+    slot = None
     sys.path.insert(0, str(ROOT / "model" / "qwen_eval"))
     try:
         from axiom_cache import PromptCache
-        from axiom_resources import plan_turn
+        planner = Planner(args.power)
         from axiom_threads import ThreadStore
 
         if args.project is not None:
             args.project = _project_directory(args.project)
         model_key, model_path, model_spec = resolve_model_path(args.model, capability="chat")
         model_max_ctx = int(model_spec.get("max_context", CONTEXT))
-        ceiling = select_context_profile(args.profile, model_max_context=model_max_ctx)["context"]
+        ceiling = session_ceiling(args.profile, args.power, model_max_ctx)
         if args.max_tokens >= ceiling:
             parser.error("Reduce --max-tokens to leave space for the prompt in this profile.")
         store = ThreadStore(THREADS_DB)
@@ -809,7 +857,7 @@ def main():
             return chat(
                 None, tokenizer, daemon_gen, args.max_tokens,
                 daemon_device=args.device, idle_timeout=args.idle_timeout,
-                cache=None, planner=plan_turn, store=store, thread_id=args.thread,
+                cache=None, planner=planner, store=store, thread_id=args.thread, power=args.power,
                 auto_continue=not args.no_auto_continue,
                 profile_mode=args.profile, model_max_context=model_max_ctx,
                 thinking_mode=args.thinking, tools_enabled=args.tools,
@@ -818,12 +866,15 @@ def main():
                 project=args.project,
             )
         load_backend, release_backend, stream_generate = make_mlx_backend(model_path, device=args.device)
+        slot = ModelSlot()
         return chat(
             None, None,
             stream_generate,
             args.max_tokens,
             PromptCache(context=ceiling),
-            plan_turn,
+            planner,
+            slot=slot,
+            power=args.power,
             store=store,
             thread_id=args.thread,
             auto_continue=not args.no_auto_continue,
@@ -841,6 +892,9 @@ def main():
         )
     except (ImportError, OSError, RuntimeError, ValueError, sqlite3.Error) as error:
         parser.exit(2, f"Axiom chat: {error}\nSee SETUP.md for local setup.\n")
+    finally:
+        if slot is not None:
+            slot.release()
 
 
 if __name__ == "__main__":

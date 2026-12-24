@@ -40,8 +40,8 @@ To start with a different model, install just the main environment, then
 
 | Commands | Platform | Python environment |
 | --- | --- | --- |
-| `brief`, `check-python` | macOS, Linux | 3.10+ (stdlib only) |
-| `models`, `chat`, `code`, `agent`, `daemon` | macOS Apple Silicon | 3.11+ in `local/qwen-env` |
+| `brief`, `check-python`, `patch` | macOS, Linux | 3.10+ (stdlib only) |
+| `models`, `chat`, `code`, `agent`, `bench`, `daemon` | macOS Apple Silicon | 3.11+ in `local/qwen-env` |
 | `image` | macOS Apple Silicon | Separate 3.13 environment with MFLUX |
 | `vision`, chat's `inspect_image` tool | macOS Apple Silicon | Main environment plus a 3.11 worker with MLX-VLM |
 
@@ -52,6 +52,12 @@ peaked at 2.75 GB MLX allocation and 3.03 GB process RSS on a 32 GB M1 Max
 running macOS 27.0.1 with the [pinned dependencies](model/qwen_eval/requirements-chat.txt).
 These measurements overlap. Memory use varies with context, model, image
 size and other running applications. Download size alone cannot predict fit.
+
+For a Mac with 16 GB, start with `./axiom chat --power eco`. See
+[power modes and handoffs](README.md#memory-and-power-modes) for the
+shared resource limits. If another running task holds the model slot,
+wait for it to finish and retry. Leave the coordination files in place.
+Their locks are released by the operating system when a process exits.
 
 ## Manual setup (alternative to `./setup.sh`)
 
@@ -136,7 +142,7 @@ both `vision` and chat's `inspect_image` tool, independently of the chat model.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `AXIOM_SETUP_PYTHON` | `python3.11` / `python3` | Interpreter (3.11+) used by `./setup.sh` to create `local/qwen-env` |
-| `AXIOM_CHAT_PYTHON` | `./local/qwen-env/bin/python` | Launcher for `models`, `chat`, `code`, `agent`, `daemon` and `vision` |
+| `AXIOM_CHAT_PYTHON` | `./local/qwen-env/bin/python` | Launcher for `models`, `chat`, `code`, `agent`, `bench`, `daemon` and `vision` |
 | `AXIOM_IMAGE_PYTHON` | `./local/image-env/bin/python` | Image generation |
 | `AXIOM_VISION_PYTHON` | `./local/vision-env/bin/python` if present, otherwise the launcher's interpreter | Image inspection worker |
 | `AXIOM_PYTHON` | `python3` | Interpreter for `brief`, `check-python` and `doctor` |
@@ -156,8 +162,9 @@ both `vision` and chat's `inspect_image` tool, independently of the chat model.
 - Chat persists messages, tool feedback and thread settings in
   `local/threads.db`. See [chat history and project settings](README.md#chat-with-axiom)
   before working with private data.
-- Remember that `./axiom code` and `./axiom agent` run caller-supplied test commands with
-  your normal user permissions (no sandbox).
+- Saved [coding proposals](README.md#review-and-apply-a-coding-change)
+  keep both file versions in `local/proposals/`. Tests passed to `code`,
+  `agent` and `patch apply` run with your normal permissions, without a sandbox.
 
 ## Verification and optional tools
 
@@ -168,6 +175,9 @@ all execution checks. These checks require macOS `/usr/bin/sandbox-exec`.
 exercise Metal inference and the [generated-code tasks](evals/model_bench.py)
 using the configured `code` model. To override that benchmark alone, run
 `local/qwen-env/bin/python -B evals/model_bench.py --model qwen35-2b`.
+
+The [100-task suite](evals/README.md) is separate. `./axiom bench --check`
+runs the reference solutions. `./axiom bench` scores the selected model.
 
 ## Earlier research
 

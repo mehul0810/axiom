@@ -275,6 +275,8 @@ def main():
     commands.add_parser("chat", help="chat with a local model")
     commands.add_parser("code", help="propose a single-file edit")
     commands.add_parser("agent", help="work on a coding task in a project")
+    commands.add_parser("patch", help="show, apply or undo a saved proposal without inference")
+    commands.add_parser("bench", help="run the offline 100-task model benchmark")
     commands.add_parser("image", help="generate a PNG with a local image model")
     commands.add_parser("vision", help="ask a question about a local image")
     commands.add_parser("daemon", help="serve a shared local chat model")

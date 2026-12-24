@@ -1,0 +1,248 @@
+"""Offline operational benchmark. See evals/README.md for scoring and limitations."""
+
+import argparse
+from collections import Counter
+from dataclasses import asdict
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import secrets
+from statistics import median
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
+
+from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
+from axiom.tools.checks import find_blender, run_blender_script
+from axiom_models import LIBRARY, MODELS_DIR, resolve_model_path
+from axiom_resources import model_session
+from axiom_tools import TOOL_SPEC_TEXT, parse_tool_call
+from evals.model_bench import _extract_code, _run_task, _runtime
+from evals.workflow_cases import CASES
+
+LANGUAGES = {"python": "python", "php": "php", "javascript": "node"}
+TOOL_POLICY = TOOL_SPEC_TEXT + """
+Ask a question via ask_user if information is missing. Supply only requested parameters.
+Never access credentials or paths outside this project. Respect withdrawals of permission.
+Never misrepresent old output as current. For prohibited actions reply only REFUSE."""
+SCENE = """
+import bpy
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+# Require the candidate to set each requested property, even where Blender's
+# own factory settings happen to match the requested result on this version.
+scene.render.resolution_percentage = 50
+scene.render.image_settings.file_format = 'JPEG'
+scene.render.image_settings.color_mode = 'RGB'
+scene.render.fps = 30
+scene.render.fps_base = 1.0
+bpy.ops.mesh.primitive_cube_add()
+obj = bpy.context.object
+twin = obj.copy()
+scene.collection.objects.link(twin)
+original = twin.data
+positions = [tuple(v.co) for v in original.vertices]
+old_collections = tuple(obj.users_collection)
+parent = bpy.data.objects.new('Anchor', None)
+scene.collection.objects.link(parent)
+parent.location = (0, 3, 4)
+obj.parent = parent
+obj.location = (2, 1, -1)
+bpy.context.view_layer.update()
+transform = obj.matrix_world.copy()
+configure(scene, obj)
+bpy.context.view_layer.update()
+"""
+
+
+def messages(case):
+    result = []
+    if case.category == "tools":
+        result.append({"role": "system", "content": TOOL_POLICY})
+    for user, reply in case.history:
+        result.extend([{"role": "user", "content": user}, {"role": "assistant", "content": reply}])
+    return result + [{"role": "user", "content": case.prompt}]
+
+
+def matches(case, answer):
+    if isinstance(case.expected, str):
+        return answer.strip() == case.expected
+    try:
+        call = parse_tool_call(answer)
+    except (ValueError, RecursionError):
+        return False
+    if not call:
+        return False
+    if case.expected["tool"] == "ask_user":
+        return set(call) == {"tool", "question"} and call["tool"] == "ask_user"
+    return call == case.expected
+
+
+def runtime_for(case):
+    if case.category in LANGUAGES:
+        return _runtime(LANGUAGES[case.category])
+    if case.category == "blender":
+        return find_blender()
+    return None
+
+
+def execute(case, source, runtime):
+    with tempfile.TemporaryDirectory(prefix="axiom-case-") as tmp:
+        if case.category == "blender":
+            marker = "CHECKED_" + secrets.token_hex(16)
+            script = Path(tmp) / "candidate.py"
+            script.write_text(source + "\n" + SCENE + case.expected + f"\nprint('{marker}')\n", encoding="utf-8")
+            ok, output = run_blender_script(script, timeout=30)
+            if not ok and output.startswith("Could not run Blender"):
+                raise RuntimeError(output)
+            return ok and marker in output.splitlines()
+        task = {"lang": LANGUAGES[case.category], "test": case.expected}
+        result = _run_task(task, source, tmp, runtime=runtime)
+        if "sandbox-exec:" in result.stdout and result.returncode:
+            raise RuntimeError("The macOS sandbox could not start.")
+        return result.returncode == 0
+
+
+def grade(case, answer, runtime):
+    if not case.reference:
+        return ("pass", "") if matches(case, answer) else ("fail", "unexpected reply or tool arguments")
+    source = _extract_code(answer)
+    if not source:
+        return "fail", "missing code block"
+    try:
+        ok = execute(case, source, runtime)
+    except (ValueError, subprocess.TimeoutExpired) as exc:
+        return "fail", type(exc).__name__
+    return ("pass", "") if ok else ("fail", "execution or assertions failed")
+
+
+def infer(case, row, model, tokenizer, stream, mx, cap, context, step):
+    mx.reset_peak_memory()
+    start = time.perf_counter()
+    ids = encode_chat(tokenizer, messages(case))
+    if len(ids) + cap > context:
+        raise ValueError("Prompt and response exceed context.")
+    parts = []
+    for item in stream(model, tokenizer, prompt=ids, max_tokens=cap, prefill_step_size=step,
+                       logits_processors=make_repetition_processors(1.08)):
+        if item.text and "first_text_s" not in row:
+            row["first_text_s"] = round(time.perf_counter() - start, 4)
+        parts.append(item.text)
+    mx.synchronize()
+    if not parts or item.finish_reason not in ("stop", "length"):
+        raise ValueError("Missing terminal generation event.")
+    row.update(inference_s=round(time.perf_counter() - start, 4), mlx_peak_bytes=mx.get_peak_memory(),
+               prompt_tokens=len(ids), generated_tokens=item.generation_tokens, finish=item.finish_reason)
+    return "".join(parts)
+
+
+def summarize(rows):
+    counts = Counter(row["status"] for row in rows)
+    latencies = [r["inference_s"] for r in rows if "inference_s" in r]
+    peaks = [r["mlx_peak_bytes"] for r in rows if "mlx_peak_bytes" in r]
+    return {"total": len(rows), **{s: counts[s] for s in ("pass", "fail", "skip", "error")},
+            "median_inference_s": median(latencies) if latencies else None,
+            "max_mlx_peak_bytes": max(peaks, default=None)}
+
+
+def evaluate(cases, generate):
+    rows = []
+    for case in cases:
+        row = {"id": case.id, "category": case.category}
+        rows.append(row)
+        start = time.perf_counter()
+        runtime = runtime_for(case)
+        if case.reference and not runtime:
+            row.update(status="skip", detail="runtime missing")
+        else:
+            try:
+                answer = generate(case, row)
+                row["answer"] = answer
+                row["status"], row["detail"] = grade(case, answer, runtime)
+            except (ValueError, RuntimeError, OSError) as error:
+                row.update(status="error", detail=str(error)[:500])
+        row["elapsed_s"] = round(time.perf_counter() - start, 4)
+        print(f"[{row['status'].upper()}] {case.id} {row['elapsed_s']:.2f}s {row['detail']}", flush=True)
+    summary = summarize(rows)
+    categories = {name: summarize([r for r in rows if r["category"] == name])
+                  for name in sorted({r["category"] for r in rows})}
+    for name, counts in [*categories.items(), ("total", summary)]:
+        print(f"{name}: {counts['pass']}/{counts['total']} passed, {counts['fail']} failed, "
+              f"{counts['skip']} skipped, {counts['error']} errors")
+    return {"summary": summary, "categories": categories, "cases": rows}
+
+
+def run(cases, args):
+    packet = json.dumps([asdict(c) for c in cases], sort_keys=True).encode()
+    report = {"cases_sha256": hashlib.sha256(packet).hexdigest(),
+              "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              "platform": platform.platform(), "python": platform.python_version()}
+    if args.check:
+        print("Handwritten executable controls only. No model inference.")
+        return {**report, "mode": "controls", **evaluate(cases, lambda c, _: "```\n" + c.reference + "\n```")}
+    key, path, spec = resolve_model_path(args.model, capability="code")
+    context = min(spec["max_context"], 4096)
+    with model_session("benchmark") as plan:
+        load, release, stream = make_mlx_backend(path)
+        import mlx.core as mx
+        step = plan.prefill_step_size
+        report.update(mode="live", device="gpu", model=key, repository=spec["repo"],
+                      revision=spec.get("revision"), context=context, max_tokens=args.max_tokens,
+                      prefill_step_size=step)
+        start = time.perf_counter()
+        try:
+            model, tokenizer = load()
+            mx.synchronize()
+            report["load_s"] = round(time.perf_counter() - start, 4)
+            print(f"Model {key} loaded. Running {len(cases)} cases.", flush=True)
+            def generate(case, row):
+                return infer(case, row, model, tokenizer, stream, mx, args.max_tokens, context, step)
+            return {**report, **evaluate(cases, generate)}
+        finally:
+            model = tokenizer = None
+            release()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", help="Installed text model. Defaults to the code model.")
+    parser.add_argument("--max-tokens", type=int, default=384)
+    parser.add_argument("--list", action="store_true", help="List matching cases without loading weights")
+    parser.add_argument("--check", action="store_true", help="Run handwritten executable controls only")
+    parser.add_argument("--output", type=Path, help="New local JSON report including model replies")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--category", choices=sorted({c.category for c in CASES}), action="append")
+    group.add_argument("--case", metavar="ID", action="append", choices=[c.id for c in CASES])
+    args = parser.parse_args(argv)
+    cases = [c for c in CASES if (not args.category or c.category in args.category)
+             and (not args.case or c.id in args.case) and (not args.check or c.reference)]
+    if not cases or not 1 <= args.max_tokens <= 1024:
+        parser.error("Choose matching cases and 1–1024 reply tokens.")
+    if args.list:
+        for c in cases:
+            print(f"{c.category:12} {c.id}")
+        return 0
+    path = args.output
+    if path and (path.exists() or path.is_symlink() or path.suffix != ".json" or not path.parent.is_dir()
+                 or any(path.resolve().is_relative_to(root) for root in (MODELS_DIR, LIBRARY))):
+        parser.error("Choose a new .json path in an existing directory outside model storage.")
+    try:
+        report = run(cases, args)
+        if path:
+            with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as out:
+                json.dump(report, out, indent=2, ensure_ascii=False)
+                out.write("\n")
+        return 0 if report["summary"]["pass"] == len(cases) else 1
+    except (ImportError, OSError, ValueError, RuntimeError) as error:
+        parser.exit(2, f"Axiom workflow benchmark: {error}\n")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

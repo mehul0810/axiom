@@ -9,7 +9,7 @@ from pathlib import Path
 
 def _sysctl(key):
     try:
-        res = subprocess.run(["sysctl", "-n", key], capture_output=True, text=True, timeout=3, check=False)
+        res = subprocess.run(["/usr/sbin/sysctl", "-n", key], capture_output=True, text=True, timeout=1, check=False)
         return res.stdout.strip() if res.returncode == 0 else ""
     except (OSError, subprocess.TimeoutExpired):
         return ""
@@ -17,11 +17,11 @@ def _sysctl(key):
 
 def _memory_free_percent():
     try:
-        res = subprocess.run(["memory_pressure"], capture_output=True, text=True, timeout=4, check=False)
+        res = subprocess.run(["/usr/bin/memory_pressure"], capture_output=True, text=True, timeout=1, check=False)
         if res.returncode != 0:
             return None
         match = re.search(r"System-wide memory free percentage:\s*(\d+)%", res.stdout)
-        return int(match.group(1)) if match else None
+        return int(match.group(1)) if match and int(match.group(1)) <= 100 else None
     except (OSError, subprocess.TimeoutExpired):
         return None
 
@@ -32,13 +32,29 @@ def _swap_usage():
         return None
     result = {}
     for key, label in (("total", "swap_total_mb"), ("used", "swap_used_mb"), ("free", "swap_free_mb")):
-        match = re.search(rf"{key}\s*=\s*([0-9.]+)([KMG])", raw)
+        match = re.search(rf"{key}\s*=\s*(\d+(?:\.\d+)?)([KMG])", raw)
         if match:
             val = float(match.group(1))
             unit = match.group(2)
             mb = val / 1024.0 if unit == "K" else (val * 1024.0 if unit == "G" else val)
             result[label] = round(mb, 1)
     return result or None
+
+
+def memory_sample():
+    """Read only live pressure indicators, never run system_profiler on a turn."""
+    return _memory_free_percent(), (_swap_usage() or {}).get("swap_used_mb")
+
+
+def memory_warning(free_pct, swap_used, growth=0):
+    """A conservative heuristic. The macOS percentage is not a byte budget."""
+    if free_pct is not None and free_pct < 20:
+        return "low system memory"
+    if growth >= 128:
+        return "rising swap"
+    if swap_used is not None and swap_used >= 2048:
+        return "high swap use"
+    return ""
 
 
 def _gpu_cores():
@@ -97,7 +113,7 @@ def recommend_budget(info=None):
     disk_gb = hw.get("disk_free_gb") or 0
     swap_used = hw.get("swap_used_mb") or 0
 
-    if swap_used >= 2048:
+    if memory_warning(free_pct, swap_used):
         profile = "low"
         model_tier = "qwen35-4b"
     elif mem_gb >= 32 and (free_pct is None or free_pct >= 65) and disk_gb >= 15:
@@ -122,10 +138,10 @@ def format_doctor_report():
     free_str = f"{hw['memory_free_pct']}%" if hw["memory_free_pct"] is not None else "unknown"
     mem_str = f"{hw['memory_gb']} GiB" if hw["memory_gb"] is not None else "unknown"
     return (
-        f"Hardware: {hw['chip']} ({hw['os']} {hw['arch']}, {hw['cpus']} CPUs: {hw['perf_cores']}P/{hw['eff_cores']}E, {hw['gpu_cores']} GPU, ANE={'yes' if hw['neural_engine'] else 'no'})\n"
+        f"Hardware: {hw['chip']} ({hw['os']} {hw['arch']}, {hw['cpus'] or '?'} CPUs: {hw['perf_cores'] or '?'}P/{hw['eff_cores'] or '?'}E, {hw['gpu_cores'] or '?'} GPU, ANE={'available' if hw['neural_engine'] else 'unconfirmed'})\n"
         f"Memory:   {mem_str} total, {free_str} free\n"
         f"Disk:     {hw['disk_free_gb']} GiB free\n"
-        f"Swap:     {hw['swap_used_mb']} / {hw['swap_total_mb']} MiB used\n"
+        f"Swap:     {hw['swap_used_mb'] if hw['swap_used_mb'] is not None else '?'} / {hw['swap_total_mb'] if hw['swap_total_mb'] is not None else '?'} MiB used\n"
         f"Budget:   model={rec['recommended_model']}, profile={rec['recommended_profile']}"
     )
 

@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import run_isolated
 from axiom_models import resolve_model_path
+from axiom_resources import model_session
 
 CODE_BLOCK = re.compile(r"```(?:python|py|php|js|javascript)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
 
@@ -111,11 +112,16 @@ def run_model_bench(model_key=None, max_tokens=256):
     context_limit = spec.get("max_context", 8192)
     if not 1 <= max_tokens < context_limit:
         raise ValueError(f"--max-tokens must be positive and leave room for the prompt in {context_limit} tokens.")
+    with model_session("benchmark") as plan:
+        return _evaluate(key, model_path, context_limit, max_tokens, plan.prefill_step_size)
+
+
+def _evaluate(key, model_path, context_limit, max_tokens, step):
     load_fn, release_fn, stream_generate = make_mlx_backend(model_path, device="gpu")
     processors = make_repetition_processors(1.08)
-    model, tokenizer = load_fn()
     passed = total = skipped = 0
     try:
+        model, tokenizer = load_fn()
         with tempfile.TemporaryDirectory() as tmp:
             for task in TASKS:
                 runtime = _runtime(task["lang"])
@@ -129,7 +135,8 @@ def run_model_bench(model_key=None, max_tokens=256):
                 if len(ids) + max_tokens > context_limit:
                     print(f"[FAIL] {task['id']}: prompt and response exceed the {context_limit}-token context.")
                     continue
-                pieces = [r.text for r in stream_generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, logits_processors=processors)]
+                pieces = [r.text for r in stream_generate(model, tokenizer, prompt=ids, max_tokens=max_tokens,
+                                                           prefill_step_size=step, logits_processors=processors)]
                 elapsed = time.perf_counter() - t0
                 code = _extract_code("".join(pieces))
                 if not code:

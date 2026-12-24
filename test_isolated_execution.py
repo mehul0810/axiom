@@ -82,7 +82,7 @@ class ExecutionPolicyTests(unittest.TestCase):
         release = Mock()
         backend = (lambda: (object(), Mock()), release, stream)
         output = io.StringIO()
-        with patch.object(bench, "TASKS", [TASKS["php_array_key"]]), \
+        with patch.object(bench, "TASKS", [TASKS["php_array_key"]]), patch.object(bench, "model_session"), \
                 patch.object(bench, "resolve_model_path", return_value=("fixture", ".", {})), \
                 patch.object(bench, "make_mlx_backend", return_value=backend), \
                 patch.object(bench, "make_repetition_processors", return_value=None), \

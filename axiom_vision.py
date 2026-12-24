@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from axiom_resources import add_power_option, model_session
 
 ROOT = Path(__file__).resolve().parent
 VISION_PYTHON = ROOT / "local" / "vision-env" / "bin" / "python"
@@ -17,11 +18,18 @@ def _worker():
     from axiom.runtime.backend import configure_offline_env
 
     configure_offline_env()
+    request = json.load(sys.stdin)
+    with model_session("vision", request.get("power", "balanced")) as plan:
+        if plan.profile == "low":
+            request["context"] = min(request["context"], 4096)
+        _describe(request)
+
+
+def _describe(request):
     from mlx_vlm import generate, load
     from mlx_vlm.prompt_utils import apply_chat_template
     from mlx_vlm.utils import prepare_inputs, should_add_special_tokens
 
-    request = json.load(sys.stdin)
     model, processor = load(request["model"], local_files_only=True, trust_remote_code=False)
     prompt = apply_chat_template(processor, model.config, request["prompt"], num_images=1,
                                  enable_thinking=False)
@@ -40,7 +48,7 @@ def _worker():
     print(result.text)
 
 
-def inspect_image(image_path, prompt, model_id=None, max_tokens=256, timeout=120):
+def inspect_image(image_path, prompt, model_id=None, max_tokens=256, timeout=120, *, power="balanced"):
     """Use a registry key or the configured vision default, never a remote repository."""
     from axiom_models import resolve_model_path
 
@@ -56,7 +64,7 @@ def inspect_image(image_path, prompt, model_id=None, max_tokens=256, timeout=120
         request = {
             "model": str(Path(model_path).resolve(strict=True)),
             "image": str(target.resolve(strict=True)),
-            "prompt": prompt, "max_tokens": max_tokens, "context": spec["max_context"],
+            "prompt": prompt, "max_tokens": max_tokens, "context": spec["max_context"], "power": power,
         }
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         return False, str(error)
@@ -65,7 +73,7 @@ def inspect_image(image_path, prompt, model_id=None, max_tokens=256, timeout=120
     )
     try:
         result = subprocess.run(
-            [python, "-I", "-B", "-c", "import runpy, sys; runpy.run_path(sys.argv[1])['_worker']()",
+            [python, "-I", "-B", "-c", "import os, runpy, sys; sys.path.insert(0, os.path.dirname(sys.argv[1])); runpy.run_path(sys.argv[1])['_worker']()",
              str(Path(__file__).resolve())],
             input=json.dumps(request),
             capture_output=True,
@@ -93,8 +101,9 @@ def main():
     parser.add_argument("prompt", help="Question about the image")
     parser.add_argument("--model", metavar="KEY", help="Installed vision model (default: configured vision model)")
     parser.add_argument("--max-tokens", type=int, default=256)
+    add_power_option(parser)
     args = parser.parse_args()
-    ok, result = inspect_image(args.image, args.prompt, model_id=args.model, max_tokens=args.max_tokens)
+    ok, result = inspect_image(args.image, args.prompt, model_id=args.model, max_tokens=args.max_tokens, power=args.power)
     if not ok:
         parser.exit(2, f"Axiom vision: {result}\n")
     print(result)
