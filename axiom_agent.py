@@ -10,7 +10,9 @@ import shlex
 import stat
 import sys
 
-from axiom_chat import CONTEXT, ROLE_MARKERS
+from axiom_chat import ROLE_MARKERS
+
+CONTEXT = 2048
 from axiom_code import MAX_TASK_CHARS, run_test, safe_text, target_file
 
 MAX_STEPS = 9

@@ -32,8 +32,8 @@ class ChatTests(unittest.TestCase):
             {"role": "user", "content": "recent"},
             {"role": "assistant", "content": "response"},
         ]
-        ids, retained, removed = axiom_chat.prepare_prompt(tokenizer, history, "x" * 500, 384)
-        self.assertLessEqual(len(ids) + 384, 2048)
+        ids, retained, removed = axiom_chat.prepare_prompt(tokenizer, history, "x" * 6000, 1024)
+        self.assertLessEqual(len(ids) + 1024, axiom_chat.CONTEXT)
         self.assertEqual(retained, history[2:])
         self.assertEqual(removed, 1)
         self.assertEqual(len(history), 4)
@@ -41,7 +41,7 @@ class ChatTests(unittest.TestCase):
     def test_oversized_message_is_rejected_without_history_change(self):
         history = [{"role": "user", "content": "earlier"}, {"role": "assistant", "content": "ok"}]
         with self.assertRaisesRegex(ValueError, "too long"):
-            axiom_chat.prepare_prompt(Tokenizer(), history, "x" * 2048, 384)
+            axiom_chat.prepare_prompt(Tokenizer(), history, "x" * axiom_chat.CONTEXT, 1024)
         self.assertEqual(len(history), 2)
 
     def test_rejects_role_controls_and_wrapped_tool_response(self):
@@ -99,9 +99,12 @@ class ChatTests(unittest.TestCase):
         with patch("builtins.input", side_effect=["first", "second", "/clear", "third", "/quit"]), \
                 contextlib.redirect_stdout(out):
             self.assertEqual(axiom_chat.chat(None, tokenizer, generate, 384), 0)
-        self.assertEqual([m["content"] for m in tokenizer.messages[1]],
+        self.assertEqual([m["role"] for m in tokenizer.messages[1]],
+                         ["system", "user", "assistant", "user"])
+        self.assertEqual([m["content"] for m in tokenizer.messages[1][1:]],
                          ["first", "A useful response.", "second"])
-        self.assertEqual([m["content"] for m in tokenizer.messages[2]], ["third"])
+        self.assertEqual([m["role"] for m in tokenizer.messages[2]], ["system", "user"])
+        self.assertEqual([m["content"] for m in tokenizer.messages[2][1:]], ["third"])
         self.assertIn("Conversation cleared.", out.getvalue())
 
     def test_interrupted_generation_does_not_add_turn(self):
@@ -119,7 +122,8 @@ class ChatTests(unittest.TestCase):
         with patch("builtins.input", side_effect=["first", "second", "/quit"]), \
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(axiom_chat.chat(None, tokenizer, generate, 384), 0)
-        self.assertEqual([m["content"] for m in tokenizer.messages[1]], ["second"])
+        self.assertEqual([m["role"] for m in tokenizer.messages[1]], ["system", "user"])
+        self.assertEqual([m["content"] for m in tokenizer.messages[1][1:]], ["second"])
 
     def test_status_and_planned_prefill_without_cache(self):
         tokenizer = Tokenizer()
@@ -183,6 +187,49 @@ class ChatTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("local Qwen environment", result.stderr)
 
+
+    def test_select_skills_loads_blender_only_when_relevant(self):
+        self.assertEqual(axiom_chat.select_skills("Write a Python sort function"), [])
+        skills = axiom_chat.select_skills("Create a cricket ball in Blender using bpy")
+        self.assertEqual(len(skills), 1)
+        self.assertIn("UV Sphere modifier", skills[0])
+        self.assertIn("Alt+P", skills[0])
+
+    def test_extract_python_block_and_path_bounds(self):
+        reply = "Here:\n```python\nprint(1)\n```\nDone."
+        self.assertEqual(axiom_chat.extract_python_block(reply), "print(1)\n")
+        self.assertIsNone(axiom_chat.extract_python_block("No code here."))
+        with self.assertRaises(ValueError):
+            axiom_chat.resolve_local_script("/tmp/outside_axiom.py")
+
+    def test_continue_after_length_truncation_and_save_check(self):
+        tokenizer = Tokenizer()
+        replies = [
+            ("```python\nx = 1", "length"),
+            ("\nprint(x)\n```", "stop"),
+        ]
+        seen_prompts = []
+
+        def generate(_model, _tok, prompt, max_tokens, **kwargs):
+            seen_prompts.append(max_tokens)
+            content, reason = replies.pop(0)
+            yield SimpleNamespace(text=content, finish_reason=reason)
+
+        inputs = iter(["write snippet", "/continue", "/save local/test_chat_snippet.py", "/check", "/quit"])
+        target = axiom_chat.ROOT / "local" / "test_chat_snippet.py"
+        out = io.StringIO()
+        try:
+            with patch("builtins.input", side_effect=lambda _: next(inputs)),                  contextlib.redirect_stdout(out):
+                self.assertEqual(axiom_chat.chat(None, tokenizer, generate, 1024), 0)
+            output = out.getvalue()
+            self.assertIn("Type /continue", output)
+            self.assertIn("Saved", output)
+            self.assertIn("Syntax OK", output)
+            self.assertEqual(seen_prompts, [1024, 1024])
+            self.assertEqual(tokenizer.messages[1][-1]["content"], axiom_chat.CONTINUE_PROMPT)
+        finally:
+            if target.exists():
+                target.unlink()
 
 if __name__ == "__main__":
     unittest.main()

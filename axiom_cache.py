@@ -26,7 +26,8 @@ class PromptCache:
     discard uncommitted state in finally. Clear on session or model changes.
     """
 
-    def __init__(self):
+    def __init__(self, context=2048):
+        self.context = context
         self.clear()
 
     def clear(self):
@@ -44,8 +45,8 @@ class PromptCache:
                trimmed=False, prefill_step_size=2048):
         previous = self._saved
         self.clear()
-        if not ids or max_tokens < 1 or len(ids) + max_tokens > 2048:
-            raise ValueError("Invalid prompt or response budget for the 2048-token context.")
+        if not ids or max_tokens < 1 or len(ids) + max_tokens > self.context:
+            raise ValueError(f"Invalid prompt or response budget for the {self.context}-token context.")
         if type(prefill_step_size) is not int or not 1 <= prefill_step_size <= 2048:
             raise ValueError("Invalid prefill step size.")
         options = dict(max_tokens=max_tokens, prefill_step_size=prefill_step_size)
