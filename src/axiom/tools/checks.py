@@ -17,10 +17,12 @@ def find_blender():
     return None
 
 
-def build_sandbox_cmd(cmd, writable_root):
+def build_sandbox_cmd(cmd, writable_root, require_sandbox=False):
     """Wrap a command in macOS sandbox-exec (blocks network, restricts writes)."""
     sandbox = shutil.which("sandbox-exec")
     if not sandbox:
+        if require_sandbox:
+            raise RuntimeError("sandbox-exec is required for safe execution but was not found.")
         return list(cmd)
     resolved = str(Path(writable_root).resolve()).replace('"', '\\"')
     profile = (

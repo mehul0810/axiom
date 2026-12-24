@@ -41,6 +41,20 @@ def _swap_usage():
     return result or None
 
 
+def _gpu_cores():
+    try:
+        res = subprocess.run(
+            ["system_profiler", "SPDisplaysDataType"],
+            capture_output=True, text=True, timeout=6, check=False,
+        )
+        if res.returncode != 0:
+            return None
+        match = re.search(r"Total Number of Cores:\s*(\d+)", res.stdout)
+        return int(match.group(1)) if match else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
 def probe_hardware(path="."):
     """Inspect CPU/chip, unified memory, live memory free %, and free disk."""
     chip = _sysctl("machdep.cpu.brand_string") or platform.processor() or "unknown"
@@ -52,11 +66,21 @@ def probe_hardware(path="."):
     usage = shutil.disk_usage(Path(path).resolve())
     free_disk_gb = round(usage.free / (1024 ** 3), 1)
     swap = _swap_usage() or {}
+    p_raw = _sysctl("hw.perflevel0.physicalcpu")
+    e_raw = _sysctl("hw.perflevel1.physicalcpu")
+    p_cores = int(p_raw) if p_raw.isdigit() else None
+    e_cores = int(e_raw) if e_raw.isdigit() else None
+    gpu_cores = _gpu_cores() if platform.system() == "Darwin" and platform.machine() == "arm64" else None
+    has_ane = platform.system() == "Darwin" and platform.machine() == "arm64" and chip.startswith("Apple ")
     return {
         "os": platform.system(),
         "arch": platform.machine(),
         "chip": chip,
         "cpus": cpus,
+        "perf_cores": p_cores,
+        "eff_cores": e_cores,
+        "gpu_cores": gpu_cores,
+        "neural_engine": has_ane,
         "memory_gb": mem_gb,
         "memory_free_pct": free_pct,
         "disk_free_gb": free_disk_gb,
@@ -98,7 +122,7 @@ def format_doctor_report():
     free_str = f"{hw['memory_free_pct']}%" if hw["memory_free_pct"] is not None else "unknown"
     mem_str = f"{hw['memory_gb']} GiB" if hw["memory_gb"] is not None else "unknown"
     return (
-        f"Hardware: {hw['chip']} ({hw['os']} {hw['arch']}, {hw['cpus']} CPUs)\n"
+        f"Hardware: {hw['chip']} ({hw['os']} {hw['arch']}, {hw['cpus']} CPUs: {hw['perf_cores']}P/{hw['eff_cores']}E, {hw['gpu_cores']} GPU, ANE={'yes' if hw['neural_engine'] else 'no'})\n"
         f"Memory:   {mem_str} total, {free_str} free\n"
         f"Disk:     {hw['disk_free_gb']} GiB free\n"
         f"Swap:     {hw['swap_used_mb']} / {hw['swap_total_mb']} MiB used\n"
