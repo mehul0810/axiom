@@ -60,5 +60,11 @@ class ReviewFixTests(unittest.TestCase):
         self.assertNotIn("The total context limit is\n2,048 tokens", readme)
 
 
+    def test_is_repetitive_detects_loop_and_allows_normal_code(self):
+        loop = "import bpy\n" + ("ball.data.vertices.add(int(4 * math.pi * radius * 2))\n" * 6)
+        self.assertTrue(axiom_chat.is_repetitive(loop))
+        normal = "def f(x):\n    return x + 1\ndef g(y):\n    return y * 2\n"
+        self.assertFalse(axiom_chat.is_repetitive(normal))
+
 if __name__ == "__main__":
     unittest.main()

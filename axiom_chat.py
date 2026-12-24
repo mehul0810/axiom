@@ -151,6 +151,21 @@ def compact_dropped_turns(existing_summary, dropped_messages):
     return "\n".join(lines)[:MAX_SUMMARY_CHARS]
 
 
+def is_repetitive(text, min_repeats=4):
+    """Return True if a reply ends in a degenerate line-repetition loop."""
+    lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+    if len(lines) < min_repeats:
+        return False
+    tail = lines[-20:]
+    counts = {}
+    for line in tail:
+        if len(line) >= 12:
+            counts[line] = counts.get(line, 0) + 1
+            if counts[line] >= min_repeats:
+                return True
+    return False
+
+
 def has_unclosed_fence(text):
     """Return True if a reply ends inside an unclosed triple-backtick code block."""
     return (text or "").count("```") % 2 == 1
@@ -425,6 +440,10 @@ def chat(
         ]
         if store is not None and thread_id is not None:
             store.append_turn(thread_id, prompt_text, answer, summary=summary, compacted_upto_id=compacted_upto)
+        if is_repetitive(combined):
+            print("[Stopped: detected repetitive generation loop. Try rephrasing or switching models with /models.]")
+            last_truncated = False
+            return True
         if last_truncated and allow_auto_continue and auto_continue and has_unclosed_fence(combined):
             print("[Auto-continuing unclosed code block...]")
             return run_turn(CONTINUE_PROMPT, is_continue=True, allow_auto_continue=False)
