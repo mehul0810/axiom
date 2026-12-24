@@ -1,8 +1,8 @@
 """Check a complete candidate in memory without importing project modules."""
 
 import ast
+import dis
 import json
-import symtable
 
 
 def _relative_imports(source):
@@ -34,23 +34,26 @@ def _check_first_assignment(path, source):
                              "being called. Give the result a different name or return it directly.")
 
 
-def review_changes(originals, changed, *, check_exports=True):
-    """Check syntax, then verify new static re-exports between edited Python files.
+def _module_bindings(code):
+    # Inspect only module-level stores, without executing any instructions.
+    # A type annotation alone creates a symbol but does not bind an export.
+    return {op.argval for op in dis.get_instructions(code) if op.opname in ("STORE_NAME", "STORE_GLOBAL")}
 
-    A direct apply with explicit tests uses the live import machinery for the
-    second check so dynamic exports still get the existing test/repair path.
-    """
+
+def review_changes(originals, changed):
+    """Check syntax and catch newly broken static re-exports between edited files."""
+    bindings = {}
     for path, raw in changed.items():
         try:
             if path.suffix == ".py":
-                compile(raw.decode(), path.name, "exec", dont_inherit=True)
+                code = compile(raw.decode(), path.name, "exec", dont_inherit=True)
+                bindings[path] = _module_bindings(code)
                 _check_first_assignment(path, raw.decode())
             elif path.suffix == ".json":
                 json.loads(raw)
         except (SyntaxError, ValueError, OverflowError, RecursionError) as error:
             raise ValueError(f"Fix {path.name} before applying: {error}") from error
-    if not check_exports:
-        return
+    original_bindings = {}
     for path, raw in changed.items():
         if path.name != "__init__.py":
             continue
@@ -60,11 +63,18 @@ def review_changes(originals, changed, *, check_exports=True):
             existing = set()
         for module, name in _relative_imports(raw.decode()):
             target = path.parent.joinpath(*module.split(".")).with_suffix(".py")
-            if target not in changed or (module, name) in existing:
+            if target not in bindings:
                 continue
-            table = symtable.symtable(changed[target].decode(), target.name, "exec")
-            bound = {s.get_name() for s in table.get_symbols()
-                     if s.is_assigned() or s.is_imported() or s.is_namespace()}
-            if name not in bound and "__getattr__" not in bound:
-                raise ValueError(f"{path.name} imports {name} but {target.name} does not define it. "
-                                 "Include its implementation and the export in the same patch.")
+            if name in bindings[target] or "__getattr__" in bindings[target]:
+                continue
+            if (module, name) in existing:
+                if target not in original_bindings:
+                    try:
+                        previous = compile((originals[target] or b"").decode(), target.name, "exec", dont_inherit=True)
+                        original_bindings[target] = _module_bindings(previous)
+                    except (SyntaxError, ValueError, OverflowError, RecursionError):
+                        original_bindings[target] = set()
+                if not {name, "__getattr__"} & original_bindings[target]:
+                    continue  # Do not reject an existing unresolved or dynamic import.
+            raise ValueError(f"{path.name} imports {name} but {target.name} does not define it. "
+                             "Include its implementation and the export in the same patch.")

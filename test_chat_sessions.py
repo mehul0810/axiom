@@ -30,7 +30,9 @@ class SessionTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
-        self.enterContext(patch("axiom_resources.ROOT", self.root))
+        location = patch("axiom_resources.ROOT", self.root)
+        location.start()
+        self.addCleanup(location.stop)
         self.store = ThreadStore(self.root / "threads.db")
         self.tok = Tokenizer()
 
@@ -127,6 +129,30 @@ class SessionTests(unittest.TestCase):
             self.assertIn("Symlink", self.session(["/blender"], thread_id=tid))
             run.assert_called_once_with(path)
 
+    def test_pre_upgrade_writer_invalidates_state_and_cannot_restore_clear(self):
+        tid = self.store.create(permission_mode="auto")
+        self.store.append_turn(tid, "code", "half", continuation_model="original")
+        before = self.store.load(tid)
+        with sqlite3.connect(self.store.db_path) as old:
+            old.execute("UPDATE threads SET permission_mode='ask', updated_at=updated_at WHERE id=?", (tid,))
+        with self.assertRaisesRegex(ValueError, "reload"):
+            self.store.check_revision(tid, before["revision"])
+        self.store.append_turn(tid, "code", "half", continuation_model="original")
+        with sqlite3.connect(self.store.db_path) as old:
+            old.execute("INSERT INTO messages (thread_id, role, content, created_at) "
+                        "VALUES (?, 'assistant', 'separate reply', 'now')", (tid,))
+            old.execute("UPDATE threads SET title='legacy', updated_at=updated_at WHERE id=?", (tid,))
+        current = self.store.load(tid)
+        self.assertEqual(current["last_answer"], "separate reply")
+        self.assertFalse(current["continuation_model"])
+        self.store.clear_thread(tid, expected_revision=current["revision"])
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "Restart Axiom"), sqlite3.connect(self.store.db_path) as old:
+            old.execute("INSERT INTO messages (thread_id, role, content, created_at) "
+                        "VALUES (?, 'assistant', 'stale', 'now')", (tid,))
+            old.execute("UPDATE threads SET summary='stale', updated_at=updated_at WHERE id=?", (tid,))
+        self.assertEqual(self.store.load(tid)["summary"], "")
+        self.assertFalse(self.store.load(tid)["messages"])
+
     def test_simultaneous_sessions_upgrade_one_database(self):
         db = self.root / "shared.db"
         with sqlite3.connect(db) as con:
@@ -149,6 +175,9 @@ class SessionTests(unittest.TestCase):
                 self.assertEqual(thread["messages"][0]["content"], "Keep this text")
                 self.assertFalse(thread["script_path"])
                 self.assertFalse(thread["script_sha256"])
+                self.assertEqual(thread["revision"], 0)
+                self.assertFalse(thread["continuation_model"])
+                self.assertFalse(thread["last_answer"])
 
     def test_legacy_database_migration_ignores_shared_script(self):
         db = self.root / "legacy.db"

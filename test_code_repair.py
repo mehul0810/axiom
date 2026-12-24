@@ -95,9 +95,9 @@ class CodeRepairTests(unittest.TestCase):
         self.assertEqual(self.target.read_text(), "value = 0\n")
 
     def test_stops_after_one_repair_and_preserves_explicit_model(self):
-        with patch.object(code, "run_checks", side_effect=[(1, "failed"), (4, "still failing")]) as checks:
+        with patch("axiom_patch.run_test", side_effect=[(1, "failed"), (4, "still failing")]) as checks:
             self.assertEqual(self.invoke(*self.repair, "--model", "custom"), 4)
-        self.assertEqual(checks.call_args_list, [call(self.root, [["check"]])] * 2)
+        self.assertEqual(checks.call_args_list, [call(self.root, ["check"], capture=True)] * 2)
         self.assertEqual(self.target.read_text(), "value = 2\n")
         self.assertEqual(self.backend.call_args_list, [call(self.root / "custom", device="gpu")] * 2)
         self.assertEqual(self.resolve.call_args_list, [call("custom", capability="code")] * 2)
@@ -107,27 +107,27 @@ class CodeRepairTests(unittest.TestCase):
             flags = ["--apply", "--test", "check"] if status == 1 else self.repair
             self.target.write_text("value = 0\n")
             self.replies = ["value = 1"]
-            with self.subTest(status=status), patch.object(code, "run_checks", return_value=(status, "")) as checks:
+            with self.subTest(status=status), patch("axiom_patch.run_test", return_value=(status, "")) as checks:
                 self.assertEqual(self.invoke(*flags), status)
                 checks.assert_called_once()
                 self.assertEqual(self.target.read_text(), "value = 1\n")
 
     def test_invalid_repair_is_reviewed_before_write_and_retest(self):
         self.replies[1] = "value = ("
-        with patch.object(code, "run_checks", return_value=(1, "wrong")) as checks:
+        with patch("axiom_patch.run_test", return_value=(1, "wrong")) as checks:
             self.assertEqual(self.invoke(*self.repair), 2)
             checks.assert_called_once()
         self.assertIn("Fix value.py", self.stderr.getvalue())
         self.assertEqual(self.target.read_text(), "value = 1\n")
 
     def test_replacement_even_with_identical_bytes_during_test_cancels_repair(self):
-        def replace(*_):
+        def replace(*_, **kwargs):
             replacement = self.root / "replacement"
             replacement.write_bytes(self.target.read_bytes())
             replacement.replace(self.target)
             return 1, "wrong"
 
-        with patch.object(code, "run_checks", side_effect=replace):
+        with patch("axiom_patch.run_test", side_effect=replace):
             self.assertEqual(self.invoke(*self.repair), 2)
         self.assertEqual(self.target.read_text(), "value = 1\n")
         self.backend.assert_called_once()
@@ -138,22 +138,33 @@ class CodeRepairTests(unittest.TestCase):
                 self.target.write_text("value = 42\n")
 
         self.release.side_effect = on_release
-        with patch.object(code, "run_checks", return_value=(1, "wrong")) as checks:
+        with patch("axiom_patch.run_test", return_value=(1, "wrong")) as checks:
             self.assertEqual(self.invoke(*self.repair), 2)
             checks.assert_called_once()
         self.assertEqual(self.target.read_text(), "value = 42\n")
 
     def test_successful_test_that_replaces_repair_cannot_certify_a_different_file(self):
-        def checks(*_):
+        def checks(*_, **kwargs):
             if self.target.read_text() == "value = 1\n":
                 return 1, "wrong"
             self.target.write_text("user edit\n")
             return 0, ""
 
-        with patch.object(code, "run_checks", side_effect=checks):
+        with patch("axiom_patch.run_test", side_effect=checks):
             self.assertEqual(self.invoke(*self.repair), 2)
         self.assertEqual(self.target.read_text(), "user edit\n")
         self.assertNotIn("tests passed", self.stdout.getvalue())
+
+    def test_direct_apply_without_repair_checks_files_between_commands(self):
+        def change(*args, **kwargs):
+            self.target.write_text("value = 42\n")
+            return 0, "OK"
+
+        with patch("axiom_patch.run_test", side_effect=change) as checks:
+            self.assertEqual(self.invoke("--apply", "--test", "first", "--test", "second"), 2)
+        checks.assert_called_once_with(self.root, ["first"], capture=True)
+        self.assertEqual(self.target.read_text(), "value = 42\n")
+        self.assertIn("value.py changed", self.stderr.getvalue())
 
     def test_tight_context_sheds_optional_hints_but_keeps_repair_and_file(self):
         def encode(messages, **kwargs):

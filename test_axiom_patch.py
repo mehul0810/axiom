@@ -78,6 +78,58 @@ class ProposalTests(unittest.TestCase):
         self.assertEqual(self.b.read_text(), "owner edit")
         self.assertFalse((self.root / "pkg").exists())
 
+    def test_reconcile_requires_a_complete_external_revert_and_keeps_project_files(self):
+        digest = self.save(new=True)
+        receipt = self.store / f"{digest}.applied"
+        self.assertEqual(self.command("reconcile", digest), 2)
+        self.assertEqual(self.command("apply", digest), 0)
+        state = receipt.read_bytes()
+        self.a.write_bytes(self.originals[self.a])
+        self.assertEqual(self.command("reconcile", digest), 2)
+        self.b.write_bytes(self.originals[self.b])
+        self.assertEqual(self.command("reconcile", digest), 2)
+        self.new.unlink()
+        self.a.chmod(0o644)
+        self.assertEqual(self.command("reconcile", digest), 2)
+        self.a.chmod(0o755)
+        self.assertEqual(self.save(new=True), digest)
+        self.assertEqual(self.command("apply", digest), 2)
+        self.assertEqual(receipt.read_bytes(), state)
+        self.assertEqual(self.command("reconcile", digest), 0)
+        self.assertFalse(receipt.exists())
+        self.assertTrue(self.new.parent.is_dir())
+        self.assertFalse(self.new.exists())
+        self.assertEqual(self.a.read_bytes(), self.originals[self.a])
+        self.assertEqual(self.b.read_bytes(), self.originals[self.b])
+        self.assertEqual(self.command("apply", digest), 0)
+        self.assertEqual(self.command("undo", digest), 0)
+
+    def test_reconcile_uses_the_lock_and_rejects_damaged_receipts(self):
+        digest = self.save()
+        self.assertEqual(self.command("apply", digest), 0)
+        for path, data in self.originals.items():
+            path.write_bytes(data)
+        receipt = self.store / f"{digest}.applied"
+        with proposals._private_file(self.store / ".lock", create=True) as fd:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            self.assertEqual(self.command("reconcile", digest), 2)
+        self.assertTrue(receipt.exists())
+        receipt.write_text("{}")
+        self.assertEqual(self.command("reconcile", digest), 2)
+        self.assertEqual(receipt.read_text(), "{}")
+
+    def test_successful_check_rewriting_a_created_target_stops_later_checks(self):
+        digest = self.save(new=True)
+        def change(*args, **kwargs):
+            self.new.write_text("external = True\n")
+            return 0, "OK"
+        with patch.object(proposals, "run_test", side_effect=change) as checks:
+            self.assertEqual(self.command("apply", digest, "--test", "first", "--test", "second"), 2)
+        checks.assert_called_once_with(self.root, ["first"], capture=True)
+        self.assertIn("pkg/data/rate.py changed", self.stderr.getvalue())
+        self.assertEqual(self.command("undo", digest), 2)
+        self.assertEqual(self.new.read_text(), "external = True\n")
+
     def test_rejects_modified_oversized_or_linked_proposal(self):
         digest = self.save()
         path = self.store / f"{digest}.json"

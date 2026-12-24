@@ -76,6 +76,11 @@ def unified_memory_gb():
     return round(int(raw) / (1024 ** 3), 1) if raw.isdigit() else None
 
 
+def model_budget_gib(capacity):
+    """Reserve 4 GiB for macOS and other apps. Assume 16 GiB if unknown."""
+    return max(0, (capacity or 16) - 4)
+
+
 def probe_hardware(path="."):
     """Inspect CPU/chip, unified memory, live memory free %, and free disk."""
     chip = _sysctl("machdep.cpu.brand_string") or platform.processor() or "unknown"
@@ -141,9 +146,12 @@ def format_doctor_report():
     hw = rec["hardware"]
     free_str = f"{hw['memory_free_pct']}%" if hw["memory_free_pct"] is not None else "unknown"
     mem_str = f"{hw['memory_gb']} GiB" if hw["memory_gb"] is not None else "unknown"
+    allowance = model_budget_gib(hw["memory_gb"])
+    assumption = " (assuming 16 GiB)" if not hw["memory_gb"] else ""
     return (
         f"Hardware: {hw['chip']} ({hw['os']} {hw['arch']}, {hw['cpus'] or '?'} CPUs: {hw['perf_cores'] or '?'}P/{hw['eff_cores'] or '?'}E, {hw['gpu_cores'] or '?'} GPU, ANE={'available' if hw['neural_engine'] else 'unconfirmed'})\n"
         f"Memory:   {mem_str} total, {free_str} free\n"
+        f"Models:   {allowance:g} GiB planning budget, 4 GiB reserved{assumption}\n"
         f"Disk:     {hw['disk_free_gb']} GiB free\n"
         f"Swap:     {hw['swap_used_mb'] if hw['swap_used_mb'] is not None else '?'} / {hw['swap_total_mb'] if hw['swap_total_mb'] is not None else '?'} MiB used\n"
         f"Budget:   model={rec['recommended_model']}, profile={rec['recommended_profile']}"

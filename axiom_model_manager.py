@@ -1,6 +1,7 @@
-"""Manage local models. Only an explicit download contacts Hugging Face."""
+"""Manage local models. Only explicit downloads and repairs contact Hugging Face."""
 
 import argparse
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import re
@@ -9,8 +10,10 @@ import sys
 import tempfile
 
 import axiom_hub as hub
+import axiom_memory as memory
 import axiom_models as registry
 import axiom_image_models as images
+import axiom_recovery as recovery
 
 # Native architectures supported by the pinned MLX runtimes. No repository Python.
 TEXT_TYPES = {
@@ -100,7 +103,8 @@ def _inspect(folder, plan, kind):
     context = text.get("max_position_embeddings", 8192) if isinstance(text, dict) else None
     if type(context) is not int or context < 512:
         raise ValueError("Invalid model context length.")
-    return {"max_context": min(context, 16384), "vision": supports_images}
+    return {"max_context": min(context, 16384), "vision": supports_images,
+            "kv_bytes": memory.kv_bytes_per_token(config)}
 
 
 def _preflight(plan, kind):
@@ -127,14 +131,21 @@ def _existing(key, repo, revision, kind):
         return False
     if spec["repo"].casefold() != repo.casefold() or registry.model_kind(spec) != kind:
         raise ValueError(f"Name {key} is already in use. Choose a different --as name.")
-    _, _, installed = registry.resolve_model_path(key)
+    try:
+        _, _, installed = registry.resolve_model_path(key)
+    except (OSError, ValueError) as error:
+        raise ValueError(f"{error} Check recovery with ./axiom models repair {key} --dry-run.") from error
     if revision and installed.get("revision") != revision:
         raise ValueError(f"Another revision is installed as {key}. Existing files were left intact.")
     return True
 
 
-def install(name, *, alias=None, revision=None, kind=None, dry_run=False):
+def install(name, *, alias=None, revision=None, kind=None, dry_run=False, width=None, height=None):
+    requested = kind
     key, repo, revision, kind, spec = _source(name, alias, revision, kind)
+    if kind != "image" and (width is not None or height is not None):
+        raise ValueError("--width and --height apply only to image models.")
+    width, height = memory.image_dimensions(width, height)
     if _existing(key, repo, revision, kind):
         print(f"Already installed: {key} ({repo}). No files changed.")
         return key
@@ -149,18 +160,21 @@ def install(name, *, alias=None, revision=None, kind=None, dry_run=False):
         properties = {"image": profile}
     else:
         properties = _preflight(plan, kind)
+    context = min(spec.get("max_context", 16384), properties.get("max_context", 8192))
+    capacity = memory.plan_model(plan["size"], requested or kind, context=context,
+                                 kv_bytes=properties.pop("kv_bytes", None), pixels=width * height)
     if kind == "image":
         profile = properties.get("image", spec)
         family = profile.get("family", "flux2-klein-4b")
         bits = f" {profile['bits']}-bit" if profile.get("bits") else ""
-        budget = images.check_memory(plan["size"])
-        disk = (plan["size"] + images.GIB) / images.GIB
-        available = shutil.disk_usage(next(p for p in dest.parents if p.is_dir())).free / images.GIB
-        print(f"Image: {profile.get('backend', 'mflux')} / {family}{bits}. "
-              f"Estimated working set at 512x512: {images.memory_estimate(plan['size']) / images.GIB:.2f} GiB "
-              f"of a {budget:g} GiB budget. Disk required: {disk:.2f} GiB ({available:.2f} GiB free).")
-        if dry_run and available < disk:
-            print("Insufficient disk space. Free more storage before downloading.", file=sys.stderr)
+        detail = f"Image: {profile.get('backend', 'mflux')} / {family}{bits}. Estimated working set at {width}x{height}"
+    else:
+        detail = f"Estimated working set at {capacity.context} tokens"
+    disk = (plan["size"] + memory.GIB) / memory.GIB
+    available = shutil.disk_usage(next(p for p in dest.parents if p.is_dir())).free / memory.GIB
+    print(f"{detail}: {capacity.describe()}. Disk required: {disk:.2f} GiB ({available:.2f} GiB free).")
+    if dry_run and available < disk:
+        print("Insufficient disk space. Free more storage before downloading.", file=sys.stderr)
     print(f"{key} · {kind} · {repo}\nRevision: {plan['revision']}\n"
           f"{len(plan['files'])} files · {plan['size'] / 1024**3:.2f} GiB · {dest}", flush=True)
     if dry_run:
@@ -197,6 +211,103 @@ def install(name, *, alias=None, revision=None, kind=None, dry_run=False):
     return key
 
 
+def _repair_plan(plan, kind, spec, snapshot, damaged, configs):
+    """Apply the install checks using fresh, verified configuration bytes."""
+    custom_image = kind == "image" and not spec
+    if custom_image:
+        names = images._metadata(plan["files"])
+    else:
+        _check_names(plan["files"], kind)
+        if kind == "image":
+            return plan, {}
+        names = {"config.json", "tokenizer_config.json"}
+    metadata = images._subset(plan, names)
+    if metadata["size"] > 8 * 1024**2:
+        raise ValueError("Model configuration exceeds 8 MiB.")
+    recovery.assemble(metadata, snapshot, configs, damaged)
+    if custom_image:
+        selected, profile = images._inspect(configs, plan, registry.read_object, full=False)
+        return selected, {"image": profile}
+    return plan, _inspect(configs, plan, kind)
+
+
+def _verify_repair(key, folder, plan, properties, pinned):
+    _check_shards(folder)
+    if "image" in properties:
+        images.verify(folder, plan, properties["image"], registry.read_object)
+    if pinned:
+        registry.verify_pinned(key, folder)
+
+
+def repair(key, *, dry_run=False):
+    """Restore the same name and revision. Never resolve a moving branch."""
+    spec = registry.load_registry()["models"].get(registry.validate_key(key), {})
+    pinned = bool(spec.get("pinned_eval"))
+    with nullcontext() if dry_run else registry.library_lock():
+        dest, repo, revision, kind, entry = recovery.source(key, spec)
+        snapshot = dest if pinned else dest / "snapshot"
+        plan = hub.plan_download(repo, revision, kind=kind)
+        if plan["repo"] != repo or plan["revision"] != revision:
+            raise ValueError("The Hub returned a different repository or revision.")
+        print(f"Checking {key} · {kind} · {repo} at {revision}", flush=True)
+        state, damaged = recovery.inventory(dest, plan["files"], pinned, verify=True)
+        with tempfile.TemporaryDirectory(prefix="axiom-repair-config-") as tmp:
+            configs = Path(tmp).resolve()
+            plan, properties = _repair_plan(plan, kind, spec, snapshot, damaged, configs)
+            damaged.intersection_update(plan["files"])
+            # A Hub listing may offer several variants. The original must contain
+            # only the selected files and must have stayed stable during hashing.
+            if recovery.inventory(dest, plan["files"], pinned)[0] != state:
+                raise ValueError("Model changed during inspection. Retry repair.")
+            kv_bytes = properties.pop("kv_bytes", None)
+            record = None if pinned else {**plan, **properties, "key": key, "kind": kind, "version": 1}
+            # Compare JSON types too. In Python, a broken vision=1 equals True.
+            if not damaged and json.dumps(entry, sort_keys=True) == json.dumps(record, sort_keys=True):
+                _verify_repair(key, snapshot, plan, properties, pinned)
+                print(f"Verified {key}. No repairs needed.")
+                return key
+
+            context = min(spec.get("max_context", 16384), properties.get("max_context", 8192))
+            capacity = memory.plan_model(plan["size"], kind, context=context, kv_bytes=kv_bytes,
+                                         pixels=memory.MIN_PIXELS)
+            scope = "256x256" if kind == "image" else f"{capacity.context} tokens"
+            print(f"Estimated working set at {scope}: {capacity.describe()}.")
+            required = plan["size"] + memory.GIB
+            transfer = sum(plan["files"][name]["size"] for name in damaged)
+            if damaged:
+                label = "file" if len(damaged) == 1 else "files"
+                print(f"{len(damaged)} missing or damaged {label} ({transfer} bytes): {', '.join(sorted(damaged))}.")
+            else:
+                print("Repair needed for the installation record only. All model files verified.")
+            print(f"Staging requires {required / memory.GIB:.2f} GiB including 1 GiB free.")
+            if shutil.disk_usage(next(p for p in dest.parents if p.is_dir())).free < required:
+                if dry_run:
+                    print("Insufficient disk space for repair.", file=sys.stderr)
+                else:
+                    raise ValueError("Not enough disk space for repair plus 1 GiB free.")
+            if dry_run:
+                return key
+            dest.parent.mkdir(exist_ok=True)
+            with recovery.staging(dest) as ready:
+                folder = ready if pinned else ready / "snapshot"
+                folder.mkdir(exist_ok=True)
+                recovery.assemble(plan, snapshot, folder, damaged, configs=configs)
+                _verify_repair(key, folder, plan, properties, pinned)
+                if not pinned:
+                    manifest = ready / "install.json"
+                    manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+                    if registry.read_object(manifest) != record:
+                        raise ValueError("Staged installation record did not verify.")
+                if (recovery.inventory(dest, plan["files"], pinned)[0] != state
+                        or recovery.source(key, spec)[-1] != entry):
+                    raise ValueError("Model changed during repair. Original left intact.")
+                recovery.publish(ready, dest, existing=bool(state))
+                if state:
+                    print(f"Original retained at {ready}")
+    print(f"Repaired and verified {key}. Defaults unchanged.")
+    return key
+
+
 def show_list(args):
     rows = [row for row in registry.list_models()
             if (not args.installed or row["installed"])
@@ -226,6 +337,11 @@ def main():
     download.add_argument("--kind", choices=("text", "vision", "image"), help="defaults to catalog type or text")
     download.add_argument("--revision", help="full commit hash (default: resolve current revision once)")
     download.add_argument("--dry-run", action="store_true", help="show files and size without downloading weights")
+    download.add_argument("--width", type=int, help="image width for the memory estimate")
+    download.add_argument("--height", type=int, help="image height for the memory estimate")
+    restore = commands.add_parser("repair", help="restore damaged files at the original public revision")
+    restore.add_argument("name", metavar="KEY", help="catalog key or existing local name")
+    restore.add_argument("--dry-run", action="store_true", help="check Hub metadata and configs without fetching weights")
     verify = commands.add_parser("verify", help="check local weights and file integrity")
     verify.add_argument("name")
     use = commands.add_parser("use", help="save a default for one command")
@@ -241,7 +357,10 @@ def main():
             for task, name in registry.defaults().items():
                 print(f"{task:<8} {name}")
         elif args.command == "download":
-            install(args.name, alias=args.alias, revision=args.revision, kind=args.kind, dry_run=args.dry_run)
+            install(args.name, alias=args.alias, revision=args.revision, kind=args.kind, dry_run=args.dry_run,
+                    width=args.width, height=args.height)
+        elif args.command == "repair":
+            repair(args.name, dry_run=args.dry_run)
         elif args.command == "verify":
             key, folder, spec = registry.resolve_model_path(args.name)
             if folder.parent == registry.MODELS_DIR and not spec.get("pinned_eval"):

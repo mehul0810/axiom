@@ -13,9 +13,9 @@ from axiom_assist import add_model_selection, coding_guidance, route_model
 
 CONTEXT = 8192
 from axiom_code import MAX_TASK_CHARS
-from axiom_patch import (MAX_EDITS, TEXT_SUFFIXES, PatchCommitError, add_patch_options, commit_edits,
-                         new_target, parse_tests, render_diff, run_checks, run_test, safe_text,
-                         save_proposal, target_file)
+from axiom_patch import (MAX_EDITS, TEXT_SUFFIXES, PatchCommitError, add_patch_options, can_repair,
+                         check_targets, commit_edits, new_target, parse_tests, render_diff, run_checks,
+                         run_test, safe_text, save_proposal, target_file, target_version, validate_tests)
 
 MAX_STEPS = 9
 MAX_REPAIR_STEPS = 4
@@ -442,8 +442,12 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
           save=False, allow_create=False):
     if (save and apply) or (allow_create and not save):
         raise ValueError("File creation requires a saved preview. Do not combine --save-proposal and --apply.")
+    if test_args is not None and not apply:
+        raise ValueError("Tests require direct application.")
+    tests = validate_tests(test_args) if test_args is not None else None
     root = validate_request(root, task, max_steps)
-    events, repaired, failure_context, touched, read_snapshots = [], False, None, set(), {}
+    events, repaired, failure_context, read_snapshots = [], False, None, {}
+    initial, applied, versions = {}, {}, {}
     retry_targets = set()
     files = project_files(root, limit=MAX_INDEX_ENTRIES)
     hints = coding_guidance(task) + "\n" + project_context(root, task, files=files)
@@ -479,6 +483,7 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
         steps += 1
         if repairing:
             repair_steps += 1
+            check_targets(root, applied, versions)
         tool = action["tool"]
         try:
             print("Action:", tool)
@@ -495,7 +500,7 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
                 try:
                     answer = input("you > ").strip()
                 except (EOFError, KeyboardInterrupt):
-                    print("\nStopped without changes.")
+                    print("\nStopped. Earlier edits remain applied." if applied else "\nStopped without changes.")
                     return 1
                 if not answer:
                     print("No clarification provided; stopping without further edits.")
@@ -506,7 +511,7 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
             elif tool == "finish" and isinstance(action.get("message"), str):
                 message = safe_text(str(action["message"])[:1000])
                 print("Axiom:", message)
-                if repaired or touched:
+                if applied:
                     print("Task stopped. Changes remain applied; the requested test did not pass.")
                 else:
                     print("No patch was applied and no test was verified.")
@@ -551,7 +556,7 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
                     name = path.relative_to(root).as_posix()
                     if name not in read_snapshots or hashlib.sha256(raw).hexdigest() != read_snapshots[name][1]:
                         raise ValueError(f"{name} changed between validation and patch staging. Re-read before patching.")
-                if len(touched | {path.relative_to(root).as_posix() for path in changed}) > 5:
+                if len(applied.keys() | changed.keys()) > MAX_EDITS:
                     raise ValueError("A task can modify at most five distinct files across its repair pass.")
                 if not diff:
                     raise ValueError("Patch makes no changes.")
@@ -560,7 +565,8 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
                     raise ValueError("The previous patch was not applied. Include the requested edits to "
                                      + ", ".join(sorted(missing)) + " in the complete patch.")
                 try:
-                    review_changes(originals, changed, check_exports=not (apply and test_args))
+                    # A repair may edit just one side of an export introduced by the first patch.
+                    review_changes(originals | initial, applied | changed)
                 except ValueError as error:
                     # A model can mistake a rejected edit for a successful write and
                     # return just the correction, losing the other requested files.
@@ -578,20 +584,22 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
                     print("Preview only. Use --save-proposal to keep a reviewable patch. --apply generates a fresh change.")
                     return 0
                 try:
+                    check_targets(root, applied, versions)
                     commit_edits(root, originals, changed)
-                except (OSError, PatchCommitError) as error:
-                    raise PatchCommitError(f"Patch write failed; stopping the agent: {error}") from error
-                touched.update(path.relative_to(root).as_posix() for path in changed)
+                    versions.update({path: target_version(path) for path in changed})
+                except (OSError, ValueError, PatchCommitError) as error:
+                    raise PatchCommitError(f"Could not write or verify the patch. Check project files. {error}") from error
+                initial = originals | initial
+                applied.update(changed)
                 print("Patch applied.")
-                if test_args is None:
+                code, output = run_checks(root, tests, test_runner, expected=applied, versions=versions)
+                if tests is None:
                     return 0
-                tests = [test_args] if isinstance(test_args[0], str) else test_args
-                code, output = run_checks(root, tests, test_runner)
                 if code == 0:
                     print("Test passed.")
                     return 0
-                if code in {124, 127}:
-                    print("Test command timed out or could not launch; no repair was attempted.")
+                if not can_repair(code):
+                    print(f"Test exited with {code}. Repair only runs for exit codes 1 through 123.")
                     return code
                 if repaired:
                     print("Test still fails after the single repair attempt.")

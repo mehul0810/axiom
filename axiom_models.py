@@ -10,6 +10,7 @@ import sys
 import tempfile
 
 import axiom_hub as hub
+import axiom_memory as memory
 
 ROOT = Path(__file__).resolve().parent
 REGISTRY_PATH = ROOT / "models.json"
@@ -264,6 +265,21 @@ def resolve_model_path(key=None, path=REGISTRY_PATH, *, capability=None):
             spec = {**spec, "size": entry["size"]}
         else:
             spec["max_context"] = min(spec["max_context"], entry["max_context"])
+    # Keep offline verification and recovery possible even on a smaller Mac.
+    # Image generation checks the requested pixel count immediately before load.
+    if capability in ("chat", "code", "agent", "vision"):
+        kind = "vision" if capability == "vision" else "text"
+        maximum = spec["max_context"]
+        if folder.parent == MODELS_DIR:
+            size = sum(p.stat().st_size for p in folder.iterdir() if p.is_file())
+        else:
+            size = entry["size"]
+        config = read_object(folder / "config.json")
+        capacity = memory.plan_model(size, kind, context=maximum, kv_bytes=memory.kv_bytes_per_token(config))
+        if capacity.context < maximum:
+            print(f"Memory budget limits {chosen} to {capacity.context} tokens ({capacity.describe()}).",
+                  file=sys.stderr)
+        spec = {**spec, "max_context": capacity.context, "size": size}
     return chosen, folder, spec
 
 

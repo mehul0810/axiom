@@ -17,7 +17,8 @@ cd axiom
 2. Finds **Python 3.11 or newer** (prefers `python3.11`, falls back to `python3`).
 3. Creates `local/qwen-env/` and installs the pinned dependencies from
    [`model/qwen_eval/requirements-chat.txt`](model/qwen_eval/requirements-chat.txt).
-4. Downloads the pinned `mlx-community/Qwen3.5-4B-4bit` snapshot
+4. Uses the model manager to check memory and disk space, then downloads
+   the pinned `mlx-community/Qwen3.5-4B-4bit` snapshot
    (`revision 0e7ffd5c629ef7719d4cbc04069232580bfa9d9c`, ~3.1 GB) into
    `local/qwen-models/qwen35-4b/` and verifies every file checksum.
 
@@ -53,8 +54,27 @@ running macOS 27.0.1 with the [pinned dependencies](model/qwen_eval/requirements
 These measurements overlap. Memory use varies with context, model, image
 size and other running applications. Download size alone cannot predict fit.
 
-For a Mac with 16 GB, start with `./axiom chat --power eco`. See
-[power modes and handoffs](README.md#memory-and-power-modes) for the
+For a Mac with 16 GB, start with `./axiom doctor` and `./axiom chat --power eco`.
+The [memory planner](axiom_memory.py) reserves 4 GiB for macOS and other
+apps. If the hardware reading is unavailable, it assumes 16 GiB total.
+These are planning estimates. They do not reserve physical memory or
+guarantee that a workload will fit.
+
+| Workload | Estimate in addition to the selected model files |
+| --- | --- |
+| Chat, daemon, code and agent | 2 GiB plus the attention cache |
+| Vision | 3 GiB plus the attention cache |
+| Experimental adapter training | 4 GiB plus a cache allowance for the training batch |
+| Image generation | 3 GiB plus 4,096 bytes per output pixel |
+
+The cache estimate uses two bytes per key or value element, the configured
+layer count, key/value heads and head width. Missing dimensions use a
+256 KiB per-token estimate. Axiom tries the model's context ceiling, then
+8,192 and 4,096 tokens when those are smaller. It stops before transferring
+weights or loading a model if no estimate fits. An installed model keeps
+its original context metadata when you move it to a different Mac.
+
+See [power modes and handoffs](README.md#memory-and-power-modes) for the
 shared resource limits. If another running task holds the model slot,
 wait for it to finish and retry. Leave the coordination files in place.
 Their locks are released by the operating system when a process exits.
@@ -102,6 +122,39 @@ guarantee that a particular export loads or follows tool instructions.
 Use `./axiom models list --installed --json` to see local keys and revisions.
 You can select a model by repository ID if it matches exactly one key.
 See [task defaults and one-run overrides](README.md#choose-a-model-for-each-task).
+
+## Repair a model
+
+Use the key from `./axiom models list` or the local name you chose with
+`--as`. Stop sessions using the model first. Verification works offline.
+Both repair commands check the original public revision on Hugging Face.
+
+```sh
+./axiom models verify qwen35-4b
+./axiom models repair qwen35-4b --dry-run
+./axiom models repair qwen35-4b
+./axiom models verify qwen35-4b
+```
+
+The preview compares local files with fresh metadata. It can fetch small
+configuration files and never downloads weights. A repair fetches only
+missing or damaged files, copies verified files locally and checks the
+complete staged snapshot before switching directories. Allow space for
+another full copy plus 1 GiB. Healthy installations and saved defaults stay
+unchanged. For image repairs, Axiom checks whether the minimum 256 × 256
+size fits. Rendering still checks the actual dimensions.
+
+When replacing a directory, Axiom prints the hidden `.repair-KEY-…` path
+of the retained original. This backup uses disk space until you remove it.
+To roll back, close Axiom, move the new directory aside and rename the
+retained directory to the original key in the same parent folder. Run
+`models verify` again. The backup includes any damage present before repair.
+
+Pinned catalog models can be restored even if missing. Other models need
+their original repository, kind and revision in `install.json`. If that
+identity is lost, Axiom will not guess a revision. Download a known public
+revision separately or restore your backup. Unexpected files, links and
+unverified legacy 9B directories require manual inspection.
 
 ## Optional image and vision runtimes
 
@@ -152,8 +205,10 @@ snapshot. The first render tests the actual runtime and weights.
 **On a 16 GB Mac**, start with Klein 4-bit or SD 1.5 and 512 × 512.
 Axiom leaves 4 GiB for macOS and other apps. It estimates the model's
 working set as the selected files plus 3 GiB and 1 GiB per 512 × 512
-pixels. It checks the default size before download and the requested
-size before rendering. Real usage varies. If memory pressure is high,
+pixels. The download check defaults to 512 × 512. To plan for a smaller
+image, pass `--width 384 --height 384` on both `models download` and
+`image`. These dimensions are per invocation. Axiom checks the requested
+size again before rendering. Real usage varies. If memory pressure is high,
 close other large apps, reduce the image size or choose a smaller model.
 The 8-bit Klein catalog entry is `flux2-klein-4b-q8`.
 
@@ -188,7 +243,7 @@ both `vision` and chat's `inspect_image` tool, independently of the chat model.
 ## Offline use & privacy
 
 - Model selection, verification and inference work offline. Missing weights
-  require an explicit download. The model manager requests public files
+  require setup, an explicit download or repair. The model manager requests public files
   without sending a Hugging Face token.
 - `./axiom models verify KEY` checks pinned evaluation snapshots under
   `local/qwen-models/` against [Axiom's file hashes](model/qwen_eval/speed.py).
@@ -229,9 +284,9 @@ and local checkpoints are unnecessary for the current commands.
   `brew install python@3.11`) and rerun `./setup.sh`, or set `AXIOM_SETUP_PYTHON=/path/to/python3.11`.
 - **`Axiom needs the local Qwen environment`:** Run `./setup.sh --skip-model`
   (or point `AXIOM_CHAT_PYTHON` to a compatible environment).
-- **`Downloaded model failed integrity verification` / `Unexpected snapshot contents`:**
-  Check that no extra files or symlinks were placed in `local/qwen-models/qwen35-4b/`,
-  then move the affected snapshot aside and rerun `./setup.sh`.
+- **Missing or damaged model files**
+  Check for extra files or links and [preview a repair](#repair-a-model)
+  before replacing the snapshot.
 - **CPU mode is very slow:** `./axiom chat --device cpu` works as a diagnostic path,
   but Metal (`--device gpu`, the default) is strongly recommended on Apple Silicon.
 - **No GPU / restricted sandbox:** MLX startup may still require Metal access even

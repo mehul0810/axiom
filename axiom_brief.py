@@ -1,4 +1,4 @@
-"""Draft project briefs and check Python syntax locally."""
+"""Run local AI on Apple Silicon, manage models and work with project files."""
 
 import argparse
 from collections import Counter
@@ -269,13 +269,14 @@ def check_python(path):
 
 def main():
     parser = argparse.ArgumentParser(prog="axiom", description=__doc__)
-    parser.add_argument("--version", action="version", version="Axiom 2.5.0")
+    version = Path(__file__).with_name("VERSION").read_text(encoding="utf-8").strip()
+    parser.add_argument("--version", action="version", version=f"Axiom {version}")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("models", help="list, download, verify and select local Hugging Face models")
+    commands.add_parser("models", help="list, download, verify, repair and select local Hugging Face models")
     commands.add_parser("chat", help="chat with a local model")
     commands.add_parser("code", help="propose a single-file edit")
     commands.add_parser("agent", help="work on a coding task in a project")
-    commands.add_parser("patch", help="show, apply or undo a saved proposal without inference")
+    commands.add_parser("patch", help="show, apply, undo or reconcile a saved proposal without inference")
     commands.add_parser("bench", help="run the offline model benchmarks")
     commands.add_parser("tune", help="train a local experimental LoRA adapter")
     commands.add_parser("image", help="generate a PNG with a local image model")

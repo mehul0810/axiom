@@ -10,8 +10,9 @@ from axiom_profiles import select_context_profile
 from axiom_project import project_context
 from axiom_resources import Planner, add_power_option, model_session
 from axiom_review import review_changes
-from axiom_patch import (MAX_FILE_BYTES, add_patch_options, commit_edits, parse_tests,
-                         render_diff, run_checks, run_test, safe_text, save_proposal, target_file)
+from axiom_patch import (MAX_FILE_BYTES, add_patch_options, can_repair, check_target, commit_edits,
+                         parse_tests, render_diff, run_checks, run_test, safe_text, save_proposal,
+                         target_file, target_version)
 
 MAX_TASK_CHARS = 4000
 REPAIR_OUTPUT_CHARS = 1100
@@ -56,17 +57,6 @@ def parse_file(text, finish):
 
 def apply_file(root, target, original, updated):
     commit_edits(root, {target: original}, {target: updated.encode("utf-8")})
-
-
-def _version(target):
-    info = target.lstat()
-    return info.st_dev, info.st_ino, info.st_ctime_ns, info.st_mtime_ns, info.st_mode
-
-
-def _check_target(root, target, expected, version):
-    _, checked, current, _ = target_file(root, target.relative_to(root))
-    if checked != target or current != expected or _version(target) != version:
-        raise ValueError("Target changed during the operation. Stopping without further edits.")
 
 
 def _generate(args, model_info, original, hints, feedback):
@@ -120,7 +110,7 @@ def main():
     try:
         tests = parse_tests(args.test)
         root, target, original_bytes, original = target_file(args.project, args.file)
-        version = _version(target)
+        version = target_version(target)
         from axiom_models import resolve_model_path
         model_info = resolve_model_path(route_model("code", args.model, automatic=args.route), capability="code")
         hints = project_context(root, f"{args.file} {args.task}")
@@ -140,22 +130,20 @@ def main():
             if not args.apply:
                 print("Preview only. Use --save-proposal to keep a reviewable patch. --apply generates a fresh change.")
                 return 0
-            _check_target(root, target, original_bytes, version)
+            check_target(root, target, original_bytes, version)
             apply_file(root, target, original_bytes, updated)
-            version = _version(target)
+            version = target_version(target)
             print("Change applied. Review the diff before using it.", flush=True)
-            status, output = run_checks(root, tests)
+            status, output = run_checks(root, tests, expected=changes, versions={target: version})
             if not args.repair:
                 return status
-            _check_target(root, target, changes[target], version)
             if not status:
                 print("All requested tests passed.")
                 return 0
             if attempt:
                 print("Test still fails after one repair. No automatic undo.", file=sys.stderr)
                 return status
-            # Avoid treating timeouts, launcher errors and signal exits as code failures.
-            if not 1 <= status < 124:
+            if not can_repair(status):
                 print(f"Test exited with {status}. Repair only runs for exit codes 1 through 123.", file=sys.stderr)
                 return status
             original_bytes, original = changes[target], updated

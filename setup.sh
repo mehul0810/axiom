@@ -6,10 +6,7 @@ ENV_DIR="$AXIOM_DIR/local/qwen-env"
 ENV_PYTHON="$ENV_DIR/bin/python"
 REQ_FILE="$AXIOM_DIR/model/qwen_eval/requirements-chat.txt"
 MODEL_KEY="qwen35-4b"
-MODEL_REPO="mlx-community/Qwen3.5-4B-4bit"
-MODEL_REV="0e7ffd5c629ef7719d4cbc04069232580bfa9d9c"
 MODEL_DIR="$AXIOM_DIR/local/qwen-models/$MODEL_KEY"
-HF_CACHE_DIR="$AXIOM_DIR/local/qwen-hf"
 
 CHECK_ONLY=0
 SKIP_MODEL=0
@@ -131,6 +128,9 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
             printf 'Model:    OK (%s)\n' "$MODEL_DIR"
         else
             printf 'Model:    MISSING or unverified (%s)\n' "$MODEL_DIR"
+            if [ -d "$MODEL_DIR" ]; then
+                printf 'Check the existing installation with ./axiom models repair %s --dry-run\n' "$MODEL_KEY" >&2
+            fi
             status=1
         fi
     fi
@@ -161,26 +161,8 @@ printf 'Installing pinned dependencies from model/qwen_eval/requirements-chat.tx
 "$ENV_PYTHON" -m pip install --disable-pip-version-check -r "$REQ_FILE"
 
 if [ "$SKIP_MODEL" -eq 0 ]; then
-    if verify_model_with "$ENV_PYTHON" >/dev/null 2>&1; then
-        printf 'Verified existing model snapshot at %s\n' "$MODEL_DIR"
-    else
-        printf 'Downloading %s (rev %s, ~3.1 GB) ...\n' "$MODEL_REPO" "$MODEL_REV"
-        mkdir -p "$MODEL_DIR" "$HF_CACHE_DIR"
-        HF_HOME="$HF_CACHE_DIR" "$ENV_PYTHON" -B - "$MODEL_REPO" "$MODEL_REV" "$MODEL_DIR" <<'PYDL'
-import sys
-from huggingface_hub import snapshot_download
-
-repo, rev, local_dir = sys.argv[1], sys.argv[2], sys.argv[3]
-snapshot_download(
-    repo,
-    revision=rev,
-    local_dir=local_dir,
-    allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
-)
-PYDL
-        printf 'Verifying downloaded model checksums ...\n'
-        verify_model_with "$ENV_PYTHON" || fail "Downloaded model failed integrity verification."
-    fi
+    # Use the same memory, disk, revision and staging checks as manual downloads.
+    "$ENV_PYTHON" -B "$AXIOM_DIR/axiom_model_manager.py" download "$MODEL_KEY"
 fi
 
 cat <<'DONE'

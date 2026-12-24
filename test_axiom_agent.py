@@ -51,7 +51,11 @@ class AgentTests(unittest.TestCase):
             {'tool': 'search', 'query': 'clean_text'},
             {'tool': 'read', 'path': 'pkg/text.py'},
             {'tool': 'read', 'path': 'pkg/__init__.py'},
-            {'tool': 'patch', 'edits': [{'path': 'pkg/text.py', 'old': '    return value.strip()', 'new': '    return " ".join(value.casefold().split())'}, {'path': 'pkg/__init__.py', 'old': 'from .text import clean_text', 'new': 'from .text import clean_text, slugify'}]},
+            {'tool': 'patch', 'edits': [
+                {'path': 'pkg/text.py', 'old': '    return value.strip()',
+                 'new': '    return " ".join(value.casefold().split())\n\ndef slugify(value):\n    return "-".join(clean_text(value).split())'},
+                {'path': 'pkg/__init__.py', 'old': 'from .text import clean_text', 'new': 'from .text import clean_text, slugify'},
+            ]},
             {'tool': 'read', 'path': 'pkg/text.py'},
             {'tool': 'patch', 'edits': [{'path': 'pkg/text.py', 'old': '    return " ".join(value.casefold().split())', 'new': '    return value.casefold().strip()'}]},
         ]
@@ -71,6 +75,7 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(len(runs), 2)
         self.assertIn('return value.casefold().strip()', (self.root / 'pkg' / 'text.py').read_text())
+        self.assertIn('def slugify(value):', (self.root / 'pkg' / 'text.py').read_text())
         self.assertEqual(len(calls), 6)
 
     def test_unified_patch_alias_uses_existing_lines(self):

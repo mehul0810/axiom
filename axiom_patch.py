@@ -53,6 +53,23 @@ def target_file(root, name, *, limit=MAX_FILE_BYTES):
     return root, current, raw, original
 
 
+def target_version(path):
+    info = path.lstat()
+    return info.st_dev, info.st_ino, info.st_ctime_ns, info.st_mtime_ns, info.st_mode
+
+
+def check_target(root, target, expected, version):
+    """Refuse to certify or replace different bytes or an identically rewritten file."""
+    name = target.relative_to(root)
+    try:
+        _, checked, current, _ = target_file(root, name, limit=len(expected))
+        if checked == target and current == expected and target_version(target) == version:
+            return
+    except (OSError, ValueError):
+        pass
+    raise ValueError(f"{name} changed or became unreadable. Stopping without further edits.")
+
+
 def safe_text(text):
     return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u061c\u200b-\u200f\u2028-\u202e\u2066-\u2069]", "�", text)
 
@@ -118,19 +135,49 @@ def parse_tests(commands):
         return None
     if len(commands) > 5:
         raise ValueError("Specify up to five test commands.")
-    tests = [shlex.split(command) for command in commands]
-    if any(not argv or not argv[0] for argv in tests):
+    return validate_tests([shlex.split(command) for command in commands])
+
+
+def validate_tests(tests):
+    """Accept the agent's original single argv as well as multiple explicit commands."""
+    if not isinstance(tests, (tuple, list)) or not tests:
         raise ValueError("Test command is empty.")
+    if isinstance(tests[0], str):
+        tests = [tests]
+    if len(tests) > 5:
+        raise ValueError("Specify up to five test commands.")
+    for argv in tests:
+        if (not isinstance(argv, (tuple, list)) or not argv or not argv[0]
+                or any(not isinstance(arg, str) or "\0" in arg for arg in argv)):
+            raise ValueError("Test command is empty or invalid.")
     return tests
 
 
-def run_checks(root, tests, runner=run_test):
+def check_targets(root, expected, versions):
+    for target, data in expected.items():
+        try:
+            check_target(root, target, data, versions[target])
+        except ValueError as error:
+            # The agent may retry model validation errors, but never a changed applied file.
+            raise PatchCommitError(str(error)) from error
+
+
+def run_checks(root, tests, runner=None, *, expected, versions):
+    if runner is None:
+        runner = run_test
+    check_targets(root, expected, versions)
     for command in tests or ():
         result = runner(root, command, capture=True)
+        check_targets(root, expected, versions)
         code, output = result if isinstance(result, tuple) else (result, "")
         if code:
             return code, output
     return 0, ""
+
+
+def can_repair(status):
+    """Timeouts, launch failures and signal exits are not coding failures."""
+    return 1 <= status < 124
 
 
 def _reviewable(text):
@@ -378,7 +425,8 @@ def _change(root, digest, undo, originals, changed, modes):
         _remove_empty(directories)
         return
     if receipt.exists() or receipt.is_symlink():
-        raise ValueError("Proposal already applied. Review current files before using undo.")
+        raise ValueError("Proposal already applied. Review current files before using undo. "
+                         "If you restored all originals externally, use patch reconcile.")
 
     def confirm(directories):
         state = {str(d): _identity(d) for d in directories}
@@ -388,9 +436,26 @@ def _change(root, digest, undo, originals, changed, modes):
     commit_edits(root, originals, changed, modes=modes, confirm=confirm)
 
 
+def _reconcile(root, digest, originals, modes):
+    """Forget only the application receipt after a complete external revert."""
+    receipt = STORE / f"{digest}.applied"
+    if not receipt.exists():
+        raise ValueError("No application of this proposal to reconcile.")
+    state = json.loads(_read(receipt))
+    created = state.get("created") if isinstance(state, dict) else None
+    if (not isinstance(created, list) or len(created) != sum(data is None for data in originals.values())
+            or any(not isinstance(entry, list) or len(entry) != 2 or any(type(i) is not int for i in entry)
+                   for entry in created)):
+        raise ValueError("Invalid application receipt. No changes made.")
+    for path, data in originals.items():
+        _check_source(root, path, data, modes[path])
+    receipt.unlink()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="axiom patch", description=__doc__, allow_abbrev=False)
-    parser.add_argument("action", choices=("show", "apply", "undo"))
+    parser.add_argument("action", choices=("show", "apply", "undo", "reconcile"),
+                        help="Use reconcile to clear an application receipt after a complete external revert")
     parser.add_argument("project", type=Path, help="Original project directory")
     parser.add_argument("id", help="Full proposal ID printed by --save-proposal")
     parser.add_argument("--test", action="append", help="After apply, run an explicit test without a shell (up to five)")
@@ -415,12 +480,17 @@ def main(argv=None):
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as error:
                 raise ValueError("Another Axiom patch is in progress. Retry shortly.") from error
+            if args.action == "reconcile":
+                _reconcile(root, args.id, originals, modes)
+                print("Verified the original files and cleared the application receipt. Project files unchanged.")
+                return 0
             _change(root, args.id, args.action == "undo", originals, changed, modes)
-        if args.action == "undo":
-            print("Undid the reviewed patch.")
-            return 0
+            if args.action == "undo":
+                print("Undid the reviewed patch.")
+                return 0
+            versions = {path: target_version(path) for path in changed}
         print("Applied the reviewed patch. To undo:", _command("undo", root, args.id))
-        status, _ = run_checks(root, tests)
+        status, _ = run_checks(root, tests, expected=changed, versions=versions)
         if status:
             print("Test failed. The patch remains applied. No repair was generated.", file=sys.stderr)
         return status

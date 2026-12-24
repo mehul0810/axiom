@@ -9,6 +9,7 @@ import tempfile
 
 import axiom_models
 import axiom_image_models as images
+from axiom_memory import image_dimensions
 import axiom_mflux
 from axiom_resources import add_power_option, model_session
 
@@ -90,8 +91,10 @@ def main(argv=None):
         parser.error("Choose a guidance scale from 0 to 20.")
     if not args.prompt.strip() or len(args.prompt) > 4096:
         parser.error("Supply a nonblank prompt up to 4096 characters.")
-    if any(not 256 <= n <= 1024 or n % 16 for n in (args.width, args.height)):
-        parser.error("Width and height must be multiples of 16 from 256 to 1024.")
+    try:
+        image_dimensions(args.width, args.height)
+    except ValueError as error:
+        parser.error(str(error))
     seed = args.seed if args.seed is not None else secrets.randbits(32)
     if not 0 <= seed < 2**32:
         parser.error("Seed must be between 0 and 4294967295.")

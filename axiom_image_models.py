@@ -6,8 +6,8 @@ from pathlib import Path
 import tempfile
 
 import axiom_hub as hub
+from axiom_memory import image_estimate as memory_estimate, plan_model
 
-GIB = 1024 ** 3
 SCHEDULERS = frozenset({
     "DDIMScheduler", "PNDMScheduler", "EulerDiscreteScheduler", "EulerAncestralDiscreteScheduler",
     "DPMSolverMultistepScheduler", "DPMSolverSinglestepScheduler", "DDPMScheduler",
@@ -265,18 +265,5 @@ def verify(folder, plan, profile, read):
         _check_headers(folder, plan["files"], read)
 
 
-def memory_estimate(size, pixels=512 * 512):
-    # Conservative planning allowance, not measured peak memory. Leave 4 GiB
-    # for macOS and other applications, including on a 16 GiB machine.
-    return size + 3 * GIB + pixels * 4096
-
-
 def check_memory(size, pixels=512 * 512):
-    from axiom_resources import unified_memory_gb
-
-    budget = (unified_memory_gb() or 16) - 4
-    required = memory_estimate(size, pixels)
-    if required > budget * GIB:
-        raise ValueError(f"Estimated image working set {required/GIB:.2f} GiB exceeds the "
-                         f"{budget:g} GiB budget. Choose smaller weights or a smaller image.")
-    return budget
+    return plan_model(size, "image", pixels=pixels).budget_gib

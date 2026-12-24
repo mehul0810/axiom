@@ -4,7 +4,9 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import sys
+import tempfile
 
 _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
@@ -98,7 +100,35 @@ def script_content(call):
     return text if text.endswith("\n") else text + "\n"
 
 
-def execute_tool(call, root, permission_mode="ask", confirm=None, vision_fn=None):
+def write_script(target, content):
+    """Stage next to the destination so failed writes leave its previous bytes intact."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        previous = target.lstat()
+    except FileNotFoundError:
+        previous = None
+    if previous and (not stat.S_ISREG(previous.st_mode) or not os.access(target, os.W_OK)):
+        raise ValueError("Choose a writable regular script file.")
+    staged = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".axiom-save-", delete=False) as output:
+            staged = Path(output.name)
+            output.write(content.encode("utf-8"))
+            if previous:
+                os.fchmod(output.fileno(), previous.st_mode & 0o777)
+        if previous is None:
+            os.link(staged, target)
+        else:
+            current = target.lstat()
+            if not os.path.samestat(current, previous) or current.st_ctime_ns != previous.st_ctime_ns:
+                raise ValueError("Script changed during save. Review it and retry.")
+            os.replace(staged, target)
+    finally:
+        if staged is not None:
+            staged.unlink(missing_ok=True)
+
+
+def execute_tool(call, root, permission_mode="ask", confirm=None, vision_fn=None, save_fn=write_script):
     """Validate permission and execute one structured tool call."""
     tool = call["tool"]
     if tool == "ask_user":
@@ -149,9 +179,8 @@ def execute_tool(call, root, permission_mode="ask", confirm=None, vision_fn=None
 
     if tool == "save_script":
         target = _safe_target(root, call["path"], allow_local=True)
-        target.parent.mkdir(parents=True, exist_ok=True)
         content = script_content(call)
-        target.write_text(content, encoding="utf-8")
+        save_fn(target, content)
         return {"ok": True, "output": f"Saved {len(content.splitlines())} lines to {call['path']}"}
 
     if tool == "check_python":

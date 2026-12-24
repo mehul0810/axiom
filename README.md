@@ -46,6 +46,16 @@ one choice for this Axiom installation in `local/model-defaults.json`.
 all downloads. If you skipped the initial model, download it before using
 any task that still points to it.
 
+If a file is missing or corrupt, use the local model name to preview a
+[repair at the original revision](SETUP.md#repair-a-model). Both repair
+commands contact Hugging Face. The preview leaves the installation alone.
+
+```sh
+./axiom models repair qwen35-4b --dry-run
+./axiom models repair qwen35-4b
+./axiom models verify qwen35-4b
+```
+
 | Task | Built-in model | Where the choice applies |
 | --- | --- | --- |
 | `chat` | `qwen35-4b` | Interactive chat and the shared `daemon` |
@@ -153,6 +163,15 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
+Restart open sessions when upgrading to 2.6.0. If another Terminal changes
+your thread, Axiom stops the stale operation. Use `/thread ID` to reload,
+check the active project and permissions, then retry. New replies remember
+where they reached the token limit. After a restart, `/continue` can resume
+the reply and `/save` can use the complete code block across fragments.
+Older replies lack this information. A continuation cannot run a tool. If
+the previous fragment no longer fits, try a larger profile or fewer output
+tokens.
+
 Start a new project session with `./axiom chat --project /path/to/project --tools`.
 Read the project and approval mode shown at startup or after `/thread ID`.
 The destination thread's saved mode applies. New threads ask for permission
@@ -164,6 +183,14 @@ and searches can run without a prompt.
 the active project. Use `/save path.py` to choose another project file.
 `/check` and `/blender` use the saved selection. If the file changed or
 the selection is unknown, review it and give an explicit path or save again.
+
+When a check fails, you can ask for a repair. Axiom gives the local model
+the full UTF-8 script (up to 12,000 bytes) and a bounded diagnostic with tools
+disabled. The repair prompt and response stay out of the saved conversation.
+Inspect the diff for missing behavior. A syntax check alone cannot detect it.
+Even in auto mode you must approve the replacement. For Blender, approval
+permits one sandboxed run of the candidate. Axiom replaces the script only
+after a successful run and a final check that the original is unchanged.
 
 The normal profile allows 8,192 tokens including the response. The low and
 high profiles allow 4,096 and 16,384 respectively, capped by the model.
@@ -193,6 +220,13 @@ The setting lasts for one invocation. Axiom keeps your model selection.
 ./axiom chat --power eco
 ./axiom agent ./project 'Review the checkout totals' --power balanced
 ```
+
+`./axiom doctor` reports the planning budget. A 16 GB Mac gets a 12 GiB
+model budget, leaving 4 GiB for the system and other applications.
+Axiom estimates whether the weights and working memory will fit before
+downloading a new model and again when selecting it for inference.
+It can lower the context ceiling or suggest a smaller model or image.
+See [how the estimates work](SETUP.md#unified-memory-guidance).
 
 Use `/status` in chat to see current readings. Axiom samples thermal state,
 Low Power Mode, CPU load, MLX working set, system memory and swap. It
@@ -345,6 +379,9 @@ that exact proposal in separate sessions without loading a model again.
   application, without shell expansion, and stop at the first failure.
   A failed check leaves the reviewed changes in place for inspection or
   undo. Undo covers the proposal only. It cannot reverse test side effects.
+- If you already restored every original file and removed every new file
+  outside Axiom, `./axiom patch reconcile ./project ID` verifies the revert
+  and clears the application receipt. It leaves your project files alone.
 - Writes are staged with rollback on handled errors. Keep a backup for
   crashes and avoid concurrent writers. These checks do not defend against
   a hostile process racing filesystem operations.
@@ -363,8 +400,9 @@ The agent has up to nine model actions. It can search, read, patch, ask
 for clarification or finish. It cannot choose commands to run. Each search
 scans at most 1,200 text files and 16 MiB. The context ceiling for `code`
 and `agent` is 8,192 tokens, subject to the installed model and current
-resource limits. Python and JSON candidates get syntax checks. Axiom
-also checks for some missing Python exports between edited files.
+resource limits. Python and JSON candidates get syntax checks. Preview,
+direct apply and repair use the same checks for missing static Python
+exports between edited files, even when you supply tests.
 Run the project's own tests to verify behavior.
 
 For an isolated preview, `agent --worktree /path/to/new-directory`
@@ -377,8 +415,11 @@ and any saved proposal belongs to that checkout.
 The existing `--apply` option generates and writes a fresh change without
 waiting for approval. It cannot reuse a previous preview. With `agent
 --apply`, a failed test can trigger one model repair using bounded test
-output followed by another run of the supplied checks. A timeout or a
-command that cannot launch stops the run.
+output followed by another run of the supplied checks. Only exit codes
+1 through 123 qualify. Timeouts, launch failures and signal exits stop
+the run. After each test, `agent`, `code` and `patch apply` recheck every
+applied target. A file changed by a test, formatter or other writer stops
+further edits even when the test returned success.
 
 For a single file, add `--repair` only if you want Axiom to write a second
 version after a failed test. Use a disposable checkout or save your work first.

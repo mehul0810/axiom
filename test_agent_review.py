@@ -3,6 +3,7 @@ from contextlib import redirect_stdout
 import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -21,6 +22,7 @@ class ReviewTests(unittest.TestCase):
             ({Path("options.json"): b'{"key":}'}, "options.json"),
             ({path: b"def total():\n    subtotal = subtotal()\n    return subtotal"}, "shadows"),
             ({path: b"x = 2", package: b"from .util import total"}, "does not define"),
+            ({path: b"total: int", package: b"from .util import total"}, "does not define"),
         ]:
             with self.subTest(problem=problem), self.assertRaisesRegex(ValueError, problem):
                 review_changes(original, candidate)
@@ -28,6 +30,16 @@ class ReviewTests(unittest.TestCase):
             path: b"def total(cost):\n    cost = cost()\n    return cost\nraise RuntimeError()",
             package: b"from .util import total",
         })
+
+    def test_existing_export_cannot_lose_its_binding_in_an_edited_module(self):
+        path, package = Path("store/util.py"), Path("store/__init__.py")
+        original = {path: b"total: int = 1", package: b"from .util import total"}
+        candidate = {path: b"total: int", package: b"from .util import total as current"}
+        with self.assertRaisesRegex(ValueError, "does not define"):
+            review_changes(original, candidate)
+        for source in (b"total: int = 2", b"total: int\ntotal = 2", b"from math import pi as total",
+                       b"def __getattr__(name): return 2"):
+            review_changes(original, {**candidate, path: source})
 
     def test_review_retry_cannot_silently_drop_a_second_file(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -67,6 +79,128 @@ class ReviewTests(unittest.TestCase):
                                       context_limit=4096, hints="h" * 1500)
         self.assertLessEqual(len(ids) + agent.MAX_OUTPUT_TOKENS, 4096)
         self.assertEqual(agent.delivered_read_names({"helpers.py": (source, "")}, kept, ""), {"helpers.py"})
+
+
+class AppliedAgentTests(unittest.TestCase):
+    def setUp(self):
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.root = Path(workspace.name).resolve()
+        (self.root / "pkg").mkdir()
+        self.module = self.root / "pkg" / "text.py"
+        self.exports = self.root / "pkg" / "__init__.py"
+        self.module.write_text("base = 1\n")
+        self.exports.write_text("from .text import base\n")
+        self.read = {"tool": "read", "path": "pkg/text.py"}
+        self.helper = {"path": "pkg/text.py", "old": "base = 1",
+                       "new": "base = 2\ndef slugify(s): return '-'.join(s.lower().split())"}
+        self.export = {"path": "pkg/__init__.py", "old": "import base", "new": "import base, slugify"}
+        self.actions = [self.read, {"tool": "read", "path": "pkg/__init__.py"},
+                        {"tool": "patch", "edits": [self.helper, self.export]}]
+        self.repair = [self.read, {"tool": "patch", "edits": [
+            {"path": "pkg/text.py", "old": "base = 2", "new": "base = 3"}]}]
+        self.log = io.StringIO()
+
+    def run_actions(self, actions, **kwargs):
+        stream = iter(actions)
+        def generate(*args, **options):
+            yield SimpleNamespace(text=json.dumps(next(stream)), finish_reason="stop")
+        tok = Mock()
+        tok.apply_chat_template.return_value = [1, 2]
+        with redirect_stdout(self.log):
+            return agent.agent(None, tok, generate, self.root, "Add and export slugify",
+                               max_steps=len(actions), **kwargs)
+
+    def test_direct_apply_checks_exports_before_writing_then_imports_corrected_package(self):
+        bad = {"tool": "patch", "edits": [dict(self.helper, new="base = 2"), self.export]}
+        actions = [*self.actions[:2], bad]
+        self.assertEqual(self.run_actions(actions), 1)
+        self.assertIn("does not define it", self.log.getvalue())
+        self.log.seek(0)
+        self.log.truncate()
+        command = [sys.executable, "-I", "-B", "-S", "-c",
+                   "import sys; sys.path.insert(0, '.'); from pkg import slugify; "
+                   "assert slugify('A B') == 'a-b'"]
+        self.assertEqual(self.run_actions([*actions, self.actions[-1]], apply=True, test_args=[command]), 0)
+        log = self.log.getvalue()
+        self.assertIn("does not define it", log)
+        self.assertEqual(log.count("Patch applied."), 1)
+        self.assertEqual(log.count("Running user-supplied test"), 1)
+        self.assertIn("Test passed.", log)
+
+    def test_repair_cannot_remove_an_export_from_the_first_patch(self):
+        rename = {"tool": "patch", "edits": [
+            {"path": "pkg/text.py", "old": "def slugify", "new": "def slug"}]}
+        runner = Mock(return_value=(1, "wrong"))
+        self.assertEqual(self.run_actions([*self.actions, self.read, rename], apply=True,
+                                          test_args=["check"], test_runner=runner), 1)
+        runner.assert_called_once()
+        self.assertIn("does not define it", self.log.getvalue())
+        self.assertIn("def slugify", self.module.read_text())
+
+    def test_interruption_is_terminal_before_a_second_model_write(self):
+        for status in (-9, 124, 125, 126, 127, 130):
+            runner = Mock(return_value=(status, "interrupted"))
+            self.module.write_text("base = 1\n")
+            self.exports.write_text("from .text import base\n")
+            with self.subTest(status=status):
+                self.assertEqual(self.run_actions(self.actions + self.repair, apply=True,
+                                                  test_args=["check"], test_runner=runner), status)
+                runner.assert_called_once()
+                self.assertIn("base = 2", self.module.read_text())
+
+    def test_replaced_file_stops_success_or_repair_even_with_same_bytes(self):
+        for status in (0, 1):
+            self.module.write_text("base = 1\n")
+            self.exports.write_text("from .text import base\n")
+            def replace(*args, **kwargs):
+                other = self.root / "copy"
+                other.write_bytes(self.exports.read_bytes())
+                other.replace(self.exports)
+                return status, "done"
+            runner = Mock(side_effect=replace)
+            with self.subTest(status=status), self.assertRaisesRegex(agent.PatchCommitError, "__init__.py changed"):
+                self.run_actions(self.actions + self.repair, apply=True,
+                                 test_args=[["first"], ["second"]], test_runner=runner)
+            runner.assert_called_once()
+            self.assertIn("base = 2", self.module.read_text())
+            self.assertNotIn("Test passed.", self.log.getvalue())
+
+    def test_repair_checks_even_the_file_it_did_not_rewrite(self):
+        def changed(*args, **kwargs):
+            if "base = 2" in self.module.read_text():
+                return 123, "wrong"
+            self.exports.write_text("# external edit\n")
+            return 0, "done"
+        runner = Mock(side_effect=changed)
+        with self.assertRaisesRegex(agent.PatchCommitError, "__init__.py changed"):
+            self.run_actions(self.actions + self.repair, apply=True,
+                             test_args=["check"], test_runner=runner)
+        self.assertEqual(runner.call_count, 2)
+        self.assertEqual(self.exports.read_text(), "# external edit\n")
+        self.assertNotIn("Test passed.", self.log.getvalue())
+
+    def test_change_during_repair_generation_stops_before_second_write(self):
+        runner = Mock(return_value=(1, "wrong"))
+        infer = agent.infer_action
+        def generate(*args):
+            action = infer(*args)
+            if action == self.repair[-1]:
+                self.exports.write_text("# edited during repair\n")
+            return action
+        with patch.object(agent, "infer_action", side_effect=generate), \
+                self.assertRaisesRegex(agent.PatchCommitError, "__init__.py changed"):
+            self.run_actions(self.actions + self.repair, apply=True,
+                             test_args=["check"], test_runner=runner)
+        runner.assert_called_once()
+        self.assertEqual(self.exports.read_text(), "# edited during repair\n")
+        self.assertIn("base = 2", self.module.read_text())
+
+    def test_invalid_check_request_stops_before_model_or_write(self):
+        for apply, args in ((False, ["check"]), (True, []), (True, [[""]]), (True, [["check"]] * 6)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                self.run_actions(self.actions, apply=apply, test_args=args)
+        self.assertEqual(self.module.read_text(), "base = 1\n")
 
 
 if __name__ == "__main__":

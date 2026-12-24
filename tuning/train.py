@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from axiom.runtime.backend import encode_chat, make_mlx_backend
 from axiom_assist import reply_guidance
 from axiom_models import resolve_model_path
+from axiom_memory import plan_model
 from axiom_resources import model_session
 from tuning.adapters import BASES, WEIGHTS, location, prepare, read_weights, recipe
 
@@ -105,9 +106,10 @@ def run(run_name, domain, steps=None):
     maximum = epochs * len(examples(domain, "train")) // BATCH
     if steps is not None and not 1 <= steps <= maximum:
         raise ValueError(f"Choose 1 to {maximum} steps or omit --steps for the full run.")
-    key, path, spec = resolve_model_path(BASES[domain])
+    key, path, spec = resolve_model_path(BASES[domain], capability="code")
     if not spec.get("pinned_eval") or not spec.get("revision"):
         raise ValueError("Training needs a verified, pinned base.")
+    plan_model(spec["size"], "training", context=BATCH * LIMIT)
     with model_session("training"):
         load, release, _ = make_mlx_backend(path)
         start = time.perf_counter()
