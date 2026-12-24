@@ -136,6 +136,13 @@ class ImageTests(unittest.TestCase):
         self.assertIn("4-bit", self.err.getvalue())
         self.model.generate_image.assert_not_called()
 
+    def test_output_cannot_break_an_archived_rollback(self):
+        with patch.object(axiom_image.axiom_models, "LOCAL", self.root):
+            folder = self.root / "model-archive" / "retained" / "snapshot"
+            folder.mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "model directories"):
+                axiom_image._destination(folder / "preview.png", 1)
+
     def test_existing_output_and_dangling_link_are_untouched(self):
         self.output.write_bytes(b"original")
         link = self.root / "link.png"

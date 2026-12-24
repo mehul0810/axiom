@@ -61,9 +61,11 @@ def apply_file(root, target, original, updated):
 
 def _generate(args, model_info, original, hints, feedback):
     from axiom.runtime.backend import make_mlx_backend
+    from axiom_models import check_snapshot
     key, path, spec = model_info
     print(f"Code model: {key}", flush=True)
     with model_session("code", args.power):
+        check_snapshot(path, spec)
         load, release, stream_generate = make_mlx_backend(path, device=args.device)
         model, tokenizer = load()
         try:

@@ -88,6 +88,29 @@ local/qwen-env/bin/python -m pip install -r model/qwen_eval/requirements-chat.tx
 ./axiom models verify qwen35-4b
 ```
 
+## Find a model
+
+```sh
+./axiom models recommend --for chat
+./axiom models recommend --for image --width 512 --height 512
+./axiom models info qwen35-4b
+./axiom models search "SmolLM3" --kind text --limit 5
+./axiom models info mlx-community/SmolLM3-3B-4bit --kind text
+```
+
+`recommend` works offline. It checks the task, estimated memory and available
+disk space, preferring installed models, then task defaults and smaller
+working sets. It skips full weight verification. Use `info KEY` to check a
+local installation or see an estimate for an uninstalled catalog model.
+
+`search` sends your query to Hugging Face and returns up to 20 public
+candidates. Tags can be inaccurate. Use `info OWNER/REPO` to check a specific
+revision against the download rules. It retrieves metadata and may fetch
+small configuration files. Check the reported status and license before
+downloading. Pass `--kind text`, `vision` or `image` to specify the intended
+use. For image models, supply the dimensions you plan to render.
+All three commands accept `--json`.
+
 ## Download a Hugging Face model
 
 Use a name from `./axiom models list` or a public, ungated `OWNER/REPO`.
@@ -113,20 +136,116 @@ size plus 1 GiB of free space.
 
 Choose an MLX chat or instruct snapshot with top-level `model*.safetensors`,
 a tokenizer and a chat template. The [architecture checks](axiom_model_manager.py)
-accept selected Qwen, Llama, Mistral, Phi-3 and Gemma variants for text.
-Vision accepts Qwen2-VL, Qwen2.5-VL, Qwen3-VL, Qwen3.5 and Gemma 3 variants
-with vision configuration and an image processor. GGUF and repositories
+accept selected Qwen, Llama, Mistral, Phi, Gemma, Cohere, Granite, LFM2,
+OLMo, SmolLM3 and StarCoder2 variants for text. Vision options include
+selected Qwen, Gemma, Idefics3, LLaVA, Mistral 3 and SmolVLM variants with a vision
+configuration and an image processor. Sharded MLX exports need a matching
+`model.safetensors.index.json`. GGUF and repositories
 requiring custom Python are unsupported. Passing the checks does not
 guarantee that a particular export loads or follows tool instructions.
+
+Two small exports tested with Axiom 2.7.0 on a 32 GiB M1 Max are
+Granite 4.0 for chat and SmolVLM for image questions. These examples
+pin the tested revisions. The vision command needs the
+[vision runtime](#ask-about-an-existing-image).
+
+```sh
+./axiom models download mlx-community/granite-4.0-350m-4bit --as granite-small --kind text \
+  --revision f118e62936e8a845680a4c614997e14d7441f26e
+./axiom chat --model granite-small
+./axiom models download mlx-community/SmolVLM-256M-Instruct-4bit --as smol-vision --kind vision \
+  --revision 69cb5195f414ceb6398c5581254673d2c6c8d0d8
+./axiom vision /path/to/photo.png 'What is in the foreground?' --model smol-vision
+```
 
 Use `./axiom models list --installed --json` to see local keys and revisions.
 You can select a model by repository ID if it matches exactly one key.
 See [task defaults and one-run overrides](README.md#choose-a-model-for-each-task).
 
+## Import a local model
+
+Use a self-contained model folder with regular files. Axiom copies the
+selected files into `local/models/KEY/snapshot/` and records their SHA-256
+hashes in `install.json`. Keep your original export. Axiom stores a local
+content identifier and does not save the source path or contact the Hub.
+
+```sh
+./axiom models import /path/to/mlx-model --as my-chat --dry-run
+./axiom models import /path/to/mlx-model --as my-chat
+./axiom models verify my-chat
+./axiom chat --model my-chat
+```
+
+Choose a new name for each import. Allow space for the copied files plus
+1 GiB. The preview checks configuration and size. Import checks the copied
+weights and rejects links and incomplete shard sets. For a single MLX
+`.safetensors` file, keep its config, tokenizer and chat template beside it.
+For multiple shards, supply the complete folder. Use `--kind vision` for
+a vision-only installation or `--kind image` for a complete supported
+[MFLUX or Diffusers folder](#generate-a-png).
+
+For a single Stable Diffusion 1.x or SDXL text-to-image checkpoint, install
+the [image runtime](#optional-image-and-vision-runtimes) and a matching
+Diffusers base first. This example uses the `sd15` key from the
+[image setup example](#generate-a-png).
+
+```sh
+./axiom models import /path/to/custom.safetensors --base sd15 --as custom-sd --dry-run
+./axiom models import /path/to/custom.safetensors --base sd15 --as custom-sd
+./axiom image 'A lighthouse above the surf' --model custom-sd --output custom.png
+```
+
+The preview compares tensor names and shapes with the installed base.
+Conversion uses the checkpoint's UNet, VAE and text encoder weights and
+keeps the base configuration, tokenizer, scheduler and any safety checker.
+Allow room for both conversion and installation. Only complete original
+LDM or component-prefixed Diffusers safetensors are supported. Axiom rejects
+missing or mismatched tensors, LoRA adapters and pickle files. Matching
+tensor shapes cannot establish that a tokenizer or scheduler is appropriate.
+Use the base specified by the checkpoint publisher.
+
+## Manage installed models
+
+`models storage` reports logical file sizes, retained copies, defaults and
+free disk space. Use `--json` for full paths and revisions. Close active
+sessions and the daemon before changing a model. Axiom refuses to switch
+files during inference. Restart a command if its verified model changed.
+
+```sh
+./axiom models storage
+./axiom models update qwen3-small --dry-run
+./axiom models update qwen3-small
+```
+
+Use the local key of a public download, such as `qwen3-small` above.
+`update` resolves the current public revision once per command. To apply
+the exact revision you previewed, add `--revision` with the full commit hash.
+Axiom verifies a new copy before switching, keeps the previous revision
+and prints the archive ID. Saved defaults keep the same key. Catalog pins
+stay fixed. To replace a local import, import a new copy under another key.
+
+```sh
+./axiom models remove my-chat --dry-run
+./axiom models remove my-chat
+./axiom models storage
+./axiom models restore ARCHIVE_ID --dry-run
+./axiom models restore ARCHIVE_ID
+```
+
+Replace `ARCHIVE_ID` with the complete ID printed by `remove`, `update` or
+`storage`. **Removal frees no disk space.** It moves a verified installation
+to `local/model-archive/`. If any task uses the model as its default, first
+select another with `models use TASK KEY`. Restoring a removal needs the
+original name to be free. Restoring an update swaps the active and retained
+revisions of the same model. Repeat with the same ID to switch back.
+These operations require the library and archive to share a filesystem.
+
 ## Repair a model
 
-Use the key from `./axiom models list` or the local name you chose with
-`--as`. Stop sessions using the model first. Verification works offline.
+Repair is for public downloads. For a local import, copy the original
+export again with `models import` under a new name. For a download, use
+its key from `./axiom models list` or the name you chose with `--as`.
+Stop sessions using the model first. Verification works offline.
 Both repair commands check the original public revision on Hugging Face.
 
 ```sh
@@ -196,8 +315,8 @@ hash from the preview to pin that exact export. Generation runs offline.
 | MFLUX on MLX | Indexed, quantized FLUX.2 Klein 4B and Z-Image exports with local Qwen tokenizer, transformer, text encoder and VAE. Older exports without variant metadata use the distilled Klein or Z-Image Turbo defaults. |
 | Diffusers on PyTorch MPS | Standard Stable Diffusion and SDXL pipelines with a four-channel UNet, VAE, CLIP text encoder(s), tokenizer(s) and a [supported scheduler](axiom_image_models.py). Axiom prefers FP16 safetensors for each component and loads declared safety checkers. |
 
-Use complete safetensors repositories. Axiom rejects unsupported pipelines,
-missing required safety checkers, standalone checkpoints, adapter-only repos,
+For Hub downloads, use complete safetensors repositories. Axiom rejects
+unsupported pipelines, missing required safety checkers, adapter-only repos,
 pickle-only weights and custom Python loaders. A successful preview checks
 configuration only. Installation verifies file hashes and the selected
 snapshot. The first render tests the actual runtime and weights.
@@ -242,13 +361,15 @@ both `vision` and chat's `inspect_image` tool, independently of the chat model.
 
 ## Offline use & privacy
 
-- Model selection, verification and inference work offline. Missing weights
-  require setup, an explicit download or repair. The model manager requests public files
-  without sending a Hugging Face token.
+- Model selection, recommendations, local-key inspection, imports, verification,
+  storage reports, removal, restoration and inference work offline.
+  Search, public repository inspection, downloads, updates and repairs can
+  contact Hugging Face, including previews. The model manager requests
+  public data without sending a Hugging Face token.
 - `./axiom models verify KEY` checks pinned evaluation snapshots under
   `local/qwen-models/` against [Axiom's file hashes](model/qwen_eval/speed.py).
-  Other managed downloads live under `local/models/KEY/` and are checked
-  against Hub metadata saved in `install.json`. These checks detect file
+  Other models live under `local/models/KEY/` and are checked against Hub
+  metadata or local import hashes saved in `install.json`. These checks detect file
   changes. Choose publishers you trust and review each model's license.
   Legacy `local/qwen-models/qwen35-9b/` installations have only file
   presence checks and cannot pass checksum verification.

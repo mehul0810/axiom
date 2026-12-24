@@ -141,7 +141,7 @@ class WorkflowTests(unittest.TestCase):
         with patch.object(bench, "resolve_model_path") as resolve:
             for argv in (["--case", "unknown"], ["--category", "tools", "--check"],
                          ["--max-tokens", "0"], ["--max-tokens", "1025"],
-                         ["--output", str(bench.MODELS_DIR / "unexpected-results.json")]):
+                         *(["--output", str(root / "unexpected-results.json")] for root in bench.storage_roots())):
                 with self.subTest(args=argv), self.assertRaises(SystemExit):
                     bench.main(argv)
             resolve.assert_not_called()

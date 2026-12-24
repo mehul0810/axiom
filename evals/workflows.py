@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import find_blender, run_blender_script
-from axiom_models import LIBRARY, MODELS_DIR, resolve_model_path, validate_key
+from axiom_models import check_snapshot, resolve_model_path, storage_roots, validate_key
 from axiom_resources import model_session
 from axiom_tools import TOOL_SPEC_TEXT, parse_tool_call
 from evals.model_bench import _extract_code, _run_task, _runtime
@@ -302,6 +302,7 @@ def run_batch(cases, args, key, purpose, previous=None, *, domain=None):
     # between batches. All existing memory and thermal checks remain active.
     mode = "eco" if labelled_experiment(args) else "balanced"
     with model_session("benchmark", mode=mode) as plan:
+        check_snapshot(path, spec)
         load, release, stream = make_mlx_backend(path)
         import mlx.core as mx
         step = plan.prefill_step_size
@@ -381,7 +382,7 @@ def main(argv=None):
         return 0
     path = args.output
     if path and (path.exists() or path.is_symlink() or path.suffix != ".json" or not path.parent.is_dir()
-                 or any(path.resolve().is_relative_to(root) for root in (MODELS_DIR, LIBRARY, STORAGE))):
+                 or any(path.resolve().is_relative_to(root) for root in (*storage_roots(), STORAGE))):
         parser.error("Choose a new .json path in an existing directory outside model storage.")
     try:
         report = run(cases, args)

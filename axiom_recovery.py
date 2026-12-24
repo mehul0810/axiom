@@ -37,6 +37,8 @@ def source(key, spec):
         if spec.get("revision") and path.is_file():
             return dest, spec["repo"], spec["revision"], registry.model_kind(spec), None
         raise
+    if entry.get("source") == "local":
+        raise ValueError("Local imports cannot be repaired from the Hub. Import the original files under a new name.")
     repo = hub.validate_repo(entry.get("repo"))
     revision = hub.validate_revision(entry.get("revision"))
     kind = entry.get("kind")
@@ -115,10 +117,10 @@ def assemble(plan, snapshot, target, damaged, *, configs=None):
 
 
 @contextmanager
-def staging(dest):
+def staging(dest, *, prefix=None):
     # Do not let TemporaryDirectory delete the old model after a successful swap,
     # even if a signal arrives immediately after the system call.
-    path = Path(tempfile.mkdtemp(prefix=f".repair-{dest.name}-", dir=dest.parent))
+    path = Path(tempfile.mkdtemp(prefix=prefix or f".repair-{dest.name}-", dir=dest.parent))
     identity = path.stat()
     try:
         yield path

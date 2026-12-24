@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,11 @@ DEFAULTS = LOCAL / "model-defaults.json"
 PURPOSES = ("chat", "code", "agent", "image", "vision")
 KEY = re.compile(r"[a-z0-9][a-z0-9_-]{0,79}")
 TEXT_TASKS = ("text", "chat", "code", "agent")
+
+
+def storage_roots():
+    """Outputs must not invalidate active snapshots or their rollback copies."""
+    return MODELS_DIR, LIBRARY, LOCAL / "model-archive"
 
 
 def validate_key(key):
@@ -68,18 +74,47 @@ def library_lock():
         yield
 
 
+@contextmanager
+def switch_lock():
+    """Do not exchange the underlying files while inference is using them."""
+    from axiom_resources import ModelSlot
+
+    slot = ModelSlot(directory=LOCAL, timeout=0)
+    slot.acquire()
+    try:
+        yield
+    finally:
+        slot.release()
+
+
 def _manifest(key):
     return _directory(LIBRARY / validate_key(key)) / "install.json"
 
 
-def _read_install(key):
-    entry = read_object(_manifest(key))
-    if (entry.get("key") != key or entry.get("version") != 1
-            or not hub.validate_repo(entry.get("repo"))
-            or not hub.validate_revision(entry.get("revision"))
+def local_revision(files):
+    """Content identity for a copied local snapshot. Never a remote revision."""
+    hub.manifest_size(files)
+    if any(not meta.get("sha256") for meta in files.values()):
+        raise ValueError("Local imports require SHA-256 hashes for all files.")
+    data = json.dumps(files, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
+def _read_install(key, *, directory=None):
+    validate_key(key)
+    path = _manifest(key) if directory is None else _directory(directory) / "install.json"
+    entry = read_object(path)
+    if (entry.get("key") != key or type(entry.get("version")) is not int or entry["version"] != 1
             or entry.get("kind") not in ("text", "vision", "image")
-            or hub.manifest_size(entry.get("files")) != entry.get("size")):
+            or type(entry.get("size")) is not int
+            or hub.manifest_size(entry.get("files")) != entry["size"]):
         raise ValueError(f"Invalid installation record for {key}.")
+    if entry.get("source") == "local":
+        if entry.get("repo") != f"local:{key}" or entry.get("revision") != local_revision(entry["files"]):
+            raise ValueError(f"Invalid local import record for {key}.")
+    elif ("source" in entry or not hub.validate_repo(entry.get("repo"))
+          or not hub.validate_revision(entry.get("revision"))):
+        raise ValueError(f"Invalid public model identity for {key}.")
     if entry["kind"] != "image":
         context = entry.get("max_context")
         if type(context) is not int or not 512 <= context <= 16384 or type(entry.get("vision")) is not bool:
@@ -89,6 +124,9 @@ def _read_install(key):
 
 def _local_spec(key, entry):
     kind = entry["kind"]
+    identity = {"repo": entry["repo"], "revision": entry["revision"]}
+    if entry.get("source") == "local":
+        identity["source"] = "local"
     if kind == "image":
         from axiom_mflux import FAMILIES
 
@@ -104,12 +142,11 @@ def _local_spec(key, entry):
                      and set(profile) == {"family", "backend", "bits"})
         if not valid:
             raise ValueError("Unsupported image model metadata.")
-        return {"repo": entry["repo"], "revision": entry["revision"], "capabilities": ["image"], **profile}
+        return {**identity, "capabilities": ["image"], **profile}
     caps = list(TEXT_TASKS) if kind == "text" else ["vision"]
     if kind == "text" and entry.get("vision"):
         caps.append("vision")
-    return {"repo": entry["repo"], "revision": entry["revision"],
-            "capabilities": caps, "max_context": entry["max_context"]}
+    return {**identity, "capabilities": caps, "max_context": entry["max_context"]}
 
 
 def _catalog(path=REGISTRY_PATH):
@@ -185,8 +222,8 @@ def _location(key, spec):
     return _directory(LIBRARY / key / "snapshot")
 
 
-def _matching_install(key, spec):
-    entry = _read_install(key)
+def _matching_install(key, spec, *, directory=None):
+    entry = _read_install(key, directory=directory)
     if (entry["repo"] != spec["repo"] or (spec.get("revision") and entry["revision"] != spec["revision"])
             or entry["kind"] != model_kind(spec)):
         raise ValueError(f"Installation record does not match {key}.")
@@ -239,12 +276,57 @@ def verify_pinned(key, folder):
         raise ValueError(f"Snapshot {key} does not match the pinned files at {revision}.")
 
 
+def _snapshot_id(folder):
+    """Bounded identity for the verified files and the record that selected them."""
+    rows = []
+
+    def remember(relative, info):
+        if len(rows) > hub.MAX_FILES + 24:
+            raise ValueError("Unexpected number of entries in model directory.")
+        rows.append((relative, info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns))
+
+    def visit(path, prefix=""):
+        with os.scandir(path) as entries:
+            for item in entries:
+                if not prefix and folder.parent == MODELS_DIR and item.name == ".cache":
+                    continue
+                remember(prefix + item.name, item.stat(follow_symlinks=False))
+                if not prefix and item.is_dir(follow_symlinks=False):
+                    visit(item.path, item.name + "/")
+
+    remember("", _directory(folder).stat())
+    if folder.parent.parent == LIBRARY:
+        remember("../install.json", (folder.parent / "install.json").lstat())
+    visit(folder)
+    return hashlib.sha256(repr(sorted(rows)).encode()).hexdigest()
+
+
+def check_snapshot(folder, spec):
+    """Refuse to load a replacement after verification, even after idle unload."""
+    identity = spec.get("_snapshot_id")
+    if identity is not None:
+        try:
+            if _snapshot_id(Path(folder)) == identity:
+                return
+        except (OSError, ValueError):
+            pass
+        raise ValueError("The selected model changed or was removed. Restart the command to verify it again.")
+
+
+def guarded_loader(loader, folder, spec):
+    def load():
+        check_snapshot(folder, spec)
+        return loader()
+    return load
+
+
 def resolve_model_path(key=None, path=REGISTRY_PATH, *, capability=None):
     """Select and verify a local model. Inference never contacts the Hub."""
     chosen, spec = get_model(key, path=path, capability=capability)
     folder = _location(chosen, spec)
     if not folder.is_dir():
         raise ValueError(f"Model {chosen} is not installed. Run ./axiom models download {chosen}.")
+    identity = _snapshot_id(folder)
     if spec.get("pinned_eval"):
         verify_pinned(chosen, folder)
     elif folder.parent == MODELS_DIR:
@@ -280,6 +362,8 @@ def resolve_model_path(key=None, path=REGISTRY_PATH, *, capability=None):
             print(f"Memory budget limits {chosen} to {capacity.context} tokens ({capacity.describe()}).",
                   file=sys.stderr)
         spec = {**spec, "max_context": capacity.context, "size": size}
+    spec = {**spec, "_snapshot_id": identity}
+    check_snapshot(folder, spec)
     return chosen, folder, spec
 
 
@@ -291,9 +375,9 @@ def model_kind(spec):
 def set_default(purpose, key):
     if purpose not in PURPOSES:
         raise ValueError(f"Unknown command: {purpose}")
-    if key is not None:
-        key, _, _ = resolve_model_path(key, capability=purpose)
     with library_lock():
+        if key is not None:
+            key, _, _ = resolve_model_path(key, capability=purpose)
         saved = _overrides()
         if key is None:
             saved.pop(purpose, None)

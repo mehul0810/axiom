@@ -28,7 +28,7 @@ def _destination(output, seed):
     target = output.parent.resolve() / output.name
     if target.suffix.lower() != ".png":
         raise ValueError("Choose a new .png file for --output.")
-    if any(target.is_relative_to(root) for root in (axiom_models.LIBRARY, axiom_models.MODELS_DIR)):
+    if any(target.is_relative_to(root) for root in axiom_models.storage_roots()):
         raise ValueError("Choose --output outside the installed model directories.")
     if target.exists() or target.is_symlink():
         raise FileExistsError(f"{target} already exists. Choose a new --output.")
@@ -108,6 +108,7 @@ def main(argv=None):
         if args.output is None:
             IMAGES.mkdir(parents=True, exist_ok=True)
         with model_session("image", args.power) as plan:
+            axiom_models.check_snapshot(folder, spec)
             if plan.profile == "low" and args.width * args.height > 512 * 512:
                 raise ValueError(f"{plan.reason}. Choose at most 262144 pixels (e.g. 512x512) or retry later.")
             images.check_memory(spec.get("size", 0), args.width * args.height)

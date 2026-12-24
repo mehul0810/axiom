@@ -116,7 +116,7 @@ def _subset(plan, names):
     if missing:
         raise ValueError(f"Incomplete image snapshot. Missing {min(missing)}.")
     files = {name: meta for name, meta in plan["files"].items() if name in names}
-    return {**plan, "files": files, "size": hub.manifest_size(files)}
+    return {**plan, "files": files, "size": hub.manifest_size(files, sizes_only=plan.get("local_preview") is True)}
 
 
 def _weights(part, files, folder, read):
@@ -213,13 +213,21 @@ def preflight(plan, read):
         return _inspect(folder, plan, read, full=False)
 
 
-def _check_headers(folder, files, read):
+def _check_headers(folder, files, read, *, mlx=False):
     # Inspect on disk without importing either GPU backend in the model manager.
     expected = {}
     for name in files:
         if ".safetensors.index" in name and name.endswith(".json"):
-            for key, shard in read(folder / name)["weight_map"].items():
-                expected.setdefault(f"{name.split('/')[0]}/{shard}", set()).add(key)
+            mapping = read(folder / name).get("weight_map")
+            if not isinstance(mapping, dict) or not mapping:
+                raise ValueError("Invalid safetensors shard index.")
+            for key, shard in mapping.items():
+                if not isinstance(shard, str) or "/" in shard:
+                    raise ValueError("Invalid safetensors shard name.")
+                location = f"{name.split('/')[0]}/{shard}" if "/" in name else shard
+                if location not in files:
+                    raise ValueError("Missing safetensors shard.")
+                expected.setdefault(location, set()).add(key)
     for name, meta in files.items():
         if not name.endswith(".safetensors"):
             continue
@@ -234,6 +242,8 @@ def _check_headers(folder, files, read):
         if name in expected and expected[name] != header.keys():
             raise ValueError(f"Tensor names differ from the shard index in {name}.")
         widths = {"F16": 2, "F32": 4, "BF16": 2, "I64": 8, "I32": 4, "BOOL": 1}
+        if mlx:
+            widths.update(U32=4, I8=1, U8=1, U16=2, I16=2, U64=8)
         spans = []
         for tensor in header.values():
             if not isinstance(tensor, dict) or not isinstance(tensor.get("dtype"), str):

@@ -1,4 +1,4 @@
-"""Manage local models. Only explicit downloads and repairs contact Hugging Face."""
+"""Manage local models. Search, public repo info, downloads, updates and repairs use Hugging Face."""
 
 import argparse
 from contextlib import nullcontext
@@ -19,8 +19,12 @@ import axiom_recovery as recovery
 TEXT_TYPES = {
     "qwen2", "qwen2_moe", "qwen3", "qwen3_moe", "qwen3_next", "qwen3_5", "qwen3_5_moe",
     "llama", "mistral", "phi3", "gemma", "gemma2", "gemma3", "gemma3_text",
+    "cohere", "cohere2", "gemma3n", "gemma4", "gemma4_text", "granite", "granitemoehybrid", "lfm2",
+    "mistral3", "mixtral", "olmo2", "olmo3", "phi", "qwen3_vl", "qwen3_vl_moe",
+    "smollm3", "starcoder2",
 }
-VISION_TYPES = {"qwen2_vl", "qwen2_5_vl", "qwen3_vl", "qwen3_5", "qwen3_5_moe", "gemma3"}
+VISION_TYPES = {"qwen2_vl", "qwen2_5_vl", "qwen3_vl", "qwen3_vl_moe", "qwen3_5", "qwen3_5_moe",
+                "gemma3", "gemma3n", "gemma4", "idefics3", "llava", "llava_next", "mistral3", "smolvlm"}
 
 
 def _source(name, alias, revision, kind):
@@ -42,6 +46,8 @@ def _source(name, alias, revision, kind):
     revision = hub.validate_revision(revision)
     if key:
         spec = catalog[key]
+        if spec.get("source") == "local":
+            raise ValueError(f"{key} was imported locally. Use models verify or import under another name.")
         if alias is not None and alias != key:
             raise ValueError(f"This repository has a catalog name. Use {key}.")
         expected = registry.model_kind(spec)
@@ -74,7 +80,19 @@ def _check_names(files, kind):
         raise ValueError(f"Incomplete {kind} model. Missing: {', '.join(sorted(missing))}.")
 
 
+def check_mlx_shards(folder, weights):
+    index = folder / "model.safetensors.index.json"
+    if weights and index.is_file():
+        mapping = registry.read_object(index).get("weight_map")
+        if (not isinstance(mapping, dict) or any(not isinstance(v, str) for v in mapping.values())
+                or set(mapping.values()) != weights):
+            raise ValueError("MLX shard index does not match the local weights. Check for missing or extra shards.")
+    elif len(weights) > 1 or any(re.search(r"-of-\d+\.safetensors$", name) for name in weights):
+        raise ValueError("Sharded weights require a matching model.safetensors.index.json.")
+
+
 def _check_shards(folder):
+    check_mlx_shards(folder, {p.name for p in folder.glob("model*.safetensors")})
     for index in folder.rglob("*.safetensors.index.json"):
         mapping = registry.read_object(index).get("weight_map")
         available = {file.name for file in index.parent.glob("*.safetensors")}
@@ -83,12 +101,15 @@ def _check_shards(folder):
             raise ValueError(f"Invalid or missing weight shards in {index.name}.")
 
 
-def _inspect(folder, plan, kind):
+def _inspect(folder, plan, kind, *, verified_config=None):
     """Check small, verified configuration files before downloading weights."""
+    from axiom_import import check_config
     config = registry.read_object(folder / "config.json")
     tokenizer = registry.read_object(folder / "tokenizer_config.json")
     if any(obj.get("model_file") or obj.get("auto_map") for obj in (config, tokenizer)):
         raise ValueError("Repositories requesting custom Python code are unsupported.")
+    check_config(config)
+    check_config(tokenizer)
     template = tokenizer.get("chat_template")
     if not ((isinstance(template, str) and template.strip()) or "chat_template.jinja" in plan["files"]):
         raise ValueError("This model has no chat template. Choose a chat or instruct snapshot.")
@@ -103,11 +124,15 @@ def _inspect(folder, plan, kind):
     context = text.get("max_position_embeddings", 8192) if isinstance(text, dict) else None
     if type(context) is not int or context < 512:
         raise ValueError("Invalid model context length.")
-    return {"max_context": min(context, 16384), "vision": supports_images,
-            "kv_bytes": memory.kv_bytes_per_token(config)}
+    kv_bytes = memory.kv_bytes_per_token(config)
+    if verified_config is not None:
+        # Discovery can describe the checked revision without writing display
+        # metadata to install.json or downloading the same config twice.
+        verified_config.update(config)
+    return {"max_context": min(context, 16384), "vision": supports_images, "kv_bytes": kv_bytes}
 
 
-def _preflight(plan, kind):
+def _preflight(plan, kind, *, verified_config=None):
     _check_names(plan["files"], kind)
     if kind == "image":  # Pinned legacy Klein exports have a fixed catalog recipe.
         return {}
@@ -118,7 +143,7 @@ def _preflight(plan, kind):
     with tempfile.TemporaryDirectory(prefix="axiom-config-") as tmp:
         folder = Path(tmp).resolve()
         hub.download_plan({**plan, "size": size, "files": subset}, folder)
-        return _inspect(folder, plan, kind)
+        return _inspect(folder, plan, kind, verified_config=verified_config)
 
 
 def _existing(key, repo, revision, kind):
@@ -140,6 +165,44 @@ def _existing(key, repo, revision, kind):
     return True
 
 
+def preview(repo, revision, kind, spec, *, width=512, height=512, requested=None, info=None, verified_config=None):
+    """Use the same selection and working-set estimate for info, install and update."""
+    width, height = memory.image_dimensions(width, height)
+    plan = hub.plan_download(repo, revision, kind=kind, **({"info": info} if info is not None else {}))
+    if kind == "image" and not spec:
+        plan, profile = images.preflight(plan, registry.read_object)
+        properties = {"image": profile}
+    else:
+        properties = _preflight(plan, kind, verified_config=verified_config)
+    context = min(spec.get("max_context", 16384), properties.get("max_context", 8192))
+    capacity = memory.plan_model(plan["size"], requested or kind, context=context,
+                                 kv_bytes=properties.pop("kv_bytes", None), pixels=width * height)
+    return plan, properties, capacity
+
+
+def write_record(root, key, plan, kind, properties):
+    record = {**plan, **properties, "key": key, "kind": kind, "version": 1}
+    (root / "install.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    if registry._read_install(key, directory=root) != record:
+        raise ValueError("Staged installation record did not verify.")
+
+
+def _progress(index, count, filename, size):
+    print(f"[{index}/{count}] {filename} ({size / 1024**2:.1f} MiB)", flush=True)
+
+
+def stage_install(root, key, plan, kind, properties, *, pinned=False, progress=_progress):
+    """Prepare a complete, verified snapshot for a subsequent atomic publication."""
+    snapshot = root / "snapshot"
+    snapshot.mkdir()
+    hub.download_plan(plan, snapshot, progress=progress)
+    verify_staged(snapshot, key, plan, properties, pinned=pinned)
+    if pinned:
+        return snapshot
+    write_record(root, key, plan, kind, properties)
+    return root
+
+
 def install(name, *, alias=None, revision=None, kind=None, dry_run=False, width=None, height=None):
     requested = kind
     key, repo, revision, kind, spec = _source(name, alias, revision, kind)
@@ -154,15 +217,7 @@ def install(name, *, alias=None, revision=None, kind=None, dry_run=False, width=
     dest = parent / key
     if dest.is_symlink() or dest.exists():
         raise ValueError(f"Existing model directory left unchanged: {dest}.")
-    plan = hub.plan_download(repo, revision, kind=kind)
-    if kind == "image" and not spec:
-        plan, profile = images.preflight(plan, registry.read_object)
-        properties = {"image": profile}
-    else:
-        properties = _preflight(plan, kind)
-    context = min(spec.get("max_context", 16384), properties.get("max_context", 8192))
-    capacity = memory.plan_model(plan["size"], requested or kind, context=context,
-                                 kv_bytes=properties.pop("kv_bytes", None), pixels=width * height)
+    plan, properties, capacity = preview(repo, revision, kind, spec, width=width, height=height, requested=requested)
     if kind == "image":
         profile = properties.get("image", spec)
         family = profile.get("family", "flux2-klein-4b")
@@ -188,22 +243,7 @@ def install(name, *, alias=None, revision=None, kind=None, dry_run=False, width=
             raise ValueError("Not enough disk space for this snapshot plus 1 GiB free.")
         with tempfile.TemporaryDirectory(prefix=".install-", dir=parent) as tmp:
             root = Path(tmp)
-            snapshot = root / "snapshot"
-            snapshot.mkdir()
-            def progress(index, count, filename, size):
-                print(f"[{index}/{count}] {filename} ({size / 1024**2:.1f} MiB)", flush=True)
-
-            hub.download_plan(plan, snapshot, progress=progress)
-            _check_shards(snapshot)
-            if "image" in properties:
-                images.verify(snapshot, plan, properties["image"], registry.read_object)
-            if pinned:
-                registry.verify_pinned(key, snapshot)
-                ready = snapshot
-            else:
-                record = {**plan, **properties, "key": key, "kind": kind, "version": 1}
-                (root / "install.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-                ready = root
+            ready = stage_install(root, key, plan, kind, properties, pinned=pinned)
             if dest.exists() or dest.is_symlink():
                 raise ValueError("Destination appeared during download. No files replaced.")
             ready.rename(dest)
@@ -231,10 +271,15 @@ def _repair_plan(plan, kind, spec, snapshot, damaged, configs):
     return plan, _inspect(configs, plan, kind)
 
 
-def _verify_repair(key, folder, plan, properties, pinned):
+def verify_staged(folder, key, plan, properties, *, pinned=False):
     _check_shards(folder)
     if "image" in properties:
         images.verify(folder, plan, properties["image"], registry.read_object)
+    elif "max_context" in properties:
+        from axiom_import import check_config
+        for name in plan["files"]:
+            if name.endswith("config.json") and name not in ("config.json", "tokenizer_config.json"):
+                check_config(registry.read_object(folder / name))
     if pinned:
         registry.verify_pinned(key, folder)
 
@@ -263,7 +308,7 @@ def repair(key, *, dry_run=False):
             record = None if pinned else {**plan, **properties, "key": key, "kind": kind, "version": 1}
             # Compare JSON types too. In Python, a broken vision=1 equals True.
             if not damaged and json.dumps(entry, sort_keys=True) == json.dumps(record, sort_keys=True):
-                _verify_repair(key, snapshot, plan, properties, pinned)
+                verify_staged(snapshot, key, plan, properties, pinned=pinned)
                 print(f"Verified {key}. No repairs needed.")
                 return key
 
@@ -292,16 +337,14 @@ def repair(key, *, dry_run=False):
                 folder = ready if pinned else ready / "snapshot"
                 folder.mkdir(exist_ok=True)
                 recovery.assemble(plan, snapshot, folder, damaged, configs=configs)
-                _verify_repair(key, folder, plan, properties, pinned)
+                verify_staged(folder, key, plan, properties, pinned=pinned)
                 if not pinned:
-                    manifest = ready / "install.json"
-                    manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-                    if registry.read_object(manifest) != record:
-                        raise ValueError("Staged installation record did not verify.")
-                if (recovery.inventory(dest, plan["files"], pinned)[0] != state
-                        or recovery.source(key, spec)[-1] != entry):
-                    raise ValueError("Model changed during repair. Original left intact.")
-                recovery.publish(ready, dest, existing=bool(state))
+                    write_record(ready, key, plan, kind, properties)
+                with registry.switch_lock():
+                    if (recovery.inventory(dest, plan["files"], pinned)[0] != state
+                            or recovery.source(key, spec)[-1] != entry):
+                        raise ValueError("Model changed during repair. Original left intact.")
+                    recovery.publish(ready, dest, existing=bool(state))
                 if state:
                     print(f"Original retained at {ready}")
     print(f"Repaired and verified {key}. Defaults unchanged.")
@@ -324,8 +367,14 @@ def show_list(args):
 
 
 def main():
+    import axiom_discovery
+    import axiom_import
+    import axiom_lifecycle
+
     parser = argparse.ArgumentParser(prog="axiom models", description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest="command")
+    for module in (axiom_discovery, axiom_import, axiom_lifecycle):
+        module.add_commands(commands)
     listing = commands.add_parser("list", help="show catalog and local models")
     listing.add_argument("--for", dest="purpose", choices=registry.PURPOSES)
     listing.add_argument("--installed", action="store_true")
@@ -351,7 +400,9 @@ def main():
     reset.add_argument("purpose", choices=registry.PURPOSES)
     args = parser.parse_args(sys.argv[1:] or ["list"])
     try:
-        if args.command == "list":
+        if hasattr(args, "handler"):
+            args.handler(args)
+        elif args.command == "list":
             show_list(args)
         elif args.command == "defaults":
             for task, name in registry.defaults().items():

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import run_isolated
-from axiom_models import resolve_model_path
+from axiom_models import check_snapshot, resolve_model_path
 from axiom_resources import model_session
 
 CODE_BLOCK = re.compile(r"```(?:python|py|php|js|javascript)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
@@ -113,6 +113,7 @@ def run_model_bench(model_key=None, max_tokens=256):
     if not 1 <= max_tokens < context_limit:
         raise ValueError(f"--max-tokens must be positive and leave room for the prompt in {context_limit} tokens.")
     with model_session("benchmark") as plan:
+        check_snapshot(model_path, spec)
         return _evaluate(key, model_path, context_limit, max_tokens, plan.prefill_step_size)
 
 

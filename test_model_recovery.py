@@ -98,6 +98,22 @@ class RecoveryTests(unittest.TestCase):
         self.transfer.assert_not_called()
         self.assertTrue(os.path.samestat(directory, self.dest.stat()))
 
+    def test_busy_model_slot_prevents_publishing_a_repair(self):
+        self.install()
+        weight = self.snapshot / WEIGHT
+        weight.write_bytes(b"damaged")
+        busy = axiom_resources.ModelSlot(directory=models.LOCAL)
+        busy.acquire()
+        try:
+            with self.assertRaisesRegex(RuntimeError, "busy"):
+                manager.repair("mine")
+        finally:
+            busy.release()
+        self.assertEqual(weight.read_bytes(), b"damaged")
+        self.assertEqual(list(models.LIBRARY.iterdir()), [self.dest])
+        manager.repair("mine")
+        self.assertEqual(weight.read_bytes(), self.files[WEIGHT])
+
     def test_rebuild_damaged_record_and_missing_vision_snapshot(self):
         self.files.update({"preprocessor_config.json": b"{}",
                            "config.json": b'{"model_type":"qwen2_5_vl","vision_config":{"depth":4}}'})

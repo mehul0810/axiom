@@ -88,7 +88,7 @@ def _inference_file(name, kind=None):
             and (leaf.endswith((".safetensors", ".json", ".jinja", ".txt")) or leaf == "tokenizer.model"))
 
 
-def manifest_size(files):
+def manifest_size(files, *, sizes_only=False):
     """Check saved manifests as strictly as new metadata before using any paths."""
     if not isinstance(files, dict) or not 0 < len(files) <= MAX_FILES:
         raise ValueError(f"Expected between 1 and {MAX_FILES} model files.")
@@ -103,6 +103,8 @@ def manifest_size(files):
         if meta["size"] > MAX_FILE_BYTES:
             raise ValueError(f"{name} exceeds the 50 GB per-file limit. Choose a sharded model.")
         total += meta["size"]
+        if sizes_only:  # Offline import preview, before hashing the local source.
+            continue
         sha, blob = meta.get("sha256"), meta.get("blob_id")
         if sha is not None:
             if blob is not None or not isinstance(sha, str) or not re.fullmatch("[0-9a-f]{64}", sha):
@@ -114,12 +116,10 @@ def manifest_size(files):
     return total
 
 
-def plan_download(repo, revision=None, *, kind="text"):
-    """Read metadata only. Never use a moving branch name for the transfer."""
+def model_info(repo, revision=None):
+    """Get one public, revision-checked listing for discovery or installation."""
     validate_repo(repo)
     revision = validate_revision(revision)
-    if kind not in ("text", "vision", "image"):
-        raise ValueError("Choose a text, vision or image model.")
     hub = _hub()
     try:
         with _quiet_transport():
@@ -130,7 +130,12 @@ def plan_download(repo, revision=None, *, kind="text"):
         # SDK errors can include signed URLs. Keep the diagnostic local and bounded.
         raise ValueError(f"Could not read {repo} ({type(exc).__name__}). Check your connection, "
                          "revision and public model ID.") from None
-    if info.private or info.gated:
+    _check_listing(info, repo, revision)
+    return info
+
+
+def _check_listing(info, repo, revision):
+    if info.private or info.gated or getattr(info, "disabled", False):
         raise ValueError("Only public, ungated Hugging Face models are supported.")
     commit = validate_revision(info.sha)
     if (not commit or revision and commit != revision
@@ -138,6 +143,18 @@ def plan_download(repo, revision=None, *, kind="text"):
         raise ValueError("Hugging Face returned a different model or revision.")
     if not info.siblings or len(info.siblings) > 4096:
         raise ValueError("Missing or oversized Hugging Face file listing.")
+    return commit
+
+
+def plan_download(repo, revision=None, *, kind="text", info=None):
+    """Never use a moving branch for the transfer, even with a reused listing."""
+    validate_repo(repo)
+    revision = validate_revision(revision)
+    if kind not in ("text", "vision", "image"):
+        raise ValueError("Choose a text, vision or image model.")
+    if info is None:
+        info = model_info(repo, revision)
+    commit = _check_listing(info, repo, revision)
     files = {}
     for item in info.siblings:
         name = item.rfilename

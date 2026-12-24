@@ -499,11 +499,12 @@ def main():
     if _src not in sys.path:
         sys.path.insert(0, _src)
     from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
-    from axiom_models import resolve_model_path
+    from axiom_models import check_snapshot, guarded_loader, resolve_model_path
 
     try:
         key, model_path, spec = resolve_model_path(args.model, capability="chat")
         model_id = _model_identity(model_path)
+        check_snapshot(model_path, spec)
         loader, unloader, stream_generate = make_mlx_backend(model_path, device=args.device)
         processors = make_repetition_processors(1.08)
     except (ImportError, OSError, RuntimeError, ValueError) as error:
@@ -526,7 +527,7 @@ def main():
 
     print(f"Axiom shared daemon · model={key} ({model_id}) · socket={args.socket} · idle={args.idle_timeout}s", flush=True)
     SharedModelServer(
-        _snapshot_loader(loader, model_path, model_id), unloader, None,
+        _snapshot_loader(guarded_loader(loader, model_path, spec), model_path, model_id), unloader, None,
         idle_timeout=args.idle_timeout,
         stream_generator=iter_generator,
         model_key=key,

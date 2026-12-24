@@ -1,8 +1,9 @@
 # Axiom
 
 Axiom runs chat, single-file edits and a repository coding agent locally on
-Apple Silicon. Each task can use a different model from Hugging Face. The
-starting model is the pretrained `Qwen3.5-4B-4bit` from the
+Apple Silicon. Each task can use a different model downloaded from Hugging
+Face or imported from disk. The starting model is the pretrained
+`Qwen3.5-4B-4bit` from the
 [backend comparison](model/qwen_eval/RESULTS.md). Optional runtimes let you
 generate PNGs and ask questions about images.
 
@@ -24,6 +25,41 @@ for manual steps, memory guidance and troubleshooting.
 
 `./axiom brief` and `./axiom check-python` need **no setup or model** (Python
 3.10+ stdlib only).
+
+## Find a model that fits
+
+Start offline with the installed models and built-in catalog. Compare the
+memory estimates for your task and inspect a model by its local name.
+
+```sh
+./axiom models recommend --for code
+./axiom models info qwen35-4b
+./axiom models storage
+```
+
+To explore public Hugging Face models, search by name and inspect a specific
+repository. Search results are suggestions. `info OWNER/REPO` checks the
+configuration, revision and estimated memory and disk requirements before
+you download weights. Only a successful load confirms runtime compatibility.
+
+```sh
+./axiom models search "mlx-community/Qwen3-0.6B" --kind text --limit 5
+./axiom models info mlx-community/Qwen3-0.6B-4bit --kind text
+```
+
+Already have a complete MLX export? Copy it into Axiom offline and try it
+once. The original files and saved choices stay in place.
+
+```sh
+./axiom models import /path/to/mlx-model --as my-model --dry-run
+./axiom models import /path/to/mlx-model --as my-model
+./axiom chat --model my-model
+```
+
+See [local imports](SETUP.md#import-a-local-model) for vision models,
+image pipelines and single-file SD or SDXL checkpoints. You can also
+[update, remove or restore models](SETUP.md#manage-installed-models).
+Removal archives a verified copy and **does not free disk space**.
 
 ## Choose a model for each task
 
@@ -163,8 +199,9 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions when upgrading to 2.6.0. If another Terminal changes
-your thread, Axiom stops the stale operation. Use `/thread ID` to reload,
+Restart open sessions and the shared daemon when upgrading to 2.7.0.
+If another Terminal changes your thread, Axiom stops the stale operation.
+Use `/thread ID` to reload,
 check the active project and permissions, then retry. New replies remember
 where they reached the token limit. After a restart, `/continue` can resume
 the reply and `/save` can use the complete code block across fragments.

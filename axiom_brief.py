@@ -272,7 +272,7 @@ def main():
     version = Path(__file__).with_name("VERSION").read_text(encoding="utf-8").strip()
     parser.add_argument("--version", action="version", version=f"Axiom {version}")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("models", help="list, download, verify, repair and select local Hugging Face models")
+    commands.add_parser("models", help="discover, download, import and manage local models")
     commands.add_parser("chat", help="chat with a local model")
     commands.add_parser("code", help="propose a single-file edit")
     commands.add_parser("agent", help="work on a coding task in a project")

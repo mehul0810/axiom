@@ -19,7 +19,7 @@ if _SRC not in sys.path:
 from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom.tools.safety import safe_target
-from axiom_models import list_models, resolve_model_path
+from axiom_models import check_snapshot, guarded_loader, list_models, resolve_model_path
 from axiom_patch import MAX_FILE_BYTES, check_target, commit_edits, render_diff, safe_text, target_file, target_version
 from axiom_assist import add_model_selection, coding_request, reply_guidance, route_model
 from axiom_profiles import select_context_profile, session_ceiling
@@ -537,6 +537,7 @@ def chat(
             cache.clear()
             cache.context = ceiling
         loader, unloader, generate = next_backend
+        loader = guarded_loader(loader, path, spec)
         model_key, model_max_context = key, limit
         print(f"Selected {key} for the next message. Saved defaults unchanged.")
 
@@ -1020,6 +1021,7 @@ def main():
                 parser.exit(2, "Axiom chat: could not start shared daemon.\n")
             tokenizer = AutoTokenizer.from_pretrained(str(model_path), local_files_only=True, trust_remote_code=False)
             daemon_gen = make_daemon_generate(model=model_key, model_path=model_path, device=args.device)
+            check_snapshot(model_path, model_spec)
             return chat(
                 None, tokenizer, daemon_gen, args.max_tokens,
                 daemon_device=args.device, idle_timeout=args.idle_timeout,
@@ -1044,7 +1046,7 @@ def main():
             store=store,
             thread_id=args.thread,
             auto_continue=not args.no_auto_continue,
-            loader=load_backend,
+            loader=guarded_loader(load_backend, model_path, model_spec),
             local_device=args.device,
             route=args.route,
             unloader=release_backend,

@@ -29,7 +29,7 @@ if _SRC not in sys.path:
 from axiom.runtime.backend import encode_chat, make_mlx_backend
 from axiom.tools.safety import SKIP_DIRS, SKIP_NAMES
 from axiom.tools.worktree import create_agent_worktree
-from axiom_models import resolve_model_path
+from axiom_models import check_snapshot, resolve_model_path
 from axiom_profiles import select_context_profile
 from axiom_project import MAX_INDEX_ENTRIES, MAX_READ_BYTES, project_context
 from axiom_resources import Planner, add_power_option, model_session
@@ -656,6 +656,7 @@ def main():
             print(f"Using detached HEAD in {root}. Only committed files are included. "
                   "The checkout will remain here for review.", flush=True)
         with model_session("agent", args.power):
+            check_snapshot(path, spec)
             model, tokenizer, generate, release = load_backend(path, args.device)
             try:
                 return agent(model, tokenizer, generate, root, args.task, apply=args.apply,

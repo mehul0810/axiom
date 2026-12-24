@@ -16,10 +16,12 @@ def _worker():
     """Only import the optional runtime in the isolated interpreter."""
     sys.path.insert(0, str(ROOT / "src"))
     from axiom.runtime.backend import configure_offline_env
+    from axiom_models import check_snapshot
 
     configure_offline_env()
     request = json.load(sys.stdin)
     with model_session("vision", request.get("power", "balanced")) as plan:
+        check_snapshot(request["model"], request)
         if plan.profile == "low":
             request["context"] = min(request["context"], 4096)
         _describe(request)
@@ -63,6 +65,7 @@ def inspect_image(image_path, prompt, model_id=None, max_tokens=256, timeout=120
         _, model_path, spec = resolve_model_path(model_id, capability="vision")
         request = {
             "model": str(Path(model_path).resolve(strict=True)),
+            "_snapshot_id": spec.get("_snapshot_id"),
             "image": str(target.resolve(strict=True)),
             "prompt": prompt, "max_tokens": max_tokens, "context": spec["max_context"], "power": power,
         }
