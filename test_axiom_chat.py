@@ -267,5 +267,31 @@ class ChatTests(unittest.TestCase):
             store.clear_thread(tid)
             self.assertEqual(store.load(tid)["messages"], [])
 
+    def test_unload_and_lazy_reload(self):
+        events = []
+        tokenizer = Tokenizer()
+
+        def loader():
+            events.append("load")
+            return object(), tokenizer
+
+        def unloader():
+            events.append("unload")
+
+        def generate(_model, _tok, prompt, max_tokens, **kwargs):
+            yield SimpleNamespace(text="hello back", finish_reason="stop")
+
+        inputs = iter(["/unload", "hi again", "/quit"])
+        out = io.StringIO()
+        with patch("builtins.input", side_effect=lambda _: next(inputs)),              contextlib.redirect_stdout(out):
+            rc = axiom_chat.chat(
+                object(), tokenizer, generate, 1024,
+                loader=loader, unloader=unloader, idle_timeout=0,
+            )
+        self.assertEqual(rc, 0)
+        self.assertEqual(events, ["unload", "load"])
+        self.assertIn("unloaded to free memory", out.getvalue())
+        self.assertIn("Reloading model", out.getvalue())
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,9 @@
 """Local interactive chat with Axiom's Qwen3.5 4B backend."""
 
 import argparse
+import gc
 import os
+import select
 from pathlib import Path
 import py_compile
 import re
@@ -243,6 +245,7 @@ def print_help():
         "  /threads          List saved SQLite task threads\n"
         "  /thread <id>      Switch to a saved thread (or '/thread new')\n"
         "  /status           Show resource readings\n"
+        "  /unload           Unload the model now to free memory (reloads on next message)\n"
         "  /clear            Clear this thread and prompt cache\n"
         "  /help             Show this help\n"
         "  /quit             Exit"
@@ -291,6 +294,21 @@ def _stream_reply(model, tokenizer, generate, history, text, max_tokens, summary
     return answer, finish, retained, summary
 
 
+def _read_input(prompt, timeout=0):
+    """Read a line from stdin, returning None if idle timeout expires on a TTY."""
+    if timeout and timeout > 0 and sys.stdin.isatty():
+        sys.stdout.write(prompt)
+        sys.stdout.flush()
+        ready, _, _ = select.select([sys.stdin], [], [], timeout)
+        if not ready:
+            return None
+        line = sys.stdin.readline()
+        if line == "":
+            raise EOFError
+        return line.rstrip("\r\n")
+    return input(prompt)
+
+
 def chat(
     model,
     tokenizer,
@@ -301,6 +319,9 @@ def chat(
     store=None,
     thread_id=None,
     auto_continue=True,
+    loader=None,
+    unloader=None,
+    idle_timeout=0,
 ):
     history = []
     summary = ""
@@ -319,10 +340,32 @@ def chat(
     thread_label = f" · thread {thread_id}" if thread_id else ""
     mem_label = "Persistent SQLite threads" if store is not None else "Session memory only"
     print(f"Axiom chat · Qwen3.5 4B · {CONTEXT}-token context · {max_tokens}-token reply cap{thread_label}")
-    print(f"{mem_label}. Commands: /continue, /save, /check, /blender, /threads, /status, /clear, /help, /quit")
+    print(f"{mem_label}. Commands: /continue, /save, /check, /blender, /threads, /status, /unload, /clear, /help, /quit")
+
+    def unload_model(reason="Idle timeout"):
+        nonlocal model, tokenizer
+        if model is None and tokenizer is None:
+            return
+        if cache is not None:
+            cache.clear()
+        model = None
+        tokenizer = None
+        if unloader is not None:
+            unloader()
+        print(f"\n[{reason}: model unloaded to free memory. Send a message to reload.]")
+
+    def ensure_model():
+        nonlocal model, tokenizer
+        if loader is None or (model is not None and tokenizer is not None):
+            return True
+        print("[Reloading model...]", flush=True)
+        model, tokenizer = loader()
+        return True
 
     def run_turn(prompt_text, is_continue=False, allow_auto_continue=False):
         nonlocal history, summary, last_answer, last_truncated
+        if not ensure_model():
+            return False
         answer, finish, retained, new_summary = _stream_reply(
             model, tokenizer, generate, history, prompt_text, max_tokens, summary, cache, planner
         )
@@ -387,7 +430,12 @@ def chat(
 
     while True:
         try:
-            text = input("you > ").strip()
+            wait = idle_timeout if (model is not None and loader is not None and idle_timeout > 0) else 0
+            raw = _read_input("you > ", timeout=wait)
+            if raw is None:
+                unload_model("Idle timeout")
+                continue
+            text = raw.strip()
         except EOFError:
             print()
             return 0
@@ -449,9 +497,17 @@ def chat(
             continue
         if text == "/status":
             try:
-                print(planner(max_tokens).status if planner is not None else "Resource monitor unavailable.")
+                state = "loaded" if model is not None else "unloaded (idle)"
+                reading = planner(max_tokens).status if planner is not None else "Resource monitor unavailable."
+                print(f"Model: {state} · {reading}")
             except KeyboardInterrupt:
                 print("\nResource check stopped.")
+            continue
+        if text == "/unload":
+            if loader is None:
+                print("Unload requires a reloadable backend.")
+                continue
+            unload_model("Requested")
             continue
         if text.startswith("/save"):
             arg = text[len("/save"):].strip()
@@ -513,6 +569,7 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
     parser.add_argument("--thread", help="Resume an existing saved thread ID")
     parser.add_argument("--no-auto-continue", action="store_true", help="Disable auto-continue for unclosed code fences")
+    parser.add_argument("--idle-timeout", type=int, default=120, help="Seconds idle before unloading model weights (0 disables)")
     args = parser.parse_args()
     if not 1 <= args.max_tokens <= MAX_OUTPUT_TOKENS:
         parser.error(f"--max-tokens must be between 1 and {MAX_OUTPUT_TOKENS}.")
@@ -536,13 +593,23 @@ def main():
         from mlx_lm import load, stream_generate
 
         model_path, _ = verify_model("qwen35-4b")
-        model, tokenizer = load(
-            str(model_path),
-            lazy=False,
-            trust_remote_code=False,
-            tokenizer_config={"trust_remote_code": False, "local_files_only": True},
-        )
-        mx.eval(model.parameters())
+
+        def load_backend():
+            loaded_model, loaded_tokenizer = load(
+                str(model_path),
+                lazy=False,
+                trust_remote_code=False,
+                tokenizer_config={"trust_remote_code": False, "local_files_only": True},
+            )
+            mx.eval(loaded_model.parameters())
+            return loaded_model, loaded_tokenizer
+
+        def release_backend():
+            gc.collect()
+            if hasattr(mx, "clear_cache"):
+                mx.clear_cache()
+
+        model, tokenizer = load_backend()
         store = ThreadStore(THREADS_DB)
         return chat(
             model,
@@ -554,6 +621,9 @@ def main():
             store=store,
             thread_id=args.thread,
             auto_continue=not args.no_auto_continue,
+            loader=load_backend,
+            unloader=release_backend,
+            idle_timeout=max(0, args.idle_timeout),
         )
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         parser.exit(2, f"Axiom chat: {error}\nSee SETUP.md for local setup.\n")
