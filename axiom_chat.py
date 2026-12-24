@@ -16,7 +16,7 @@ _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from axiom.runtime.backend import configure_offline_env, make_mlx_backend
+from axiom.runtime.backend import configure_offline_env, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom_models import list_models, resolve_model_path
 from axiom_profiles import select_context_profile
@@ -245,8 +245,16 @@ def _stream_reply(
     print("axiom > ", end="", flush=True)
     pieces = []
     finish = None
+    logits_processors = None
+    if not getattr(generate, "_axiom_daemon", False):
+        try:
+            logits_processors = make_repetition_processors(1.08)
+        except Exception:
+            logits_processors = None
     if cache is None:
         options = {"prefill_step_size": plan.prefill_step_size} if plan is not None else {}
+        if logits_processors is not None and not getattr(generate, "_axiom_daemon", False):
+            options["logits_processors"] = logits_processors
         if getattr(generate, "_axiom_daemon", False):
             options["messages"] = [
                 {"role": "system", "content": system_prompt},
@@ -643,10 +651,8 @@ def main():
                 model_key=f"{model_key} (daemon)",
             )
         load_backend, release_backend, stream_generate = make_mlx_backend(model_path, device=args.device)
-        model, tokenizer = load_backend()
         return chat(
-            model,
-            tokenizer,
+            *load_backend(),
             stream_generate,
             args.max_tokens,
             PromptCache(context=CONTEXT),

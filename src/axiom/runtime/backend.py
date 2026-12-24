@@ -37,3 +37,11 @@ def make_mlx_backend(model_path, device="gpu"):
             mx.clear_cache()
 
     return load_backend, release_backend, stream_generate
+
+
+def make_repetition_processors(penalty=1.08):
+    """Build MLX-LM logits processors to prevent greedy repetition loops."""
+    if not penalty or penalty <= 1.0:
+        return None
+    from mlx_lm.sample_utils import make_logits_processors
+    return make_logits_processors(repetition_penalty=float(penalty))

@@ -116,6 +116,20 @@ class SharedModelServer:
                         raw += chunk
                     try:
                         req = json.loads(raw.decode("utf-8"))
+                        if req.get("op") == "generate_stream":
+                            messages = req.get("messages")
+                            max_tokens = int(req.get("max_tokens", 1024))
+                            enable_thinking = bool(req.get("enable_thinking", False))
+                            with self._lock:
+                                self._ensure_locked()
+                                text, finish = self._generator(
+                                    self._model, self._tokenizer, messages, max_tokens,
+                                    enable_thinking=enable_thinking,
+                                )
+                                self._last_used = time.monotonic()
+                            conn.sendall((json.dumps({"event": "token", "text": text}) + "\n").encode("utf-8"))
+                            conn.sendall((json.dumps({"event": "done", "ok": True, "finish_reason": finish}) + "\n").encode("utf-8"))
+                            continue
                         resp = self.handle(req)
                     except (json.JSONDecodeError, UnicodeDecodeError, ValueError, RuntimeError) as error:
                         resp = {"ok": False, "error": str(error)}
@@ -169,25 +183,41 @@ def ensure_daemon(socket_path=DEFAULT_SOCKET, model=None, device="gpu", idle_tim
 
 
 def make_daemon_generate(socket_path=DEFAULT_SOCKET):
-    """Return a stream_generate-compatible callable backed by the shared daemon."""
+    """Return a streaming stream_generate-compatible callable backed by the shared daemon."""
     from types import SimpleNamespace
 
     def daemon_generate(_model, _tokenizer, prompt, max_tokens, **kwargs):
         messages = kwargs.get("messages")
         if not messages:
             raise ValueError("Daemon generation requires messages.")
-        resp = send_request(
-            {
-                "op": "generate",
-                "messages": messages,
-                "max_tokens": max_tokens,
-                "enable_thinking": bool(kwargs.get("enable_thinking", False)),
-            },
-            socket_path=socket_path,
-        )
-        if not resp.get("ok"):
-            raise RuntimeError(resp.get("error", "Daemon generation failed."))
-        yield SimpleNamespace(text=resp.get("text", ""), finish_reason=resp.get("finish_reason", "stop"))
+        req = {
+            "op": "generate_stream",
+            "messages": messages,
+            "max_tokens": max_tokens,
+            "enable_thinking": bool(kwargs.get("enable_thinking", False)),
+        }
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as cli:
+            cli.settimeout(180)
+            cli.connect(str(Path(socket_path)))
+            cli.sendall((json.dumps(req) + "\n").encode("utf-8"))
+            buf = b""
+            while True:
+                chunk = cli.recv(4096)
+                if not chunk:
+                    break
+                buf += chunk
+                while b"\n" in buf:
+                    line, buf = buf.split(b"\n", 1)
+                    if not line.strip():
+                        continue
+                    event = json.loads(line.decode("utf-8"))
+                    if event.get("event") == "token":
+                        yield SimpleNamespace(text=event.get("text", ""), finish_reason=None)
+                    elif event.get("event") == "done":
+                        if not event.get("ok", True):
+                            raise RuntimeError(event.get("error", "Daemon generation failed."))
+                        yield SimpleNamespace(text="", finish_reason=event.get("finish_reason", "stop"))
+                        return
 
     return daemon_generate
 
@@ -210,12 +240,18 @@ def main():
     key, model_path, _ = resolve_model_path(args.model)
     loader, unloader, stream_generate = make_mlx_backend(model_path, device=args.device)
 
+    from axiom.runtime.backend import make_repetition_processors
+    processors = make_repetition_processors(1.08)
+
     def generator(model, tokenizer, messages, max_tokens, enable_thinking=False):
         ids = tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True, enable_thinking=enable_thinking
         )
         pieces, finish = [], None
-        for r in stream_generate(model, tokenizer, prompt=ids, max_tokens=max_tokens):
+        for r in stream_generate(
+            model, tokenizer, prompt=ids, max_tokens=max_tokens,
+            logits_processors=processors,
+        ):
             pieces.append(r.text)
             finish = r.finish_reason
         return "".join(pieces).strip(), finish

@@ -56,3 +56,19 @@ def run_blender_script(path, timeout=60):
     if result.returncode == 0:
         return True, f"Blender OK ({target})." + (f"\n{tail}" if tail else "")
     return False, f"Blender failed (exit {result.returncode})." + (f"\n{tail}" if tail else "")
+
+
+def build_sandbox_cmd(cmd, writable_root):
+    """Wrap a command in macOS sandbox-exec (blocks network, restricts writes)."""
+    sandbox = shutil.which("sandbox-exec")
+    if not sandbox:
+        return list(cmd)
+    resolved = str(Path(writable_root).resolve()).replace('"', '\"')
+    profile = (
+        "(version 1)"
+        "(allow default)"
+        "(deny network*)"
+        "(deny file-write*)"
+        f'(allow file-write* (subpath "{resolved}") (subpath "/tmp") (subpath "/private/tmp"))'
+    )
+    return [sandbox, "-p", profile, *cmd]

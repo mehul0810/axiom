@@ -236,3 +236,31 @@ and 16 MiB. The initial project file list inspects at most 1,200 filesystem
 entries, including unsupported files, and marks the list when capped. Both
 operations skip common credential filenames. Model/tool turns do not share the
 interactive chat's in-session prompt cache.
+
+## Chat flags & slash commands
+
+```sh
+./axiom chat --use-daemon --tools --profile auto --thinking auto
+```
+
+| Flag | Default | Purpose |
+| --- | --- | --- |
+| `--model <key>` | `qwen35-4b` | Pick a model from [`models.json`](models.json) |
+| `--use-daemon` | off | Share one loaded model across Terminal sessions via `./axiom daemon` |
+| `--tools` | off | Enable structured JSON tool calling (`search_files`, `read_file`, `save_script`, `check_python`, `run_blender`, `inspect_image`, `ask_user`) |
+| `--auto` | off | Auto-approve `save_script` and `run_blender` tool calls |
+| `--profile` | `auto` | Context ceiling profile: `low` (4K), `normal` (8K), `high` (16K), or `auto` |
+| `--thinking` | `off` | Adaptive reasoning toggle: `off`, `on`, or `auto` |
+| `--idle-timeout` | `120` | Seconds idle before unloading model weights (`0` disables) |
+| `--thread <id>` | new | Resume a persistent SQLite task thread (`local/threads.db`) |
+
+In-chat commands: `/continue`, `/save [path]`, `/check [path]`, `/blender [path]`, `/threads`, `/thread <id|new>`, `/models`, `/mode ask|auto`, `/status`, `/unload`, `/clear`, `/help`, `/quit`.
+
+## Shared core & execution evals
+
+- **`src/axiom/`** — shared paths (`config.py`), offline MLX backend (`runtime/backend.py`), path safety (`tools/safety.py`), and Python/Blender/sandbox checks (`tools/checks.py`).
+- **`evals/run_eval.py`** — run real execution checks across Python, PHP, Node, and headless Blender:
+  ```sh
+  python3 -B evals/run_eval.py --run-suite --blender
+  ```
+- **CI** — [`.github/workflows/ci.yml`](.github/workflows/ci.yml) verifies shell syntax, compilation, unit tests, and eval self-checks across Python 3.10–3.12.
