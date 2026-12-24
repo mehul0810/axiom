@@ -23,6 +23,7 @@ from axiom_models import check_snapshot, guarded_loader, list_models, resolve_mo
 from axiom_patch import MAX_FILE_BYTES, check_target, commit_edits, render_diff, safe_text, target_file, target_version
 from axiom_assist import add_model_selection, coding_request, reply_guidance, route_model
 from axiom_calculator import calculate
+from axiom_edits import replay_prompt
 from axiom_knowledge import lookup
 from axiom_profiles import select_context_profile, session_ceiling
 from axiom_resources import ModelSlot, Planner, add_power_option
@@ -378,23 +379,19 @@ def _stream_reply(
                                               *retained, {"role": "user", "content": text}])
             if len(checked) + max_tokens <= chosen["context"]:
                 ids, system_prompt = checked, proposed
+    messages = [{"role": "system", "content": system_prompt}, *retained, {"role": "user", "content": text}]
+    if retained and not tools_enabled and not continuing and not coding_request(text, retained):
+        replay = replay_prompt(tokenizer, messages, chosen["context"] - max_tokens, thinking=enable_thinking)
+        if replay:
+            ids, messages[-1] = replay
     if cache is None:
         if getattr(generate, "_axiom_daemon", False):
-            options["messages"] = [
-                {"role": "system", "content": system_prompt},
-                *retained,
-                {"role": "user", "content": text},
-            ]
+            options["messages"] = messages
             options["enable_thinking"] = enable_thinking
             if getattr(planner, "mode", "") == "eco":
                 options["eco"] = True
         stream = generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, **options)
     else:
-        messages = [
-            {"role": "system", "content": system_prompt},
-            *retained,
-            {"role": "user", "content": text},
-        ]
         stream = cache.stream(
             model, tokenizer, generate, ids, max_tokens, messages,
             trimmed=bool(removed), enable_thinking=enable_thinking, **options,

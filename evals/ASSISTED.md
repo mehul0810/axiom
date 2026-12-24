@@ -1,5 +1,43 @@
 # Assisted workflow results
 
+## Axiom 2.9.2 compared with 2.9.1
+
+Exact multi-turn replies improved from **15/21 to 18/21** across the
+three public suites. The new passes were `chat_priority`, `chat_list`
+and `chat_fresh29_route`. No previously passing task failed.
+
+| Suite | 2.9.1 first attempt | 2.9.1 final | 2.9.2 first attempt | 2.9.2 final |
+| --- | ---: | ---: | ---: | ---: |
+| [Original](workflow_cases.py) | 69/100 | 79/100 | 71/100 | 81/100 |
+| [Transfer](transfer_cases.py) | 13/21 | 13/21 | 13/21 | 13/21 |
+| [Follow-up](followup_cases.py) | 12/15 | 13/15 | 13/15 | 14/15 |
+
+The earlier eight conversations improved from 6/8 to 8/8. A swap followed
+by a move and a partial undo on an order now passed. A separately written
+set of eight scored 4/8 on both 2.9.1 and the initial 2.9.2 build. After
+reviewing those misses, we added support for named properties, locations,
+more edit verbs and neighboring items. The 8/8 rerun is a development
+result. All three public transfer chat cases still failed, covering
+status revisions, protected text and batch allocation.
+
+On a further six unseen conversations both versions initially scored
+4/6. Each passed all three selective undos and one of three ordering
+tasks. With support for reversing a row and more ways of describing
+relative positions, the rerun passed 6/6. Both new sets are now known
+examples. Their first runs showed no gain on unseen prompts.
+
+We ran the [assisted workflow](README.md#compare-the-assisted-workflow)
+on a 32 GiB M1 Max with the same 4-bit weights, 4,096-token context,
+2,048-token prefill and 384-token generation limit. The 2.9.1 grader
+reproduced all 159 public attempt outcomes. All 74 executable controls
+passed. After refining replay, we repeated every public chat case and
+both eight-conversation sets. The other 115 public tasks have no prior
+turns and receive no replay context. Public chat scores stayed the same.
+After the final ordering changes we reran the six affected conversations
+and confirmed identical replay context on all 152 earlier cases. We also
+checked both README examples across a CLI restart and verified the saved
+user messages against the original inputs.
+
 ## Axiom 2.9.1 compared with 2.9.0
 
 The four coding regressions from 2.9.0 passed again on 24 December 2026.

@@ -58,6 +58,14 @@ Both counts are included in the corresponding totals. The formula uses
 up to 96 tokens from the existing generation budget. First visible text
 and elapsed time include that pass. Raw runs skip the formula pass.
 
+For multi-turn requests, assisted inference also uses the same
+[edit replay](../axiom_edits.py) as chat. The helper reads visible
+user turns, calculates the current list or quantities when possible
+and adds that context to the current user message if it fits. It
+never receives the expected result. The model still generates the
+answer, which must pass the original exact comparison. Raw runs, tool
+decisions and repairs skip replay.
+
 A report includes `first_pass`, `retries`, `recovered`, final `summary`, model
 `batches` and both `attempts` on retried cases. The top-level case answer and
 status are final. Token counts, inference time and elapsed time sum both

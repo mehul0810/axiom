@@ -264,12 +264,50 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.1.
+Restart open sessions and the shared daemon when upgrading to 2.9.2.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
 suppresses these hints for that turn. It keeps the conversation history.
 Use `/thread new` for a separate conversation.
+
+### Reorder a list or undo part of a change
+
+Start with an explicit list or order. Send each line as a separate message.
+
+```text
+Remember my queue is red, blue, teal, gold. Reply only OK.
+Move gold before blue. Swap the first and last items.
+Undo the move of gold. Show the queue.
+```
+
+The swap still applies to red and teal. The resulting order is teal,
+blue, red, gold. For quantities, try another thread.
+
+```text
+I have 3 apples and 5 pears. Reply only OK.
+Double the pear quantity, then add two apples.
+Triple apples.
+Undo the addition of apples. Show the totals.
+```
+
+The addition is canceled before the tripling, leaving 9 apples and
+10 pears. This works on conversation data only. It cannot reverse
+tool actions, purchases or file changes.
+
+Axiom can reconstruct an order from up to 16 recent messages, using
+only user turns. It supports short English instructions, distinct
+single-word labels, whole quantities and up to 24 entries. It can also
+reverse a row, move items before or after a named neighbor and
+track simple properties or locations, such as “The key is in the drawer
+and the pen is on the desk.” Keep one property per object. For a
+recognized sequence it adds the calculated state to the model input
+for that reply. The saved user text stays unchanged. Tool mode, code
+requests and continuations skip this step. Ambiguous or unsupported
+edits can fall back to ordinary chat. Check the result before relying
+on it, especially for long threads or repeated names.
+
+### Continue a saved conversation
 
 As earlier messages leave the context, Axiom reserves part of its short
 summary for recent corrections and constraints. It can miss a correction

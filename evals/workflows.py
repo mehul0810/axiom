@@ -166,6 +166,7 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
     extra_prompt = extra_generated = 0
     if assisted:
         from axiom_assist import coding_request
+        from axiom_edits import replay_prompt
         from axiom_reasoning import check_calculation
 
         visible = conversation
@@ -187,6 +188,9 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
                             *conversation[1:]]
                 if len(encode_chat(tokenizer, proposed)) + cap <= context:
                     conversation = proposed
+            replay = replay_prompt(tokenizer, conversation, context - cap)
+            if replay:
+                conversation[-1] = replay[1]
     ids = encode_chat(tokenizer, conversation)
     if len(ids) + cap > context:
         raise ValueError("Prompt and response exceed context.")
@@ -267,7 +271,7 @@ def run(cases, args):
         report.update(mode="assisted", device="gpu", max_tokens=args.max_tokens, batches=[])
         report["guidance_sha256"] = hashlib.sha256(b"".join(
             (ROOT / name).read_bytes() for name in ("axiom_assist.py", "axiom_knowledge.py",
-                                                    "axiom_reasoning.py", "axiom_calculator.py")
+                                                    "axiom_reasoning.py", "axiom_calculator.py", "axiom_edits.py")
         )).hexdigest()
         # Group requests to avoid reloading weights per case, then restore
         # input order for paired comparisons.
