@@ -1,0 +1,41 @@
+{
+  "default": "qwen35-4b",
+  "models": {
+    "qwen35-4b": {
+      "repo": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "approx_gb": 2.9,
+      "active_params": "4B",
+      "max_context": 16384,
+      "capabilities": ["text", "chat", "code"],
+      "pinned_eval": true
+    },
+    "qwen3-4b": {
+      "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": null,
+      "approx_gb": 2.1,
+      "active_params": "4B",
+      "max_context": 16384,
+      "capabilities": ["text", "code"],
+      "pinned_eval": true
+    },
+    "qwen35-2b": {
+      "repo": "mlx-community/Qwen3.5-2B-4bit",
+      "revision": null,
+      "approx_gb": 1.6,
+      "active_params": "2B",
+      "max_context": 8192,
+      "capabilities": ["text", "chat"],
+      "pinned_eval": true
+    },
+    "qwen35-9b": {
+      "repo": "mlx-community/Qwen3.5-9B-4bit",
+      "revision": null,
+      "approx_gb": 5.8,
+      "active_params": "9B",
+      "max_context": 16384,
+      "capabilities": ["text", "chat", "code"],
+      "pinned_eval": false
+    }
+  }
+}

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 axiom_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-if [ "${1-}" = "chat" ] || [ "${1-}" = "code" ] || [ "${1-}" = "agent" ]; then
+if [ "${1-}" = "chat" ] || [ "${1-}" = "code" ] || [ "${1-}" = "agent" ] || [ "${1-}" = "daemon" ]; then
     command=$1
     shift
     chat_python="${AXIOM_CHAT_PYTHON:-$axiom_dir/local/qwen-env/bin/python}"

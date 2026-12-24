@@ -32,6 +32,8 @@ class ThreadStore:
                     id TEXT PRIMARY KEY,
                     title TEXT NOT NULL,
                     summary TEXT NOT NULL DEFAULT '',
+                    cwd TEXT NOT NULL DEFAULT '',
+                    permission_mode TEXT NOT NULL DEFAULT 'ask',
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
@@ -47,15 +49,22 @@ class ThreadStore:
                     ON messages(thread_id, id);
                 """
             )
+            cols = {r["name"] for r in con.execute("PRAGMA table_info(threads)").fetchall()}
+            if "cwd" not in cols:
+                con.execute("ALTER TABLE threads ADD COLUMN cwd TEXT NOT NULL DEFAULT ''")
+            if "permission_mode" not in cols:
+                con.execute("ALTER TABLE threads ADD COLUMN permission_mode TEXT NOT NULL DEFAULT 'ask'")
 
-    def create(self, title="New task"):
+    def create(self, title="New task", cwd="", permission_mode="ask"):
         thread_id = uuid.uuid4().hex[:8]
         now = _now()
         clean_title = " ".join(title.split())[:80] or "New task"
+        if permission_mode not in ("ask", "auto"):
+            raise ValueError("permission_mode must be 'ask' or 'auto'.")
         with self._connect() as con:
             con.execute(
-                "INSERT INTO threads (id, title, summary, created_at, updated_at) VALUES (?, ?, '', ?, ?)",
-                (thread_id, clean_title, now, now),
+                "INSERT INTO threads (id, title, summary, cwd, permission_mode, created_at, updated_at) VALUES (?, ?, '', ?, ?, ?, ?)",
+                (thread_id, clean_title, str(cwd), permission_mode, now, now),
             )
         return thread_id
 
@@ -81,7 +90,7 @@ class ThreadStore:
     def load(self, thread_id):
         with self._connect() as con:
             meta = con.execute(
-                "SELECT id, title, summary, created_at, updated_at FROM threads WHERE id = ?",
+                "SELECT id, title, summary, cwd, permission_mode, created_at, updated_at FROM threads WHERE id = ?",
                 (thread_id,),
             ).fetchone()
             if meta is None:
@@ -94,8 +103,19 @@ class ThreadStore:
             "id": meta["id"],
             "title": meta["title"],
             "summary": meta["summary"],
+            "cwd": meta["cwd"],
+            "permission_mode": meta["permission_mode"],
             "messages": [{"role": r["role"], "content": r["content"]} for r in rows],
         }
+
+    def set_permission_mode(self, thread_id, mode):
+        if mode not in ("ask", "auto"):
+            raise ValueError("permission_mode must be 'ask' or 'auto'.")
+        with self._connect() as con:
+            con.execute(
+                "UPDATE threads SET permission_mode = ?, updated_at = ? WHERE id = ?",
+                (mode, _now(), thread_id),
+            )
 
     def append_turn(self, thread_id, user_text, assistant_text, summary=None):
         now = _now()

@@ -1,0 +1,193 @@
+"""Single-user shared-weight local daemon over a Unix domain socket.
+
+Holds at most ONE loaded model across multiple Terminal sessions and unloads
+weights automatically after idle timeout. Intentionally does NOT implement
+continuous batching (requests are serialized for low-RAM Apple Silicon use).
+"""
+
+import argparse
+import gc
+import json
+import os
+from pathlib import Path
+import socket
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parent
+DEFAULT_SOCKET = ROOT / "local" / "axiom.sock"
+
+
+class SharedModelServer:
+    """Thread-safe serialized host for a single lazy-loaded model."""
+
+    def __init__(self, loader, unloader, generator, idle_timeout=120):
+        self._loader = loader
+        self._unloader = unloader
+        self._generator = generator
+        self.idle_timeout = max(0, int(idle_timeout))
+        self._lock = threading.Lock()
+        self._model = None
+        self._tokenizer = None
+        self._last_used = 0.0
+        self._stop = threading.Event()
+
+    def is_loaded(self):
+        with self._lock:
+            return self._model is not None
+
+    def _unload_locked(self):
+        if self._model is None and self._tokenizer is None:
+            return False
+        self._model = None
+        self._tokenizer = None
+        self._unloader()
+        return True
+
+    def _ensure_locked(self):
+        if self._model is None or self._tokenizer is None:
+            self._model, self._tokenizer = self._loader()
+        self._last_used = time.monotonic()
+
+    def check_idle(self):
+        if self.idle_timeout <= 0:
+            return False
+        with self._lock:
+            if self._model is not None and (time.monotonic() - self._last_used) >= self.idle_timeout:
+                return self._unload_locked()
+        return False
+
+    def handle(self, request):
+        op = request.get("op")
+        if op == "ping":
+            return {"ok": True, "op": "ping"}
+        if op == "status":
+            with self._lock:
+                loaded = self._model is not None
+                idle_s = round(time.monotonic() - self._last_used, 1) if loaded else None
+            return {"ok": True, "loaded": loaded, "idle_seconds": idle_s, "idle_timeout": self.idle_timeout}
+        if op == "unload":
+            with self._lock:
+                unloaded = self._unload_locked()
+            return {"ok": True, "unloaded": unloaded}
+        if op == "shutdown":
+            with self._lock:
+                self._unload_locked()
+            self._stop.set()
+            return {"ok": True, "shutdown": True}
+        if op == "generate":
+            messages = request.get("messages")
+            max_tokens = int(request.get("max_tokens", 1024))
+            enable_thinking = bool(request.get("enable_thinking", False))
+            if not isinstance(messages, list) or not messages:
+                return {"ok": False, "error": "messages must be a non-empty list."}
+            with self._lock:
+                self._ensure_locked()
+                text, finish = self._generator(
+                    self._model, self._tokenizer, messages, max_tokens, enable_thinking=enable_thinking
+                )
+                self._last_used = time.monotonic()
+            return {"ok": True, "text": text, "finish_reason": finish}
+        return {"ok": False, "error": f"Unknown op: {op}"}
+
+    def serve(self, socket_path=DEFAULT_SOCKET):
+        sock_path = Path(socket_path)
+        sock_path.parent.mkdir(parents=True, exist_ok=True)
+        if sock_path.exists():
+            sock_path.unlink()
+        srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        srv.bind(str(sock_path))
+        os.chmod(sock_path, 0o600)
+        srv.listen(4)
+        srv.settimeout(1.0)
+        try:
+            while not self._stop.is_set():
+                try:
+                    conn, _ = srv.accept()
+                except socket.timeout:
+                    self.check_idle()
+                    continue
+                with conn:
+                    raw = b""
+                    while not raw.endswith(b"\n") and len(raw) < 1024 * 1024:
+                        chunk = conn.recv(65536)
+                        if not chunk:
+                            break
+                        raw += chunk
+                    try:
+                        req = json.loads(raw.decode("utf-8"))
+                        resp = self.handle(req)
+                    except (json.JSONDecodeError, UnicodeDecodeError, ValueError, RuntimeError) as error:
+                        resp = {"ok": False, "error": str(error)}
+                    conn.sendall((json.dumps(resp) + "\n").encode("utf-8"))
+        finally:
+            srv.close()
+            if sock_path.exists():
+                sock_path.unlink()
+
+
+def send_request(request, socket_path=DEFAULT_SOCKET, timeout=180):
+    sock_path = Path(socket_path)
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as cli:
+        cli.settimeout(timeout)
+        cli.connect(str(sock_path))
+        cli.sendall((json.dumps(request) + "\n").encode("utf-8"))
+        data = b""
+        while not data.endswith(b"\n"):
+            chunk = cli.recv(65536)
+            if not chunk:
+                break
+            data += chunk
+    return json.loads(data.decode("utf-8"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", default=None, help="Registry model key from models.json")
+    parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
+    parser.add_argument("--idle-timeout", type=int, default=120)
+    parser.add_argument("--socket", default=str(DEFAULT_SOCKET))
+    args = parser.parse_args()
+
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+    os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+    from axiom_models import resolve_model_path
+    import mlx.core as mx
+    mx.set_default_device(getattr(mx, args.device))
+    from mlx_lm import load, stream_generate
+
+    key, model_path, _ = resolve_model_path(args.model)
+
+    def loader():
+        m, t = load(
+            str(model_path), lazy=False, trust_remote_code=False,
+            tokenizer_config={"trust_remote_code": False, "local_files_only": True},
+        )
+        mx.eval(m.parameters())
+        return m, t
+
+    def unloader():
+        gc.collect()
+        if hasattr(mx, "clear_cache"):
+            mx.clear_cache()
+
+    def generator(model, tokenizer, messages, max_tokens, enable_thinking=False):
+        ids = tokenizer.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, enable_thinking=enable_thinking
+        )
+        pieces, finish = [], None
+        for r in stream_generate(model, tokenizer, prompt=ids, max_tokens=max_tokens):
+            pieces.append(r.text)
+            finish = r.finish_reason
+        return "".join(pieces).strip(), finish
+
+    print(f"Axiom shared daemon · model={key} · socket={args.socket} · idle={args.idle_timeout}s", flush=True)
+    SharedModelServer(loader, unloader, generator, idle_timeout=args.idle_timeout).serve(args.socket)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

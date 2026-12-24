@@ -8,8 +8,14 @@ from pathlib import Path
 import py_compile
 import re
 import shutil
+import json
 import subprocess
 import sys
+
+from axiom_models import list_models, resolve_model_path
+from axiom_profiles import select_context_profile
+from axiom_reasoning import choose_thinking
+from axiom_tools import MAX_TOOL_STEPS, TOOL_SPEC_TEXT, execute_tool, parse_tool_call
 
 ROOT = Path(__file__).resolve().parent
 SKILLS_DIR = ROOT / "skills"
@@ -90,8 +96,10 @@ def select_skills(text, history=()):
     return loaded
 
 
-def build_system_prompt(text, history=(), summary="", cwd=None):
+def build_system_prompt(text, history=(), summary="", cwd=None, tools_enabled=False):
     sections = [BASE_SYSTEM_PROMPT]
+    if tools_enabled:
+        sections.append(TOOL_SPEC_TEXT)
     sections.extend(load_agents_instructions(cwd))
     sections.extend(select_skills(text, history))
     if summary.strip():
@@ -199,7 +207,7 @@ def run_blender_script(path, timeout=60):
     return False, f"Blender failed (exit {result.returncode})." + (f"\n{tail}" if tail else "")
 
 
-def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None):
+def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None, context_limit=None, enable_thinking=False):
     """Retain complete recent turns while reserving space for the reply."""
     if not text.strip():
         raise ValueError("Enter a message.")
@@ -220,15 +228,16 @@ def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None):
                 convo,
                 tokenize=True,
                 add_generation_prompt=True,
-                enable_thinking=False,
+                enable_thinking=enable_thinking,
             )
         except Exception as error:
             raise ValueError(f"Could not format the conversation: {error}") from error
-        if len(ids) + max_tokens <= CONTEXT:
+        limit = CONTEXT if context_limit is None else int(context_limit)
+        if len(ids) + max_tokens <= limit:
             return ids, kept, removed
         if not kept:
             raise ValueError(
-                f"Message is too long for the {CONTEXT}-token context with "
+                f"Message is too long for the {limit}-token context with "
                 f"{max_tokens} tokens reserved for the response."
             )
         del kept[:2]
@@ -245,6 +254,8 @@ def print_help():
         "  /threads          List saved SQLite task threads\n"
         "  /thread <id>      Switch to a saved thread (or '/thread new')\n"
         "  /status           Show resource readings\n"
+        "  /models           List models from models.json registry\n"
+        "  /mode ask|auto    Set tool permission mode for this thread\n"
         "  /unload           Unload the model now to free memory (reloads on next message)\n"
         "  /clear            Clear this thread and prompt cache\n"
         "  /help             Show this help\n"
@@ -252,13 +263,22 @@ def print_help():
     )
 
 
-def _stream_reply(model, tokenizer, generate, history, text, max_tokens, summary, cache, planner):
+def _stream_reply(
+    model, tokenizer, generate, history, text, max_tokens, summary, cache, planner,
+    profile_mode="auto", model_max_context=CONTEXT, thinking_mode="off",
+    tools_enabled=False, cwd=None,
+):
     plan = planner(max_tokens) if planner is not None else None
+    chosen = select_context_profile(profile_mode, resource_plan=plan, model_max_context=model_max_context)
     if plan is not None and plan.reason:
-        print(f"Resource-aware prompt processing: {plan.reason}.")
-    system_prompt = build_system_prompt(text, history, summary=summary)
+        print(f"Resource-aware prompt processing: {plan.reason} (profile={chosen['profile']}, {chosen['context']} tokens).")
+    enable_thinking = choose_thinking(text, thinking_mode)
+    system_prompt = build_system_prompt(text, history, summary=summary, cwd=cwd, tools_enabled=tools_enabled)
     ids, retained, removed = prepare_prompt(
-        tokenizer, history, text, max_tokens, system_prompt=system_prompt
+        tokenizer, history, text, max_tokens,
+        system_prompt=system_prompt,
+        context_limit=chosen["context"],
+        enable_thinking=enable_thinking,
     )
     if removed:
         dropped = history[: removed * 2]
@@ -322,6 +342,12 @@ def chat(
     loader=None,
     unloader=None,
     idle_timeout=0,
+    profile_mode="auto",
+    model_max_context=CONTEXT,
+    thinking_mode="off",
+    tools_enabled=False,
+    permission_mode="ask",
+    model_key="qwen35-4b",
 ):
     history = []
     summary = ""
@@ -333,13 +359,17 @@ def chat(
         loaded = store.load(thread_id)
         history = loaded["messages"]
         summary = loaded["summary"]
+        permission_mode = loaded.get("permission_mode") or permission_mode
+        thread_cwd = Path(loaded["cwd"]) if loaded.get("cwd") else ROOT
+    else:
+        thread_cwd = ROOT
 
     last_answer = history[-1]["content"] if history and history[-1]["role"] == "assistant" else ""
     last_truncated = False
     last_script = None
     thread_label = f" · thread {thread_id}" if thread_id else ""
     mem_label = "Persistent SQLite threads" if store is not None else "Session memory only"
-    print(f"Axiom chat · Qwen3.5 4B · {CONTEXT}-token context · {max_tokens}-token reply cap{thread_label}")
+    print(f"Axiom chat · {model_key} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
     print(f"{mem_label}. Commands: /continue, /save, /check, /blender, /threads, /status, /unload, /clear, /help, /quit")
 
     def unload_model(reason="Idle timeout"):
@@ -362,12 +392,21 @@ def chat(
         model, tokenizer = loader()
         return True
 
-    def run_turn(prompt_text, is_continue=False, allow_auto_continue=False):
+    def _confirm_tool(call):
+        try:
+            ans = input(f"Allow tool '{call['tool']}' on {call.get('path', '')}? [y/N] ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            return False
+        return ans in ("y", "yes")
+
+    def run_turn(prompt_text, is_continue=False, allow_auto_continue=False, _tool_step=0):
         nonlocal history, summary, last_answer, last_truncated
         if not ensure_model():
             return False
         answer, finish, retained, new_summary = _stream_reply(
-            model, tokenizer, generate, history, prompt_text, max_tokens, summary, cache, planner
+            model, tokenizer, generate, history, prompt_text, max_tokens, summary, cache, planner,
+            profile_mode=profile_mode, model_max_context=model_max_context,
+            thinking_mode=thinking_mode, tools_enabled=tools_enabled, cwd=thread_cwd,
         )
         if finish not in ("stop", "length"):
             print("Generation stopped unexpectedly. The turn was not saved.")
@@ -394,6 +433,21 @@ def chat(
         if last_truncated and allow_auto_continue and auto_continue and has_unclosed_fence(combined):
             print("[Auto-continuing unclosed code block...]")
             return run_turn(CONTINUE_PROMPT, is_continue=True, allow_auto_continue=False)
+        if tools_enabled and _tool_step < MAX_TOOL_STEPS:
+            try:
+                call = parse_tool_call(answer)
+            except ValueError as err:
+                print(f"[Invalid tool call: {err}]")
+                call = None
+            if call is not None:
+                if call["tool"] == "ask_user":
+                    print(f"Axiom asks: {call['question']}")
+                    return True
+                print(f"[Tool: {call['tool']} {call.get('path', call.get('query', ''))}]")
+                outcome = execute_tool(call, thread_cwd, permission_mode=permission_mode, confirm=_confirm_tool)
+                print(outcome.get("output") or outcome.get("error") or "")
+                tool_feedback = f"Tool result ({call['tool']}): {json.dumps(outcome, ensure_ascii=True)[:2000]}"
+                return run_turn(tool_feedback, is_continue=False, allow_auto_continue=False, _tool_step=_tool_step + 1)
         if last_truncated:
             print("[Response reached the token limit. Type /continue to keep generating.]")
         return True
@@ -461,6 +515,22 @@ def chat(
             continue
         if text == "/help":
             print_help()
+            continue
+        if text == "/models":
+            for m in list_models():
+                flag = "*" if m["key"] == model_key else " "
+                state = "installed" if m["installed"] else "not downloaded"
+                print(f"{flag} {m['key']}  ({m['approx_gb']} GB, {m['active_params']})  [{state}]  {m['repo']}")
+            continue
+        if text.startswith("/mode "):
+            new_mode = text[len("/mode "):].strip()
+            if new_mode not in ("ask", "auto"):
+                print("Usage: /mode ask|auto")
+                continue
+            permission_mode = new_mode
+            if store is not None and thread_id is not None:
+                store.set_permission_mode(thread_id, new_mode)
+            print(f"Permission mode set to: {permission_mode}")
             continue
         if text == "/threads":
             if store is None:
@@ -569,6 +639,11 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
     parser.add_argument("--thread", help="Resume an existing saved thread ID")
     parser.add_argument("--no-auto-continue", action="store_true", help="Disable auto-continue for unclosed code fences")
+    parser.add_argument("--model", default=None, help="Model key from models.json registry")
+    parser.add_argument("--profile", choices=("auto", "low", "normal", "high"), default="auto", help="Context ceiling profile (4K/8K/16K)")
+    parser.add_argument("--thinking", choices=("off", "on", "auto"), default="off", help="Adaptive reasoning effort toggle")
+    parser.add_argument("--tools", action="store_true", help="Enable structured JSON tool calling")
+    parser.add_argument("--auto", action="store_true", help="Auto-approve save_script/run_blender tool calls")
     parser.add_argument("--idle-timeout", type=int, default=120, help="Seconds idle before unloading model weights (0 disables)")
     args = parser.parse_args()
     if not 1 <= args.max_tokens <= MAX_OUTPUT_TOKENS:
@@ -592,7 +667,8 @@ def main():
         mx.set_default_device(getattr(mx, args.device))
         from mlx_lm import load, stream_generate
 
-        model_path, _ = verify_model("qwen35-4b")
+        model_key, model_path, model_spec = resolve_model_path(args.model)
+        model_max_ctx = int(model_spec.get("max_context", CONTEXT))
 
         def load_backend():
             loaded_model, loaded_tokenizer = load(
@@ -624,6 +700,12 @@ def main():
             loader=load_backend,
             unloader=release_backend,
             idle_timeout=max(0, args.idle_timeout),
+            profile_mode=args.profile,
+            model_max_context=model_max_ctx,
+            thinking_mode=args.thinking,
+            tools_enabled=args.tools,
+            permission_mode="auto" if args.auto else "ask",
+            model_key=model_key,
         )
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         parser.exit(2, f"Axiom chat: {error}\nSee SETUP.md for local setup.\n")
