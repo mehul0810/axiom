@@ -42,7 +42,7 @@ To start with a different model, install just the main environment, then
 | --- | --- | --- |
 | `brief`, `check-python`, `patch` | macOS, Linux | 3.10+ (stdlib only) |
 | `models`, `chat`, `code`, `agent`, `bench`, `daemon` | macOS Apple Silicon | 3.11+ in `local/qwen-env` |
-| `image` | macOS Apple Silicon | Separate 3.13 environment with MFLUX |
+| `image` | macOS Apple Silicon | Separate 3.13 environment with MFLUX and Diffusers |
 | `vision`, chat's `inspect_image` tool | macOS Apple Silicon | Main environment plus a 3.11 worker with MLX-VLM |
 
 ### Unified memory guidance
@@ -88,9 +88,8 @@ size plus 1 GiB of free space.
   underscores or hyphens, starting with a letter or digit. Omit `--as` to
   derive the name from the repository ID. Catalog entries keep their names.
   Use distinct names for multiple revisions of a custom repository.
-- `--kind` defaults to the catalog type or `text`. Choose `vision` for a
-  dedicated image reader. `image` generation accepts only the two FLUX.2
-  Klein exports below.
+- `--kind` defaults to the catalog type or `text`. Use `vision` to inspect
+  existing images and `image` for [text-to-image models](#generate-a-png).
 
 Choose an MLX chat or instruct snapshot with top-level `model*.safetensors`,
 a tokenizer and a chat template. The [architecture checks](axiom_model_manager.py)
@@ -111,6 +110,9 @@ from the repository root to keep the runtime dependencies separate.
 
 ### Generate a PNG
 
+If you already have `local/image-env`, run the pip command again to add
+the Diffusers dependencies. The 4-bit Klein model is the built-in default.
+
 ```sh
 python3.13 -m venv local/image-env
 local/image-env/bin/python -m pip install -r requirements-image.txt
@@ -118,11 +120,47 @@ local/image-env/bin/python -m pip install -r requirements-image.txt
 ./axiom image 'A red canoe on a still lake at dawn' --model flux2-klein-4b-q4 --output canoe.png
 ```
 
-The built-in 4-bit model is `flux2-klein-4b-q4`. To use the 8-bit export,
-download `flux2-klein-4b-q8` and run `./axiom models use image flux2-klein-4b-q8`.
+To try a different public, ungated repository, use `--kind image`. Check the
+model card and license before use. Preview the selected files' total size,
+revision, backend, memory budget and available disk space before starting a
+large transfer. If Axiom cannot read the Mac's capacity, it assumes 16 GB.
+
+```sh
+./axiom models download stable-diffusion-v1-5/stable-diffusion-v1-5 --kind image --as sd15 --dry-run
+./axiom models download stable-diffusion-v1-5/stable-diffusion-v1-5 --kind image --as sd15
+./axiom models verify sd15
+./axiom models list --for image --installed
+./axiom image 'A lighthouse above the surf' --model sd15 --seed 15 --output lighthouse.png
+./axiom models use image sd15
+```
+
+Only `use` changes the saved choice. `./axiom models reset image` restores
+Klein 4-bit and keeps your downloads. Use `--revision` with the full commit
+hash from the preview to pin that exact export. Generation runs offline.
+
+| Backend | Supported text-to-image exports |
+| --- | --- |
+| MFLUX on MLX | Indexed, quantized FLUX.2 Klein 4B and Z-Image exports with local Qwen tokenizer, transformer, text encoder and VAE. Older exports without variant metadata use the distilled Klein or Z-Image Turbo defaults. |
+| Diffusers on PyTorch MPS | Standard Stable Diffusion and SDXL pipelines with a four-channel UNet, VAE, CLIP text encoder(s), tokenizer(s) and a [supported scheduler](axiom_image_models.py). Axiom prefers FP16 safetensors for each component and loads declared safety checkers. |
+
+Use complete safetensors repositories. Axiom rejects unsupported pipelines,
+missing required safety checkers, standalone checkpoints, adapter-only repos,
+pickle-only weights and custom Python loaders. A successful preview checks
+configuration only. Installation verifies file hashes and the selected
+snapshot. The first render tests the actual runtime and weights.
+
+**On a 16 GB Mac**, start with Klein 4-bit or SD 1.5 and 512 × 512.
+Axiom leaves 4 GiB for macOS and other apps. It estimates the model's
+working set as the selected files plus 3 GiB and 1 GiB per 512 × 512
+pixels. It checks the default size before download and the requested
+size before rendering. Real usage varies. If memory pressure is high,
+close other large apps, reduce the image size or choose a smaller model.
+The 8-bit Klein catalog entry is `flux2-klein-4b-q8`.
+
 Choose a new PNG filename or omit `--output` to save under `local/images/`.
-The default size is 512 × 512. Set `--width` and `--height` in multiples of
-16 from 256 to 1,024.
+Set `--width` and `--height` in multiples of 16 from 256 to 1,024.
+Use `--steps` (1–100) and `--guidance` (0–20) for model-specific settings.
+Distilled Klein uses fixed guidance 1 and Z-Image Turbo uses 0.
 
 ### Ask about an existing image
 

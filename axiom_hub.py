@@ -18,7 +18,8 @@ MAX_FILE_BYTES = 50_000_000_000
 _REPO_PART = re.compile(r"\b[\w.-]{1,96}\b", re.ASCII)
 _GIT_ID = re.compile(r"[0-9a-f]{40}(?:[0-9a-f]{24})?")
 _COMPONENTS = {"text_encoder", "transformer", "vae"}
-_IMAGE_DIRS = _COMPONENTS | {"tokenizer", "scheduler"}
+_IMAGE_DIRS = _COMPONENTS | {"tokenizer", "scheduler", "unet", "text_encoder_2", "tokenizer_2",
+                              "feature_extractor", "safety_checker"}
 
 
 def validate_repo(repo):
@@ -78,7 +79,7 @@ def _inference_file(name, kind=None):
     if directory and (kind in ("text", "vision") or directory not in _IMAGE_DIRS):
         return False
     if kind == "image" and not directory:
-        return name == "model_index.json"
+        return name in ("model_index.json", "mflux_model.json")
     if kind == "text" and leaf.endswith((".safetensors", ".safetensors.index.json")):
         if not leaf.startswith("model"):  # mlx_lm loads only model*.safetensors.
             return False
@@ -153,8 +154,11 @@ def plan_download(repo, revision=None, *, kind="text"):
     size = manifest_size(files)
     weights = {name.partition("/")[0] for name in files if name.endswith(".safetensors")}
     if kind == "image":
-        if not _COMPONENTS <= weights or "tokenizer/tokenizer.json" not in files:
-            raise ValueError("Expected FLUX text encoder, transformer, VAE and tokenizer files.")
+        native = _COMPONENTS <= weights and "tokenizer/tokenizer.json" in files
+        diffusion = {"unet", "text_encoder", "vae"} <= weights and "model_index.json" in files
+        if not (native or diffusion):
+            raise ValueError("Expected a complete text-to-image repository with safetensors components. "
+                             "Single-file checkpoints, adapters and pickle weights are unsupported.")
     elif "config.json" not in files or not weights:
         raise ValueError("Expected top-level config.json and safetensors weights.")
     return dict(repo=repo, revision=commit, files=files, size=size)

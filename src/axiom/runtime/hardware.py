@@ -71,11 +71,15 @@ def _gpu_cores():
         return None
 
 
+def unified_memory_gb():
+    raw = _sysctl("hw.memsize")
+    return round(int(raw) / (1024 ** 3), 1) if raw.isdigit() else None
+
+
 def probe_hardware(path="."):
     """Inspect CPU/chip, unified memory, live memory free %, and free disk."""
     chip = _sysctl("machdep.cpu.brand_string") or platform.processor() or "unknown"
-    mem_bytes_raw = _sysctl("hw.memsize")
-    mem_gb = round(int(mem_bytes_raw) / (1024 ** 3), 1) if mem_bytes_raw.isdigit() else None
+    mem_gb = unified_memory_gb()
     cpus_raw = _sysctl("hw.ncpu")
     cpus = int(cpus_raw) if cpus_raw.isdigit() else None
     free_pct = _memory_free_percent()

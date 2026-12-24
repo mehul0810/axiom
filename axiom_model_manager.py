@@ -10,6 +10,7 @@ import tempfile
 
 import axiom_hub as hub
 import axiom_models as registry
+import axiom_image_models as images
 
 # Native architectures supported by the pinned MLX runtimes. No repository Python.
 TEXT_TYPES = {
@@ -47,8 +48,8 @@ def _source(name, alias, revision, kind):
         if pin and revision and revision != pin:
             raise ValueError(f"{key} requires revision {pin}. Use a different --as name for other custom revisions.")
         return key, spec["repo"], pin or revision, expected, spec
-    if kind == "image" or repo.lower().startswith(("mflux-community/", "black-forest-labs/")):
-        raise ValueError("Unsupported image model. See ./axiom models list --for image.")
+    if kind != "image" and repo.lower().startswith(("mflux-community/", "black-forest-labs/")):
+        raise ValueError("Use --kind image to check this image repository.")
     default_key = re.sub("[^a-z0-9_-]+", "-", repo.lower()).strip("-_")
     key = registry.validate_key(alias if alias is not None else default_key)
     if key in catalog:
@@ -104,7 +105,7 @@ def _inspect(folder, plan, kind):
 
 def _preflight(plan, kind):
     _check_names(plan["files"], kind)
-    if kind == "image":  # Only catalog-pinned MFLUX exports have a loader.
+    if kind == "image":  # Pinned legacy Klein exports have a fixed catalog recipe.
         return {}
     subset = {name: plan["files"][name] for name in ("config.json", "tokenizer_config.json")}
     size = hub.manifest_size(subset)
@@ -143,7 +144,23 @@ def install(name, *, alias=None, revision=None, kind=None, dry_run=False):
     if dest.is_symlink() or dest.exists():
         raise ValueError(f"Existing model directory left unchanged: {dest}.")
     plan = hub.plan_download(repo, revision, kind=kind)
-    properties = _preflight(plan, kind)
+    if kind == "image" and not spec:
+        plan, profile = images.preflight(plan, registry.read_object)
+        properties = {"image": profile}
+    else:
+        properties = _preflight(plan, kind)
+    if kind == "image":
+        profile = properties.get("image", spec)
+        family = profile.get("family", "flux2-klein-4b")
+        bits = f" {profile['bits']}-bit" if profile.get("bits") else ""
+        budget = images.check_memory(plan["size"])
+        disk = (plan["size"] + images.GIB) / images.GIB
+        available = shutil.disk_usage(next(p for p in dest.parents if p.is_dir())).free / images.GIB
+        print(f"Image: {profile.get('backend', 'mflux')} / {family}{bits}. "
+              f"Estimated working set at 512x512: {images.memory_estimate(plan['size']) / images.GIB:.2f} GiB "
+              f"of a {budget:g} GiB budget. Disk required: {disk:.2f} GiB ({available:.2f} GiB free).")
+        if dry_run and available < disk:
+            print("Insufficient disk space. Free more storage before downloading.", file=sys.stderr)
     print(f"{key} · {kind} · {repo}\nRevision: {plan['revision']}\n"
           f"{len(plan['files'])} files · {plan['size'] / 1024**3:.2f} GiB · {dest}", flush=True)
     if dry_run:
@@ -164,6 +181,8 @@ def install(name, *, alias=None, revision=None, kind=None, dry_run=False):
 
             hub.download_plan(plan, snapshot, progress=progress)
             _check_shards(snapshot)
+            if "image" in properties:
+                images.verify(snapshot, plan, properties["image"], registry.read_object)
             if pinned:
                 registry.verify_pinned(key, snapshot)
                 ready = snapshot
@@ -188,7 +207,8 @@ def show_list(args):
     print(f"{'MODEL':<24} {'STATE':<12} {'DEFAULT FOR':<24} REPOSITORY")
     for row in rows:
         state = "local" if row["installed"] else "available"
-        print(f"{row['key']:<24} {state:<12} {','.join(row['defaults']) or '-':<24} {row['repo']}")
+        detail = f" ({row['backend']}/{row['family']})" if "backend" in row else ""
+        print(f"{row['key']:<24} {state:<12} {','.join(row['defaults']) or '-':<24} {row['repo']}{detail}")
     print("Use ./axiom models verify NAME to check local files.")
 
 
@@ -230,7 +250,7 @@ def main():
         else:
             selected = registry.set_default(args.purpose, args.name if args.command == "use" else None)
             print(f"Default for {args.purpose}: {selected}")
-    except (OSError, ValueError, ImportError, RuntimeError) as error:
+    except (OSError, ValueError, ImportError, RuntimeError, RecursionError) as error:
         parser.exit(2, f"Axiom models: {error}\n")
     except KeyboardInterrupt:
         parser.exit(130, "Model operation interrupted.\n")

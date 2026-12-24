@@ -37,6 +37,7 @@ class ImageTests(unittest.TestCase):
         self.decoded.size = (512, 512)
         self.modules = {
             "mflux.models.flux2.variants": SimpleNamespace(Flux2Klein=self.constructor),
+            "mflux.models.z_image.variants": SimpleNamespace(ZImage=self.constructor),
             "mflux.callbacks.instances.memory_saver": SimpleNamespace(MemorySaver=self.saver),
             "PIL": SimpleNamespace(Image=self.reader),
         }
@@ -86,6 +87,8 @@ class ImageTests(unittest.TestCase):
 
     def test_invalid_request_stops_before_model_lookup(self):
         for args in ((" ",), ("a" * 4097,), ("x", "--seed", "-1"), ("x", "--seed", "4294967296"),
+                     ("x", "--steps", "0"), ("x", "--steps", "101"), ("x", "--guidance", "nan"),
+                     ("x", "--guidance", "21"), ("x", "--guidance", "-1"),
                      ("x", "--width", "240"), ("x", "--height", "1040"), ("x", "--width", "513")):
             with self.subTest(args=args), self.assertRaises(SystemExit) as raised:
                 self.image(*args)
@@ -93,6 +96,34 @@ class ImageTests(unittest.TestCase):
         for target in (self.root / "preview.jpg", self.root / "missing" / "preview.png"):
             self.assertNotEqual(self.image("x", "--output", str(target)), 0)
         self.resolve.assert_not_called()
+
+    def test_diffusers_and_command_overrides(self):
+        self.resolve.return_value = ("sd15", self.folder, {"repo": "artist/sd", "backend": "diffusers",
+                                                          "family": "sd", "size": 3 * 1024**3})
+        with patch("axiom_diffusers.generate", return_value=self.pixels) as generate:
+            rc = self.image("sunrise", "--seed", "7", "--model", "sd15", "--steps", "6", "--guidance", "0")
+            self.assertEqual(rc, 0, self.err.getvalue())
+            generate.assert_called_once_with(self.folder, "sd", "sunrise", seed=7, width=512, height=512,
+                                             steps=6, guidance=0.0)
+        self.constructor.assert_not_called()
+
+    def test_resolution_can_exceed_16_gib_budget_before_loading(self):
+        self.resolve.return_value = ("large", self.folder, {"bits": 8, "size": 7 * 1024**3})
+        with patch("axiom_resources.unified_memory_gb", return_value=16):
+            axiom_image.images.check_memory(7 * 1024**3)
+            self.assertEqual(self.image("sunrise", "--width", "1024", "--height", "1024"), 1)
+        self.assertIn("12 GiB budget", self.err.getvalue())
+        self.constructor.assert_not_called()
+
+    def test_distilled_models_reject_unsupported_guidance_before_loading(self):
+        for family in ("flux2-klein-4b", "z-image-turbo"):
+            self.resolve.return_value = ("custom", self.folder, {"family": family, "bits": 4})
+            with self.subTest(family=family):
+                self.assertEqual(self.image("lake", "--guidance", "5"), 1)
+                self.assertIn("requires --guidance", self.err.getvalue())
+        self.constructor.assert_not_called()
+        self.assertEqual(self.image("lake", "--steps", "7"), 0, self.err.getvalue())
+        self.assertEqual(self.model.generate_image.call_args.kwargs["num_inference_steps"], 7)
 
     def test_missing_model_and_wrong_quantization_never_generate(self):
         self.resolve.side_effect = ValueError("Model is not installed.")

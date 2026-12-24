@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from axiom.runtime.hardware import memory_sample, memory_warning
+from axiom.runtime.hardware import memory_sample, memory_warning, unified_memory_gb
 from axiom_profiles import preferred_profile
 
 MODES = ("eco", "balanced", "performance")

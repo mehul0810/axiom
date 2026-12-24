@@ -81,6 +81,20 @@ can generate an image and inspect it with a different model.
 ./axiom vision canoe.png 'What is reflected in the water?' --model qwen35-4b
 ```
 
+For a public Hugging Face image model, use `--kind image`. Axiom checks
+the pipeline, selects MFLUX or Diffusers and estimates memory before
+downloading weights. On a 16 GB Mac, start at 512 × 512.
+
+```sh
+./axiom models download stable-diffusion-v1-5/stable-diffusion-v1-5 --kind image --as sd15 --dry-run
+./axiom models download stable-diffusion-v1-5/stable-diffusion-v1-5 --kind image --as sd15
+./axiom image 'A lighthouse above the surf' --model sd15 --output lighthouse.png
+./axiom models use image sd15
+```
+
+The last command makes `sd15` the default for future images. See
+[image formats and memory limits](SETUP.md#generate-a-png) before choosing a repository.
+
 ## Route tasks to installed models
 
 Use `--route` for a single invocation. Axiom never downloads a model or changes

@@ -133,9 +133,11 @@ class ModelLibraryTests(unittest.TestCase):
                 manager.install(self.repo, alias=key)
         with self.assertRaises(ValueError):
             manager.install("qwen35-2b", revision="a"*40)
-        with self.assertRaises(ValueError):
-            manager.install("another/image", kind="image")
         self.api.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "image export"):
+            manager.install("another/image", kind="image")
+        self.api.assert_called_once_with("another/image", None, kind="image")
+        self.assertEqual(self.transfers, [])
         models.LIBRARY.mkdir()
         (models.LIBRARY / "test").symlink_to(models.LOCAL)
         with self.assertRaises(ValueError):

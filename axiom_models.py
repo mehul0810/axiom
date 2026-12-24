@@ -89,7 +89,21 @@ def _read_install(key):
 def _local_spec(key, entry):
     kind = entry["kind"]
     if kind == "image":
-        raise ValueError("Image models must match a supported catalog entry.")
+        from axiom_mflux import FAMILIES
+
+        profile = entry.get("image")
+        if not isinstance(profile, dict):
+            raise ValueError("Missing image model metadata.")
+        family = profile.get("family")
+        if profile.get("backend") == "diffusers":
+            valid = family in ("sd", "sdxl") and set(profile) == {"family", "backend"}
+        else:
+            valid = (profile.get("backend") == "mflux" and isinstance(family, str) and family in FAMILIES
+                     and type(profile.get("bits")) is int and profile["bits"] in (3, 4, 5, 6, 8)
+                     and set(profile) == {"family", "backend", "bits"})
+        if not valid:
+            raise ValueError("Unsupported image model metadata.")
+        return {"repo": entry["repo"], "revision": entry["revision"], "capabilities": ["image"], **profile}
     caps = list(TEXT_TASKS) if kind == "text" else ["vision"]
     if kind == "text" and entry.get("vision"):
         caps.append("vision")
@@ -242,7 +256,13 @@ def resolve_model_path(key=None, path=REGISTRY_PATH, *, capability=None):
         entry = _matching_install(chosen, spec)
         hub.verify_files(folder, entry["files"])
         spec = {**spec, "revision": entry["revision"]}
-        if entry["kind"] != "image":
+        if entry["kind"] == "image":
+            if chosen not in load_registry(path)["models"]:
+                import axiom_image_models as images
+                images.verify(folder, entry, entry.get("image"), read_object)
+                spec = _local_spec(chosen, entry)
+            spec = {**spec, "size": entry["size"]}
+        else:
             spec["max_context"] = min(spec["max_context"], entry["max_context"])
     return chosen, folder, spec
 

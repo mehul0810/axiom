@@ -41,6 +41,8 @@
       "repo": "mflux-community/flux2-klein-4b-mflux-q4",
       "revision": "794cd159538149ad9830848508c31f0ea7088e58",
       "approx_gb": 4.62,
+      "backend": "mflux",
+      "family": "flux2-klein-4b",
       "bits": 4,
       "capabilities": ["image"]
     },
@@ -48,6 +50,8 @@
       "repo": "mflux-community/flux2-klein-4b-mflux-q8",
       "revision": "755dc213d6767d4a4eae9291dd3f6e829454177e",
       "approx_gb": 8.57,
+      "backend": "mflux",
+      "family": "flux2-klein-4b",
       "bits": 8,
       "capabilities": ["image"]
     },

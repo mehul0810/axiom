@@ -1,4 +1,4 @@
-"""Generate one PNG offline with an installed FLUX.2 Klein 4B checkpoint."""
+"""Generate one PNG offline with an installed Apple Silicon image model."""
 
 import argparse
 import os
@@ -8,6 +8,8 @@ import sys
 import tempfile
 
 import axiom_models
+import axiom_image_models as images
+import axiom_mflux
 from axiom_resources import add_power_option, model_session
 
 IMAGES = axiom_models.LOCAL / "images"
@@ -32,21 +34,24 @@ def _destination(output, seed):
     return target
 
 
-def _load_model(folder, bits):
-    try:
-        from mflux.callbacks.instances.memory_saver import MemorySaver
-        from mflux.models.flux2.variants import Flux2Klein
-    except ImportError as error:
-        raise RuntimeError(f"Cannot load MFLUX. Check local/image-env and Metal access. {error}") from error
+def _generate(folder, spec, args, seed):
+    family = spec.get("family", "flux2-klein-4b")
+    if spec.get("backend", "mflux") == "mflux":
+        steps, guidance = axiom_mflux.defaults(family)
+        if (family in ("flux2-klein-4b", "z-image-turbo") and args.guidance is not None
+                and args.guidance != guidance):
+            raise ValueError(f"{family} requires --guidance {guidance}. Omit the override to use its default.")
+        model = axiom_mflux.load_model(folder, family, spec["bits"])
+        return model.generate_image(prompt=args.prompt, seed=seed, width=args.width, height=args.height,
+                                    num_inference_steps=args.steps or steps,
+                                    guidance=guidance if args.guidance is None else args.guidance).image
+    import axiom_diffusers
 
-    # A local path keeps both weights and tokenizers on disk. The saved
-    # checkpoint supplies its own quantization, without a conversion pass.
-    model = Flux2Klein(model_path=str(folder.resolve(strict=True)))
-    if model.bits != bits:
-        raise ValueError(f"Expected a {bits}-bit checkpoint, found {model.bits!r}. Check the installation.")
-    # This process handles exactly one seed. Evict each stage after use.
-    model.callbacks.register(MemorySaver(model, keep_transformer=False))
-    return model
+    turbo = spec["repo"].lower() == "stabilityai/sdxl-turbo"
+    steps, guidance = (4, 0.0) if turbo else (25, 7.5 if family == "sd" else 5.0)
+    return axiom_diffusers.generate(folder, family, args.prompt, seed=seed, width=args.width, height=args.height,
+                                    steps=args.steps or steps,
+                                    guidance=guidance if args.guidance is None else args.guidance)
 
 
 def _save_png(image, target, size):
@@ -69,14 +74,20 @@ def _save_png(image, target, size):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="axiom image", description=__doc__, allow_abbrev=False)
-    parser.add_argument("prompt", help="Image description. Klein reads up to 512 tokens including formatting.")
+    parser.add_argument("prompt", help="Image description. Token limits depend on the selected model.")
     parser.add_argument("--model", help="Installed image model, otherwise the image default")
     parser.add_argument("--output", help="New PNG path (default: local/images/axiom-<seed>.png)")
     parser.add_argument("--seed", type=int, help="0–4294967295 (default: random)")
+    parser.add_argument("--steps", type=int, help="Override the model default, 1–100 denoising steps")
+    parser.add_argument("--guidance", type=float, help="Override the guidance scale, 0–20")
     add_power_option(parser)
     for dimension in ("width", "height"):
         parser.add_argument(f"--{dimension}", type=int, default=512, help="256–1024, multiple of 16 (default: 512)")
     args = parser.parse_args(argv)
+    if args.steps is not None and not 1 <= args.steps <= 100:
+        parser.error("Choose 1 to 100 steps.")
+    if args.guidance is not None and not 0 <= args.guidance <= 20:
+        parser.error("Choose a guidance scale from 0 to 20.")
     if not args.prompt.strip() or len(args.prompt) > 4096:
         parser.error("Supply a nonblank prompt up to 4096 characters.")
     if any(not 256 <= n <= 1024 or n % 16 for n in (args.width, args.height)):
@@ -87,7 +98,7 @@ def main(argv=None):
 
     # The launcher gives image generation its own process and Python environment.
     # Set Hub flags before importing any optional runtime libraries.
-    os.environ.update(HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1")
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1")
     try:
         target = _destination(args.output, seed)
         key, folder, spec = axiom_models.resolve_model_path(args.model, capability="image")
@@ -96,13 +107,9 @@ def main(argv=None):
         with model_session("image", args.power) as plan:
             if plan.profile == "low" and args.width * args.height > 512 * 512:
                 raise ValueError(f"{plan.reason}. Choose at most 262144 pixels (e.g. 512x512) or retry later.")
-            model = _load_model(folder, spec["bits"])
-            try:
-                result = model.generate_image(prompt=args.prompt, seed=seed, width=args.width, height=args.height,
-                                              num_inference_steps=4, guidance=1.0)
-                _save_png(result.image, target, (args.width, args.height))
-            finally:
-                del model
+            images.check_memory(spec.get("size", 0), args.width * args.height)
+            image = _generate(folder, spec, args, seed)
+            _save_png(image, target, (args.width, args.height))
     except KeyboardInterrupt:
         print("Image generation interrupted.", file=sys.stderr)
         return 130
