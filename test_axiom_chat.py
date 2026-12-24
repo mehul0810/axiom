@@ -220,7 +220,7 @@ class ChatTests(unittest.TestCase):
         out = io.StringIO()
         try:
             with patch("builtins.input", side_effect=lambda _: next(inputs)),                  contextlib.redirect_stdout(out):
-                self.assertEqual(axiom_chat.chat(None, tokenizer, generate, 1024), 0)
+                self.assertEqual(axiom_chat.chat(None, tokenizer, generate, 1024, auto_continue=False), 0)
             output = out.getvalue()
             self.assertIn("Type /continue", output)
             self.assertIn("Saved", output)
@@ -230,6 +230,42 @@ class ChatTests(unittest.TestCase):
         finally:
             if target.exists():
                 target.unlink()
+
+    def test_additional_domain_skills_trigger(self):
+        self.assertTrue(any("array_key_exists" in s for s in axiom_chat.select_skills("Fix a WordPress PHP array bug")))
+        self.assertTrue(any("@Observable" in s for s in axiom_chat.select_skills("Build a SwiftUI macOS view")))
+        self.assertTrue(any("TypeScript" in s for s in axiom_chat.select_skills("Refactor a React TSX component")))
+
+    def test_agents_md_and_compaction_and_unclosed_fence(self):
+        import tempfile
+        from pathlib import Path as _Path
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _Path(tmp)
+            (root / "AGENTS.md").write_text("Always use strict types.", encoding="utf-8")
+            sections = axiom_chat.load_agents_instructions(cwd=root)
+            self.assertTrue(any("Always use strict types." in s for s in sections))
+        summary = axiom_chat.compact_dropped_turns("", [
+            {"role": "user", "content": "Create a red cricket ball"},
+            {"role": "assistant", "content": "Wrote bpy script"},
+        ])
+        self.assertIn("Create a red cricket ball", summary)
+        self.assertTrue(axiom_chat.has_unclosed_fence("```python\nx = 1"))
+        self.assertFalse(axiom_chat.has_unclosed_fence("```python\nx = 1\n```"))
+
+    def test_sqlite_thread_store_roundtrip(self):
+        import tempfile
+        from pathlib import Path as _Path
+        from axiom_threads import ThreadStore
+        with tempfile.TemporaryDirectory() as tmp:
+            store = ThreadStore(_Path(tmp) / "threads.db")
+            tid = store.create()
+            store.append_turn(tid, "Plan a WordPress plugin", "Here is the plan.", summary="- Asked: Plan WP plugin")
+            loaded = store.load(tid)
+            self.assertEqual(loaded["title"], "Plan a WordPress plugin")
+            self.assertEqual(len(loaded["messages"]), 2)
+            self.assertEqual(loaded["summary"], "- Asked: Plan WP plugin")
+            store.clear_thread(tid)
+            self.assertEqual(store.load(tid)["messages"], [])
 
 if __name__ == "__main__":
     unittest.main()

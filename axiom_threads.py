@@ -1,0 +1,135 @@
+"""Lightweight SQLite persistence for Axiom task threads (stdlib only)."""
+
+from datetime import datetime, timezone
+from pathlib import Path
+import sqlite3
+import uuid
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class ThreadStore:
+    """Stores chat/task threads on disk under local/threads.db."""
+
+    def __init__(self, db_path):
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self._init_db()
+
+    def _connect(self):
+        con = sqlite3.connect(str(self.db_path))
+        con.row_factory = sqlite3.Row
+        con.execute("PRAGMA foreign_keys = ON")
+        return con
+
+    def _init_db(self):
+        with self._connect() as con:
+            con.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS threads (
+                    id TEXT PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    summary TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS messages (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    thread_id TEXT NOT NULL,
+                    role TEXT NOT NULL,
+                    content TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    FOREIGN KEY (thread_id) REFERENCES threads(id) ON DELETE CASCADE
+                );
+                CREATE INDEX IF NOT EXISTS idx_messages_thread
+                    ON messages(thread_id, id);
+                """
+            )
+
+    def create(self, title="New task"):
+        thread_id = uuid.uuid4().hex[:8]
+        now = _now()
+        clean_title = " ".join(title.split())[:80] or "New task"
+        with self._connect() as con:
+            con.execute(
+                "INSERT INTO threads (id, title, summary, created_at, updated_at) VALUES (?, ?, '', ?, ?)",
+                (thread_id, clean_title, now, now),
+            )
+        return thread_id
+
+    def exists(self, thread_id):
+        with self._connect() as con:
+            row = con.execute("SELECT 1 FROM threads WHERE id = ?", (thread_id,)).fetchone()
+            return row is not None
+
+    def list_threads(self, limit=20):
+        with self._connect() as con:
+            rows = con.execute(
+                """
+                SELECT t.id, t.title, t.updated_at,
+                       (SELECT COUNT(*) FROM messages m WHERE m.thread_id = t.id) AS message_count
+                FROM threads t
+                ORDER BY t.updated_at DESC, t.rowid DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def load(self, thread_id):
+        with self._connect() as con:
+            meta = con.execute(
+                "SELECT id, title, summary, created_at, updated_at FROM threads WHERE id = ?",
+                (thread_id,),
+            ).fetchone()
+            if meta is None:
+                raise ValueError(f"Thread not found: {thread_id}")
+            rows = con.execute(
+                "SELECT role, content FROM messages WHERE thread_id = ? ORDER BY id ASC",
+                (thread_id,),
+            ).fetchall()
+        return {
+            "id": meta["id"],
+            "title": meta["title"],
+            "summary": meta["summary"],
+            "messages": [{"role": r["role"], "content": r["content"]} for r in rows],
+        }
+
+    def append_turn(self, thread_id, user_text, assistant_text, summary=None):
+        now = _now()
+        with self._connect() as con:
+            meta = con.execute("SELECT title FROM threads WHERE id = ?", (thread_id,)).fetchone()
+            if meta is None:
+                raise ValueError(f"Thread not found: {thread_id}")
+            con.execute(
+                "INSERT INTO messages (thread_id, role, content, created_at) VALUES (?, 'user', ?, ?)",
+                (thread_id, user_text, now),
+            )
+            con.execute(
+                "INSERT INTO messages (thread_id, role, content, created_at) VALUES (?, 'assistant', ?, ?)",
+                (thread_id, assistant_text, now),
+            )
+            title = meta["title"]
+            if title == "New task":
+                title = " ".join(user_text.split())[:60] or title
+            if summary is None:
+                con.execute(
+                    "UPDATE threads SET title = ?, updated_at = ? WHERE id = ?",
+                    (title, now, thread_id),
+                )
+            else:
+                con.execute(
+                    "UPDATE threads SET title = ?, summary = ?, updated_at = ? WHERE id = ?",
+                    (title, summary, now, thread_id),
+                )
+
+    def clear_thread(self, thread_id):
+        now = _now()
+        with self._connect() as con:
+            con.execute("DELETE FROM messages WHERE thread_id = ?", (thread_id,))
+            con.execute(
+                "UPDATE threads SET summary = '', updated_at = ? WHERE id = ?",
+                (now, thread_id),
+            )

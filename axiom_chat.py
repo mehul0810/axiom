@@ -11,9 +11,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SKILLS_DIR = ROOT / "skills"
+THREADS_DB = ROOT / "local" / "threads.db"
 CONTEXT = 8192
 DEFAULT_MAX_TOKENS = 1024
 MAX_OUTPUT_TOKENS = 4096
+MAX_AGENTS_CHARS = 2000
+MAX_SUMMARY_CHARS = 900
+MAX_REPAIRS = 2
 CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 ROLE_MARKERS = ("<|im_start|>", "<|im_end|>")
 MAX_MESSAGE_CHARS = 65536
@@ -22,18 +26,50 @@ PYTHON_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL | re.IGNO
 
 BASE_SYSTEM_PROMPT = (
     "You are Axiom, a local offline text assistant running Qwen3.5 4B on Apple Silicon. "
-    "In chat mode you have NO sandbox, NO code execution, NO web search, and NO automatic file access. "
+    "In chat mode you have NO sandbox, NO automatic code execution, NO web search, and NO automatic file access. "
     "Never claim to run code, search a knowledge base, or modify files automatically. "
-    "Users can manually run /save, /check, and /blender on code blocks here, or use "
+    "Users can manually run /save, /check, /blender, and /threads here, or use "
     "./axiom agent, ./axiom code, ./axiom brief, and ./axiom check-python in the terminal. "
     "Be concise and direct. Skip filler preambles; put working code or answers first. "
+    "Keep code comments minimal and one-line. Do not invent CLI flags, APIs, or keyboard shortcuts. "
     "Ask one brief clarifying question if a request is ambiguous or destructive. "
     "If you are unsure of an API or shortcut, say so instead of guessing."
 )
 
 SKILL_TRIGGERS = {
     "blender-bpy.md": ("blender", "bpy", "3d", "mesh", "shader", "cycles", "eevee", "principled bsdf"),
+    "wordpress.md": ("wordpress", "wp_", "wpdb", "gutenberg", "woocommerce", "php"),
+    "swiftui.md": ("swift", "swiftui", "appkit", "uikit", "xcode", "macos", "ios"),
+    "react-ts.md": ("react", "typescript", "tsx", "jsx", "useeffect", "usestate", "javascript"),
 }
+
+
+def _read_bounded_file(path, limit=MAX_AGENTS_CHARS):
+    if not path.is_file() or path.is_symlink():
+        return ""
+    try:
+        text = path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+    if not text:
+        return ""
+    return text[:limit]
+
+
+def load_agents_instructions(cwd=None):
+    """Load universal AGENTS.md (fallback CLAUDE.md) and ~/.axiom/AGENTS.md."""
+    base = Path(cwd) if cwd is not None else ROOT
+    sections = []
+    global_path = Path.home() / ".axiom" / "AGENTS.md"
+    global_text = _read_bounded_file(global_path)
+    if global_text:
+        sections.append(f"Global instructions ({global_path.name}):\n{global_text}")
+    for candidate in (base / "AGENTS.md", base / "CLAUDE.md"):
+        local_text = _read_bounded_file(candidate)
+        if local_text:
+            sections.append(f"Project instructions ({candidate.name}):\n{local_text}")
+            break
+    return sections
 
 
 def select_skills(text, history=()):
@@ -52,11 +88,39 @@ def select_skills(text, history=()):
     return loaded
 
 
-def build_system_prompt(text, history=()):
-    skills = select_skills(text, history)
-    if not skills:
-        return BASE_SYSTEM_PROMPT
-    return BASE_SYSTEM_PROMPT + "\n\n" + "\n\n".join(skills)
+def build_system_prompt(text, history=(), summary="", cwd=None):
+    sections = [BASE_SYSTEM_PROMPT]
+    sections.extend(load_agents_instructions(cwd))
+    sections.extend(select_skills(text, history))
+    if summary.strip():
+        sections.append(f"Earlier thread summary:\n{summary.strip()[:MAX_SUMMARY_CHARS]}")
+    return "\n\n".join(sections)
+
+
+def compact_dropped_turns(existing_summary, dropped_messages):
+    """Deterministically compress dropped turns into a compact rolling summary."""
+    lines = []
+    if existing_summary.strip():
+        lines.extend(line for line in existing_summary.splitlines() if line.strip())
+    for i in range(0, len(dropped_messages), 2):
+        user_msg = dropped_messages[i].get("content", "")
+        asst_msg = dropped_messages[i + 1].get("content", "") if i + 1 < len(dropped_messages) else ""
+        u_short = " ".join(user_msg.split())[:100]
+        a_short = " ".join(asst_msg.split())[:100]
+        if u_short:
+            entry = f"- Asked: {u_short}"
+            if a_short:
+                entry += f" -> {a_short}"
+            lines.append(entry)
+    compacted = "\n".join(lines)
+    if len(compacted) > MAX_SUMMARY_CHARS:
+        compacted = "\n".join(lines[-6:])[:MAX_SUMMARY_CHARS]
+    return compacted
+
+
+def has_unclosed_fence(text):
+    """Return True if a reply ends inside an unclosed triple-backtick code block."""
+    return (text or "").count("```") % 2 == 1
 
 
 def extract_python_block(answer):
@@ -175,21 +239,152 @@ def print_help():
         "  /continue         Continue the previous response if it hit the token limit\n"
         "  /save [path]      Save the last fenced Python block (default: local/last_script.py)\n"
         "  /check [path]     Syntax-check the last saved script without running it\n"
-        "  /blender [path]   Run the last saved script in headless Blender\n"
+        "  /blender [path]   Run the last saved script in headless Blender (offers auto-repair on error)\n"
+        "  /threads          List saved SQLite task threads\n"
+        "  /thread <id>      Switch to a saved thread (or '/thread new')\n"
         "  /status           Show resource readings\n"
-        "  /clear            Clear this session and prompt cache\n"
+        "  /clear            Clear this thread and prompt cache\n"
         "  /help             Show this help\n"
         "  /quit             Exit"
     )
 
 
-def chat(model, tokenizer, generate, max_tokens, cache=None, planner=None):
+def _stream_reply(model, tokenizer, generate, history, text, max_tokens, summary, cache, planner):
+    plan = planner(max_tokens) if planner is not None else None
+    if plan is not None and plan.reason:
+        print(f"Resource-aware prompt processing: {plan.reason}.")
+    system_prompt = build_system_prompt(text, history, summary=summary)
+    ids, retained, removed = prepare_prompt(
+        tokenizer, history, text, max_tokens, system_prompt=system_prompt
+    )
+    if removed:
+        dropped = history[: removed * 2]
+        summary = compact_dropped_turns(summary, dropped)
+        print(f"Context limit: compacted {removed} older conversation turn(s) into thread summary.")
+    print("axiom > ", end="", flush=True)
+    pieces = []
+    finish = None
+    if cache is None:
+        options = {"prefill_step_size": plan.prefill_step_size} if plan is not None else {}
+        stream = generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, **options)
+    else:
+        messages = [
+            {"role": "system", "content": system_prompt},
+            *retained,
+            {"role": "user", "content": text},
+        ]
+        stream = cache.stream(
+            model, tokenizer, generate, ids, max_tokens, messages,
+            trimmed=bool(removed),
+            prefill_step_size=plan.prefill_step_size if plan is not None else 2048,
+        )
+    try:
+        for response in stream:
+            piece = CONTROL.sub("", response.text)
+            pieces.append(piece)
+            print(piece, end="", flush=True)
+            finish = response.finish_reason
+    finally:
+        stream.close()
+    print()
+    answer = "".join(pieces).strip()
+    return answer, finish, retained, summary
+
+
+def chat(
+    model,
+    tokenizer,
+    generate,
+    max_tokens,
+    cache=None,
+    planner=None,
+    store=None,
+    thread_id=None,
+    auto_continue=True,
+):
     history = []
-    last_answer = ""
+    summary = ""
+    if store is not None:
+        if thread_id is None:
+            thread_id = store.create("New task")
+        elif not store.exists(thread_id):
+            raise ValueError(f"Thread not found: {thread_id}")
+        loaded = store.load(thread_id)
+        history = loaded["messages"]
+        summary = loaded["summary"]
+
+    last_answer = history[-1]["content"] if history and history[-1]["role"] == "assistant" else ""
     last_truncated = False
     last_script = None
-    print(f"Axiom chat · Qwen3.5 4B · {CONTEXT}-token context · {max_tokens}-token reply cap")
-    print("Session memory only. Commands: /continue, /save, /check, /blender, /status, /clear, /help, /quit")
+    thread_label = f" · thread {thread_id}" if thread_id else ""
+    mem_label = "Persistent SQLite threads" if store is not None else "Session memory only"
+    print(f"Axiom chat · Qwen3.5 4B · {CONTEXT}-token context · {max_tokens}-token reply cap{thread_label}")
+    print(f"{mem_label}. Commands: /continue, /save, /check, /blender, /threads, /status, /clear, /help, /quit")
+
+    def run_turn(prompt_text, is_continue=False, allow_auto_continue=False):
+        nonlocal history, summary, last_answer, last_truncated
+        answer, finish, retained, new_summary = _stream_reply(
+            model, tokenizer, generate, history, prompt_text, max_tokens, summary, cache, planner
+        )
+        if finish not in ("stop", "length"):
+            print("Generation stopped unexpectedly. The turn was not saved.")
+            return False
+        if not answer:
+            print("No response was generated. The turn was not saved.")
+            return False
+        if any(marker in answer for marker in ROLE_MARKERS):
+            print("The response contained a reserved chat marker. The turn was not saved.")
+            return False
+        combined = (last_answer + "\n" + answer) if is_continue else answer
+        last_answer = combined
+        last_truncated = finish == "length"
+        if cache is not None:
+            cache.commit()
+        summary = new_summary
+        history = [
+            *retained,
+            {"role": "user", "content": prompt_text},
+            {"role": "assistant", "content": answer},
+        ]
+        if store is not None and thread_id is not None:
+            store.append_turn(thread_id, prompt_text, answer, summary=summary)
+        if last_truncated and allow_auto_continue and auto_continue and has_unclosed_fence(combined):
+            print("[Auto-continuing unclosed code block...]")
+            return run_turn(CONTINUE_PROMPT, is_continue=True, allow_auto_continue=False)
+        if last_truncated:
+            print("[Response reached the token limit. Type /continue to keep generating.]")
+        return True
+
+    def repair_loop(target, runner, label):
+        nonlocal last_script
+        for attempt in range(MAX_REPAIRS):
+            ok, message = runner(target)
+            print(message)
+            if ok:
+                return
+            try:
+                choice = input(f"Ask Axiom to fix this {label} error (attempt {attempt + 1}/{MAX_REPAIRS})? [y/N] ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                print()
+                return
+            if choice not in ("y", "yes"):
+                return
+            repair_prompt = (
+                f"The script failed {label} with this error:\n{message}\n\n"
+                "Return the complete fixed Python script in one ```python``` block only."
+            )
+            if not run_turn(repair_prompt, is_continue=False, allow_auto_continue=True):
+                return
+            code = extract_python_block(last_answer)
+            if not code:
+                print("No fenced Python code block found in the repair reply.")
+                return
+            target.write_text(code, encoding="utf-8")
+            last_script = target
+            print(f"Updated {target} ({len(code.splitlines())} lines). Re-running {label}...")
+        ok, message = runner(target)
+        print(message)
+
     while True:
         try:
             text = input("you > ").strip()
@@ -206,15 +401,51 @@ def chat(model, tokenizer, generate, max_tokens, cache=None, planner=None):
             return 0
         if text == "/clear":
             history.clear()
+            summary = ""
             last_answer = ""
             last_truncated = False
             last_script = None
+            if store is not None and thread_id is not None:
+                store.clear_thread(thread_id)
             if cache is not None:
                 cache.clear()
             print("Conversation cleared.")
             continue
         if text == "/help":
             print_help()
+            continue
+        if text == "/threads":
+            if store is None:
+                print("Persistent threads are not enabled in this session.")
+                continue
+            rows = store.list_threads()
+            if not rows:
+                print("No saved threads.")
+            for row in rows:
+                marker = "*" if row["id"] == thread_id else " "
+                print(f"{marker} {row['id']}  ({row['message_count']} msgs)  {row['title']}")
+            continue
+        if text.startswith("/thread "):
+            if store is None:
+                print("Persistent threads are not enabled in this session.")
+                continue
+            target_id = text[len("/thread "):].strip()
+            try:
+                if target_id == "new":
+                    thread_id = store.create("New task")
+                else:
+                    store.load(target_id)
+                    thread_id = target_id
+                loaded = store.load(thread_id)
+                history = loaded["messages"]
+                summary = loaded["summary"]
+                last_answer = history[-1]["content"] if history and history[-1]["role"] == "assistant" else ""
+                last_truncated = False
+                if cache is not None:
+                    cache.clear()
+                print(f"Switched to thread {thread_id} ({len(history)} messages).")
+            except ValueError as error:
+                print(error)
             continue
         if text == "/status":
             try:
@@ -244,8 +475,7 @@ def chat(model, tokenizer, generate, max_tokens, cache=None, planner=None):
                 if not target.is_file():
                     print(f"Script not found: {target}. Use /save first.")
                     continue
-                _, message = check_python_file(target)
-                print(message)
+                repair_loop(target, check_python_file, "syntax check")
             except ValueError as error:
                 print(f"Check failed: {error}")
             continue
@@ -254,11 +484,11 @@ def chat(model, tokenizer, generate, max_tokens, cache=None, planner=None):
             try:
                 target = resolve_local_script(arg) if arg else (last_script or resolve_local_script(""))
                 print(f"Running headless Blender on {target} ...")
-                _, message = run_blender_script(target)
-                print(message)
+                repair_loop(target, run_blender_script, "Blender")
             except ValueError as error:
                 print(f"Blender failed: {error}")
             continue
+
         is_continue = text == "/continue"
         if is_continue:
             if not last_truncated:
@@ -267,62 +497,7 @@ def chat(model, tokenizer, generate, max_tokens, cache=None, planner=None):
             text = CONTINUE_PROMPT
 
         try:
-            plan = planner(max_tokens) if planner is not None else None
-            if plan is not None and plan.reason:
-                print(f"Resource-aware prompt processing: {plan.reason}.")
-            system_prompt = build_system_prompt(text, history)
-            ids, retained, removed = prepare_prompt(
-                tokenizer, history, text, max_tokens, system_prompt=system_prompt
-            )
-            if removed:
-                print(f"Context limit: omitting {removed} older conversation turn(s) from this reply.")
-            print("axiom > ", end="", flush=True)
-            pieces = []
-            finish = None
-            if cache is None:
-                options = {"prefill_step_size": plan.prefill_step_size} if plan is not None else {}
-                stream = generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, **options)
-            else:
-                messages = [
-                    {"role": "system", "content": system_prompt},
-                    *retained,
-                    {"role": "user", "content": text},
-                ]
-                stream = cache.stream(
-                    model, tokenizer, generate, ids, max_tokens, messages,
-                    trimmed=bool(removed),
-                    prefill_step_size=plan.prefill_step_size if plan is not None else 2048,
-                )
-            try:
-                for response in stream:
-                    piece = CONTROL.sub("", response.text)
-                    pieces.append(piece)
-                    print(piece, end="", flush=True)
-                    finish = response.finish_reason
-            finally:
-                stream.close()
-            print()
-            answer = "".join(pieces).strip()
-            if finish not in ("stop", "length"):
-                print("Generation stopped unexpectedly. The turn was not saved.")
-                continue
-            if not answer:
-                print("No response was generated. The turn was not saved.")
-                continue
-            if any(marker in answer for marker in ROLE_MARKERS):
-                print("The response contained a reserved chat marker. The turn was not saved.")
-                continue
-            last_answer = (last_answer + "\n" + answer) if is_continue else answer
-            last_truncated = finish == "length"
-            if last_truncated:
-                print("[Response reached the token limit. Type /continue to keep generating.]")
-            if cache is not None:
-                cache.commit()
-            history = [
-                *retained,
-                {"role": "user", "content": text},
-                {"role": "assistant", "content": answer},
-            ]
+            run_turn(text, is_continue=is_continue, allow_auto_continue=not is_continue)
         except KeyboardInterrupt:
             print("\nGeneration stopped. The turn was not saved.")
         except (OSError, RuntimeError, ValueError) as error:
@@ -336,6 +511,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
+    parser.add_argument("--thread", help="Resume an existing saved thread ID")
+    parser.add_argument("--no-auto-continue", action="store_true", help="Disable auto-continue for unclosed code fences")
     args = parser.parse_args()
     if not 1 <= args.max_tokens <= MAX_OUTPUT_TOKENS:
         parser.error(f"--max-tokens must be between 1 and {MAX_OUTPUT_TOKENS}.")
@@ -350,6 +527,7 @@ def main():
         from speed import verify_model
         from axiom_cache import PromptCache
         from axiom_resources import plan_turn
+        from axiom_threads import ThreadStore
         import mlx.core as mx
 
         # MLX-LM creates its generation stream when imported. Select the device
@@ -365,9 +543,17 @@ def main():
             tokenizer_config={"trust_remote_code": False, "local_files_only": True},
         )
         mx.eval(model.parameters())
+        store = ThreadStore(THREADS_DB)
         return chat(
-            model, tokenizer, stream_generate, args.max_tokens,
-            PromptCache(context=CONTEXT), plan_turn,
+            model,
+            tokenizer,
+            stream_generate,
+            args.max_tokens,
+            PromptCache(context=CONTEXT),
+            plan_turn,
+            store=store,
+            thread_id=args.thread,
+            auto_continue=not args.no_auto_continue,
         )
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         parser.exit(2, f"Axiom chat: {error}\nSee SETUP.md for local setup.\n")

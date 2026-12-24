@@ -210,14 +210,21 @@ class AgentTests(unittest.TestCase):
     def test_oversized_context_fails_without_looping(self):
         class Oversized:
             def apply_chat_template(self, messages, **kwargs):
-                return [0] * 2048
+                return [0] * agent.CONTEXT
         with self.assertRaises(ValueError):
-            agent.make_prompt(Oversized(), 'task', [{'role': 'assistant', 'content': 'read'}, {'role': 'user', 'content': 'x' * 8000}], output_tokens=384)
+            agent.make_prompt(Oversized(), 'task', [{'role': 'assistant', 'content': 'read'}, {'role': 'user', 'content': 'x' * (agent.CONTEXT * 2)}], output_tokens=384)
 
     def test_context_stays_within_2048(self):
         ids, _ = agent.make_prompt(Tokenizer(), 'small task', [], output_tokens=384)
         self.assertLessEqual(len(ids) + 384, agent.CONTEXT)
 
+
+    def test_ask_user_action_is_accepted(self):
+        parsed = agent.parse_action('{"tool":"ask_user","question":"Which file should I update?"}', "stop")
+        self.assertEqual(parsed["tool"], "ask_user")
+        self.assertEqual(parsed["question"], "Which file should I update?")
+        with self.assertRaises(ValueError):
+            agent.parse_action('{"tool":"ask_user"}', "stop")
 
 if __name__ == '__main__':
     unittest.main()
