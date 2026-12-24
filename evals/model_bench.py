@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from axiom.runtime.backend import make_mlx_backend, make_repetition_processors
+from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import run_isolated
 from axiom_models import resolve_model_path
 
@@ -107,7 +107,10 @@ def _run_task(task, code, tmp_dir, *, runtime=None):
 
 
 def run_model_bench(model_key=None, max_tokens=256):
-    key, model_path, _ = resolve_model_path(model_key)
+    key, model_path, spec = resolve_model_path(model_key, capability="code")
+    context_limit = spec.get("max_context", 8192)
+    if not 1 <= max_tokens < context_limit:
+        raise ValueError(f"--max-tokens must be positive and leave room for the prompt in {context_limit} tokens.")
     load_fn, release_fn, stream_generate = make_mlx_backend(model_path, device="gpu")
     processors = make_repetition_processors(1.08)
     model, tokenizer = load_fn()
@@ -122,10 +125,10 @@ def run_model_bench(model_key=None, max_tokens=256):
                     continue
                 total += 1
                 t0 = time.perf_counter()
-                ids = tokenizer.apply_chat_template(
-                    [{"role": "user", "content": task["prompt"]}],
-                    tokenize=True, add_generation_prompt=True, enable_thinking=False,
-                )
+                ids = encode_chat(tokenizer, [{"role": "user", "content": task["prompt"]}])
+                if len(ids) + max_tokens > context_limit:
+                    print(f"[FAIL] {task['id']}: prompt and response exceed the {context_limit}-token context.")
+                    continue
                 pieces = [r.text for r in stream_generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, logits_processors=processors)]
                 elapsed = time.perf_counter() - t0
                 code = _extract_code("".join(pieces))
@@ -151,10 +154,13 @@ def run_model_bench(model_key=None, max_tokens=256):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default=None, help="Registry model key from models.json")
+    parser.add_argument("--model", metavar="KEY", help="Installed coding model (default: configured code model)")
     parser.add_argument("--max-tokens", type=int, default=256)
     args = parser.parse_args()
-    return run_model_bench(args.model, max_tokens=args.max_tokens)
+    try:
+        return run_model_bench(args.model, max_tokens=args.max_tokens)
+    except (ImportError, OSError, RuntimeError, ValueError) as error:
+        parser.exit(2, f"Axiom benchmark: {error}\n")
 
 
 if __name__ == "__main__":

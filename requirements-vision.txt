@@ -1,0 +1,8 @@
+# Optional Apple Silicon image understanding. Keep separate from the chat runtime.
+mlx-vlm==0.8.6
+mlx==0.33.0
+mlx-metal==0.33.0
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface-hub==2.8.0
+pillow==13.0.0

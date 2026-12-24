@@ -21,7 +21,8 @@ from axiom_tools import execute_tool, parse_tool_call
 
 class PlatformTests(unittest.TestCase):
     def test_model_registry(self):
-        key, spec = get_model()
+        with patch("axiom_models._overrides", return_value={}):
+            key, spec = get_model()
         self.assertEqual(key, "qwen35-4b")
         self.assertIn("repo", spec)
         keys = {m["key"] for m in list_models()}

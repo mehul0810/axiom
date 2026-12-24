@@ -192,6 +192,10 @@ class SharedModelServer:
         max_tokens = req.get("max_tokens", 1024)
         if not isinstance(messages, list) or not messages:
             raise ValueError("messages must be a non-empty list.")
+        # Some templates construct a control token from the role rather than a literal.
+        if any(not isinstance(m, dict) or m.get("role") not in ("system", "user", "assistant", "tool", "developer")
+               or not isinstance(m.get("content"), str) for m in messages):
+            raise ValueError("Each message needs a supported chat role and text content.")
         if type(max_tokens) is not int or not 1 <= max_tokens <= 4096:
             raise ValueError("Invalid max_tokens.")
         options = {"enable_thinking": bool(req.get("enable_thinking", False))}
@@ -450,7 +454,7 @@ def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=N
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default=None, help="Registry model key from models.json")
+    parser.add_argument("--model", metavar="KEY", help="Installed chat model (default: configured chat model)")
     parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
     parser.add_argument("--idle-timeout", type=int, default=120)
     parser.add_argument("--socket", default=str(DEFAULT_SOCKET))
@@ -459,18 +463,19 @@ def main():
     _src = str(ROOT / "src")
     if _src not in sys.path:
         sys.path.insert(0, _src)
-    from axiom.runtime.backend import make_mlx_backend, make_repetition_processors
+    from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
     from axiom_models import resolve_model_path
 
-    key, model_path, spec = resolve_model_path(args.model)
-    model_id = _model_identity(model_path)
-    loader, unloader, stream_generate = make_mlx_backend(model_path, device=args.device)
-    processors = make_repetition_processors(1.08)
+    try:
+        key, model_path, spec = resolve_model_path(args.model, capability="chat")
+        model_id = _model_identity(model_path)
+        loader, unloader, stream_generate = make_mlx_backend(model_path, device=args.device)
+        processors = make_repetition_processors(1.08)
+    except (ImportError, OSError, RuntimeError, ValueError) as error:
+        parser.exit(2, f"Axiom daemon: {error}\n")
 
     def iter_generator(model, tokenizer, messages, max_tokens, enable_thinking=False, prefill_step_size=2048):
-        ids = tokenizer.apply_chat_template(
-            messages, tokenize=True, add_generation_prompt=True, enable_thinking=enable_thinking
-        )
+        ids = encode_chat(tokenizer, messages, enable_thinking=enable_thinking)
         if len(ids) + max_tokens > int(spec.get("max_context", 8192)):
             raise ValueError("Prompt and response exceed the selected model's context.")
         for r in stream_generate(

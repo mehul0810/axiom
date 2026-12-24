@@ -1,16 +1,32 @@
 #!/bin/sh
 set -eu
 axiom_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-if [ "${1-}" = "chat" ] || [ "${1-}" = "code" ] || [ "${1-}" = "agent" ] || [ "${1-}" = "daemon" ]; then
+if [ "${1-}" = "help" ]; then
+    shift
+    set -- "$@" --help
+fi
+case "${1-}" in
+  models|chat|code|agent|daemon|vision|image)
     command=$1
     shift
+    if [ "$command" = models ]; then
+        command=model_manager
+    fi
     chat_python="${AXIOM_CHAT_PYTHON:-$axiom_dir/local/qwen-env/bin/python}"
+    if [ "$command" = image ]; then
+        chat_python="${AXIOM_IMAGE_PYTHON:-$axiom_dir/local/image-env/bin/python}"
+        if [ ! -x "$chat_python" ]; then
+            echo "Install the separate image environment as described in SETUP.md." >&2
+            exit 2
+        fi
+    fi
     if [ ! -x "$chat_python" ]; then
-        printf '%s\n' "Axiom chat, code and agent need the local Qwen environment. Run ./setup.sh or see SETUP.md." >&2
+        printf '%s\n' "Axiom needs the local Qwen environment. Run ./setup.sh --skip-model or see SETUP.md." >&2
         exit 2
     fi
     exec "$chat_python" -B "$axiom_dir/axiom_${command}.py" "$@"
-fi
+    ;;
+esac
 if [ "${1-}" = "doctor" ]; then
     shift
     exec "${AXIOM_PYTHON:-python3}" -B "$axiom_dir/src/axiom/runtime/hardware.py" "$@"

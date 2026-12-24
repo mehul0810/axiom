@@ -1,0 +1,10 @@
+# Optional Apple Silicon image runtime. Install in local/image-env only.
+# MFLUX and Axiom's text runtime require different MLX and Hub versions.
+mflux==0.25.0
+mlx==0.32.5
+mlx-metal==0.32.5
+torch==2.16.0
+transformers==5.24.1
+tokenizers==0.23.3
+huggingface-hub==1.33.0
+pillow==13.0.0

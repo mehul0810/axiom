@@ -72,8 +72,6 @@ class ChatTests(unittest.TestCase):
         core.set_default_device = selected.append
         core.eval = lambda *args: None
         mlx.core = core
-        speed = types.ModuleType("speed")
-        speed.verify_model = lambda name: ("/local/model", {})
         lm = types.ModuleType("mlx_lm")
         lm.load = lambda *args, **kwargs: (SimpleNamespace(parameters=lambda: {}), Tokenizer())
         lm.stream_generate = lambda *args, **kwargs: iter(())
@@ -84,8 +82,9 @@ class ChatTests(unittest.TestCase):
                 self.assertEqual(selected, [core.cpu])
             return real_import(name, *args, **kwargs)
 
-        modules = {"mlx": mlx, "mlx.core": core, "mlx_lm": lm, "speed": speed}
+        modules = {"mlx": mlx, "mlx.core": core, "mlx_lm": lm}
         with tempfile.TemporaryDirectory() as tmp, patch.object(axiom_chat, "THREADS_DB", Path(tmp) / "threads.db"), \
+                patch.object(axiom_chat, "resolve_model_path", return_value=("fixture", tmp, {"max_context": 8192})), \
                 patch.dict(sys.modules, modules), patch.object(sys, "argv", ["axiom", "--device", "cpu"]), \
                 patch("builtins.__import__", side_effect=checked_import), \
                 patch("builtins.input", side_effect=["/quit"]), contextlib.redirect_stdout(io.StringIO()):

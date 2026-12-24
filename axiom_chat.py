@@ -1,4 +1,4 @@
-"""Local interactive chat with Axiom's Qwen3.5 4B backend."""
+"""Local interactive chat with an installed Axiom model."""
 
 import argparse
 import hashlib
@@ -6,6 +6,7 @@ import json
 import select
 from pathlib import Path
 import re
+import shlex
 import sqlite3
 import sys
 
@@ -13,7 +14,7 @@ _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from axiom.runtime.backend import configure_offline_env, make_mlx_backend, make_repetition_processors
+from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom.tools.safety import safe_target
 from axiom_models import list_models, resolve_model_path
@@ -214,16 +215,7 @@ def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None, con
     removed = 0
     while True:
         convo = ([sys_msg] if sys_msg else []) + [*kept, current]
-        try:
-            ids = tokenizer.apply_chat_template(
-                convo,
-                tokenize=True,
-                return_dict=False,  # Count token IDs, including with the raw daemon client tokenizer.
-                add_generation_prompt=True,
-                enable_thinking=enable_thinking,
-            )
-        except Exception as error:
-            raise ValueError(f"Could not format the conversation: {error}") from error
+        ids = encode_chat(tokenizer, convo, enable_thinking=enable_thinking)
         limit = CONTEXT if context_limit is None else int(context_limit)
         if len(ids) + max_tokens <= limit:
             return ids, kept, removed
@@ -246,7 +238,8 @@ def print_help():
         "  /threads          List saved SQLite task threads\n"
         "  /thread <id>      Switch to a saved thread (or '/thread new')\n"
         "  /status           Show resource readings\n"
-        "  /models           List models from models.json registry\n"
+        "  /models           Show the current model, installed models and defaults\n"
+        "  /model KEY        Select a chat model (shared servers require a separate session)\n"
         "  /mode ask|auto    Set tool permission mode for this thread\n"
         "  /unload           Unload the model now to free memory (reloads on next message)\n"
         "  /clear            Clear chat, title, summary, script selection and cache. Saved files remain.\n"
@@ -358,8 +351,10 @@ def chat(
     thinking_mode="off",
     tools_enabled=False,
     permission_mode="ask",
-    model_key="qwen35-4b",
+    model_key="local",
     project=None,
+    local_device=None,
+    daemon_device="gpu",
 ):
     def activate(target_id, requested_root=None, initial_mode="ask"):
         nonlocal thread_id, thread_cwd, permission_mode, history, summary, last_answer, last_truncated, last_script
@@ -421,8 +416,9 @@ def chat(
 
     thread_label = f" · thread {thread_id}" if thread_id else ""
     mem_label = (f"Chat and tool feedback saved in {store.db_path}" if store is not None else "Session memory only")
-    print(f"Axiom chat · {model_key} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
-    print(f"{mem_label}. Commands: /continue, /save, /check, /blender, /threads, /status, /unload, /clear, /help, /quit")
+    daemon_label = " (daemon)" if getattr(generate, "_axiom_daemon", False) else ""
+    print(f"Axiom chat · {model_key}{daemon_label} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
+    print(f"{mem_label}. Commands: /continue, /save, /check, /blender, /threads, /models, /status, /unload, /clear, /help, /quit")
 
     def unload_model(reason="Idle timeout"):
         nonlocal model, tokenizer
@@ -581,10 +577,65 @@ def chat(
             print_help()
             continue
         if text == "/models":
-            for m in list_models():
-                flag = "*" if m["key"] == model_key else " "
-                state = "installed" if m["installed"] else "not downloaded"
-                print(f"{flag} {m['key']}  ({m['approx_gb']} GB, {m['active_params']})  [{state}]  {m['repo']}")
+            try:
+                for m in list_models():
+                    flag = "*" if m["key"] == model_key else " "
+                    state = "installed" if m["installed"] else "not installed"
+                    defaults = ", ".join(m["defaults"]) or "none"
+                    roles = ", ".join(m["capabilities"])
+                    size = f"  · ~{m['approx_gb']} GB" if m.get("approx_gb") else ""
+                    params = f", {m['active_params']}" if m.get("active_params") else ""
+                    print(f"{flag} {m['key']}  [{state}]  {roles}  · default for: {defaults}"
+                          f"{size}{params}  · {m['repo']}")
+                print("* Current chat model. Use /model KEY to choose another installed model.")
+            except (OSError, RuntimeError, ValueError) as error:
+                print(f"Could not list models: {error}")
+            continue
+        if text == "/model" or text.startswith("/model "):
+            parts = text.split()
+            if len(parts) != 2:
+                print("Usage: /model KEY. Use /models to see available keys.")
+                continue
+            try:
+                key, path, spec = resolve_model_path(parts[1], capability="chat")
+                if key == model_key:
+                    print(f"Already using {key}.")
+                    continue
+                if local_device is not None:
+                    limit = spec["max_context"]
+                    ceiling = select_context_profile(profile_mode, model_max_context=limit)["context"]
+                    if max_tokens >= ceiling:
+                        raise ValueError("Restart with a smaller --max-tokens for this model.")
+                    # Preparing the backend creates closures only. Never hold two
+                    # sets of weights or carry the previous tokenizer's cache over.
+                    next_backend = make_mlx_backend(path, device=local_device)
+                    unload_model("Model change")
+                    if cache is not None:
+                        cache.clear()
+                        cache.context = ceiling
+                    loader, unloader, generate = next_backend
+                    model_key, model_max_context = key, limit
+                    print(f"Selected {key} for the next message. Saved defaults unchanged.")
+                    continue
+            except KeyboardInterrupt:
+                print("\nModel selection interrupted.")
+                continue
+            except (OSError, RuntimeError, ValueError) as error:
+                print(f"Could not select model: {error}")
+                continue
+            executable = "./axiom" if Path.cwd() == ROOT else str(ROOT / "axiom")
+            command = [executable, "chat", "--model", key]
+            limit = select_context_profile(profile_mode, model_max_context=spec["max_context"])["context"]
+            command.extend(["--profile", profile_mode, "--thinking", thinking_mode,
+                            "--device", daemon_device, "--idle-timeout", str(idle_timeout),
+                            "--max-tokens", str(min(max_tokens, limit // 2))])
+            if not auto_continue:
+                command.append("--no-auto-continue")
+            if store is not None and thread_id is not None:
+                command.extend(["--thread", str(thread_id)])
+            if tools_enabled:
+                command.append("--tools")
+            print(f"Still using {model_key}. To change models, /quit and run {shlex.join(command)}")
             continue
         if text.startswith("/mode "):
             new_mode = text[len("/mode "):].strip()
@@ -635,7 +686,7 @@ def chat(
                     continue
                 state = "loaded" if model is not None else "unloaded (idle)"
                 reading = planner(max_tokens).status if planner is not None else "Resource monitor unavailable."
-                print(f"Model: {state} · {reading}")
+                print(f"Model: {model_key} · {state} · {reading}")
             except KeyboardInterrupt:
                 print("\nResource check stopped.")
             except (OSError, RuntimeError) as error:
@@ -718,7 +769,7 @@ def main():
     parser.add_argument("--thread", help="Resume an existing saved thread ID")
     parser.add_argument("--project", default=None, help="Active project directory for AGENTS.md scope (default: current directory)")
     parser.add_argument("--no-auto-continue", action="store_true", help="Disable auto-continue for unclosed code fences")
-    parser.add_argument("--model", default=None, help="Model key from models.json registry")
+    parser.add_argument("--model", metavar="KEY", help="Installed chat model (default: configured chat model)")
     parser.add_argument("--profile", choices=("auto", "low", "normal", "high"), default="auto", help="Context ceiling profile (4K/8K/16K)")
     parser.add_argument("--thinking", choices=("off", "on", "auto"), default="off", help="Adaptive reasoning effort toggle")
     parser.add_argument("--tools", action="store_true", help="Enable structured JSON tool calling")
@@ -742,7 +793,7 @@ def main():
 
         if args.project is not None:
             args.project = _project_directory(args.project)
-        model_key, model_path, model_spec = resolve_model_path(args.model)
+        model_key, model_path, model_spec = resolve_model_path(args.model, capability="chat")
         model_max_ctx = int(model_spec.get("max_context", CONTEXT))
         ceiling = select_context_profile(args.profile, model_max_context=model_max_ctx)["context"]
         if args.max_tokens >= ceiling:
@@ -757,12 +808,13 @@ def main():
             daemon_gen = make_daemon_generate(model=model_key, model_path=model_path, device=args.device)
             return chat(
                 None, tokenizer, daemon_gen, args.max_tokens,
+                daemon_device=args.device, idle_timeout=args.idle_timeout,
                 cache=None, planner=plan_turn, store=store, thread_id=args.thread,
                 auto_continue=not args.no_auto_continue,
                 profile_mode=args.profile, model_max_context=model_max_ctx,
                 thinking_mode=args.thinking, tools_enabled=args.tools,
                 permission_mode="auto" if args.auto else "ask",
-                model_key=f"{model_key} (daemon)",
+                model_key=model_key,
                 project=args.project,
             )
         load_backend, release_backend, stream_generate = make_mlx_backend(model_path, device=args.device)
@@ -776,6 +828,7 @@ def main():
             thread_id=args.thread,
             auto_continue=not args.no_auto_continue,
             loader=load_backend,
+            local_device=args.device,
             unloader=release_backend,
             idle_timeout=max(0, args.idle_timeout),
             profile_mode=args.profile,

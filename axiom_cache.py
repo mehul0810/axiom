@@ -8,7 +8,7 @@ _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from axiom.runtime.backend import REPETITION_CONTEXT_SIZE
+from axiom.runtime.backend import REPETITION_CONTEXT_SIZE, encode_chat
 
 
 def _prefill(model, layers, tokens, step):
@@ -67,9 +67,8 @@ class PromptCache:
         # Qwen3.5 drops the empty thinking block when reformatting earlier
         # replies. ArraysCache cannot rewind, so stop *before* that header.
         try:
-            prefix = tuple(tokenizer.apply_chat_template(
-                messages, tokenize=True, return_dict=False, add_generation_prompt=False, enable_thinking=enable_thinking))
-        except Exception:
+            prefix = tuple(encode_chat(tokenizer, messages, add_generation_prompt=False, enable_thinking=enable_thinking))
+        except ValueError:
             # Only the optional prefix rendering failed. The validated full
             # prompt still works. Never retry a stream that may have emitted text.
             prefix = ()

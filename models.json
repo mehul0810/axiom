@@ -7,7 +7,7 @@
       "approx_gb": 2.9,
       "active_params": "4B",
       "max_context": 16384,
-      "capabilities": ["text", "chat", "code"],
+      "capabilities": ["text", "chat", "code", "agent", "vision"],
       "pinned_eval": true
     },
     "qwen3-4b": {
@@ -16,7 +16,7 @@
       "approx_gb": 2.1,
       "active_params": "4B",
       "max_context": 16384,
-      "capabilities": ["text", "code"],
+      "capabilities": ["text", "chat", "code", "agent"],
       "pinned_eval": true
     },
     "qwen35-2b": {
@@ -25,7 +25,7 @@
       "approx_gb": 1.6,
       "active_params": "2B",
       "max_context": 8192,
-      "capabilities": ["text", "chat"],
+      "capabilities": ["text", "chat", "code", "agent", "vision"],
       "pinned_eval": true
     },
     "qwen35-9b": {
@@ -34,8 +34,33 @@
       "approx_gb": 5.8,
       "active_params": "9B",
       "max_context": 16384,
-      "capabilities": ["text", "chat", "code"],
+      "capabilities": ["text", "chat", "code", "agent"],
       "pinned_eval": false
+    },
+    "flux2-klein-4b-q4": {
+      "repo": "mflux-community/flux2-klein-4b-mflux-q4",
+      "revision": "794cd159538149ad9830848508c31f0ea7088e58",
+      "approx_gb": 4.62,
+      "bits": 4,
+      "capabilities": ["image"]
+    },
+    "flux2-klein-4b-q8": {
+      "repo": "mflux-community/flux2-klein-4b-mflux-q8",
+      "revision": "755dc213d6767d4a4eae9291dd3f6e829454177e",
+      "approx_gb": 8.57,
+      "bits": 8,
+      "capabilities": ["image"]
+    },
+    "qwen25-vl-3b": {
+      "repo": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+      "revision": null,
+      "approx_gb": 3.09,
+      "max_context": 8192,
+      "capabilities": ["vision"]
     }
+  },
+  "defaults": {
+    "image": "flux2-klein-4b-q4",
+    "vision": "qwen35-4b"
   }
 }

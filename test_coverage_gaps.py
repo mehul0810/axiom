@@ -152,7 +152,8 @@ class CoverageGapTests(unittest.TestCase):
             self.assertFalse(ok)
 
             fake_res = SimpleNamespace(returncode=1, stdout="", stderr="ModuleNotFoundError: No module named 'mlx_vlm'")
-            with patch("axiom_vision.subprocess.run", return_value=fake_res):
+            with patch("axiom_models.resolve_model_path", return_value=("fixture", tmp, {"max_context": 8192})), \
+                 patch("axiom_vision.subprocess.run", return_value=fake_res):
                 ok, msg = inspect_image(real, "describe")
             self.assertFalse(ok)
             self.assertIn("mlx-vlm", msg)

@@ -1,6 +1,7 @@
 """Single shared offline MLX loader and memory-release helper."""
 
 import gc
+import inspect
 import os
 
 REPETITION_CONTEXT_SIZE = 20
@@ -13,6 +14,31 @@ def configure_offline_env():
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
     os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+
+
+def encode_chat(tokenizer, messages, *, add_generation_prompt=True, enable_thinking=False):
+    """Encode template delimiters as tokens and delimiters in message data as ordinary text."""
+    try:
+        ids = tokenizer.apply_chat_template(
+            messages, tokenize=True, return_dict=False, sanitize_control_tokens=True,
+            add_generation_prompt=add_generation_prompt, enable_thinking=enable_thinking,
+        )
+    except Exception as error:
+        # A model's Jinja template can reject e.g. system messages. Never retry unsanitized.
+        raise ValueError("Could not format the conversation. Choose a model with a compatible chat template.") from error
+    if not isinstance(ids, list) or not ids or any(type(token) is not int for token in ids):
+        raise ValueError("Could not format the conversation. Expected a list of token IDs.")
+    return ids
+
+
+def _check_mlx_template(tokenizer):
+    # MLX-LM's optional Python renderer tokenizes the finished string directly.
+    # Only the Transformers path can distinguish template delimiters from message data.
+    raw = getattr(tokenizer, "_tokenizer", tokenizer)
+    render = getattr(raw, "apply_chat_template", None)
+    if (getattr(tokenizer, "_chat_template", None) is not None or render is None
+            or "sanitize_control_tokens" not in inspect.signature(render).parameters):
+        raise ValueError("This model needs a Transformers chat template with control-token sanitization.")
 
 
 def make_mlx_backend(model_path, device="gpu"):
@@ -31,6 +57,7 @@ def make_mlx_backend(model_path, device="gpu"):
             trust_remote_code=False,
             tokenizer_config={"trust_remote_code": False, "local_files_only": True},
         )
+        _check_mlx_template(tokenizer)
         mx.eval(model.parameters())
         return model, tokenizer
 

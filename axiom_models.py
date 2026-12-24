@@ -1,59 +1,273 @@
-"""Registry lookup and validation for local MLX models."""
+"""Axiom model catalog, local installations and per-command selection (offline)."""
 
+from contextlib import contextmanager
+import fcntl
 import json
+import os
 from pathlib import Path
+import re
 import sys
+import tempfile
+
+import axiom_hub as hub
 
 ROOT = Path(__file__).resolve().parent
 REGISTRY_PATH = ROOT / "models.json"
-MODELS_DIR = ROOT / "local" / "qwen-models"
+LOCAL = ROOT / "local"
+MODELS_DIR = LOCAL / "qwen-models"  # Original setup.sh and frozen evaluation snapshots.
+LIBRARY = LOCAL / "models"
+DEFAULTS = LOCAL / "model-defaults.json"
+PURPOSES = ("chat", "code", "agent", "image", "vision")
+KEY = re.compile(r"[a-z0-9][a-z0-9_-]{0,79}")
+TEXT_TASKS = ("text", "chat", "code", "agent")
+
+
+def validate_key(key):
+    if not isinstance(key, str) or not KEY.fullmatch(key):
+        raise ValueError("Use a model name of 1–80 lowercase letters, digits, underscores or hyphens.")
+    return key
+
+
+def read_object(path):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 8 * 1024 * 1024:
+        raise ValueError(f"Expected a regular JSON file up to 8 MiB: {path}")
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, RecursionError) as error:
+        raise ValueError(f"Invalid JSON in {path}") from error
+    if not isinstance(obj, dict):
+        raise ValueError(f"Expected a JSON object in {path}")
+    return obj
 
 
 def load_registry(path=REGISTRY_PATH):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if "default" not in data or "models" not in data or not isinstance(data["models"], dict):
-        raise ValueError("Invalid models.json registry format.")
-    if data["default"] not in data["models"]:
-        raise ValueError(f"Default model '{data['default']}' is not in models.json.")
+    data = read_object(Path(path))
+    if not isinstance(data.get("models"), dict) or data.get("default") not in data["models"]:
+        raise ValueError("Invalid model registry or missing default model.")
+    for key, spec in data["models"].items():
+        validate_key(key)
+        if not isinstance(spec, dict) or not isinstance(spec.get("repo"), str):
+            raise ValueError(f"Invalid catalog entry for {key}.")
     return data
 
 
-def list_models(path=REGISTRY_PATH):
-    reg = load_registry(path)
-    items = []
-    for key, spec in reg["models"].items():
-        local_dir = MODELS_DIR / key
-        items.append({
-            "key": key,
-            "default": key == reg["default"],
-            "installed": local_dir.is_dir() and any(local_dir.glob("*.safetensors")),
-            **spec,
-        })
-    return items
+def _directory(path):
+    if path.resolve() != path:
+        raise ValueError(f"Refusing a linked model directory: {path}")
+    return path
 
 
-def get_model(key=None, path=REGISTRY_PATH):
-    reg = load_registry(path)
-    chosen = key or reg["default"]
-    if chosen not in reg["models"]:
-        available = ", ".join(sorted(reg["models"]))
-        raise ValueError(f"Unknown model '{chosen}'. Available: {available}")
-    return chosen, reg["models"][chosen]
+@contextmanager
+def library_lock():
+    """Serialize changes across CLI processes without locking inference."""
+    _directory(LOCAL).mkdir(exist_ok=True)
+    fd = os.open(LOCAL / "models.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "r+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
-def resolve_model_path(key=None, path=REGISTRY_PATH):
-    """Return a verified local model directory for the given registry key."""
-    chosen, spec = get_model(key, path=path)
-    local_dir = MODELS_DIR / chosen
+def _manifest(key):
+    return _directory(LIBRARY / validate_key(key)) / "install.json"
+
+
+def _read_install(key):
+    entry = read_object(_manifest(key))
+    if (entry.get("key") != key or entry.get("version") != 1
+            or not hub.validate_repo(entry.get("repo"))
+            or not hub.validate_revision(entry.get("revision"))
+            or entry.get("kind") not in ("text", "vision", "image")
+            or hub.manifest_size(entry.get("files")) != entry.get("size")):
+        raise ValueError(f"Invalid installation record for {key}.")
+    if entry["kind"] != "image":
+        context = entry.get("max_context")
+        if type(context) is not int or not 512 <= context <= 16384 or type(entry.get("vision")) is not bool:
+            raise ValueError(f"Invalid context or capabilities for {key}.")
+    return entry
+
+
+def _local_spec(key, entry):
+    kind = entry["kind"]
+    if kind == "image":
+        raise ValueError("Image models must match a supported catalog entry.")
+    caps = list(TEXT_TASKS) if kind == "text" else ["vision"]
+    if kind == "text" and entry.get("vision"):
+        caps.append("vision")
+    return {"repo": entry["repo"], "revision": entry["revision"],
+            "capabilities": caps, "max_context": entry["max_context"]}
+
+
+def _catalog(path=REGISTRY_PATH):
+    catalog = load_registry(path)
+    for key, spec in catalog["models"].items():
+        if spec.get("pinned_eval"):
+            spec["revision"] = pinned_snapshot(key)[0]
+    if _directory(LIBRARY).is_dir():
+        for folder in sorted(LIBRARY.iterdir()):
+            key = folder.name
+            if key in catalog["models"] or not KEY.fullmatch(key):
+                continue
+            if folder.is_symlink() or not (folder / "install.json").is_file():
+                continue
+            try:
+                catalog["models"][key] = _local_spec(key, _read_install(key))
+            except (ValueError, OSError):
+                # A broken optional installation must not prevent using the others.
+                continue
+    return catalog
+
+
+def _overrides():
+    _directory(LOCAL)
+    if not DEFAULTS.exists() and not DEFAULTS.is_symlink():
+        return {}
+    data = read_object(DEFAULTS)
+    for task, key in data.items():
+        if task not in PURPOSES:
+            raise ValueError(f"Unknown command in {DEFAULTS}: {task}")
+        validate_key(key)
+    return data
+
+
+def defaults(catalog=None):
+    if catalog is None:
+        catalog = _catalog()
+    return {**dict.fromkeys(("chat", "code", "agent"), catalog["default"]),
+            **catalog.get("defaults", {}), **_overrides()}
+
+
+def _lookup(models, name):
+    if name in models:
+        return name
+    matches = [key for key, spec in models.items() if spec["repo"].casefold() == name.casefold()]
+    if len(matches) == 1:
+        return matches[0]
+    if matches:
+        raise ValueError(f"Several revisions are installed. Use a local name: {', '.join(matches)}")
+    raise ValueError(f"Unknown model {name!r}. Run ./axiom models list or ./axiom models download OWNER/REPO.")
+
+
+def get_model(key=None, path=REGISTRY_PATH, *, capability=None):
+    reg = _catalog(path)
+    if capability is not None and capability not in PURPOSES:
+        raise ValueError(f"Unknown model purpose: {capability}")
+    if key is None:
+        key = defaults(reg).get(capability or "chat")
+        if not key:
+            raise ValueError(f"No default model for {capability}. Choose one with ./axiom models use.")
+    chosen = _lookup(reg["models"], key)
+    spec = reg["models"][chosen]
+    if capability and capability not in spec["capabilities"]:
+        raise ValueError(f"{chosen} cannot be used for {capability}. Run ./axiom models list --for {capability}.")
+    return chosen, spec
+
+
+def _location(key, spec):
     if spec.get("pinned_eval"):
-        qwen_eval = str(ROOT / "model" / "qwen_eval")
-        if qwen_eval not in sys.path:
-            sys.path.insert(0, qwen_eval)
-        from speed import verify_model
-        folder, _ = verify_model(chosen)
-        return chosen, folder, spec
-    if not local_dir.is_dir() or local_dir.is_symlink():
-        raise ValueError(f"Model '{chosen}' is not installed at {local_dir} ({spec['repo']}).")
-    if not (local_dir / "config.json").is_file() or not any(local_dir.glob("*.safetensors")):
-        raise ValueError(f"Model '{chosen}' at {local_dir} is incomplete (missing config.json or weights).")
-    return chosen, local_dir, spec
+        return _directory(MODELS_DIR / key)
+    if key == "qwen35-9b" and not _manifest(key).exists():
+        return _directory(MODELS_DIR / key)
+    return _directory(LIBRARY / key / "snapshot")
+
+
+def _matching_install(key, spec):
+    entry = _read_install(key)
+    if (entry["repo"] != spec["repo"] or (spec.get("revision") and entry["revision"] != spec["revision"])
+            or entry["kind"] != model_kind(spec)):
+        raise ValueError(f"Installation record does not match {key}.")
+    return entry
+
+
+def list_models(path=REGISTRY_PATH):
+    reg = _catalog(path)
+    selected = defaults(reg)
+    rows = []
+    for key, spec in reg["models"].items():
+        installed = False
+        try:
+            folder = _location(key, spec)
+            if folder.is_dir():
+                if folder.parent == MODELS_DIR:
+                    installed = (folder / "config.json").is_file() and any(folder.glob("model*.safetensors"))
+                else:
+                    entry = _matching_install(key, spec)
+                    installed = all((folder / name).resolve() == folder / name and
+                                    (folder / name).is_file() and (folder / name).stat().st_size == info["size"]
+                                    for name, info in entry["files"].items())
+                    if installed:
+                        spec = {**spec, "revision": entry["revision"]}
+        except (OSError, TypeError, KeyError, ValueError):
+            installed = False
+        tasks = [task for task in PURPOSES if selected.get(task) == key]
+        rows.append({**spec, "key": key, "default": "chat" in tasks, "defaults": tasks, "installed": installed})
+    return rows
+
+
+def pinned_snapshot(key):
+    package = str(ROOT / "model" / "qwen_eval")
+    if package not in sys.path:
+        sys.path.insert(0, package)
+    from speed import MODELS
+    return MODELS[key]
+
+
+def verify_pinned(key, folder):
+    """Use the same canonical file map as the frozen evaluation package, including in staging."""
+    revision, expected = pinned_snapshot(key)
+    import run
+    from speed import canonical
+    entries = [p for p in folder.iterdir() if p.name != ".cache"]
+    if any(p.is_symlink() or not p.is_file() for p in entries):
+        raise ValueError(f"Unexpected snapshot entry for {key}.")
+    files = run.model_files(folder)
+    if {p.name for p in entries} != set(files) or canonical(files) != expected:
+        raise ValueError(f"Snapshot {key} does not match the pinned files at {revision}.")
+
+
+def resolve_model_path(key=None, path=REGISTRY_PATH, *, capability=None):
+    """Select and verify a local model. Inference never contacts the Hub."""
+    chosen, spec = get_model(key, path=path, capability=capability)
+    folder = _location(chosen, spec)
+    if not folder.is_dir():
+        raise ValueError(f"Model {chosen} is not installed. Run ./axiom models download {chosen}.")
+    if spec.get("pinned_eval"):
+        verify_pinned(chosen, folder)
+    elif folder.parent == MODELS_DIR:
+        # Support pre-existing unpinned 9B installations without claiming integrity proof.
+        if not (folder / "config.json").is_file() or not any(folder.glob("model*.safetensors")):
+            raise ValueError(f"Incomplete local model: {chosen}.")
+        if any(p.is_symlink() for p in folder.iterdir()):
+            raise ValueError("Linked model files are not supported.")
+    else:
+        entry = _matching_install(chosen, spec)
+        hub.verify_files(folder, entry["files"])
+        spec = {**spec, "revision": entry["revision"]}
+        if entry["kind"] != "image":
+            spec["max_context"] = min(spec["max_context"], entry["max_context"])
+    return chosen, folder, spec
+
+
+def model_kind(spec):
+    caps = spec["capabilities"]
+    return "image" if "image" in caps else "text" if "text" in caps else "vision"
+
+
+def set_default(purpose, key):
+    if purpose not in PURPOSES:
+        raise ValueError(f"Unknown command: {purpose}")
+    if key is not None:
+        key, _, _ = resolve_model_path(key, capability=purpose)
+    with library_lock():
+        saved = _overrides()
+        if key is None:
+            saved.pop(purpose, None)
+        else:
+            saved[purpose] = key
+        with tempfile.NamedTemporaryFile("w", dir=LOCAL, encoding="utf-8", delete=False) as tmp:
+            json.dump(saved, tmp, indent=2, sort_keys=True)
+            tmp.write("\n")
+        try:
+            os.replace(tmp.name, DEFAULTS)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
+    return defaults()[purpose]

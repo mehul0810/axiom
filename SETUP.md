@@ -11,7 +11,8 @@ cd axiom
 ./axiom chat
 ```
 
-`./setup.sh` performs these steps safely and idempotently:
+`./setup.sh` performs the following steps.
+
 1. Checks that you are running **macOS on Apple Silicon (`arm64`)**.
 2. Finds **Python 3.11 or newer** (prefers `python3.11`, falls back to `python3`).
 3. Creates `local/qwen-env/` and installs the pinned dependencies from
@@ -20,86 +21,138 @@ cd axiom
    (`revision 0e7ffd5c629ef7719d4cbc04069232580bfa9d9c`, ~3.1 GB) into
    `local/qwen-models/qwen35-4b/` and verifies every file checksum.
 
-To inspect your environment without installing or downloading anything:
+The offline setup check verifies your environment and the original
+`qwen35-4b` snapshot regardless of your saved task defaults.
 
 ```sh
 ./setup.sh --check
 ```
 
-To install only the Python environment (skipping the ~3.1 GB model download):
+To start with a different model, install just the main environment, then
+[download a model](#download-a-hugging-face-model).
 
 ```sh
 ./setup.sh --skip-model
+./setup.sh --check --skip-model
 ```
 
 ## Requirements & compatibility
 
-| Command group | Platform | Python | Disk | Peak memory (approx.) |
-| --- | --- | --- | --- | --- |
-| `./axiom brief`, `./axiom check-python` | macOS, Linux | 3.10+ (stdlib only) | < 1 MB | Minimal CPU |
-| `./axiom chat`, `./axiom code`, `./axiom agent` | macOS Apple Silicon (`arm64`) | 3.11+ | ~3.5 GB (env + model) | ~2.7–3.6 GB MLX / ~3.0 GB RSS |
-
-### Pinned model dependencies
-
-From [`model/qwen_eval/requirements-chat.txt`](model/qwen_eval/requirements-chat.txt):
-
-```text
-mlx==0.33.0
-mlx-metal==0.33.0
-mlx-lm==0.32.2
-transformers==5.27.1
-tokenizers==0.23.3
-huggingface-hub==2.8.0
-```
-
-These exact pins were tested on **macOS 27.0.1 with an Apple M1 Max (32 GB unified memory)**.
-Newer or older macOS/Python versions may work with different `mlx`/`mlx-lm` wheels,
-but exact reproduction and prompt-cache behavior are only verified against the pins above.
+| Commands | Platform | Python environment |
+| --- | --- | --- |
+| `brief`, `check-python` | macOS, Linux | 3.10+ (stdlib only) |
+| `models`, `chat`, `code`, `agent`, `daemon` | macOS Apple Silicon | 3.11+ in `local/qwen-env` |
+| `image` | macOS Apple Silicon | Separate 3.13 environment with MFLUX |
+| `vision`, chat's `inspect_image` tool | macOS Apple Silicon | Main environment plus a 3.11 worker with MLX-VLM |
 
 ### Unified memory guidance
 
-- **32 GB Apple Silicon:** Runs comfortably alongside a normal dev workflow. In benchmarks,
-  `Qwen3.5-4B-4bit` used ~2.75 GB peak MLX allocation (~3.03 GB RSS) for the 24-task packet
-  and ~2.61 GB follow-up peak with prefix caching enabled.
-- **16 GB Apple Silicon:** Expected to fit when other heavy apps are closed, but **not yet
-  benchmarked** in this repository.
-- **8 GB Apple Silicon:** Not tested and likely tight under normal macOS overhead.
+In the [24-task text evaluation](model/qwen_eval/RESULTS.md), `qwen35-4b`
+peaked at 2.75 GB MLX allocation and 3.03 GB process RSS on a 32 GB M1 Max
+running macOS 27.0.1 with the [pinned dependencies](model/qwen_eval/requirements-chat.txt).
+These measurements overlap. Memory use varies with context, model, image
+size and other running applications. Download size alone cannot predict fit.
 
 ## Manual setup (alternative to `./setup.sh`)
 
 ```sh
 python3.11 -m venv local/qwen-env
 local/qwen-env/bin/python -m pip install -r model/qwen_eval/requirements-chat.txt
-HF_HOME="$PWD/local/qwen-hf" local/qwen-env/bin/python - <<'PYMODEL'
-from huggingface_hub import snapshot_download
-
-snapshot_download(
-    "mlx-community/Qwen3.5-4B-4bit",
-    revision="0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
-    local_dir="local/qwen-models/qwen35-4b",
-    allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
-)
-PYMODEL
+./axiom models download qwen35-4b
+./axiom models verify qwen35-4b
 ```
+
+## Download a Hugging Face model
+
+Use a name from `./axiom models list` or a public, ungated `OWNER/REPO`.
+For a new repository, preview the revision and size with `--dry-run`.
+This contacts Hugging Face for metadata and may fetch small configuration
+files. Omit `--dry-run` to download the weights. Allow at least the reported
+size plus 1 GiB of free space.
+
+```sh
+./axiom models download mlx-community/Qwen3-0.6B-4bit --as qwen3-small --kind text \
+  --revision 73e3e38d981303bc594367cd910ea6eb48349da8 --dry-run
+```
+
+- `--revision` takes a full commit hash. Omit it to use the catalog pin or
+  resolve the current revision once. Repeating a download checks the existing
+  installation and leaves it in place.
+- `--as` names a new repository locally. Use 1–80 lowercase letters, digits,
+  underscores or hyphens, starting with a letter or digit. Omit `--as` to
+  derive the name from the repository ID. Catalog entries keep their names.
+  Use distinct names for multiple revisions of a custom repository.
+- `--kind` defaults to the catalog type or `text`. Choose `vision` for a
+  dedicated image reader. `image` generation accepts only the two FLUX.2
+  Klein exports below.
+
+Choose an MLX chat or instruct snapshot with top-level `model*.safetensors`,
+a tokenizer and a chat template. The [architecture checks](axiom_model_manager.py)
+accept selected Qwen, Llama, Mistral, Phi-3 and Gemma variants for text.
+Vision accepts Qwen2-VL, Qwen2.5-VL, Qwen3-VL, Qwen3.5 and Gemma 3 variants
+with vision configuration and an image processor. GGUF and repositories
+requiring custom Python are unsupported. Passing the checks does not
+guarantee that a particular export loads or follows tool instructions.
+
+Use `./axiom models list --installed --json` to see local keys and revisions.
+You can select a model by repository ID if it matches exactly one key.
+See [task defaults and one-run overrides](README.md#choose-a-model-for-each-task).
+
+## Optional image and vision runtimes
+
+Install the main environment first. Run each optional setup independently
+from the repository root to keep the runtime dependencies separate.
+
+### Generate a PNG
+
+```sh
+python3.13 -m venv local/image-env
+local/image-env/bin/python -m pip install -r requirements-image.txt
+./axiom models download flux2-klein-4b-q4
+./axiom image 'A red canoe on a still lake at dawn' --model flux2-klein-4b-q4 --output canoe.png
+```
+
+The built-in 4-bit model is `flux2-klein-4b-q4`. To use the 8-bit export,
+download `flux2-klein-4b-q8` and run `./axiom models use image flux2-klein-4b-q8`.
+Choose a new PNG filename or omit `--output` to save under `local/images/`.
+The default size is 512 × 512. Set `--width` and `--height` in multiples of
+16 from 256 to 1,024.
+
+### Ask about an existing image
+
+```sh
+python3.11 -m venv local/vision-env
+local/vision-env/bin/python -m pip install -r requirements-vision.txt
+./axiom vision /path/to/photo.png 'What is in the foreground?' --model qwen35-4b
+```
+
+The `qwen35-4b` snapshot from standard setup and `qwen35-2b` both support
+vision. Reuse either download or install `qwen25-vl-3b` for vision alone.
+`./axiom models use vision qwen35-2b` selects the installed 2B model for
+both `vision` and chat's `inspect_image` tool, independently of the chat model.
 
 ## Environment variables
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `AXIOM_SETUP_PYTHON` | `python3.11` / `python3` | Interpreter (3.11+) used by `./setup.sh` to create `local/qwen-env` |
-| `AXIOM_CHAT_PYTHON` | `./local/qwen-env/bin/python` | Python interpreter used by `./axiom chat`, `code`, `agent` and `daemon` |
-| `AXIOM_PYTHON` | `python3` | Python interpreter used by `./axiom brief` and `check-python` |
+| `AXIOM_CHAT_PYTHON` | `./local/qwen-env/bin/python` | Launcher for `models`, `chat`, `code`, `agent`, `daemon` and `vision` |
+| `AXIOM_IMAGE_PYTHON` | `./local/image-env/bin/python` | Image generation |
+| `AXIOM_VISION_PYTHON` | `./local/vision-env/bin/python` if present, otherwise the launcher's interpreter | Image inspection worker |
+| `AXIOM_PYTHON` | `python3` | Interpreter for `brief`, `check-python` and `doctor` |
 
 ## Offline use & privacy
 
-- Model weights live under gitignored `local/qwen-models/qwen35-4b/` and are **not** stored in Git.
-- After `./setup.sh` completes, `./axiom chat`, `./axiom code`, `./axiom agent`,
-  `./axiom brief`, and `./axiom check-python` run **locally and offline**.
-- At startup, Axiom checks the snapshot against the file hashes in
-  [the verification package](model/qwen_eval/speed.py) for
-  [registry entries](models.json) with `pinned_eval: true`, including the
-  default model. The unpinned `qwen35-9b` entry checks for a local directory,
-  configuration and weights only. Bring your own trusted files for that entry.
+- Model selection, verification and inference work offline. Missing weights
+  require an explicit download. The model manager requests public files
+  without sending a Hugging Face token.
+- `./axiom models verify KEY` checks pinned evaluation snapshots under
+  `local/qwen-models/` against [Axiom's file hashes](model/qwen_eval/speed.py).
+  Other managed downloads live under `local/models/KEY/` and are checked
+  against Hub metadata saved in `install.json`. These checks detect file
+  changes. Choose publishers you trust and review each model's license.
+  Legacy `local/qwen-models/qwen35-9b/` installations have only file
+  presence checks and cannot pass checksum verification.
 - Chat persists messages, tool feedback and thread settings in
   `local/threads.db`. See [chat history and project settings](README.md#chat-with-axiom)
   before working with private data.
@@ -111,9 +164,10 @@ PYMODEL
 After setup, `./verify.sh` uses the installed Python environment. Install PHP
 and Node on PATH and Blender on PATH or in `/Applications/Blender.app` for
 all execution checks. These checks require macOS `/usr/bin/sandbox-exec`.
-`./verify.sh --bench` also exercises real Metal inference and the
-[generated-code tasks](evals/model_bench.py). The optional image inspection
-tool requires a separate compatible local MLX-VLM installation and model.
+`./verify.sh` requires the original `qwen35-4b` installation. Add `--bench` to
+exercise Metal inference and the [generated-code tasks](evals/model_bench.py)
+using the configured `code` model. To override that benchmark alone, run
+`local/qwen-env/bin/python -B evals/model_bench.py --model qwen35-2b`.
 
 ## Earlier research
 
@@ -125,11 +179,11 @@ and local checkpoints are unnecessary for the current commands.
 
 - **`Python 3.11 or newer is required`:** Install Python 3.11 (for example,
   `brew install python@3.11`) and rerun `./setup.sh`, or set `AXIOM_SETUP_PYTHON=/path/to/python3.11`.
-- **`Axiom chat, code and agent need the local Qwen environment`:** Run `./setup.sh`
+- **`Axiom needs the local Qwen environment`:** Run `./setup.sh --skip-model`
   (or point `AXIOM_CHAT_PYTHON` to a compatible environment).
 - **`Downloaded model failed integrity verification` / `Unexpected snapshot contents`:**
   Check that no extra files or symlinks were placed in `local/qwen-models/qwen35-4b/`,
-  then remove `local/qwen-models/qwen35-4b/` and rerun `./setup.sh`.
+  then move the affected snapshot aside and rerun `./setup.sh`.
 - **CPU mode is very slow:** `./axiom chat --device cpu` works as a diagnostic path,
   but Metal (`--device gpu`, the default) is strongly recommended on Apple Silicon.
 - **No GPU / restricted sandbox:** MLX startup may still require Metal access even

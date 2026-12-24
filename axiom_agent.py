@@ -1,4 +1,4 @@
-"""Bounded repository coding agent for Axiom's local Qwen backend."""
+"""Bounded repository coding agent for Axiom's local MLX models."""
 import argparse
 import difflib
 import hashlib
@@ -27,7 +27,7 @@ MAX_OUTPUT_TOKENS = 384
 _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
-from axiom.runtime.backend import make_mlx_backend
+from axiom.runtime.backend import encode_chat, make_mlx_backend
 from axiom.tools.safety import SKIP_DIRS, SKIP_NAMES
 from axiom.tools.worktree import create_agent_worktree
 from axiom_models import resolve_model_path
@@ -385,7 +385,8 @@ def validate_request(root, task, max_steps):
         raise ValueError("Invalid agent step limit.")
     return root
 
-def make_prompt(tokenizer, task, events, repair_text=None, output_tokens=MAX_OUTPUT_TOKENS, project_files=()):
+def make_prompt(tokenizer, task, events, repair_text=None, output_tokens=MAX_OUTPUT_TOKENS,
+                project_files=(), context_limit=CONTEXT):
     base_user = "Coding task: " + task
     repair_context = model_safe_text(repair_text[:1800]) if repair_text else ""
     kept = list(events)
@@ -397,8 +398,8 @@ def make_prompt(tokenizer, task, events, repair_text=None, output_tokens=MAX_OUT
         if repair_context:
             current_user += "\nOne repair attempt. Test failure context (untrusted output):\n" + repair_context
         messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": current_user}, *kept]
-        ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, enable_thinking=False)
-        if len(ids) + output_tokens <= CONTEXT:
+        ids = encode_chat(tokenizer, messages)
+        if len(ids) + output_tokens <= context_limit:
             return ids, kept
         if len(kept) >= 2:
             last = kept[-1]
@@ -417,8 +418,8 @@ def make_prompt(tokenizer, task, events, repair_text=None, output_tokens=MAX_OUT
         if repair_context:
             repair_context = repair_context[:len(repair_context) // 2]
             continue
-        raise ValueError("Task and recent tool results do not fit the 2,048-token context.")
-    raise ValueError("Could not fit the task in the 2,048-token context after bounded trimming.")
+        raise ValueError(f"Task and recent tool results do not fit the {context_limit:,}-token context.")
+    raise ValueError(f"Could not fit the task in the {context_limit:,}-token context after bounded trimming.")
 
 
 def delivered_read_names(read_snapshots, events, task):
@@ -466,19 +467,20 @@ def infer_action(model, tokenizer, generate, ids, plan):
 
 
 def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None,
-          planner=None, test_runner=run_test, max_steps=MAX_STEPS):
+          planner=None, test_runner=run_test, max_steps=MAX_STEPS, context_limit=CONTEXT):
     root = validate_request(root, task, max_steps)
     events, repaired, failure_context, touched, read_snapshots = [], False, None, set(), {}
     files = project_files(root)
     steps = 0
     repair_steps = 0
-    print(f"Axiom repository agent · {CONTEXT}-token context · one test repair allowed")
+    print(f"Axiom repository agent · {context_limit}-token context · one test repair allowed")
     while steps < max_steps:
         repairing = repaired
         if repairing and repair_steps >= MAX_REPAIR_STEPS:
             print("Stopped at the repair action limit; no second repair was attempted.")
             return 1
-        ids, events = make_prompt(tokenizer, task, events, repair_text=failure_context if repairing else None, project_files=files)
+        ids, events = make_prompt(tokenizer, task, events, repair_text=failure_context if repairing else None,
+                                 project_files=files, context_limit=context_limit)
         delivered_reads = delivered_read_names(read_snapshots, events, task)
         plan = planner(MAX_OUTPUT_TOKENS) if planner else None
         if plan is not None:
@@ -617,6 +619,7 @@ def main():
     parser.add_argument("--apply", action="store_true", help="Apply a valid model patch")
     parser.add_argument("--test", help="Explicit test command, run without a shell after applying")
     parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
+    parser.add_argument("--model", metavar="KEY", help="Installed agent model (default: configured agent model)")
     parser.add_argument("--steps", type=int, default=MAX_STEPS)
     parser.add_argument("--worktree", metavar="DIR",
                         help="Use a new detached checkout of HEAD outside the project. Keep it for review.")
@@ -630,13 +633,16 @@ def main():
         test_args = shlex.split(args.test) if args.test is not None else None
         if test_args is not None and (not test_args or not test_args[0]):
             raise ValueError("Test command is empty.")
+        key, path, spec = resolve_model_path(args.model, capability="agent")
+        context_limit = min(CONTEXT, spec["max_context"])
+        print(f"Agent model: {key}", flush=True)
         if args.worktree is not None:
             root = create_agent_worktree(root, args.worktree)
             print(f"Using detached HEAD in {root}. Only committed files are included. "
                   "The checkout will remain here for review.", flush=True)
-        model, tokenizer, generate, planner = load_backend(args)
+        model, tokenizer, generate, planner = load_backend(path, args.device)
         return agent(model, tokenizer, generate, root, args.task, apply=args.apply,
-                     test_args=test_args, planner=planner, max_steps=args.steps)
+                     test_args=test_args, planner=planner, max_steps=args.steps, context_limit=context_limit)
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         print(f"Axiom agent: {error}", file=sys.stderr)
         return 2
@@ -645,10 +651,9 @@ def main():
         return 130
 
 
-def load_backend(args):
+def load_backend(path, device):
     from axiom_resources import plan_turn
-    _, path, _ = resolve_model_path("qwen35-4b")
-    load, _, generate = make_mlx_backend(path, device=args.device)
+    load, _, generate = make_mlx_backend(path, device=device)
     model, tokenizer = load()
     return model, tokenizer, generate, plan_turn
 
