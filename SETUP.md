@@ -336,6 +336,111 @@ Set `--width` and `--height` in multiples of 16 from 256 to 1,024.
 Use `--steps` (1–100) and `--guidance` (0–20) for model-specific settings.
 Distilled Klein uses fixed guidance 1 and Z-Image Turbo uses 0.
 
+### Edit and upscale images
+
+Run `./axiom image --help` for the full list of controls. Start with a local
+still PNG, JPEG or WebP. Input files are limited to 32 MiB, 16,777,216
+pixels and 8,192 pixels per side. Axiom applies EXIF orientation, puts
+transparent source pixels on white and saves a new PNG without source
+metadata or prompt text. Choose ordinary files without symlinks.
+
+| Operation | Klein 4B | Z-Image | Stable Diffusion and SDXL |
+| --- | --- | --- | --- |
+| Prompt or image-to-image | Yes | Yes | Yes |
+| One or two reference images | Native KleinEdit | Unsupported | Unsupported |
+| Masked edits | Reference edit or image-to-image, then composite | Image-to-image, then composite | Native four-channel inpainting, then composite |
+| Extend canvas | Reference edit or image-to-image | Unsupported | Native inpainting |
+| Negative prompt | Unsupported | Base only | Models with classifier-free guidance |
+| Local LoRA | Transformer | Transformer | UNet attention |
+
+**Choose how to guide generation.** Use `--input` for an image-to-image
+variation, or use `--reference` once or twice to condition a Klein edit.
+Use one mode per command. References keep their aspect ratio and fit within
+the longer side of the canvas. Klein crops the remaining partial 16-pixel
+blocks at the edges. Describe what should change and what should stay.
+
+```sh
+./axiom image 'A watercolor of a blue cup on white paper' --input cup.png \
+  --strength 0.75 --seed 395 --output watercolor.png
+./axiom image 'Give the cup in the first photo the glaze in the second' \
+  --model flux2-klein-4b-q4 --reference cup.png --reference glaze.jpg --output glazed.png
+```
+
+The canvas uses the input size where possible. Axiom fits it to the
+256–1,024 pixel range and rounds to multiples of 16. Specifying one
+dimension infers the other from the aspect ratio. Specifying both resizes
+the entire source to those dimensions. Text and reference jobs default to
+512 × 512. `--strength` is the fraction of denoising steps to run (above
+0 through 1, default 0.75 for image-to-image). At least one whole step
+must remain. MFLUX needs at least two steps and reserves one for the input.
+
+**Edit a region.** Paint an opaque grayscale mask at the original photo's
+display dimensions. White selects the edit, black preserves the source and
+gray blends between them. To extend an image, use `--outpaint` instead of
+a mask. Set a larger canvas without shrinking either side. The example
+below starts with a 384 × 384 photo.
+
+```sh
+./axiom image 'Make the cup green' --input cup.png --mask cup-mask.png --output green.png
+./axiom image 'Continue the sunlit tabletop on both sides' --input cup.png \
+  --outpaint --width 512 --height 384 --output wide.png
+```
+
+Klein uses reference conditioning for masks and outpainting by default.
+Supplying `--strength` selects its image-to-image method. MFLUX applies
+the selection when combining the generated image with the source. On
+SD and SDXL, the mask also guides denoising and defaults to strength 1.
+Protected pixels match the prepared input exactly before optional scaling.
+Outpainting centers the unscaled source and blends the join within the new
+margin. Generated edges may still show seams or introduce new objects.
+
+**Control variations.** Use `--count 1` through `8` to render consecutive
+seeds, one image at a time with one model load. Axiom checks all filenames
+first, then decodes and verifies every PNG before publishing any. A render
+failure leaves the batch unpublished. Each final file is created separately.
+If a different program claims a name during publication, previous saves
+remain and Axiom reports the conflict. With `--output scene.png` the batch
+uses `scene-01.png`, `scene-02.png` and so on. Omit the option to use the
+seed in each filename under `local/images/`.
+
+```sh
+./axiom image 'A lighthouse at sunset' --model sd15 --negative-prompt 'fog, lettering' \
+  --guidance 7.5 --count 3 --seed 42 --output scene.png
+./axiom image 'A lighthouse at sunset' --model sd15 --lora ./style.safetensors \
+  --lora-scale 0.7 --seed 42 --output style.png
+```
+
+Negative prompts require guidance above 1 and a compatible model.
+For LoRA, choose one trusted, matching local `.safetensors` file up to
+256 MiB. Scale defaults to 1 and accepts values above 0 through 2.
+The adapter applies only to this run. The installed model stays unchanged.
+Use direct low-rank pairs (rank 1–256, FP16, BF16 or FP32). MFLUX accepts
+mapped transformer projections. SD and SDXL accept UNet attention query,
+key, value and output pairs in supported PEFT, Diffusers or Kohya layouts.
+Text encoder layers, unsupported fused projections, DoRA, rsLoRA and
+per-layer metadata patterns are rejected. Check any required trigger words
+with the adapter publisher.
+
+**Enlarge the result.** Add `--upscale 2` or `--upscale 4` to a render, or
+omit the prompt to enlarge a file without loading a model. This uses Lanczos
+resampling, with a 4,096 pixel limit on each final side. For model-generated
+detail, use a larger working canvas and a low denoising strength first.
+
+```sh
+./axiom image --input cup.png --upscale 2 --output large.png
+./axiom image 'Blue cup with a fine ceramic glaze' --input cup.png \
+  --width 768 --height 768 --steps 8 --strength 0.25 --output detail.png
+```
+
+**Preview a job.** Append `--dry-run` to inspect input compatibility,
+dimensions, memory estimates, output paths and seeds. Preview verifies
+the installed files without loading the model. Adapter layer matching and
+actual generation still require a render. The estimate adds reference
+pixels, adapter buffers and any enlarged output to the model budget.
+Eco mode and the low resource profile limit the canvas and reference
+images together to 262,144 pixels. Try a 256 × 256 canvas with references
+on a busy Mac. Axiom checks live pressure again between images.
+
 ### Ask about an existing image
 
 ```sh

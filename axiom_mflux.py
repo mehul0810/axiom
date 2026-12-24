@@ -168,8 +168,10 @@ def verify_export(folder, files, read_object):
     return profile
 
 
-def load_model(folder, family, bits):
+def load_model(folder, family, bits, *, edit=False, count=1):
     defaults(family)
+    if edit and not family.startswith("flux2-"):
+        raise ValueError("Reference conditioning needs a FLUX.2 Klein model.")
     if bits not in _BITS or not folder.is_dir():
         raise ValueError("Expected an installed, quantized MFLUX snapshot.")
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
@@ -177,7 +179,9 @@ def load_model(folder, family, bits):
     options = {}
     try:
         from mflux.callbacks.instances.memory_saver import MemorySaver
-        if family.startswith("flux2-"):
+        if edit:
+            from mflux.models.flux2.variants import Flux2KleinEdit as constructor
+        elif family.startswith("flux2-"):
             from mflux.models.flux2.variants import Flux2Klein as constructor
         else:
             from mflux.models.z_image.variants import ZImage as constructor
@@ -198,5 +202,48 @@ def load_model(folder, family, bits):
     encoder.template = _KLEIN_PROMPT if klein else _QWEN_PROMPT
     encoder.use_chat_template = False
     encoder.tokenizer.chat_template = None
-    model.callbacks.register(MemorySaver(model, keep_transformer=False))
+    # Single renders evict layers as soon as possible. Klein re-encodes
+    # the prompt for every seed, even when the prompt hasn't changed.
+    if count > 1:
+        saver = MemorySaver(model, keep_transformer=True, keep_text_encoder=True, num_seeds=count)
+    else:
+        saver = MemorySaver(model, keep_transformer=False)
+    model.callbacks.register(saver)
     return model
+
+
+def _image_strength(steps, strength):
+    if steps < 2 or strength is None or not 0 < strength <= 1 or steps * strength < 1:
+        raise ValueError("MFLUX image edits need at least two steps and one active denoising step.")
+    # MFLUX 0.25 skips floor(steps * image_strength) steps. Zero makes
+    # Klein ignore the source entirely. Keep one encoding step even at
+    # strength 1 and use the middle of the bucket to avoid float rounding.
+    skipped = max(1, steps - int(steps * strength))
+    return (skipped + 0.5) / steps
+
+
+def renderer(folder, family, bits, prompt, *, width, height, steps, guidance, count=1,
+             image=None, references=(), strength=None, negative_prompt=None, lora=None, lora_scale=1.0):
+    """Load once and render sequentially using local, preprocessed PNG paths."""
+    options = dict(prompt=prompt, width=width, height=height, num_inference_steps=steps, guidance=guidance)
+    if references:
+        if image is not None or strength is not None:
+            raise ValueError("Choose either reference conditioning or an image with denoising strength.")
+        options["image_paths"] = list(references)
+    elif image is not None:
+        options.update(image_path=image, image_strength=_image_strength(steps, strength))
+    elif strength is not None:
+        raise ValueError("Denoising strength requires an input image.")
+    if negative_prompt is not None:
+        if family != "z-image" or guidance <= 1:
+            raise ValueError("MFLUX negative prompts need Z-Image base with --guidance above 1.")
+        options["negative_prompt"] = negative_prompt
+    model = load_model(folder, family, bits, edit=bool(references), count=count)
+    if lora is not None:
+        from axiom_mflux_lora import apply_lora
+        apply_lora(model.transformer, family, lora, lora_scale)
+
+    def render(seed):
+        return model.generate_image(seed=seed, **options).image
+
+    return render

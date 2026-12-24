@@ -1,6 +1,7 @@
 """Offline component selection and error handling without the optional image runtime."""
 
 import contextlib
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -30,10 +31,16 @@ class DiffusersTests(unittest.TestCase):
         self.torch.backends.mps.is_available.return_value = True
         self.torch.inference_mode.side_effect = contextlib.nullcontext
         self.pipe = Mock(safety_checker=None)
+        self.pipe.vae_scale_factor = 1
+        self.pipe.unet.config.time_cond_proj_dim = None
         self.pipe.return_value = SimpleNamespace(images=[object()], nsfw_content_detected=None)
         self.diffusers = Mock()
         self.diffusers.StableDiffusionPipeline.return_value = self.pipe
         self.diffusers.StableDiffusionXLPipeline.return_value = self.pipe
+        self.diffusers.StableDiffusionImg2ImgPipeline.return_value = self.pipe
+        self.diffusers.StableDiffusionXLImg2ImgPipeline.return_value = self.pipe
+        self.diffusers.StableDiffusionInpaintPipeline.return_value = self.pipe
+        self.diffusers.StableDiffusionXLInpaintPipeline.return_value = self.pipe
         self.transformers = Mock()
         self.checker = Mock()
         for cls in (self.transformers.CLIPTextModel, self.transformers.CLIPTextModelWithProjection,
@@ -47,6 +54,13 @@ class DiffusersTests(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, PYTORCH_MPS_HIGH_WATERMARK_RATIO="1.7"))
         for part in ("unet", "text_encoder", "vae", "safety_checker", "text_encoder_2"):
             (self.folder / part).mkdir()
+
+    def renderer(self, family="sd", **options):
+        if family == "sdxl":
+            self.index.update(_class_name="StableDiffusionXLPipeline", tokenizer_2=["transformers", "CLIPTokenizer"],
+                              text_encoder_2=["transformers", "CLIPTextModelWithProjection"])
+        (self.folder / "model_index.json").write_text(json.dumps(self.index))
+        return runtime.renderer(self.folder, family, "lake", width=512, height=384, steps=4, guidance=5.0, **options)
 
     def generate(self, family="sd"):
         (self.folder / "model_index.json").write_text(json.dumps(self.index))
@@ -144,3 +158,82 @@ class DiffusersTests(unittest.TestCase):
         self.pipe.return_value.images = []
         with self.assertRaisesRegex(RuntimeError, "single image"):
             self.generate()
+
+    def test_img2img_uses_input_dimensions_and_reuses_one_pipeline_for_distinct_seeds(self):
+        image = object()
+        for family, ctor in (("sd", self.diffusers.StableDiffusionImg2ImgPipeline),
+                             ("sdxl", self.diffusers.StableDiffusionXLImg2ImgPipeline)):
+            with self.subTest(family=family):
+                self.pipe.reset_mock()
+                self.torch.reset_mock()
+                render = self.renderer(family, image=image, strength=0.75, negative_prompt="rain")
+                self.assertIs(render(9), self.pipe.return_value.images[0])
+                render(10)
+                ctor.assert_called_once()
+                self.assertEqual(self.pipe.call_count, 2)
+                self.pipe.to.assert_called_once_with("mps")
+                self.assertEqual([c.args[0] for c in self.torch.Generator.return_value.manual_seed.call_args_list],
+                                 [9, 10])
+                for call in self.pipe.call_args_list:
+                    self.assertIs(call.kwargs["image"], image)
+                    self.assertEqual(call.kwargs["strength"], 0.75)
+                    self.assertEqual(call.kwargs["negative_prompt"], "rain")
+                    self.assertNotIn("height", call.kwargs)
+                    self.assertNotIn("width", call.kwargs)
+
+    def test_sd_inpaint_checks_safety_decision_for_every_seed(self):
+        self.index.update(safety_checker=["stable_diffusion", "StableDiffusionSafetyChecker"],
+                          feature_extractor=["transformers", "CLIPImageProcessor"])
+        image, mask = object(), Mock()
+        mask.point.side_effect = lambda transform: [transform(v) for v in (0, 1, 63, 127, 255)]
+        render = self.renderer(image=image, mask=mask, strength=0.5)
+        self.pipe.return_value.nsfw_content_detected = [False]
+        render(100)
+        ctor = self.diffusers.StableDiffusionInpaintPipeline
+        self.assertIs(ctor.call_args.kwargs["safety_checker"], self.checker.from_pretrained.return_value[0])
+        request = self.pipe.call_args.kwargs
+        self.assertIs(request["image"], image)
+        self.assertEqual(request["mask_image"], [0, 255, 255, 255, 255])
+        self.assertEqual((request["width"], request["height"], request["strength"]), (512, 384, 0.5))
+        for flags in ([True], None, [0], False):
+            self.pipe.return_value.nsfw_content_detected = flags
+            with self.assertRaisesRegex(RuntimeError, "safety checker"):
+                render(101)
+
+    def test_sdxl_inpaint_with_local_lora_installed_once_before_transfer(self):
+        adapter = self.folder / "adapter.safetensors"
+        mask = Mock()
+        with patch("axiom_sd_lora.apply_lora") as apply:
+            apply.side_effect = lambda *_: self.pipe.to.assert_not_called()
+            render = self.renderer("sdxl", image=object(), mask=mask, strength=1.0, lora=adapter, lora_scale=0.6)
+            render(77)
+            render(78)
+        self.diffusers.StableDiffusionXLInpaintPipeline.assert_called_once()
+        self.assertIs(self.pipe.call_args.kwargs["mask_image"], mask.point.return_value)
+        mask.point.assert_called_once()
+        apply.assert_called_once_with(self.pipe.unet, adapter, 0.6)
+
+    @unittest.skipUnless(find_spec("PIL"), "needs Pillow in local/image-env")
+    def test_thin_edits_and_outpaint_edges_reach_every_selected_latent_cell(self):
+        from PIL import Image
+
+        for family, factor in (("sd", 8), ("sdxl", 2), ("sdxl", 16)):
+            with self.subTest(family=family, factor=factor):
+                self.pipe.vae_scale_factor = factor
+                mask = Image.new("L", (512, 384))
+                mask.paste(255, (511, 0, 512, 384))
+                mask.putpixel((1, 1), 1)
+                original = mask.tobytes()
+                self.renderer(family, image=object(), mask=mask, strength=1.0)(123)
+                native = self.pipe.call_args.kwargs["mask_image"]
+                self.assertEqual(mask.tobytes(), original)
+                # Torch's nearest downsampling samples the top-left of each latent cell.
+                cells = {(x, y) for x in range(0, 512, factor) for y in range(0, 384, factor)
+                         if native.getpixel((x, y)) == 255}
+                self.assertEqual(cells, {(0, 0)} | {(512 - factor, y) for y in range(0, 384, factor)})
+
+    def test_negative_prompt_cannot_be_ignored_by_time_conditioned_model(self):
+        self.pipe.unet.config.time_cond_proj_dim = 256
+        with self.assertRaisesRegex(ValueError, "negative prompt"):
+            self.renderer(negative_prompt="birds")
+        self.pipe.to.assert_not_called()

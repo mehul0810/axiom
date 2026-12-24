@@ -202,6 +202,59 @@ class MfluxTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unsupported MFLUX family"):
                 mflux.load_model(self.folder, "owner/unknown", 4)
 
+    def test_reference_batch_uses_native_edit_once_and_keeps_the_encoders(self):
+        edit, saver, text = Mock(), Mock(), Mock()
+        model = edit.return_value
+        model.bits = 4
+        model.generate_image.side_effect = [SimpleNamespace(image=1), SimpleNamespace(image=2)]
+        modules = {"mflux.models.flux2.variants": SimpleNamespace(Flux2KleinEdit=edit, Flux2Klein=text),
+                   "mflux.callbacks.instances.memory_saver": SimpleNamespace(MemorySaver=saver)}
+        refs = (self.folder / "one.png", self.folder / "two.png")
+        with patch.dict(sys.modules, modules), patch.dict(os.environ):
+            render = mflux.renderer(self.folder, "flux2-klein-4b", 4, "scene", width=384, height=256,
+                                    steps=4, guidance=1.0, count=2, references=refs)
+            self.assertEqual([render(0), render(1)], [1, 2])
+        text.assert_not_called()
+        edit.assert_called_once_with(model_path=str(self.folder))
+        saver.assert_called_once_with(model, keep_transformer=True, keep_text_encoder=True, num_seeds=2)
+        for seed, call in enumerate(model.generate_image.call_args_list):
+            self.assertEqual(call.kwargs, dict(prompt="scene", seed=seed, width=384, height=256,
+                                               num_inference_steps=4, guidance=1.0, image_paths=list(refs)))
+
+    def test_image_denoising_strength_retains_source_and_at_least_one_step(self):
+        for steps in range(2, 101):
+            for strength in (0.5, 0.75, 1):
+                skipped = int(steps * mflux._image_strength(steps, strength))
+                self.assertEqual(steps - skipped, min(steps - 1, int(steps * strength)))
+        source = self.folder / "image.png"
+        with patch.object(mflux, "load_model") as load, patch("axiom_mflux_lora.apply_lora") as apply:
+            adapter = self.folder / "adapter.safetensors"
+            render = mflux.renderer(self.folder, "z-image", 4, "scene", width=512, height=384,
+                                    steps=8, guidance=4, image=source, strength=0.75,
+                                    negative_prompt="text", lora=adapter, lora_scale=0.7)
+            render(100)
+            apply.assert_called_once_with(load.return_value.transformer, "z-image", adapter, 0.7)
+            options = load.return_value.generate_image.call_args.kwargs
+            self.assertEqual(options["image_path"], source)
+            self.assertEqual(int(options["image_strength"] * 8), 2)
+            self.assertEqual(options["negative_prompt"], "text")
+
+    def test_unsupported_edits_fail_before_model_initialization(self):
+        source = self.folder / "image.png"
+        for family, options in [
+            ("flux2-klein-4b", dict(image=source, strength=0.5, steps=1)),
+            ("flux2-klein-4b", dict(image=source, strength=0.2)),
+            ("flux2-klein-4b", dict(image=source, references=(source,))),
+            ("flux2-klein-4b", dict(strength=1.0)),
+            ("flux2-klein-base-4b", dict(negative_prompt="text", guidance=3)),
+            ("z-image-turbo", dict(negative_prompt="text")),
+            ("z-image", dict(negative_prompt="text")),
+            ("z-image", dict(references=(source,))),
+        ]:
+            with self.subTest(family=family, options=options), self.assertRaises(ValueError):
+                mflux.renderer(self.folder, family, 4, "scene",
+                               **{"width": 256, "height": 256, "steps": 4, "guidance": 1, **options})
+
 
 if __name__ == "__main__":
     unittest.main()

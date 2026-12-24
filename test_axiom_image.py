@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import MagicMock, Mock, patch
 
 import axiom_image
+import axiom_image_models
 
 
 class ImageTests(unittest.TestCase):
@@ -110,7 +111,7 @@ class ImageTests(unittest.TestCase):
     def test_resolution_can_exceed_16_gib_budget_before_loading(self):
         self.resolve.return_value = ("large", self.folder, {"bits": 8, "size": 7 * 1024**3})
         with patch("axiom_resources.unified_memory_gb", return_value=16):
-            axiom_image.images.check_memory(7 * 1024**3)
+            axiom_image_models.check_memory(7 * 1024**3)
             self.assertEqual(self.image("sunrise", "--width", "1024", "--height", "1024"), 1)
         self.assertIn("12 GiB budget", self.err.getvalue())
         self.constructor.assert_not_called()

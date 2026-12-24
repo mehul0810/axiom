@@ -235,12 +235,14 @@ class ModelSlot:
 
 
 @contextmanager
-def model_session(task, mode="balanced"):
+def model_session(task, mode="balanced", *, planner=None):
     """Short-lived jobs hold the slot through inference, including failed runs."""
     slot = ModelSlot()
     slot.acquire()
     try:
-        plan = Planner(mode).before_load()
+        if planner is None:
+            planner = Planner(mode)
+        plan = planner.before_load()
         if task in ("image", "vision", "benchmark"):
             print(f"{task}: {plan.status}", file=sys.stderr, flush=True)
         yield plan

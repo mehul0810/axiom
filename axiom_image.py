@@ -1,17 +1,19 @@
-"""Generate one PNG offline with an installed Apple Silicon image model."""
+"""Generate and edit PNGs offline. All paths are local. Existing files are kept."""
 
 import argparse
+from math import prod
 import os
 from pathlib import Path
 import secrets
+import shutil
 import sys
 import tempfile
 
+import axiom_image_inputs as pixels
+from axiom_image_output import save_batch
+import axiom_image_plan as jobs
 import axiom_models
-import axiom_image_models as images
-from axiom_memory import image_dimensions
-import axiom_mflux
-from axiom_resources import add_power_option, model_session
+from axiom_resources import Planner, add_power_option, model_session
 
 IMAGES = axiom_models.LOCAL / "images"
 
@@ -35,92 +37,129 @@ def _destination(output, seed):
     return target
 
 
-def _generate(folder, spec, args, seed):
-    family = spec.get("family", "flux2-klein-4b")
-    if spec.get("backend", "mflux") == "mflux":
-        steps, guidance = axiom_mflux.defaults(family)
-        if (family in ("flux2-klein-4b", "z-image-turbo") and args.guidance is not None
-                and args.guidance != guidance):
-            raise ValueError(f"{family} requires --guidance {guidance}. Omit the override to use its default.")
-        model = axiom_mflux.load_model(folder, family, spec["bits"])
-        return model.generate_image(prompt=args.prompt, seed=seed, width=args.width, height=args.height,
-                                    num_inference_steps=args.steps or steps,
-                                    guidance=guidance if args.guidance is None else args.guidance).image
-    import axiom_diffusers
-
-    turbo = spec["repo"].lower() == "stabilityai/sdxl-turbo"
-    steps, guidance = (4, 0.0) if turbo else (25, 7.5 if family == "sd" else 5.0)
-    return axiom_diffusers.generate(folder, family, args.prompt, seed=seed, width=args.width, height=args.height,
-                                    steps=args.steps or steps,
-                                    guidance=guidance if args.guidance is None else args.guidance)
+def _outputs(args):
+    if args.prompt is None:
+        name = Path(args.input).stem
+        return [(None, _destination(args.output, f"{name}-{args.upscale}x"))]
+    seed = args.seed if args.seed is not None else secrets.randbits(32) % (2**32 - args.count + 1)
+    outputs = []
+    for i in range(args.count):
+        path = args.output
+        if path is not None and args.count > 1:
+            path = path.with_name(f"{path.stem}-{i+1:02}{path.suffix}")
+        outputs.append((seed + i, _destination(path, seed + i)))
+    return outputs
 
 
-def _save_png(image, target, size):
-    from PIL import Image
+def _check_plan(plan, job):
+    if plan.profile == "low" and prod(job.size) + job.reference_pixels > 512 * 512:
+        raise ValueError(f"{plan.reason}. Use at most 262144 pixels across canvas and references or retry later.")
 
-    # Save the pixels directly so MFLUX does not embed the prompt in metadata.
-    with tempfile.NamedTemporaryFile(dir=target.parent, suffix=".png") as staged:
-        image.save(staged, format="PNG")
-        staged.flush()
-        with Image.open(staged, formats=["PNG"]) as check:
-            if check.size != size:
-                raise ValueError(f"Expected a {size[0]}x{size[1]} PNG, got {check.size}.")
-            # Decoding alone accepts a truncated file with a missing IEND chunk.
-            check.verify()
-        with Image.open(staged, formats=["PNG"]) as check:
-            check.load()
-        # Atomic create, including when another writer claimed the name during inference.
-        os.link(staged.name, target)
+
+def _save_batch(args, outputs, size, key, render):
+    if args.output is None:
+        IMAGES.mkdir(parents=True, exist_ok=True)
+    save_batch(outputs, size, key, render)
+
+
+def _preview(outputs, size, label):
+    parent = outputs[0][1].parent
+    volume = next(p for p in (parent, *parent.parents) if p.is_dir())
+    if shutil.disk_usage(volume).free < (prod(size) * 4 + 65536) * len(outputs):
+        raise ValueError("Insufficient space for the PNGs. Reduce --count or --upscale or choose another volume.")
+    if label:
+        print(f"Preview only. {label}. Final size {size[0]}x{size[1]}.")
+        for seed, path in outputs:
+            print(f"{path}" + (f" (seed {seed})" if seed is not None else ""))
+        print("No files saved. Model and adapter loading require a real render.")
+
+
+def _run(args):
+    outputs = _outputs(args)
+    if args.prompt is None:
+        source = pixels.read_image(args.input)
+        size = tuple(side * args.upscale for side in source.size)
+        if max(size) > pixels.MAX_OUTPUT:
+            raise ValueError("Upscaled output exceeds 4096 pixels per side. Choose a smaller source or scale.")
+        _preview(outputs, size, "Lanczos upscale without inference" if args.dry_run else "")
+        if not args.dry_run:
+            _save_batch(args, outputs, size, "Lanczos", lambda _: pixels.finish(source, upscale=args.upscale))
+        return
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
+                      HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1")
+    key, folder, spec = axiom_models.resolve_model_path(args.model, capability="image")
+    with tempfile.TemporaryDirectory(prefix="axiom-image-") as tmp:
+        job = jobs.prepare(args, folder, spec, Path(tmp))
+        size = tuple(side * args.upscale for side in job.size)
+        budget = job.budget(spec, args.upscale)
+        label = (f"{key} ({job.family}), {job.size[0]}x{job.size[1]}, {job.options['steps']} steps, "
+                 f"guidance {job.options['guidance']}, estimated memory {budget.describe()}")
+        planner = Planner(args.power)
+        if args.dry_run:
+            _check_plan(planner.before_load(), job)
+        _preview(outputs, size, label if args.dry_run else "")
+        if args.dry_run:
+            return
+        with model_session("image", args.power, planner=planner) as plan:
+            axiom_models.check_snapshot(folder, spec)
+            _check_plan(plan, job)
+            generate = job.renderer(folder, spec, args.prompt, args.count)
+
+            def render(seed):
+                if seed != outputs[0][0]:
+                    _check_plan(planner.before_load(), job)
+                    axiom_models.check_snapshot(folder, spec)
+                image = generate(seed)
+                if job.source is not None or args.upscale > 1:
+                    return pixels.finish(image, source=job.source, mask=job.mask, upscale=args.upscale)
+                return image
+
+            _save_batch(args, outputs, size, key, render)
+
+
+def _parser():
+    parser = argparse.ArgumentParser(prog="axiom image", description=__doc__, allow_abbrev=False)
+    parser.add_argument("prompt", nargs="?", help="Describe the result. Omit only to upscale an existing image.")
+    parser.add_argument("--model", help="Installed image model (default: saved image choice)")
+    parser.add_argument("--output", type=Path, help="New PNG path. A batch adds -01, -02, etc. (default: local/images)")
+    parser.add_argument("--seed", type=int, help="First seed, 0–4294967295 (default: random)")
+    parser.add_argument("--count", type=int, default=1, help="Render 1–8 images sequentially with consecutive seeds")
+    parser.add_argument("--steps", type=int, help="Override the model default, 1–100 denoising steps")
+    parser.add_argument("--guidance", type=float, help="Override the guidance scale, 0–20")
+    parser.add_argument("--negative-prompt", help="Exclude details with SD, SDXL or Z-Image base at guidance above 1")
+    for dimension in ("width", "height"):
+        parser.add_argument(f"--{dimension}", type=int, help="Canvas pixels, 256–1024 in steps of 16 (default: input or 512)")
+    parser.add_argument("--dry-run", action="store_true", help="Check inputs, memory estimates and output paths without inference")
+    add_power_option(parser)
+    editing = parser.add_argument_group("editing")
+    mode = editing.add_mutually_exclusive_group()
+    mode.add_argument("--input", type=Path, help="Local PNG, JPEG or WebP for image-to-image or resizing")
+    mode.add_argument("--reference", action="append", type=Path, default=[], help="Klein reference, up to twice")
+    region = editing.add_mutually_exclusive_group()
+    region.add_argument("--mask", type=Path, help="Same size as input. White edits, black protects and gray blends")
+    region.add_argument("--outpaint", action="store_true", help="Center input on a larger canvas and fill the margins")
+    editing.add_argument("--strength", type=float, help="Denoising fraction above 0 to 1. Higher changes more.")
+    editing.add_argument("--upscale", type=int, choices=(1, 2, 4), default=1, help="Lanczos enlargement after editing")
+    editing.add_argument("--lora", type=Path, help="Single local .safetensors adapter, up to 256 MiB")
+    editing.add_argument("--lora-scale", type=float, help="Adapter strength above 0 to 2 (default: 1)")
+    return parser
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="axiom image", description=__doc__, allow_abbrev=False)
-    parser.add_argument("prompt", help="Image description. Token limits depend on the selected model.")
-    parser.add_argument("--model", help="Installed image model, otherwise the image default")
-    parser.add_argument("--output", help="New PNG path (default: local/images/axiom-<seed>.png)")
-    parser.add_argument("--seed", type=int, help="0–4294967295 (default: random)")
-    parser.add_argument("--steps", type=int, help="Override the model default, 1–100 denoising steps")
-    parser.add_argument("--guidance", type=float, help="Override the guidance scale, 0–20")
-    add_power_option(parser)
-    for dimension in ("width", "height"):
-        parser.add_argument(f"--{dimension}", type=int, default=512, help="256–1024, multiple of 16 (default: 512)")
+    parser = _parser()
     args = parser.parse_args(argv)
-    if args.steps is not None and not 1 <= args.steps <= 100:
-        parser.error("Choose 1 to 100 steps.")
-    if args.guidance is not None and not 0 <= args.guidance <= 20:
-        parser.error("Choose a guidance scale from 0 to 20.")
-    if not args.prompt.strip() or len(args.prompt) > 4096:
-        parser.error("Supply a nonblank prompt up to 4096 characters.")
     try:
-        image_dimensions(args.width, args.height)
+        jobs.validate(args)
     except ValueError as error:
         parser.error(str(error))
-    seed = args.seed if args.seed is not None else secrets.randbits(32)
-    if not 0 <= seed < 2**32:
-        parser.error("Seed must be between 0 and 4294967295.")
-
-    # The launcher gives image generation its own process and Python environment.
-    # Set Hub flags before importing any optional runtime libraries.
-    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1")
     try:
-        target = _destination(args.output, seed)
-        key, folder, spec = axiom_models.resolve_model_path(args.model, capability="image")
-        if args.output is None:
-            IMAGES.mkdir(parents=True, exist_ok=True)
-        with model_session("image", args.power) as plan:
-            axiom_models.check_snapshot(folder, spec)
-            if plan.profile == "low" and args.width * args.height > 512 * 512:
-                raise ValueError(f"{plan.reason}. Choose at most 262144 pixels (e.g. 512x512) or retry later.")
-            images.check_memory(spec.get("size", 0), args.width * args.height)
-            image = _generate(folder, spec, args, seed)
-            _save_png(image, target, (args.width, args.height))
+        _run(args)
     except KeyboardInterrupt:
-        print("Image generation interrupted.", file=sys.stderr)
+        print("Image operation interrupted.", file=sys.stderr)
         return 130
     except Exception as error:
         print(f"Image generation failed. {error}", file=sys.stderr)
         return 1
-    print(f"Saved {target} ({key}, {args.width}x{args.height}, seed {seed})")
     return 0
 
 

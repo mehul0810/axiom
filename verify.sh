@@ -30,6 +30,13 @@ if [ "$RUN_BENCH" -eq 1 ]; then
 fi
 "$PYTHON" -B -m unittest discover -s . -p "test_*.py" -q < /dev/null
 "$PYTHON" -B -m unittest discover -s model/qwen_eval -p "test_*.py" -q < /dev/null
+IMAGE_PYTHON="${AXIOM_IMAGE_PYTHON:-$AXIOM_DIR/local/image-env/bin/python}"
+if [ -x "$IMAGE_PYTHON" ]; then
+    echo "=== Optional image runtime checks ==="
+    "$IMAGE_PYTHON" -B -m unittest -q test_image_inputs test_image_jobs test_diffusers test_mflux_lora test_sd_lora < /dev/null
+else
+    echo "SKIP: install the optional image environment to exercise pixel operations."
+fi
 
 echo "=== 5. Python, PHP, Node and Blender fixtures ==="
 "$PYTHON" -B evals/run_eval.py --run-suite --blender

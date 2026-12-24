@@ -97,7 +97,7 @@ commands contact Hugging Face. The preview leaves the installation alone.
 | `chat` | `qwen35-4b` | Interactive chat and the shared `daemon` |
 | `code` | `qwen35-4b` | Single-file edits and raw model benchmarks |
 | `agent` | `qwen35-4b` | Repository coding agent |
-| `image` | `flux2-klein-4b-q4` | Generate a PNG from a prompt |
+| `image` | `flux2-klein-4b-q4` | Generate PNGs, edit a photo or extend its canvas |
 | `vision` | `qwen35-4b` | Inspect an image with `vision` or chat's `inspect_image` tool |
 
 Use `./axiom models list --installed --for agent` to find compatible local
@@ -140,6 +140,38 @@ downloading weights. On a 16 GB Mac, start at 512 × 512.
 
 The last command makes `sd15` the default for future images. See
 [image formats and memory limits](SETUP.md#generate-a-png) before choosing a repository.
+
+## Edit a photo or generate variations
+
+With the [image runtime](SETUP.md#generate-a-png) and the default Klein
+model installed, try a reference edit. These commands use a local photo
+called `cup.png`. The first produces two variations. The second uses a
+same-size mask to keep the background unchanged at the working resolution.
+
+```sh
+./axiom image 'Change the cup to deep red. Keep the angle and lighting.' \
+  --model flux2-klein-4b-q4 --reference cup.png --count 2 --seed 139 --output red.png
+./axiom image 'Change the cup to green ceramic' --model flux2-klein-4b-q4 \
+  --input cup.png --mask cup-mask.png --output green.png
+```
+
+The variations use seeds 139 and 140 and save as `red-01.png` and
+`red-02.png`. A white mask selects pixels for editing, black protects
+them and gray blends the result. Use a new filename for each run.
+
+For a different style, start from the photo with `--input` and raise
+`--strength` for a larger change. Use `--dry-run` to check the proposed
+size, memory budget and filenames before loading the model.
+
+```sh
+./axiom image 'A watercolor painting on textured paper' --input cup.png \
+  --strength 0.75 --output watercolor.png --dry-run
+./axiom image --input cup.png --upscale 2 --output large.png
+```
+
+The second command uses Lanczos resizing without loading a model. See
+[image editing and generation controls](SETUP.md#edit-and-upscale-images)
+for outpainting, negative prompts, local LoRA adapters and model limits.
 
 ## Route tasks to installed models
 
@@ -199,7 +231,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.7.0.
+Restart open sessions and the shared daemon when upgrading to 2.8.0.
 If another Terminal changes your thread, Axiom stops the stale operation.
 Use `/thread ID` to reload,
 check the active project and permissions, then retry. New replies remember
@@ -342,7 +374,7 @@ After setup, run these checks from the repository root on Apple Silicon.
 ```
 
 The first command checks shell syntax, the installation and hardware, compiles
-Python, runs both test suites and executes handwritten Python, PHP, Node and
+Python, runs the test suites and executes handwritten Python, PHP, Node and
 headless Blender examples. The second also compares cached and uncached
 generation on Metal and tests code produced by the configured `code` model. Missing
 runtimes appear as skips. An incomplete live model benchmark exits nonzero.
