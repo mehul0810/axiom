@@ -26,6 +26,21 @@ def _memory_free_percent():
         return None
 
 
+def _swap_usage():
+    raw = _sysctl("vm.swapusage")
+    if not raw:
+        return None
+    result = {}
+    for key, label in (("total", "swap_total_mb"), ("used", "swap_used_mb"), ("free", "swap_free_mb")):
+        match = re.search(rf"{key}\s*=\s*([0-9.]+)([KMG])", raw)
+        if match:
+            val = float(match.group(1))
+            unit = match.group(2)
+            mb = val / 1024.0 if unit == "K" else (val * 1024.0 if unit == "G" else val)
+            result[label] = round(mb, 1)
+    return result or None
+
+
 def probe_hardware(path="."):
     """Inspect CPU/chip, unified memory, live memory free %, and free disk."""
     chip = _sysctl("machdep.cpu.brand_string") or platform.processor() or "unknown"
@@ -36,6 +51,7 @@ def probe_hardware(path="."):
     free_pct = _memory_free_percent()
     usage = shutil.disk_usage(Path(path).resolve())
     free_disk_gb = round(usage.free / (1024 ** 3), 1)
+    swap = _swap_usage() or {}
     return {
         "os": platform.system(),
         "arch": platform.machine(),
@@ -44,6 +60,8 @@ def probe_hardware(path="."):
         "memory_gb": mem_gb,
         "memory_free_pct": free_pct,
         "disk_free_gb": free_disk_gb,
+        "swap_used_mb": swap.get("swap_used_mb"),
+        "swap_total_mb": swap.get("swap_total_mb"),
     }
 
 
@@ -53,8 +71,12 @@ def recommend_budget(info=None):
     mem_gb = hw.get("memory_gb") or 0
     free_pct = hw.get("memory_free_pct")
     disk_gb = hw.get("disk_free_gb") or 0
+    swap_used = hw.get("swap_used_mb") or 0
 
-    if mem_gb >= 32 and (free_pct is None or free_pct >= 65) and disk_gb >= 15:
+    if swap_used >= 2048:
+        profile = "low"
+        model_tier = "qwen35-4b"
+    elif mem_gb >= 32 and (free_pct is None or free_pct >= 65) and disk_gb >= 15:
         profile = "normal"
         model_tier = "qwen35-9b" if disk_gb >= 20 and (free_pct is None or free_pct >= 70) else "qwen35-4b"
     elif mem_gb >= 16 and (free_pct is None or free_pct >= 45):
@@ -79,6 +101,7 @@ def format_doctor_report():
         f"Hardware: {hw['chip']} ({hw['os']} {hw['arch']}, {hw['cpus']} CPUs)\n"
         f"Memory:   {mem_str} total, {free_str} free\n"
         f"Disk:     {hw['disk_free_gb']} GiB free\n"
+        f"Swap:     {hw['swap_used_mb']} / {hw['swap_total_mb']} MiB used\n"
         f"Budget:   model={rec['recommended_model']}, profile={rec['recommended_profile']}"
     )
 
