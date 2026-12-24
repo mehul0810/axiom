@@ -7,6 +7,19 @@ from axiom_knowledge import MAX_CARDS, MAX_CONTEXT_CHARS, MAX_QUERY_CHARS, looku
 
 
 class KnowledgeTests(unittest.TestCase):
+    def test_edge_case_notes_respect_language_and_topic(self):
+        for query, fact in (
+            ("PHP empty()", "!== ''"),
+            ("Compare two dictionaries in Python", "sentinel"),
+            ("JS camelCase conversion", "consecutive capitals"),
+            ("Python multiset matching", "positive count"),
+        ):
+            self.assertIn(fact, lookup(query))
+        self.assertNotIn("PHP", retrieve("def empty(items):"))
+        self.assertIn("PHP Manual empty", retrieve("PHP: remove empty strings from a collection"))
+        self.assertNotIn("PHP Manual empty", retrieve("PHP: preserve empty strings and duplicates"))
+        self.assertNotIn("Counter", retrieve("Python replace the first occurrence of a string"))
+
     def test_lookup_requires_a_named_api_member_in_the_bundled_notes(self):
         for text in ("bpy.ops.mesh.unknown_command", "Python json.not_a_real_api", "WordPress missing.actionX"):
             self.assertEqual(lookup(text), "")

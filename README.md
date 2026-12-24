@@ -198,7 +198,7 @@ a saved choice while routing.
 - Use either `--route` or `--model KEY`. Shared daemons serve one model, so
   omit `--use-daemon` when routing. `--route` never grants tool permission.
 
-Chat, code and agent prompts can include up to three of the 44 [bundled
+Chat, code and agent prompts can include up to three of the 47 [bundled
 reference notes](axiom_knowledge.py) covering Blender, WordPress, PHP, Python
 and JavaScript. Qualified calls like `json.loads` take priority over broad
 topics. For a single-file edit with no matching note in the request, Axiom
@@ -264,7 +264,13 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.0.
+Restart open sessions and the shared daemon when upgrading to 2.9.1.
+For short follow-ups, Axiom can use recent user messages to recognize
+list edits, corrections and code-word mappings. It uses up to six recent
+messages to select these hints. Starting a message with “New topic”
+suppresses these hints for that turn. It keeps the conversation history.
+Use `/thread new` for a separate conversation.
+
 As earlier messages leave the context, Axiom reserves part of its short
 summary for recent corrections and constraints. It can miss a correction
 or flag a long instruction as omitted. Restate critical details as needed.

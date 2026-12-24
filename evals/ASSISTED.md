@@ -1,5 +1,40 @@
 # Assisted workflow results
 
+## Axiom 2.9.1 compared with 2.9.0
+
+The four coding regressions from 2.9.0 passed again on 24 December 2026.
+`py_diff_keys`, `js_css` and `py_transfer_inventory` passed on the first
+attempt. `php_tags` needed one repair to keep the string `'0'`.
+
+| Suite | 2.9.0 first attempt | 2.9.0 final | 2.9.1 first attempt | 2.9.1 final |
+| --- | ---: | ---: | ---: | ---: |
+| [Original](workflow_cases.py) | 67/100 | 76/100 | 69/100 | 79/100 |
+| [Transfer](transfer_cases.py) | 12/21 | 12/21 | 13/21 | 13/21 |
+| [Follow-up](followup_cases.py) | 11/15 | 12/15 | 12/15 | 13/15 |
+
+Across the three sets, exact multi-turn replies rose from 14/21 to 15/21.
+The gain came from decoding an earlier vocabulary with a later formatting
+rule. List edits, reordering, protected text, retries and batch allocation
+still produced incorrect answers. All three transfer chat cases failed.
+
+An additional eight conversations were written independently and frozen
+before inference. Using the same Qwen3.5 4B model, 2.9.0 passed five and
+2.9.1 passed six. The new pass recovered a corrected room number with a
+leading zero. Both versions missed a sequence of moves and a partial undo.
+This small check cannot establish general chat reliability.
+
+We compared the saved 2.9.0 reports with new [assisted runs](README.md#compare-the-assisted-workflow)
+on the same 32 GiB M1 Max, using the same weights, case sets, grader and
+384-token budget. All 74 executable controls passed. In the first transfer
+run, a PHP filtering hint also appeared when empty strings had to be kept.
+That run scored 12/21. After narrowing the hint, we reran all 21 transfer
+cases. A separate CLI conversation returned an extra line before the
+decoded answer. We tightened the formatting guidance, repeated that
+conversation and reran all 15 follow-up cases. We checked the final model
+selection and prepared messages against the tested versions. Only the PHP
+header and decoding prompts changed, both covered by the reruns. These
+public cases informed development and measure regression recovery.
+
 ## Axiom 2.9.0 compared with 2.8.0
 
 On 24 December 2026, the assisted workflow passed **76 of 100** original

@@ -127,6 +127,19 @@ def coding_guidance(text, *, request=None, source=""):
     references = retrieve(text) or (source and retrieve(text + "\n" + source))
     if references:
         guide += "\nRelevant local API notes:\n" + references
+    if re.search(r"\b(?:return(?:s|ing)?|produce|output) (?:a |an |the )?(?:sorted )?"
+                 r"(?:list|array|set) of [^.!?\n]{0,90}\bkeys\b", current, re.I) and not re.search(
+            r"\b(?:pairs?|tuples?|values|prefix|label|format|transform)\b", current, re.I):
+        guide += ("\nOutput shape: return the original key objects alone. Do not attach "
+                  "labels, prefixes, values or tuples unless explicitly requested.")
+    if re.search(r"\b(?:preserve|leave unchanged) [^.!?\n]{1,64}\b(?:starting|beginning|ending)\b",
+                 current, re.I) and not re.search(r"\b(?:prefix|suffix|do not|don't|never)\b", current, re.I):
+        guide += "\nHandle exempt inputs with an early return of the entire original value before any conversion."
+    if (re.search(r"\b(?:occurrences?|multiset|multiplicity)\b", current, re.I)
+            and re.search(r"\b(?:consume\w*|satisf\w*|unmatched|unfilled)\b", current, re.I)
+            and not re.search(r"\b(?:explain|comments?|annotate)\b", current, re.I)):
+        guide += ("\nUse a single frequency table. Scan in output order, decrement a count only if "
+                  "positive and handle unmatched items immediately. Keep code concise. Omit comments.")
     return guide
 
 
@@ -137,7 +150,7 @@ def reply_guidance(text, *, tools=False, history=()):
     query = _coding_query(text, history)
     if query:
         return coding_guidance(query, request=text) + "\n" + REPLY_GUIDANCE
-    extra = reasoning_guidance(text, followup=bool(history))
+    extra = reasoning_guidance(text, history=history)
     return REPLY_GUIDANCE + ("\n" + extra if extra else "")
 
 

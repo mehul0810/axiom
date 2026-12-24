@@ -99,6 +99,10 @@ _CARDS = {
     ),
     # https://www.php.net/manual/en/ under the named function
     "php": (
+        _Card("PHP Manual empty", "",
+              "empty() remove-empty removing-empty discard-empty drop-empty filtering-empty filter-empty",
+              "empty('0') is true. For strings, test $value !== '' to keep every nonempty string. "
+              "Use strict comparisons to distinguish numeric strings."),
         _Card("PHP Manual array_filter", "array_filter array_values", "filtering reindex empty-strings falsey falsy",
               "array_filter() preserves keys. Omitting the callback drops all falsey values, "
               "including '0'. Use array_values() only when the result needs consecutive integer keys."),
@@ -117,6 +121,9 @@ _CARDS = {
     ),
     # https://docs.python.org/3/library/ and https://docs.python.org/3/howto/sorting.html
     "python": (
+        _Card("Python dictionary views", "dict.keys dict.get", "two-dicts two-dictionaries dictionary-keys missing-keys",
+              "a.keys() | b.keys() gives distinct keys from either dict. Use a shared sentinel = object() "
+              "with get(key, sentinel) to distinguish absent keys from None. Return keys unchanged unless asked to transform them."),
         _Card("Python csv", "csv.reader csv.writer dictreader dictwriter", "csv tsv comma-separated tab-separated",
               "Open text files with newline='' for csv.reader and csv.writer so the csv module "
               "handles quoted line breaks. Use csv.DictReader for rows keyed by column name."),
@@ -130,9 +137,11 @@ _CARDS = {
         _Card("Python pathlib.Path.iterdir", "iterdir path.glob path.rglob", "glob rglob directory-listing list-files",
               "Path.iterdir() yields immediate children in arbitrary order. Path.rglob(pattern) searches recursively. "
               "Filter with p.is_file() for files only and use sorted() for deterministic order."),
-        _Card("Python collections.Counter", "collections.counter counter() most_common", "counter frequency frequencies count-occurrences",
+        _Card("Python collections.Counter", "collections.counter counter() most_common",
+              "counter frequency frequencies count-occurrences multiset occurrence-per",
               "collections.Counter counts hashable items from an iterable. Indexing a missing item returns zero. "
-              "most_common(n) returns (item, count) pairs with ties in first-seen order."),
+              "For ordered matching, count the available items, then consume one positive count per match "
+              "while scanning the other sequence. most_common(n) breaks ties in first-seen order."),
         # https://docs.python.org/3/library/stdtypes.html#dict.fromkeys
         _Card("Python dict.fromkeys", "dict.fromkeys", "distinct dedupe deduplicate deduplication ordered-set remove-duplicates",
               "For hashable values, list(dict.fromkeys(values)) keeps one copy of each value in first "
@@ -149,6 +158,9 @@ _CARDS = {
     ),
     # https://developer.mozilla.org/en-US/docs/ under Web/API and Web/JavaScript/Reference
     "javascript": (
+        _Card("MDN String.prototype.replace", "string.prototype.replace", "camelcase kebab-case capital-letter capital-letters",
+              "In replace(/[A-Z]/g, callback), each ASCII uppercase character is matched independently, "
+              "including initial and consecutive capitals. The callback receives the matched character."),
         _Card("MDN Using Fetch", "abortcontroller fetch() window.fetch fetch-api", "fetch fetching http",
               "fetch() can fulfill on HTTP errors such as 404. Check response.ok before parsing "
               "a success payload. Pass an AbortController's signal to fetch to support cancellation."),

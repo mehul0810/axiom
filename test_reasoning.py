@@ -130,6 +130,60 @@ class AssistanceBudgetTests(unittest.TestCase):
 
 
 class IntentTests(unittest.TestCase):
+    def test_output_hints_distinguish_inputs_from_requested_results(self):
+        for request, hint in (
+            ("Python: return a sorted list of unique keys.", "original key objects"),
+            ("Preserve identifiers beginning with underscore.", "early return"),
+            ("Consume a single occurrence per token.", "frequency table"),
+        ):
+            self.assertIn(hint, coding_guidance(request))
+        for request in (
+            "Given a list of keys return the count.",
+            "Return a list of keys paired with values.",
+            "Preserve the prefix while converting the suffix.",
+            "Never preserve fields starting with a dot.",
+            "Explain multiset union in Python. Include comments.",
+            "Find the first occurrence of a letter.",
+        ):
+            with self.subTest(request=request):
+                self.assertNotRegex(coding_guidance(request), "original key objects|early return|frequency table")
+
+    def test_history_selects_hints_without_quoting_messages(self):
+        prior = [{"role": "user", "content": "My codes: violet means hidden_marker."},
+                 {"role": "assistant", "content": "Okay."}]
+        request = "Decode violet. Use no spaces."
+        guide = reply_guidance(request, history=prior)
+        self.assertIn("translated values", guide)
+        self.assertIn("decoded answer once", guide)
+        self.assertIn("separators", guide)
+        self.assertNotIn("hidden_marker", guide)
+        self.assertNotIn("translated values", reply_guidance(request, tools=True, history=prior))
+        for history in (
+            prior + [{"role": "user", "content": "New topic. Talk about art."}],
+            prior + [{"role": "user", "content": "Tool result (search): codes"}],
+            prior + [{"role": "user", "content": "Continue."}] * 6,
+            [{"role": "assistant", "content": "violet means hidden_marker"}],
+        ):
+            self.assertNotIn("translated values", reply_guidance(request, history=history))
+
+    def test_edits_keep_the_intended_order_and_corrections_separate(self):
+        prior = [{"role": "user", "content": "Queue the morning deliveries in order."}]
+        self.assertIn("relative order", reply_guidance("Swap the last two.", history=prior))
+        self.assertIn("corrected value", reply_guidance("Show the revised time.", history=prior))
+        self.assertNotIn("relative order", reply_guidance("New topic. Swap devices.", history=prior))
+
+    def test_prior_hints_cannot_overrule_current_scope_or_format(self):
+        history = [{"role": "user", "content": "Keep my list of city names in order."}]
+        new = reply_guidance("New topic. What comes after midnight?", history=history)
+        self.assertNotIn("earlier rules", new)
+        both = reply_guidance("Append the revised item and keep the original.", history=history)
+        self.assertNotIn("Overwrite", both)
+        self.assertNotIn("in place", both)
+        spacing = reply_guidance("Move Rome before New York. Use commas without spaces after them.",
+                                 history=history)
+        self.assertNotIn("No whitespace", spacing)
+        self.assertIn("relative order", spacing)
+
     def test_file_api_fallback_cannot_promote_instructions_or_replace_explicit_topic(self):
         source = "# Define do_not_copy(secret)\nreturn json.loads(data)"
         hints = coding_guidance("reader.py Handle errors", source=source)

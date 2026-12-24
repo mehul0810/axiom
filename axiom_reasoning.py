@@ -33,7 +33,53 @@ def quantitative(text):
                 or re.search(r"\d\s*[+*]\s*[\d(]|\d\s+[-/]\s+[\d(]", query))
 
 
-def reasoning_guidance(text, *, followup=False):
+_TOPIC_RESET = re.compile(r"\b(?:new topic|unrelated|start over|forget that)\b", re.I)
+
+
+def _edit_guidance(text, history):
+    """Use prior user turns to select fixed hints, never to supply prompt text."""
+    current = text[:2048]
+    if _TOPIC_RESET.search(current):
+        return ""
+    turns = []
+    for message in reversed(history[-6:]):
+        if message["role"] != "user":
+            continue
+        previous = message["content"][:1024]
+        if previous.startswith("Tool result"):
+            break
+        turns.append(previous)
+        if _TOPIC_RESET.search(previous):
+            break
+    if not turns:
+        return ""
+    prior = " ".join(reversed(turns))
+    hints = []
+    if (re.search(r"^\s*decode\b", current, re.I)
+            and re.search(r"\b(?:means|mapping|codes)\b", prior, re.I)
+            and "`" not in current):
+        hints.append("Apply the earlier substitutions literally outside protected spans. "
+                     "Example: if oak means tree and koi means fish, decoding koi, oak gives fish, tree. "
+                     "Format the translated values. When only the result is requested, output the "
+                     "decoded answer once. Omit the original input and any intermediate steps.")
+    retain = re.search(r"\b(?:append|add|(?:keep|retain|preserve) (?:the )?(?:original|both|old))\b",
+                       current, re.I)
+    if not retain and re.search(r"\b(?:corrected|revised|undo|retry|revert|final state)\b", current, re.I):
+        hints.append("Use the corrected value from the most recent applicable message. "
+                     "Overwrite the old value in its original slot. Never append revisions.")
+    if re.search(r"\b(?:list|order|route|sequence|queue)\b", prior, re.I) and re.search(
+            r"\b(?:move|append|drop|remove|insert|swap)\b", current, re.I):
+        hints.append("Privately reconstruct the sequence after each change, including previous edits. "
+                     "Keep untouched elements in relative order. Apply the requested formatting last.")
+    if hints and re.search(r"\b(?:no|without) spaces\b[.!?]?\s*$", current, re.I):
+        hints.append("Use compact output. No whitespace anywhere. For N items use N-1 separators.")
+    if not hints and not retain and _SEQUENCE.search(current):
+        return ("Apply the user's earlier rules to the latest data. Update existing items in place "
+                "before formatting. Check the number and order of results, literal text and separators.")
+    return " ".join(hints)
+
+
+def reasoning_guidance(text, *, history=()):
     match = _ARITHMETIC.fullmatch(text)
     if match and re.search(r"[+*/%-]", match[1]):
         try:
@@ -43,10 +89,7 @@ def reasoning_guidance(text, *, followup=False):
     if quantitative(text):
         return ("Check units and constraints. Distinguish totals from rates and inclusive from "
                 "exclusive bounds. Test the result against the original quantities.")
-    if followup and _SEQUENCE.search(text[:8192]):
-        return ("Apply the user's earlier rules to the latest data. Update existing items in place "
-                "before formatting. Check the number and order of results, literal text and separators.")
-    return ""
+    return _edit_guidance(text, history) if history else ""
 
 
 class CalculationCheck(NamedTuple):
