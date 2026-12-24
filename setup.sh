@@ -57,6 +57,20 @@ check_python_311() {
     "$candidate" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1
 }
 
+venv_stale_target() {
+    pip_script="$ENV_DIR/bin/pip"
+    [ -f "$pip_script" ] || return 1
+    shebang=$(head -n 1 "$pip_script" 2>/dev/null || true)
+    case "$shebang" in
+        "#!$ENV_DIR/bin/python"*) return 1 ;;
+        "#!"*)
+            printf '%s' "${shebang#\#!}"
+            return 0
+            ;;
+    esac
+    return 1
+}
+
 verify_model_with() {
     py=$1
     "$py" -B - "$AXIOM_DIR" "$MODEL_KEY" <<'PYVERIFY'
@@ -102,7 +116,12 @@ printf 'Python:   %s (%s)\n' "$setup_python" "$py_version"
 if [ "$CHECK_ONLY" -eq 1 ]; then
     status=0
     if [ -x "$ENV_PYTHON" ] && check_python_311 "$ENV_PYTHON"; then
-        printf 'Venv:     OK (%s)\n' "$ENV_DIR"
+        if stale_target=$(venv_stale_target); then
+            printf 'Venv:     STALE (wrapper points to %s)\n' "$stale_target"
+            status=1
+        else
+            printf 'Venv:     OK (%s)\n' "$ENV_DIR"
+        fi
     else
         printf 'Venv:     MISSING or outdated (%s)\n' "$ENV_DIR"
         status=1
@@ -129,6 +148,11 @@ if [ ! -x "$ENV_PYTHON" ]; then
     "$setup_python" -m venv "$ENV_DIR"
 elif ! check_python_311 "$ENV_PYTHON"; then
     fail "Existing $ENV_PYTHON is older than Python 3.11. Move or remove $ENV_DIR and rerun ./setup.sh."
+elif stale_target=$(venv_stale_target); then
+    printf 'Detected moved virtual environment (was %s).\n' "$stale_target"
+    printf 'Rebuilding %s (model snapshot in local/qwen-models is preserved) ...\n' "$ENV_DIR"
+    rm -rf "$ENV_DIR"
+    "$setup_python" -m venv "$ENV_DIR"
 else
     printf 'Using existing virtual environment at %s\n' "$ENV_DIR"
 fi
