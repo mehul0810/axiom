@@ -56,7 +56,8 @@ class AssistedBenchTests(unittest.TestCase):
                                                "js_toggle", "tool_restrict", "reason_tiles", "py_duration")]
         calls = []
 
-        def batch(group, args, key, purpose, previous=None):
+        def batch(group, args, key, purpose, previous=None, *, domain=None):
+            self.assertIsNone(domain)
             calls.append((key, [c.id for c in group]))
             rows = []
             for c in group:

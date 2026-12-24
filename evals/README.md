@@ -65,6 +65,43 @@ per category, with 12 executable controls. Keep these results separate from
 the original 100. After the initial evaluation both sets are public regression
 checks. Use new unseen examples before making further generalization claims.
 
+## Compare the LoRA adapters
+
+See the [first pilot and its limits](LORA.md). Follow the
+[training instructions](../tuning/README.md) to prepare a local run.
+The [independent suite](independent_cases.py) has 20 reasoning, 20 JavaScript
+and 20 Blender cases. Run from the repository root with Node and Blender
+available. Each command needs a fresh report path.
+
+```sh
+./axiom bench --independent --list
+./axiom bench --independent --check
+./axiom bench --independent --assist --domain-bases --output local/independent-base.json
+./axiom bench --independent --assist --adapters trial1 --output local/independent-tuned.json
+```
+
+The control command checks all 40 executable reference solutions. Reasoning
+uses exact answers verified separately in [tests](../test_independent_cases.py).
+Use `--category javascript`, `--category blender` or `--category reasoning`
+on **both** inference runs to test just one adapter. For the original 100
+tasks omit `--independent` on both sides. For the separate 21 replace it
+with `--transfer`. Keep the three denominators separate.
+
+Both arms use known task labels to select a first-attempt base, Qwen3.5 4B
+for reasoning and Qwen3 4B for JavaScript and Blender. Only the second arm
+adds the corresponding adapter. Both use identical guidance based on the
+visible prompt. Other categories and repairs keep the normal assisted
+models without adapters. Both arms use the eco profile to keep prefill at
+128 tokens even if system load changes between batches. A labelled run measures a specialist given the
+correct domain. Use plain `--assist` to measure automatic selection.
+
+Check the task and guidance hashes, base revisions and generation settings
+before comparing. Compare `first_pass` for the direct effect and `summary`
+for the outcome after repairs. A retried case keeps the original answer and
+adapter identity under `attempts[0]`. Batch records include the adapter's
+SHA-256. All three suites are now public regression tests. Reserve a fresh
+set before training future candidates.
+
 ## How to read the results
 
 | Category | Cases | What counts as a pass |

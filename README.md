@@ -275,6 +275,14 @@ suite returns a nonzero exit status. The optional report contains model replies.
 ./axiom bench --transfer --assist --output local/transfer-assisted.json
 ```
 
+## Experimental LoRA training
+
+[Train a local adapter](tuning/README.md) for reasoning, JavaScript or
+Blender. The [60-case comparison](evals/LORA.md) measures each specialist
+against its own base model, with first attempts and retries scored separately.
+The adapters are opt-in for benchmarking and leave everyday model choices
+unchanged.
+
 ## License
 
 Licensed under the [MIT License](LICENSE).

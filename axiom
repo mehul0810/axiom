@@ -10,7 +10,7 @@ case "${1-}" in
     shift
     exec "${AXIOM_PYTHON:-python3}" -B "$axiom_dir/axiom_patch.py" "$@"
     ;;
-  models|chat|code|agent|daemon|vision|image|bench)
+  models|chat|code|agent|daemon|vision|image|bench|tune)
     command=$1
     shift
     if [ "$command" = models ]; then
@@ -27,6 +27,9 @@ case "${1-}" in
     if [ ! -x "$chat_python" ]; then
         printf '%s\n' "Axiom needs the local Qwen environment. Run ./setup.sh --skip-model or see SETUP.md." >&2
         exit 2
+    fi
+    if [ "$command" = tune ]; then
+        exec "$chat_python" -B "$axiom_dir/tuning/train.py" "$@"
     fi
     if [ "$command" = bench ]; then
         exec "$chat_python" -B "$axiom_dir/evals/workflows.py" "$@"

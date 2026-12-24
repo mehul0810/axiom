@@ -22,12 +22,14 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import find_blender, run_blender_script
-from axiom_models import LIBRARY, MODELS_DIR, resolve_model_path
+from axiom_models import LIBRARY, MODELS_DIR, resolve_model_path, validate_key
 from axiom_resources import model_session
 from axiom_tools import TOOL_SPEC_TEXT, parse_tool_call
 from evals.model_bench import _extract_code, _run_task, _runtime
 from evals.workflow_cases import CASES
 from evals.transfer_cases import CASES as TRANSFER_CASES
+from evals.independent_cases import CASES as INDEPENDENT_CASES
+from tuning.adapters import BASES, STORAGE, attach, verified_adapter
 
 LANGUAGES = {"python": "python", "php": "php", "javascript": "node"}
 TOOL_POLICY = TOOL_SPEC_TEXT + """
@@ -223,6 +225,10 @@ def results(rows):
     return {"summary": summary, "categories": categories, "cases": rows}
 
 
+def labelled_experiment(args):
+    return bool(getattr(args, "adapters", None) or getattr(args, "domain_bases", False))
+
+
 def run(cases, args):
     packet = json.dumps([asdict(c) for c in cases], sort_keys=True).encode()
     report = {"cases_sha256": hashlib.sha256(packet).hexdigest(),
@@ -238,17 +244,27 @@ def run(cases, args):
         report["guidance_sha256"] = hashlib.sha256(b"".join(
             (ROOT / name).read_bytes() for name in ("axiom_assist.py", "axiom_knowledge.py")
         )).hexdigest()
-        # Resolve from task text and tool mode. Group requests to avoid reloading
-        # weights per case, then restore input order for paired comparisons.
+        # Group requests to avoid reloading weights per case, then restore
+        # input order for paired comparisons.
+        adapter_run = getattr(args, "adapters", None)
+        labelled = labelled_experiment(args)
+        if labelled:
+            report.update(adapter_run=adapter_run, adapter_selection="labelled-first-attempt")
         groups = {}
         for case in cases:
-            coding = case.category != "tools" and coding_request(case.prompt)
+            # Only a labelled experiment pins the same domain bases in both
+            # arms. The model never sees labels, reference code or assertions.
+            domain = case.category if labelled and case.category in BASES else None
+            if domain:
+                coding = domain != "reasoning"
+            else:
+                coding = case.category != "tools" and coding_request(case.prompt)
             purpose = "code" if coding else "chat"
-            groups.setdefault(purpose, []).append(case)
+            groups.setdefault((purpose, domain), []).append(case)
         initial = {}
-        for purpose, group in groups.items():
-            key = route_model(purpose, args.model, automatic=True)
-            batch, rows = run_batch(group, args, key, purpose)
+        for (purpose, domain), group in groups.items():
+            key = BASES[domain] if domain else route_model(purpose, args.model, automatic=True)
+            batch, rows = run_batch(group, args, key, purpose, domain=domain if adapter_run else None)
             report["batches"].append(batch)
             initial.update((r["id"], r) for r in rows)
         report["first_pass"] = summarize(list(initial.values()))
@@ -279,24 +295,34 @@ def combine_attempts(first, second):
     return row
 
 
-def run_batch(cases, args, key, purpose, previous=None):
+def run_batch(cases, args, key, purpose, previous=None, *, domain=None):
     key, path, spec = resolve_model_path(key, capability=purpose)
     context = min(spec["max_context"], 4096)
-    with model_session("benchmark") as plan:
+    # Keep both arms at the same conservative chunk size when load changes
+    # between batches. All existing memory and thermal checks remain active.
+    mode = "eco" if labelled_experiment(args) else "balanced"
+    with model_session("benchmark", mode=mode) as plan:
         load, release, stream = make_mlx_backend(path)
         import mlx.core as mx
         step = plan.prefill_step_size
         batch = dict(device="gpu", model=key, repository=spec["repo"],
                      revision=spec.get("revision"), context=context, max_tokens=args.max_tokens,
                      prefill_step_size=step, count=len(cases), retry=previous is not None)
+        if domain:
+            weights, digest = verified_adapter(args.adapters, domain, key, batch["revision"])
+            batch.update(adapter=domain, weights_sha256=digest)
         start = time.perf_counter()
         try:
             model, tokenizer = load()
+            if domain:
+                attach(model, domain, weights)
             mx.synchronize()
             batch["load_s"] = round(time.perf_counter() - start, 4)
             print(f"Model {key} loaded. Running {len(cases)} cases.", flush=True)
 
             def generate(case, row):
+                if domain:
+                    row["adapter"] = domain
                 if args.assist:
                     row["model"] = key
                 return infer(case, row, model, tokenizer, stream, mx, args.max_tokens, context, step,
@@ -309,35 +335,53 @@ def run_batch(cases, args, key, purpose, previous=None):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="axiom bench", description=__doc__)
     parser.add_argument("--model", help="Pin an installed text model. Default raw runs use the code model.")
     parser.add_argument("--assist", action="store_true",
                         help="Use task routing, local guidance and one repair for failed executable cases")
-    parser.add_argument("--transfer", action="store_true", help="Use the separate 21-case transfer set")
+    experiment = parser.add_mutually_exclusive_group()
+    experiment.add_argument("--adapters", metavar="RUN",
+                            help="With --assist, use local LoRA by labelled domain on first attempts")
+    experiment.add_argument("--domain-bases", action="store_true",
+                            help="Use the same labelled bases without the adapters for comparison")
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--independent", action="store_true", help="Use the separate 60-case LoRA evaluation set")
+    suite.add_argument("--transfer", action="store_true", help="Use the separate 21-case transfer set")
     parser.add_argument("--max-tokens", type=int, default=384)
     parser.add_argument("--list", action="store_true", help="List matching cases without loading weights")
     parser.add_argument("--check", action="store_true", help="Run handwritten executable controls only")
     parser.add_argument("--output", type=Path, help="New local JSON report including model replies")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--category", choices=sorted({c.category for c in CASES}), action="append")
-    group.add_argument("--case", metavar="ID", action="append", choices=[c.id for c in CASES + TRANSFER_CASES])
+    group.add_argument("--case", metavar="ID", action="append",
+                       choices=[c.id for c in (*CASES, *TRANSFER_CASES, *INDEPENDENT_CASES)])
     args = parser.parse_args(argv)
     if args.assist and args.check:
         parser.error("Run controls separately from assisted inference.")
-    packet = TRANSFER_CASES if args.transfer else CASES
+    labelled = args.domain_bases or args.adapters is not None
+    if labelled and (not args.assist or args.model is not None):
+        parser.error("Use --assist without --model to compare domain bases and adapters.")
+    if args.adapters is not None:
+        try:
+            validate_key(args.adapters)
+        except ValueError:
+            parser.error("Use a run name of 1–80 lowercase letters, digits, underscores or hyphens.")
+    packet = INDEPENDENT_CASES if args.independent else TRANSFER_CASES if args.transfer else CASES
     if args.case and set(args.case) - {c.id for c in packet}:
-        parser.error("Choose IDs from the selected case set. See --list or --transfer --list.")
+        parser.error("Choose IDs from the selected case set. Use --list with your suite flag.")
     cases = [c for c in packet if (not args.category or c.category in args.category)
              and (not args.case or c.id in args.case) and (not args.check or c.reference)]
     if not cases or not 1 <= args.max_tokens <= 1024:
         parser.error("Choose matching cases and 1–1024 reply tokens.")
+    if labelled and not any(c.category in BASES for c in cases):
+        parser.error("Choose at least one reasoning, JavaScript or Blender case for adapter evaluation.")
     if args.list:
         for c in cases:
             print(f"{c.category:12} {c.id}")
         return 0
     path = args.output
     if path and (path.exists() or path.is_symlink() or path.suffix != ".json" or not path.parent.is_dir()
-                 or any(path.resolve().is_relative_to(root) for root in (MODELS_DIR, LIBRARY))):
+                 or any(path.resolve().is_relative_to(root) for root in (MODELS_DIR, LIBRARY, STORAGE))):
         parser.error("Choose a new .json path in an existing directory outside model storage.")
     try:
         report = run(cases, args)
