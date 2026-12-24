@@ -28,6 +28,7 @@ from axiom_tools import TOOL_SPEC_TEXT, parse_tool_call
 from evals.model_bench import _extract_code, _run_task, _runtime
 from evals.workflow_cases import CASES
 from evals.transfer_cases import CASES as TRANSFER_CASES
+from evals.reasoning_cases import CASES as REASONING_CASES
 from evals.followup_cases import CASES as FOLLOWUP_CASES
 from evals.independent_cases import CASES as INDEPENDENT_CASES
 from tuning.adapters import BASES, STORAGE, attach, verified_adapter
@@ -271,7 +272,8 @@ def run(cases, args):
         report.update(mode="assisted", device="gpu", max_tokens=args.max_tokens, batches=[])
         report["guidance_sha256"] = hashlib.sha256(b"".join(
             (ROOT / name).read_bytes() for name in ("axiom_assist.py", "axiom_knowledge.py",
-                                                    "axiom_reasoning.py", "axiom_calculator.py", "axiom_edits.py")
+                                                    "axiom_reasoning.py", "axiom_calculator.py", "axiom_edits.py",
+                                                    "axiom_plans.py")
         )).hexdigest()
         # Group requests to avoid reloading weights per case, then restore
         # input order for paired comparisons.
@@ -376,9 +378,9 @@ def main(argv=None):
                             help="Use the same labelled bases without the adapters for comparison")
     suite = parser.add_mutually_exclusive_group()
     packets = {"original": CASES, "transfer": TRANSFER_CASES, "independent": INDEPENDENT_CASES,
-               "followup": FOLLOWUP_CASES}
+               "followup": FOLLOWUP_CASES, "reasoning": REASONING_CASES}
     for key, label in (("independent", "LoRA evaluation"), ("transfer", "transfer"),
-                       ("followup", "reasoning, multi-turn chat and coding")):
+                       ("reasoning", "reasoning"), ("followup", "reasoning, multi-turn chat and coding")):
         suite.add_argument("--" + key, dest="packet", action="store_const", const=key, default="original",
                            help=f"Use the separate {len(packets[key])}-case {label} set")
     parser.add_argument("--max-tokens", type=int, default=384)

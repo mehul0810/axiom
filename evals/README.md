@@ -39,6 +39,7 @@ standalone model results.
 ./axiom bench --transfer --assist --output local/transfer-assisted.json
 ./axiom bench --followup --check
 ./axiom bench --followup --assist --output local/followup-assisted.json
+./axiom bench --reasoning --assist --output local/reasoning-assisted.json
 ```
 
 `--assist` uses the CLI's task selector and guidance on each fresh request.
@@ -50,7 +51,14 @@ text, raw runtime log or expected answer to the model. Timeouts, skips,
 infrastructure errors and answer-only cases get no retry. The original
 assertions, exact matching and denominator apply to both attempts.
 
-On eligible quantitative questions, assistance can use the same model to
+The `--reasoning` suite contains 100 exact-answer questions. The first
+34 cover calendars, clocks and scheduling, the next 33 cover constraints
+and ordering, and the last 33 cover arithmetic, rates and boundaries.
+They are public regression cases after their first evaluation.
+
+Assistance tries the same local planner as routed chat. A candidate is a
+hint and only the model’s visible answer is graded. When no plan matches
+an eligible quantitative question, assistance can use the same model to
 propose a formula. Axiom accepts only bounded arithmetic and adds a checked
 value to the prompt if it fits. `calculation_tokens` and
 `calculation_prompt_tokens` report this extra work where applicable.

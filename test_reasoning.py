@@ -43,9 +43,11 @@ class CalculatorTests(unittest.TestCase):
     def test_chat_commands_do_not_generate_or_change_the_last_turn(self):
         out, load, generate = io.StringIO(), Mock(), Mock()
         commands = ["/calc 1/0", "/calc ceil(8 / 3) * 2", "/lookup Promise.all", "/lookup unknown",
-                    "/continue", "/quit"]
+                    "/solve 30 minutes after 23:50?", "/solve unknown", "/continue", "/quit"]
         with patch.object(chat, "_read_input", side_effect=commands), redirect_stdout(out):
             chat.chat(None, None, generate, 384, loader=load, project=Path.cwd(), tools_enabled=True)
+        self.assertIn("Candidate: 00:20", out.getvalue())
+        self.assertIn("No supported calculation", out.getvalue())
         load.assert_not_called()
         generate.assert_not_called()
         for message in ("divide by zero", "\n6\n", "Related local notes", "MDN Promise.all", "No bundled note", "did not hit"):

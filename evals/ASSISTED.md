@@ -1,5 +1,62 @@
 # Assisted workflow results
 
+## Axiom 2.9.3 compared with 2.9.2
+
+The biggest improvement came on familiar reasoning problems. On the
+first 100 independently written questions, both versions scored **19/100**.
+After expanding support for English dates, time intervals, dependencies
+and ordering, the same 100 scored **28/100**. That rerun measures development
+progress. On a separate 12 questions written after the first review, the
+score rose from **1/12 to 3/12**. The two additional passes were a timer
+crossing midnight and a four-item ordering problem. All three new dependency
+questions still failed.
+
+| Suite | 2.9.2 first attempt | 2.9.2 final | 2.9.3 first attempt | 2.9.3 final |
+| --- | ---: | ---: | ---: | ---: |
+| [Original](workflow_cases.py) | 71/100 | 81/100 | 79/100 | 89/100 |
+| [Transfer](transfer_cases.py) | 13/21 | 13/21 | 14/21 | 14/21 |
+| [Followup](followup_cases.py) | 13/15 | 14/15 | 13/15 | 14/15 |
+
+Across these three suites, reasoning improved from 14/24 to 23/24.
+The remaining miss was an ordering problem where the local operation
+returned the correct letter but the model gave another answer. The
+benchmark grades the visible answer. No previously passing case failed
+on the matched rerun.
+
+An earlier original-suite run scored 89/100 with 128-token prefill for
+initial attempts. It lost `py_version` and `js_ordinal` and gained
+`bpy_shared_mesh` and `tool_decline` alongside the reasoning gains.
+The table uses the final code with 2,048-token prefill matching the
+baseline. The differences alone cannot establish their cause.
+
+Tests ran on an M1 Max with 32 GB, macOS 27.0.1, Python 3.11.17 and
+local MLX, with the same models, 384-token cap and grading rules.
+No training was involved. Run `./axiom bench --assist --reasoning` for
+the [100 new cases](reasoning_cases.py). The final breakdown was 10/34
+on dates and schedules, 3/33 on logic and ordering, and 15/33 on rates
+and boundaries. The initial comparison used the same questions and keys
+with shorter IDs and separate category labels for each group.
+
+<details>
+<summary>Separate 12-question check with exact answer keys</summary>
+
+| Question | Expected | 2.9.2 | 2.9.3 |
+| --- | --- | --- | --- |
+| What date is 18 days after February 17, 2024? Give only the date in Month D, YYYY format with the full English month name. | March 6, 2024 | fail | fail |
+| A show opens on January 9, 2027. Rehearsals start 23 days earlier. Return only the rehearsal start date as Month D, YYYY using the full English month name. | December 17, 2026 | pass | pass |
+| Starting from August 28, 2025, advance the calendar by 39 days. Write just the resulting date in English as Month D, YYYY with the month spelled out. | October 6, 2025 | fail | fail |
+| A timer starts at 22:47 and runs for 158 minutes. What time does it finish? Reply only in 24-hour HH:MM format. | 01:25 | fail | pass |
+| The clock reads 04:12. What time was it 5 hours and 37 minutes ago? Give just the 24-hour time as HH:MM. | 22:35 | fail | fail |
+| A film begins at 13:56 and lasts 2 hours and 9 minutes. Return only the end time in 24-hour HH:MM format. | 16:05 | fail | fail |
+| Tasks A and B have no prerequisites and take 9 and 14 minutes respectively. C takes 8 minutes after A finishes. D takes 6 minutes after both B and C finish. Independent tasks may overlap. What is the minimum time in minutes to finish all tasks? Answer with the number only. | 23 | fail | fail |
+| P takes 5 minutes and has no dependency. Once P ends, Q needs 11 minutes and R needs 7 minutes, each depending only on P. S requires R to finish and takes 9 minutes. With unlimited parallel workers, how many minutes until all tasks can be done at the earliest? Return only the integer. | 21 | fail | fail |
+| K takes 12 minutes with no prerequisite. L takes 6 minutes with no prerequisite. M needs 5 minutes after L finishes. N needs 4 minutes after K and M are both complete. O takes 3 minutes after N finishes. Run tasks in parallel when possible. Give only the earliest total duration in minutes as a number. | 19 | fail | fail |
+| Order A, B, C and D from first to last. C comes after A. B comes before D. A comes after D. Reply only with the four letters in order without spaces. | BDAC | fail | pass |
+| Five cards J, K, L, M and N form a row. M is before K, J is after N, L is before M, and K is before N. What is the order from left to right? Write only the five letters together. | LMKNJ | fail | fail |
+| Arrange P, Q, R and S in a line so that Q is after S, R is before S and P is after Q. Give just the ordered letters from first to last with no separators. | RSQP | fail | fail |
+
+</details>
+
 ## Axiom 2.9.2 compared with 2.9.1
 
 Exact multi-turn replies improved from **15/21 to 18/21** across the

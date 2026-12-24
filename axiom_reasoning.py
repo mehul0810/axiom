@@ -4,6 +4,7 @@ import re
 from typing import NamedTuple
 
 from axiom_calculator import calculate
+from axiom_plans import solve
 
 
 _QUANTITY = re.compile(
@@ -106,7 +107,13 @@ def check_calculation(text, tokenizer, generate, cap, context):
     """
     from axiom.runtime.backend import encode_chat
 
-    if cap < 128 or len(text) > 2048 or not quantitative(text) or _ARITHMETIC.fullmatch(text):
+    if cap < 128:
+        return CalculationCheck()
+    plan = solve(text)
+    if plan:
+        return CalculationCheck(f"Local calculation: {plan.check} Result: {plan.value}. "
+                                "Use only if the assumptions match. Respect the requested answer format.")
+    if len(text) > 2048 or not quantitative(text) or _ARITHMETIC.fullmatch(text):
         return CalculationCheck()
     limit = min(96, cap // 4)
     messages = [{"role": "system", "content": _FORMULA_PROMPT}, {"role": "user", "content": text}]
@@ -127,13 +134,18 @@ def check_calculation(text, tokenizer, generate, cap, context):
     expression = "".join(pieces).strip()
     hint = ""
     if finish == "stop" and re.search(r"[-+*/%(]", expression):
-        try:
-            value = calculate(expression)
-        except ValueError:
-            pass
-        else:
+        # One local repair for an omitted closing parenthesis. Never run generated code.
+        candidates = [expression]
+        if expression.count("(") == expression.count(")") + 1:
+            candidates.append(expression + ")")
+        for expression in candidates:
+            try:
+                value = calculate(expression)
+            except ValueError:
+                continue
             hint = (f"Possible calculation: {expression} = {value}. The arithmetic is exact. "
                     "Use it only if the formula matches the question.")
+            break
     return CalculationCheck(hint, len(ids), used)
 
 

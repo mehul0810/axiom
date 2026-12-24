@@ -23,6 +23,7 @@ from axiom_models import check_snapshot, guarded_loader, list_models, resolve_mo
 from axiom_patch import MAX_FILE_BYTES, check_target, commit_edits, render_diff, safe_text, target_file, target_version
 from axiom_assist import add_model_selection, coding_request, reply_guidance, route_model
 from axiom_calculator import calculate
+from axiom_plans import solve
 from axiom_edits import replay_prompt
 from axiom_knowledge import lookup
 from axiom_profiles import select_context_profile, session_ceiling
@@ -288,6 +289,7 @@ def print_help():
     print(
         "Commands:\n"
         "  /calc EXPRESSION  Calculate with exact numbers locally, without a model\n"
+        "  /solve QUESTION   Check a supported scheduling, ordering or counting question locally\n"
         "  /lookup TOPIC     Show matching bundled API notes without a model\n"
         "  /continue         Continue the previous response if it hit the token limit\n"
         "  /save [path]      Save the last Python block in this project (default: local/thread_<id>_script.py)\n"
@@ -547,7 +549,7 @@ def chat(
     print(f"Axiom chat · {model_key}{daemon_label} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
     if route:
         print("Local model routing on. /model KEY pins one model for this session.")
-    print(f"{mem_label}. Commands: /calc, /lookup, /continue, /save, /check, /blender, /threads, "
+    print(f"{mem_label}. Commands: /calc, /solve, /lookup, /continue, /save, /check, /blender, /threads, "
           "/models, /status, /unload, /clear, /help, /quit")
 
     def unload_model(reason="Idle timeout"):
@@ -831,6 +833,13 @@ def chat(
                 print(calculate(text[5:].strip()))
             except ValueError as error:
                 print(f"Calculation: {error}")
+            continue
+        if text == "/solve" or text.startswith("/solve "):
+            result = solve(text[6:].strip())
+            if result:
+                print(f"Candidate: {result.value}\nCheck: {result.check}")
+            else:
+                print("No supported calculation found. Try a single question with explicit units, or use /calc.")
             continue
         if text == "/lookup" or text.startswith("/lookup "):
             notes = lookup(text[7:].strip())

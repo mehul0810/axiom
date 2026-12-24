@@ -235,6 +235,9 @@ a reply, adding a conversation turn or changing the last answer.
 ```text
 /calc ceil(143 / 12) * 2
 /calc (0.1 + 0.2) / 3
+/solve What date is 3 days after March 30, 2027?
+/solve Busy from 10:00 to 11:00. Earliest 30-minute slot from 09:45?
+/solve Build takes 8 minutes. Test takes 5 minutes. Test needs Build. Minimum time?
 /lookup Promise.all
 /lookup WordPress permission_callback
 ```
@@ -245,9 +248,22 @@ Here `%` means remainder. Expressions are limited to 256 characters,
 96 syntax nodes and 256-bit intermediate numerators and denominators.
 `/lookup` searches only the bundled notes and shows their source labels.
 
+`/solve` shows a candidate and the reasoning behind it. The examples above
+return `2027-04-02`, `11:00` and `13`. Ask one short English question at a
+time (up to 1,024 characters). Use ISO or English month dates, 24-hour
+times and explicit units. Meetings can touch at a boundary. Task schedules
+assume unlimited parallel workers and require each dependency to finish
+before its dependent starts. Simple ordering, repeated counts, retries and
+two-plan cost comparisons are also supported.
+
+The parser recognizes a limited range of wording. It can miss a condition.
+Check the displayed assumptions before relying on a result. For unsupported
+requests, simplify the question or supply an expression to `/calc`.
+
 For a word problem, try `./axiom chat --route`. On short quantitative
-questions Axiom can ask the same local model for a formula and check its
-arithmetic before answering. The formula uses only the current message and
+questions Axiom first tries the same local operations. Otherwise it can ask the same local model for a formula and check its
+arithmetic before answering. It can retry an invalid expression once by
+adding a missing closing parenthesis locally. The formula uses only the current message and
 up to a quarter of the response budget, capped at 96 tokens. This extra
 pass can delay the first visible token. It requires a budget of at least
 128 tokens and skips tool sessions, continuations and active thinking mode.
@@ -264,7 +280,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.2.
+Restart open sessions and the shared daemon when upgrading to 2.9.3.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -472,6 +488,7 @@ suite returns a nonzero exit status. The optional report contains model replies.
 ./axiom bench --assist --output local/assisted.json
 ./axiom bench --transfer --assist --output local/transfer-assisted.json
 ./axiom bench --followup --assist --output local/followup-assisted.json
+./axiom bench --reasoning --assist --output local/reasoning-assisted.json
 ```
 
 ## Experimental LoRA training
@@ -614,7 +631,7 @@ use `--save-proposal` and `patch apply` instead.
 | `--idle-timeout` | `120` | Seconds idle before unloading model weights (`0` disables) |
 | `--thread <id>` | new | Resume a persistent SQLite task thread (`local/threads.db`) |
 
-In-chat commands include `/calc EXPRESSION`, `/lookup TOPIC`, `/continue`, `/save [path]`, `/check [path]`, `/blender [path]`, `/threads`, `/thread <id|new>`, `/models`, `/model KEY`, `/mode ask|auto`, `/status`, `/unload`, `/clear`, `/help` and `/quit`.
+In-chat commands include `/calc EXPRESSION`, `/solve QUESTION`, `/lookup TOPIC`, `/continue`, `/save [path]`, `/check [path]`, `/blender [path]`, `/threads`, `/thread <id|new>`, `/models`, `/model KEY`, `/mode ask|auto`, `/status`, `/unload`, `/clear`, `/help` and `/quit`.
 
 ## Running generated code
 
