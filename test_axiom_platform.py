@@ -49,6 +49,8 @@ class PlatformTests(unittest.TestCase):
         self.assertTrue(choose_thinking("hi", "on"))
         self.assertFalse(choose_thinking("hi", "auto"))
         self.assertTrue(choose_thinking("help me debug this PHP error", "auto"))
+        self.assertTrue(choose_thinking("Order A, B, C, D: A after D", "auto"))
+        self.assertTrue(choose_thinking("Tasks A and B have no prerequisites. Earliest total time?", "auto"))
         with self.assertRaises(ValueError):
             choose_thinking("hi", "invalid")
 

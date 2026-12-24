@@ -160,6 +160,15 @@ THINK_TRIGGERS = (
     "step by step",
     "optimize",
     "refactor",
+    "order ",
+    "arrange ",
+    "before ",
+    "after ",
+    "prerequisite",
+    "depend",
+    "earliest",
+    "minimum time",
+    "schedule",
 )
 
 
