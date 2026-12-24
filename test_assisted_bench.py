@@ -28,6 +28,25 @@ class AssistedBenchTests(unittest.TestCase):
             case = self.tasks[name]
             self.assertEqual(bench.grade(case, case.expected + ".", None, feedback=True)[0], "fail")
 
+    def test_separate_followup_packet_and_multi_turn_history(self):
+        cases = bench.FOLLOWUP_CASES
+        frozen = json.dumps([asdict(c) for c in cases], sort_keys=True).encode()
+        self.assertEqual(hashlib.sha256(frozen).hexdigest(),
+                         "b83fb0d9f1fe082fbb556dac04487199a51dc4fcbd8ee28e1242f788c732c414")
+        self.assertEqual(len(cases), 15)
+        self.assertEqual(sum(bool(c.reference) for c in cases), 6)
+        for case in cases:
+            if case.category == "chat":
+                self.assertEqual(len(bench.messages(case)), 5)
+                self.assertFalse(bench.matches(case, case.expected + "."))
+        with patch.object(bench, "run") as run:
+            self.assertEqual(bench.main(["--followup", "--list"]), 0)
+            for args in (["--followup", "--transfer"], ["--followup", "--case", "py_batch"],
+                         ["--case", cases[0].id]):
+                with self.assertRaises(SystemExit):
+                    bench.main(args)
+            run.assert_not_called()
+
     def test_no_expected_result_or_hidden_assertion_in_repair(self):
         case = replace(self.tasks["py_batch"], expected="assert secret_solution()", reference="private_answer")
         runtime = SimpleNamespace(returncode=1, stdout="assert secret_solution()\nTypeError: private_answer")

@@ -5,18 +5,18 @@ import dis
 import json
 
 
-def _relative_imports(source):
-    for node in ast.parse(source).body:
+def _relative_imports(tree):
+    for node in tree.body:
         if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module:
             for item in node.names:
                 if item.name != "*":
                     yield node.module, item.name
 
 
-def _check_first_assignment(path, source):
+def _check_first_assignment(path, tree):
     # In a function, assignment makes the name local even on its right side.
     # Only check the first statement, where no earlier control flow can bind it.
-    for fn in ast.walk(ast.parse(source)):
+    for fn in ast.walk(tree):
         if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
         body = fn.body[1:] if ast.get_docstring(fn) is not None else fn.body
@@ -37,35 +37,50 @@ def _check_first_assignment(path, source):
 def _module_bindings(code):
     # Inspect only module-level stores, without executing any instructions.
     # A type annotation alone creates a symbol but does not bind an export.
-    return {op.argval for op in dis.get_instructions(code) if op.opname in ("STORE_NAME", "STORE_GLOBAL")}
+    names = set()
+    linear = True
+    for op in dis.get_instructions(code):
+        if op.opcode in dis.hasjabs or op.opcode in dis.hasjrel:
+            linear = False
+        if op.opname in ("STORE_NAME", "STORE_GLOBAL"):
+            names.add(op.argval)
+        elif linear and op.opname in ("DELETE_NAME", "DELETE_GLOBAL"):
+            names.discard(op.argval)
+    return names
 
 
 def review_changes(originals, changed):
-    """Check syntax and catch newly broken static re-exports between edited files."""
-    bindings = {}
+    """Check syntax and newly broken relative imports between edited files."""
+    bindings, trees, wildcard = {}, {}, set()
     for path, raw in changed.items():
         try:
             if path.suffix == ".py":
-                code = compile(raw.decode(), path.name, "exec", dont_inherit=True)
+                tree = ast.parse(raw.decode(), filename=path.name)
+                trees[path] = tree
+                code = compile(tree, path.name, "exec", dont_inherit=True)
                 bindings[path] = _module_bindings(code)
-                _check_first_assignment(path, raw.decode())
+                if any(isinstance(node, ast.ImportFrom) and node.names[0].name == "*" for node in tree.body):
+                    wildcard.add(path)
+                _check_first_assignment(path, tree)
             elif path.suffix == ".json":
                 json.loads(raw)
         except (SyntaxError, ValueError, OverflowError, RecursionError) as error:
             raise ValueError(f"Fix {path.name} before applying: {error}") from error
     original_bindings = {}
-    for path, raw in changed.items():
-        if path.name != "__init__.py":
-            continue
+    for path, tree in trees.items():
         try:
-            existing = set(_relative_imports((originals[path] or b"").decode()))
-        except (SyntaxError, RecursionError):
+            existing = set(_relative_imports(ast.parse((originals.get(path) or b"").decode())))
+        except (SyntaxError, RecursionError, ValueError):
             existing = set()
-        for module, name in _relative_imports(raw.decode()):
+        for module, name in _relative_imports(tree):
             target = path.parent.joinpath(*module.split(".")).with_suffix(".py")
             if target not in bindings:
                 continue
             if name in bindings[target] or "__getattr__" in bindings[target]:
+                continue
+            # Preserve the stricter package re-export check. For ordinary
+            # siblings a star import leaves the set of available names unknown.
+            if path.name != "__init__.py" and target in wildcard:
                 continue
             if (module, name) in existing:
                 if target not in original_bindings:

@@ -73,7 +73,10 @@ class CodeRepairTests(unittest.TestCase):
         self.assertFalse(self.store.exists())
         self.assertEqual(self.resolve.call_args_list,
                          [call("qwen3-4b", capability="code"), call("qwen35-4b", capability="code")])
-        self.guidance.assert_called_with("value.py Set value to two")
+        self.assertEqual(self.guidance.call_args_list, [
+            call("value.py Set value to two", source="value = 0\n"),
+            call("value.py Set value to two", source="value = 1\n"),
+        ])
         messages = self.tokenizer.apply_chat_template.call_args.args[0]
         self.assertEqual([item["role"] for item in messages], ["system", "user"])
         prompt = messages[1]["content"]

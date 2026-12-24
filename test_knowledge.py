@@ -3,10 +3,17 @@
 import unittest
 from unittest.mock import patch
 
-from axiom_knowledge import MAX_CARDS, MAX_CONTEXT_CHARS, MAX_QUERY_CHARS, retrieve
+from axiom_knowledge import MAX_CARDS, MAX_CONTEXT_CHARS, MAX_QUERY_CHARS, lookup, retrieve
 
 
 class KnowledgeTests(unittest.TestCase):
+    def test_lookup_requires_a_named_api_member_in_the_bundled_notes(self):
+        for text in ("bpy.ops.mesh.unknown_command", "Python json.not_a_real_api", "WordPress missing.actionX"):
+            self.assertEqual(lookup(text), "")
+        for text in ("Python json.dumps", "Blender mesh.from_pydata", "Promise.all", "WordPress add_action"):
+            self.assertEqual(lookup(text), retrieve(text))
+            self.assertTrue(lookup(text))
+
     def test_no_topic_no_context(self):
         for task in ("", "Good morning", "Fix the typo in app.py", "Python", "Blender",
                      "I promise to fetch the camera", "How do I react to HTTP failures?",
@@ -41,6 +48,78 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(retrieve("What is array_filter?", "javascript"), "")
         self.assertIn("resolution_percentage", retrieve("render a still", "blender"))
         self.assertNotIn("Python", retrieve("sort mesh vertices in Blender using scene.py"))
+
+    def test_qualified_apis_and_calls_without_a_language_name(self):
+        for task, label in (
+            ("What happens when json.loads(text) fails?", "Python json"),
+            ("Write rows with csv.writer(stream)", "Python csv"),
+            ("from csv import reader", "Python csv"),
+            ("Can Path.read_text() stream data?", "Python pathlib"),
+            ("Does sorted(records) change the input?", "Python Sorting"),
+            ("What order does Promise.all(tasks) return?", "MDN Promise.all"),
+            ("Does fetch(url) reject a 404?", "MDN Using Fetch"),
+            ("Handle HTTP errors in React", "MDN Using Fetch"),
+            ("Read a file using readFile from node:fs/promises", "Node.js"),
+            ("Sort numbers with Array.prototype.sort", "MDN Array"),
+            ("Explain the Fetch API", "MDN Using Fetch"),
+            ("Compare nullish coalescing with ||", "MDN Nullish"),
+            ("What does wp_enqueue_style do?", "WordPress wp_enqueue"),
+            ("Create light data via bpy.data.lights.new()", "Blender 5.3 AreaLight"),
+        ):
+            with self.subTest(task=task):
+                self.assertTrue(retrieve(task).startswith("[" + label), retrieve(task))
+
+    def test_language_scoped_phrases_and_libraries(self):
+        for task, fact in (
+            ("Match a regular expression in Python", "re.fullmatch"),
+            ("List files in a Python directory", "iterdir"),
+            ("Compare collections.Counter and dict", "most_common"),
+            ("Keep distinct strings in order in normalize.py", "dict.fromkeys"),
+            ("Does dict.fromkeys retain key order?", "first occurrence"),
+            ("What does JSON.stringify do with undefined?", "omits"),
+            ("Handle a failed JSON.parse call", "SyntaxError"),
+            ("Read a file with fs.promises.readFile", "Buffer"),
+            ("Clean up useEffect subscriptions", "unmount"),
+            ("Explain array_key_exists versus isset", "null"),
+            ("Explain missing indexes in json_encode()", "array_values"),
+            ("Why call wp_reset_postdata after a custom loop?", "WP_Query"),
+            ("Escape a URL in WordPress", "esc_url"),
+            ("Modify a mesh in Blender Edit Mode", "from_edit_mesh"),
+            ("Change the Blender frame rate", "fps_base"),
+        ):
+            with self.subTest(task=task):
+                self.assertIn(fact, retrieve(task))
+
+    def test_file_names_and_ambiguous_terms_are_not_api_evidence(self):
+        for task in (
+            "List json.py, csv.py, lib/sort.mjs and fetch.ts",
+            "List files in json.py", "Read C:\\projects\\sort\\fetch.js",
+            "Read scripts/hooks.php and wp-content/filters.php",
+            "Check the spelling in lights/camera.blend",
+            "Read files in pathlib.py and array_filter.php",
+            "Why do we promise all the records will be sorted?",
+            "Convert from JSON to CSV", "How does a regular expression work?",
+            "Should I fetch more files?", "The customer has a counter",
+            "cursor.fetch()", "Python fetch()", "PHP fetch($row)", "Fix a JavaScript array_filter",
+            "Explain Promise.all in Python", "Explain unrelated.json.loadsExtra()",
+        ):
+            with self.subTest(task=task):
+                self.assertEqual(retrieve(task), "")
+
+    def test_api_specificity_and_related_languages(self):
+        self.assertIn("array.sort", retrieve("Sort numbers in the WordPress frontend in src/posts.js"))
+        self.assertIn("json_decode", retrieve("WordPress decode JSON in api.php"))
+        self.assertIn("Promise.all", retrieve("Add Promise.all to a WordPress plugin's client.ts"))
+        self.assertIn("array_filter", retrieve("Remove empty strings from a PHP array"))
+        answer = retrieve("Python sort sorting sorted CSV paths and json.loads(data)")
+        self.assertTrue(answer.startswith("[Python json]"), answer)
+        self.assertIn("REST API", retrieve("register_rest_route in api.php"))
+        self.assertIn("array_filter", retrieve("WordPress array_filter()"))
+        self.assertIn("from_pydata", retrieve("mesh.from_pydata in build.py"))
+        self.assertNotIn("MDN", retrieve("In Python, sort the numbers from records.js"))
+        self.assertIn("iterdir", retrieve("List files in a folder", "python"))
+        self.assertNotIn("Python", retrieve("Sort vertices in Blender using build.py"))
+        self.assertEqual(retrieve("Promise.all(tasks)", "python"), "")
 
     def test_blender_reference_is_configuration_only(self):
         answer = retrieve("Set Blender render resolution and transparent PNG. Do not render.")

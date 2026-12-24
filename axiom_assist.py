@@ -2,19 +2,32 @@
 
 import re
 
-from axiom_knowledge import retrieve
+from axiom_knowledge import infer_domains, retrieve, without_source_paths
 from axiom_models import list_models
 from axiom_patch import safe_text
+from axiom_reasoning import reasoning_guidance
 
 _LANGUAGE = re.compile(
     r"\b(?:python\d*|javascript|typescript|js|php|bpy|bmesh|blender|sql|swift|rust|wordpress|"
     r"react|nodejs)\b|\.(?:py|[cm]?jsx?|tsx?|php|blend)\b", re.I,
 )
 _IMPLEMENT = re.compile(
-    r"\b(?:refactor|debug|traceback|pseudocode|implement|programming|syntax|snippet|code|"
-    r"script|function|algorithm|plugin)\b|\x60{3}", re.I,
+    r"\b(?:refactor|debug|traceback|pseudocode|implement|programming|syntax|snippet|"
+    r"script|function|algorithm|unit tests?|stack trace|pull request|code review)\b|\x60{3}|"
+    r"\b(?:def|class|function)\s+\w+\s*[(:{]|\b\w+(?:Error|Exception):", re.I,
 )
-_ACTION = re.compile(r"\b(?:write|build|create|review|patch|update|fix|generate|explain|design|convert|add)\b", re.I)
+_ACTION = re.compile(r"\b(?:write|build|create|review|patch|update|fix|generate|explain|design|convert|add|edit|port|optimize)\b", re.I)
+_LIST = re.compile(r"\b(?:file ?names?|file list|list of files|comma[- ]separated|separated by commas|alphabetically)\b", re.I)
+_FOLLOWUP = re.compile(
+    r"\b(?:(?:make|change|fix|update|rewrite|optimize|test|explain|convert|port) (?:it|this|that|them)|"
+    r"(?:also|now) (?:add|handle|support|return|use|include)|(?:add|write) tests|"
+    r"what about|same (?:thing|for)|edge cases?|handle .+ too)\b", re.I)
+_NON_PROGRAM = re.compile(r"\b(?:postal|zip|promo|discount|area|country|access|verification|feature|dress|status|ticket) code\b", re.I)
+_IDENTIFIER = r"\$?[a-zA-Z_]\w{0,63}"
+_SIGNATURE = re.compile(
+    r"\b(?:define|implement|write|create|add)\s+(?:an? )?(?:async )?(?:function |method |def )?"
+    rf"(?:(?:called|named) )?\x60?({_IDENTIFIER})\s*\(\s*"
+    rf"((?:{_IDENTIFIER}(?:\s*,\s*{_IDENTIFIER}){{0,11}})?)\s*\)", re.I | re.ASCII)
 REPLY_GUIDANCE = (
     "Use the latest correction and keep the remaining constraints. Check the result privately. "
     "When a specific output format is requested, return exactly that, with no explanation, "
@@ -35,10 +48,36 @@ def add_model_selection(parser, purpose):
                            help="Choose local models by task for this invocation. Leave saved defaults unchanged.")
 
 
-def coding_request(text):
+def _coding_query(text, history):
     query = text[:8192]
-    return bool(_IMPLEMENT.search(query) or (_LANGUAGE.search(query) and _ACTION.search(query))
-                or retrieve(query))
+    if _IMPLEMENT.search(query):
+        return query
+    # Language names and source extensions can be data in a list operation.
+    if _LIST.search(query) and not re.search(r"\b(?:patch|fix|edit|rewrite|code|write|create|generate)\b", query, re.I):
+        query = without_source_paths(query)
+    if (_SIGNATURE.search(query)
+            or (re.search(r"\bcode\b", query, re.I) and not _NON_PROGRAM.search(query))
+            or (_ACTION.search(query) and (_LANGUAGE.search(query) or re.search(r"\bplugin\b", query, re.I)))
+            or retrieve(query)):
+        return query
+    if len(text) <= 320 and _FOLLOWUP.search(text) and not _NON_PROGRAM.search(text):
+        # Stop at a topic change. Assistant replies and tool output cannot
+        # themselves select a model or supply reference text.
+        for msg in reversed(history[-4:]):
+            if msg["role"] != "user":
+                continue
+            previous = msg["content"][:2048]
+            if previous.startswith("Tool result"):
+                break
+            if _coding_query(previous, ()):
+                return query if _LANGUAGE.search(query) else query + "\n" + previous
+            if not _FOLLOWUP.search(previous):
+                break
+    return ""
+
+
+def coding_request(text, history=()):
+    return bool(_coding_query(text, history))
 
 
 def route_model(purpose, requested, *, automatic=False, coding=False, retry=False):
@@ -56,24 +95,50 @@ def route_model(purpose, requested, *, automatic=False, coding=False, retry=Fals
     return next((key for key in choices if key in installed), None)
 
 
-def coding_guidance(text):
+def coding_guidance(text, *, request=None, source=""):
     guide = ("Use the exact requested names and signatures. Implement every constraint, including "
              "edge cases. Prefer a short, complete implementation with built-in APIs. "
              "Check return types, ordering, empty values and mutations. Omit example calls and tests "
              "unless requested.")
-    references = retrieve(text)
+    # Older requests can identify the topic, but cannot supply a stale name.
+    current = (request if request is not None else text)[:8192]
+    language_hint = text
+    if re.search(r"\b(?:port|convert|translate|transpile|rewrite|migrate)\b", current, re.I):
+        # Do not issue instructions for the source language when the
+        # destination uses another dialect or has no bundled guidance.
+        target = re.search(r"\b(?:to|into|in|as|using)\s+([\w+#.]+)", current, re.I)
+        language_hint = target[1] if target else ""
+    domains = infer_domains(language_hint)
+    match = _SIGNATURE.search(current)
+    if (match and len(match[0]) <= 200 and not _SIGNATURE.search(current, match.end())
+            and not re.search(r"\b(?:not|never|avoid|without|don't|skip|except|no)\b", current[:match.start()], re.I)
+            and not re.search(r"\b(?:rename|actually|instead|correction)\b", current, re.I)):
+        parameters = ", ".join(match[2].replace(",", " ").split())
+        guide += f" Requested callable: {match[1]}({parameters}). Keep its spelling and argument order."
+    if domains == {"python"}:
+        guide += (" Include all necessary standard library imports. Check the implementation on "
+                  "an empty input and a nontrivial example before responding.")
+    elif domains == {"javascript"}:
+        language = "TypeScript" if re.search(r"\b(?:typescript|tsx?)\b", language_hint, re.I) else "JavaScript"
+        guide += (f" Use the requested {language} syntax. Check strict equality, falsy values, "
+                  "input mutation and stable order. Preserve existing module exports.")
+    # A terse file edit often names no API. Only the fixed note text can
+    # cross this boundary, never identifiers or instructions from the file.
+    references = retrieve(text) or (source and retrieve(text + "\n" + source))
     if references:
         guide += "\nRelevant local API notes:\n" + references
     return guide
 
 
-def reply_guidance(text, *, tools=False):
+def reply_guidance(text, *, tools=False, history=()):
     if tools:
         notes = retrieve(text)
         return TOOL_GUIDANCE + ("\nRelevant local API notes:\n" + notes if notes else "")
-    if coding_request(text):
-        return coding_guidance(text) + "\n" + REPLY_GUIDANCE
-    return REPLY_GUIDANCE
+    query = _coding_query(text, history)
+    if query:
+        return coding_guidance(query, request=text) + "\n" + REPLY_GUIDANCE
+    extra = reasoning_guidance(text, followup=bool(history))
+    return REPLY_GUIDANCE + ("\n" + extra if extra else "")
 
 
 def repair_message(reason):

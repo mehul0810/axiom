@@ -28,6 +28,7 @@ from axiom_tools import TOOL_SPEC_TEXT, parse_tool_call
 from evals.model_bench import _extract_code, _run_task, _runtime
 from evals.workflow_cases import CASES
 from evals.transfer_cases import CASES as TRANSFER_CASES
+from evals.followup_cases import CASES as FOLLOWUP_CASES
 from evals.independent_cases import CASES as INDEPENDENT_CASES
 from tuning.adapters import BASES, STORAGE, attach, verified_adapter
 
@@ -147,7 +148,7 @@ def assisted_messages(conversation, previous=None):
 
     # Only the visible conversation crosses this boundary, never the case object.
     tools = conversation[0]["role"] == "system"
-    guide = reply_guidance(conversation[-1]["content"], tools=tools)
+    guide = reply_guidance(conversation[-1]["content"], tools=tools, history=conversation[:-1])
     if tools:
         guide = conversation[0]["content"] + "\n" + guide
         conversation = conversation[1:]
@@ -162,8 +163,30 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
     mx.reset_peak_memory()
     start = time.perf_counter()
     conversation = messages(case)
+    extra_prompt = extra_generated = 0
     if assisted:
+        from axiom_assist import coding_request
+        from axiom_reasoning import check_calculation
+
+        visible = conversation
         conversation = assisted_messages(conversation, previous)
+        question = visible[-1]["content"]
+        if (not previous and visible[0]["role"] != "system"
+                and not coding_request(question, visible[:-1])):
+            def formula(prompt, limit):
+                return stream(model, tokenizer, prompt=prompt, max_tokens=limit,
+                              prefill_step_size=step, logits_processors=make_repetition_processors(1.08))
+
+            check = check_calculation(question, tokenizer, formula, cap, context)
+            extra_prompt, extra_generated = check.prompt_tokens, check.generated_tokens
+            cap -= extra_generated
+            if extra_prompt:
+                row.update(calculation_tokens=extra_generated, calculation_prompt_tokens=extra_prompt)
+            if check.hint:
+                proposed = [{"role": "system", "content": conversation[0]["content"] + "\n" + check.hint},
+                            *conversation[1:]]
+                if len(encode_chat(tokenizer, proposed)) + cap <= context:
+                    conversation = proposed
     ids = encode_chat(tokenizer, conversation)
     if len(ids) + cap > context:
         raise ValueError("Prompt and response exceed context.")
@@ -177,7 +200,8 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
     if not parts or item.finish_reason not in ("stop", "length"):
         raise ValueError("Missing terminal generation event.")
     row.update(inference_s=round(time.perf_counter() - start, 4), mlx_peak_bytes=mx.get_peak_memory(),
-               prompt_tokens=len(ids), generated_tokens=item.generation_tokens, finish=item.finish_reason)
+               prompt_tokens=len(ids) + extra_prompt, generated_tokens=item.generation_tokens + extra_generated,
+               finish=item.finish_reason)
     return "".join(parts)
 
 
@@ -242,7 +266,8 @@ def run(cases, args):
 
         report.update(mode="assisted", device="gpu", max_tokens=args.max_tokens, batches=[])
         report["guidance_sha256"] = hashlib.sha256(b"".join(
-            (ROOT / name).read_bytes() for name in ("axiom_assist.py", "axiom_knowledge.py")
+            (ROOT / name).read_bytes() for name in ("axiom_assist.py", "axiom_knowledge.py",
+                                                    "axiom_reasoning.py", "axiom_calculator.py")
         )).hexdigest()
         # Group requests to avoid reloading weights per case, then restore
         # input order for paired comparisons.
@@ -258,7 +283,7 @@ def run(cases, args):
             if domain:
                 coding = domain != "reasoning"
             else:
-                coding = case.category != "tools" and coding_request(case.prompt)
+                coding = case.category != "tools" and coding_request(case.prompt, messages(case)[:-1])
             purpose = "code" if coding else "chat"
             groups.setdefault((purpose, domain), []).append(case)
         initial = {}
@@ -346,8 +371,12 @@ def main(argv=None):
     experiment.add_argument("--domain-bases", action="store_true",
                             help="Use the same labelled bases without the adapters for comparison")
     suite = parser.add_mutually_exclusive_group()
-    suite.add_argument("--independent", action="store_true", help="Use the separate 60-case LoRA evaluation set")
-    suite.add_argument("--transfer", action="store_true", help="Use the separate 21-case transfer set")
+    packets = {"original": CASES, "transfer": TRANSFER_CASES, "independent": INDEPENDENT_CASES,
+               "followup": FOLLOWUP_CASES}
+    for key, label in (("independent", "LoRA evaluation"), ("transfer", "transfer"),
+                       ("followup", "reasoning, multi-turn chat and coding")):
+        suite.add_argument("--" + key, dest="packet", action="store_const", const=key, default="original",
+                           help=f"Use the separate {len(packets[key])}-case {label} set")
     parser.add_argument("--max-tokens", type=int, default=384)
     parser.add_argument("--list", action="store_true", help="List matching cases without loading weights")
     parser.add_argument("--check", action="store_true", help="Run handwritten executable controls only")
@@ -355,7 +384,7 @@ def main(argv=None):
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--category", choices=sorted({c.category for c in CASES}), action="append")
     group.add_argument("--case", metavar="ID", action="append",
-                       choices=[c.id for c in (*CASES, *TRANSFER_CASES, *INDEPENDENT_CASES)])
+                       choices=[c.id for packet in packets.values() for c in packet])
     args = parser.parse_args(argv)
     if args.assist and args.check:
         parser.error("Run controls separately from assisted inference.")
@@ -367,7 +396,7 @@ def main(argv=None):
             validate_key(args.adapters)
         except ValueError:
             parser.error("Use a run name of 1–80 lowercase letters, digits, underscores or hyphens.")
-    packet = INDEPENDENT_CASES if args.independent else TRANSFER_CASES if args.transfer else CASES
+    packet = packets[args.packet]
     if args.case and set(args.case) - {c.id for c in packet}:
         parser.error("Choose IDs from the selected case set. Use --list with your suite flag.")
     cases = [c for c in packet if (not args.category or c.category in args.category)

@@ -20,7 +20,20 @@ _DECLARATION = re.compile(
     r"(?:class|interface|trait|enum|def|function|const|let|type)\s+&?([\w$]+)"
 )
 _IMPORT = re.compile(r"^\s*(?:from |import |use |require(?:_once)?\b|export\s*\{)")
-_HOOK = re.compile(r"""^\s*add_(?:action|filter)\(\s*['"]([\w-]+)['"]\s*,\s*['"]([\w]+)['"]""")
+_IMPORT_GROUP = re.compile(r"\b(?:import|export)\s*(?:type\s*)?[({][\w$,\s]*[)}]")
+_CALL = re.compile(r"(?<![\w$])([a-zA-Z_$][\w$]*)\s*\(")
+_KEYWORDS = {"if", "elif", "for", "while", "catch", "switch", "return", "import", "function", "require"}
+_IMPORT_WORDS = {"from", "import", "export", "type", "as", "use", "require", "require_once"}
+# Consume comments and literals before looking for declarations and calls. Only
+# the WordPress hook and module forms below contribute names from quoted text.
+_QUOTED = r"""(?P<q>['"\x60])(?:\\.|(?!(?P=q))[^\\])*(?:(?P=q)|\\?\Z)"""
+_PY_NONCODE = re.compile(r"#[^\n]*|'''.*?(?:'''|\Z)|\"\"\".*?(?:\"\"\"|\Z)|" + _QUOTED, re.S)
+_NONCODE = re.compile(
+    r"""^[ \t]*add_(?:action|filter)\(\s*['"](?P<hook>[\w-]+)['"]\s*,\s*['"](?P<callback>[\w]+)['"]"""
+    r"""|\b(?:from|import|require(?:_once)?)\s*(?:\(\s*)?['"](?P<module>[\w./-]+)['"]"""
+    r"|#[^\n]*|//[^\n]*|/\*.*?(?:\*/|\Z)|" + _QUOTED,
+    re.M | re.S,
+)
 _COMMON = set("the and for from import export as use this that with file add new change update fix test tests spec "
               "function class const default return php js ts py src include require once".split())
 
@@ -32,24 +45,39 @@ def _words(text):
                re.findall(r"[a-z0-9]{2,}", split.lower())) - _COMMON
 
 
-def _symbols(text):
+def _symbols(text, suffix=""):
     definitions, references = [], []
-    for line in text.splitlines():
+
+    def mask(match):
+        if match["hook"]:
+            references.extend((match["hook"], match["callback"]))
+        elif match["module"]:
+            references.extend(re.findall(r"[\w$]+", match["module"]))
+        return " " + "\n" * match[0].count("\n")
+
+    code = _PY_NONCODE.sub(" ", text) if suffix == ".py" else _NONCODE.sub(mask, text)
+    code = _IMPORT_GROUP.sub(lambda match: match[0].replace("\n", " "), code)
+    for line in code.splitlines():
         if match := _DECLARATION.match(line):
             definitions.append(match[1])
-        elif match := _HOOK.match(line):
-            references.extend(match.groups())
+            line = line[match.end():]
         elif _IMPORT.match(line):
             # Keep names, never whole lines, comments, or subsequent statements.
-            clause = re.split(r";|#|//|/\*", line, maxsplit=1)[0]
-            references.extend(word for word in re.findall(r"[\w$]+", clause)
-                              if word.casefold() not in _COMMON)
+            references.extend(word for word in re.findall(r"[\w$]+", line.partition(";")[0])
+                              if word.casefold() not in _IMPORT_WORDS)
+        references.extend(call for call in _CALL.findall(line) if call not in _KEYWORDS)
     return list(dict.fromkeys(definitions))[:64], list(dict.fromkeys(references))[:64]
 
 
 def _ranked_paths(root, files, task):
     wanted = _words(task)
-    if not wanted:
+    query = task.casefold()
+    # "Add a test" is generic, but add() and `add` name a symbol.
+    explicit = set(_CALL.findall(query)) | set(re.findall(r"`([\w$]+)`", query))
+    exact = (set(re.findall(r"[\w$]{2,}", query)) - _COMMON) | explicit
+    paths = {word.removeprefix("./") for word in re.findall(r"[\w./-]+\b", query.replace("\\", "/"))
+             if "." in word and Path(word).suffix in _SOURCE}
+    if not wanted and not paths and not explicit:
         return []
     candidates = []
     # Reuse the agent's capped file index. The byte ceiling is below a single
@@ -69,36 +97,52 @@ def _ranked_paths(root, files, task):
             continue
         if not text or "\x00" in text:
             continue
-        definitions, references = _symbols(text)
+        definitions, references = _symbols(text, path.suffix.lower())
         score = (6 * len(wanted & _words(" ".join(definitions))) +
                  4 * len(wanted & _words(name)) + 3 * len(wanted & _words(" ".join(references))))
         if re.search(r"(?:^|[/_.-])(?:tests?|spec)(?:[/_.-]|$)", name, re.I):
             score //= 2
-        candidates.append((score, name, definitions, references))
+        # A collection of partial matches must never outvote an explicit path,
+        # definition or caller. Use word overlap to break ties within each tier.
+        if name.casefold() in paths:
+            tier = 6
+        elif path.name.casefold() in paths:
+            tier = 5
+        elif any(item.casefold() in explicit for item in definitions):
+            tier = 4
+        elif any(item.casefold() in explicit for item in references):
+            tier = 3
+        elif any(item.casefold() in exact for item in definitions):
+            tier = 2
+        elif any(item.casefold() in exact for item in references):
+            tier = 1
+        else:
+            tier = 0
+        candidates.append((tier, score, name, definitions, references))
 
     if not candidates:
         return []
-    score, best, symbols, _ = min(candidates, key=lambda row: (-row[0], row[1]))
-    if not score:
+    tier, score, best, symbols, _ = min(candidates, key=lambda row: (-row[0], -row[1], row[2]))
+    if not tier and not score:
         return []
     # Include re-exports and tests that depend on the best matching module,
     # even if the requested symbol is new.
     related = {Path(best).stem, *symbols} - {"__init__", "main", "run", "index"}
 
     def order(row):
-        score, name, _, references = row
-        bonus = 0 if related.isdisjoint(references) else 6
-        return name != best, -(score + bonus), name
+        tier, score, name, _, references = row
+        return name != best, -tier, related.isdisjoint(references), -score, name
 
     results = []
-    for score, name, definitions, references in sorted(candidates, key=order):
-        if not score and related.isdisjoint(references):
+    for tier, score, name, definitions, references in sorted(candidates, key=order):
+        if not tier and not score and related.isdisjoint(references):
             continue
-        references = [ref for ref in references if ref in related or wanted & _words(ref)]
+        references = [ref for ref in references if ref in related or ref.casefold() in exact or wanted & _words(ref)]
         line = name
         for label, names in (("defines", definitions), ("uses", references)):
             if names:
-                names.sort(key=lambda item: -len(wanted & _words(item)))
+                names.sort(key=lambda item: (item.casefold() not in explicit, item.casefold() not in exact,
+                                             -len(wanted & _words(item))))
                 summary = ", ".join(names[:4])
                 if len(summary) > 72:
                     summary = summary[:69].rsplit(", ", 1)[0] + "..."

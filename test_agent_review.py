@@ -14,6 +14,27 @@ from axiom_review import review_changes
 
 
 class ReviewTests(unittest.TestCase):
+    def test_edited_sibling_import_tracks_original_name_even_with_an_alias(self):
+        library, client = Path("pkg/rates.py"), Path("pkg/order.py")
+        original = {library: b"def price(): return 5", client: b"from .rates import price"}
+        changed = {library: b"def base_price(): return 5", client: b"from .rates import price as total"}
+        with self.assertRaisesRegex(ValueError, "order.py imports price but rates.py"):
+            review_changes(original, changed)
+        review_changes(original, {**changed, client: b"from .rates import base_price as total"})
+        # Unedited siblings and unrelated packages are outside the candidate.
+        review_changes(original, {client: b"from .rates import price as total"})
+        review_changes(original, {**changed, client: b"from other.rates import price"})
+        review_changes({**original, library: b"x = 1"}, changed)
+
+    def test_sibling_review_handles_exports_that_are_deleted_or_dynamic(self):
+        library, client = Path("pkg/values.py"), Path("pkg/render.py")
+        original = {library: b"pi = 3", client: b""}
+        client_source = b"from .values import pi"
+        with self.assertRaisesRegex(ValueError, "does not define"):
+            review_changes(original, {library: b"pi = 3\ndel pi", client: client_source})
+        review_changes(original, {library: b"from math import *", client: client_source})
+        review_changes(original, {library: b"pi = 3\ndel pi\npi = 4", client: client_source})
+
     def test_python_json_and_static_exports_are_checked_without_execution(self):
         path, package = Path("store/util.py"), Path("store/__init__.py")
         original = {path: b"x = 1", package: b""}

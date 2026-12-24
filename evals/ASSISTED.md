@@ -1,11 +1,54 @@
 # Assisted workflow results
 
+## Axiom 2.9.0 compared with 2.8.0
+
+On 24 December 2026, the assisted workflow passed **76 of 100** original
+tasks, up from 69 with [2.8.0](https://github.com/mehul0810/axiom/commit/51b9b58ad4e722ddbde8370f6c8ceb18b3b7e2ca).
+Both versions used the same local model weights. Each executable task
+could receive one repair after a failed check.
+
+| Suite | 2.8.0 first attempt | 2.8.0 final | 2.9.0 first attempt | 2.9.0 final |
+| --- | ---: | ---: | ---: | ---: |
+| [Original](workflow_cases.py) | 63/100 | 69/100 | 67/100 | 76/100 |
+| [Transfer](transfer_cases.py) | 9/21 | 10/21 | 12/21 | 12/21 |
+| [Follow-up](followup_cases.py) | 10/15 | 11/15 | 11/15 | 12/15 |
+
+The original suite gained ten passes and lost three. JavaScript rose from
+8 to 12 of 16, reasoning from 4 to 7 of 15 and Python from 12 to 13 of 16.
+PHP fell from 16 to 15 of 16. Blender, chat and tool decisions stayed at
+4/8, 13/15 and 12/14. The three regressions were `py_diff_keys`,
+`php_tags` and `js_css`. Nine of 21 repair attempts succeeded.
+
+Transfer reasoning rose from 0/3 to 2/3. Python gained
+`py_transfer_backfill` and lost `py_transfer_inventory`. Chat still
+passed 0/3. On the separately authored follow-up set, reasoning rose
+from 4/6 to 5/6. Both versions passed 6/6 coding tasks and only 1/3
+multi-turn chat tasks. The follow-up set was frozen before inference
+and is now public. Its small sample limits generalization.
+
+We ran both versions on a 32 GiB M1 Max using Metal, the two 4-bit model
+revisions listed below, a 4,096-token context, 2,048-token prefill chunks
+and a 384-token limit per attempt. The optional formula step used up to
+96 of those tokens. It checks arithmetic but can select the wrong formula.
+All 74 executable controls passed. No scored run had skips or runner
+errors. The 2.8.0 grader reproduced all 162 candidate attempt outcomes.
+Final fixes to language guidance and bundled notes left the selected
+models and prepared prompts identical for all 162 attempts. We checked
+those inputs again without repeating inference.
+
+These [workflow checks](README.md#compare-the-assisted-workflow) measure
+the combined changes. They do not isolate retrieval quality or predict
+success on a whole repository. The timings below belong to the earlier
+standalone comparison.
+
+## Earlier comparison with standalone models
+
 On 24 December 2026, Axiom passed **69 of 100** public tasks with assistance.
 The strongest standalone model passed 55. In a separate set of 21 fresh tasks,
 assistance raised the score from 7 to 10. The new cases are now public, so
 future runs measure regression on known tasks.
 
-## Original suite
+### Original suite
 
 | Task | Qwen3 4B | Qwen3.5 4B | Assisted first attempt | With repairs |
 | --- | ---: | ---: | ---: | ---: |
@@ -25,7 +68,7 @@ and lost six previously passing cases. The losses were `js_unique`, `js_route`,
 two, the model refused in prose and failed the exact format requirement.
 No proposed tool was dispatched. PHP used WordPress test doubles.
 
-## Fresh cases
+### Fresh cases
 
 The [second set](transfer_cases.py) was authored separately and frozen
 before inference. Each category has three cases. The original and fresh
@@ -48,7 +91,7 @@ failed the strict checks. Keyword routing also sent a chat request about
 adding filenames to the coding model. Three cases per category cannot
 establish broad reliability.
 
-## Cost of the extra attempts
+### Cost of the extra attempts
 
 | Suite | Run | Median inference per task | Total model load | Wall time | Peak MLX | Peak macOS footprint |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -67,7 +110,7 @@ The machine was a 32 GiB M1 Max running macOS 27.0.1 with Python 3.11.17,
 MLX 0.33.0, MLX-LM 0.32.2 and Blender 5.3.0. Timings are single observations
 under varying thermal conditions. A physical 16 GB Mac remains untested.
 
-## Method and limits
+### Method and limits
 
 Follow the [reproduction commands and scoring rules](README.md#compare-the-assisted-workflow).
 All 56 original and 12 fresh execution controls passed. Every scored run

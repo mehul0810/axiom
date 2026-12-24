@@ -69,6 +69,25 @@ class BriefCLI(unittest.TestCase):
         self.assertIn("owners.md#L2-L4", draft)
         self.assertIn("owners.md#L5", draft)
 
+    def test_body_phrase_and_nearby_terms_rank_before_scattered_or_heading_matches(self):
+        self.note("a.md", "# Delivery date\nThe venue has a new address.\n")
+        self.note("b.txt", "Delivery is free for all orders placed before the expiry date.\n")
+        self.note("c.txt", "The date delivery starts is Monday.\n")
+        self.note("d.md", "# Planning\nThe DELIVERY\ndate is Tuesday.\n")
+        result = self.run_cli("delivery date\n/save\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        draft = self.output.read_text()
+        self.assertLess(draft.index("d.md#L2-L3"), draft.index("c.txt#L1"))
+        self.assertNotIn("a.md#", draft)
+        self.assertNotIn("b.txt#", draft)
+
+    def test_body_phrase_keeps_conflicting_heading_evidence(self):
+        self.note("plan.md", "# Launch date\nMonday.\n\nThe launch date is Tuesday.\n")
+        result = self.run_cli("launch date\n/save\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        draft = self.output.read_text()
+        self.assertLess(draft.index("plan.md#L4"), draft.index("plan.md#L2"))
+
     def test_unknown_topic_does_not_use_unrelated_notes(self):
         self.note("crew.txt", "The forklift was collected on Monday.\n")
         result = self.run_cli("insurance premium\n/save\n")

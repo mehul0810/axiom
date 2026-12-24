@@ -70,6 +70,66 @@ class ProjectContextTests(unittest.TestCase):
         self.assertIn("TypeScript", ts)
         self.assertNotIn("current_user_can", ts)
 
+    def test_exact_symbol_and_callers_win_over_similar_names(self):
+        files = [
+            self.write("pkg/rates.py", "def round_money(x): return x"),
+            self.write("pkg/__init__.py", "from .rates import (\n    round_money as price,\n)"),
+            self.write("tests/test_cart.py", "def test_cart():\n    assert cart.round_money(1) == 1"),
+            self.write("notes.py", '# round_money(x)\ntext = """\nround_money(x)\n"""'),
+        ]
+        files.extend(self.write(f"round_money_{i}.py", "def round_money_preview(x): return x")
+                     for i in range(8))
+        ranked = project._ranked_paths(self.root, reversed(files), "Fix round_money preview")
+        self.assertEqual(ranked[0], "pkg/rates.py | defines round_money")
+        self.assertEqual({line.split(" | ")[0] for line in ranked[1:3]},
+                         {"pkg/__init__.py", "tests/test_cart.py"})
+        self.assertTrue(all("uses round_money" in line for line in ranked[1:3]))
+        self.assertNotIn("notes.py", "\n".join(ranked))
+
+    def test_explicit_path_beats_same_basename_and_definition(self):
+        files = [
+            self.write("src/cart.ts", "export function updateCart() {}"),
+            self.write("tests/cart.ts", "export const cases = [];"),
+        ]
+        ranked = project._ranked_paths(self.root, files, "Cover updateCart in `tests/cart.ts`.")
+        self.assertEqual(ranked[0], "tests/cart.ts | defines cases")
+        self.assertIn("src/cart.ts | defines updateCart", ranked)
+
+    def test_explicit_function_name_can_also_be_a_common_word(self):
+        files = [
+            self.write("maths.py", "def add(a, b): return a + b"),
+            self.write("parts.py", "def split(x): return x // add(1, 2)"),
+        ]
+        context = project.project_context(self.root, "Fix add()", files=files)
+        self.assertIn("maths.py | defines add", context)
+        self.assertIn("parts.py | defines split | uses add", context)
+        self.assertEqual(project.project_context(self.root, "Add a test.", files=files), "")
+
+    def test_multiline_reexport_and_calls_ignore_comments_and_strings(self):
+        files = [
+            self.write("totals.ts", "export function invoiceTotal() {}"),
+            self.write("api.ts", "export {\n  invoiceTotal as total, // private_note\n} from './totals';"),
+            self.write("client.ts", "export const price = () => api.invoiceTotal();"),
+            self.write("notes.ts", "/*\ninvoiceTotal()\n*/\nconst text = 'invoiceTotal()';"),
+        ]
+        ranked = project._ranked_paths(self.root, files, "Fix invoiceTotal")
+        self.assertEqual(ranked[0], "totals.ts | defines invoiceTotal")
+        self.assertEqual({line.split(" | ")[0] for line in ranked[1:]}, {"api.ts", "client.ts"})
+        self.assertTrue(all("uses invoiceTotal" in line for line in ranked[1:]))
+        self.assertNotIn("private_note", "\n".join(ranked))
+
+    def test_explicit_call_survives_distracting_prose_matches(self):
+        files = [
+            self.write("lib/maths.py", "def add(a, b): return a + b"),
+            self.write("lib/display.py", "from .maths import add as add_numbers"),
+            self.write("lib/direct.py", "def compute(): return add(1, 2)"),
+        ]
+        files += [self.write(f"noise/{n}.py", "def result(): pass\ndef a(): pass") for n in range(8)]
+        ranked = project._ranked_paths(self.root, reversed(files), "Fix add() result and add a test.")
+        self.assertEqual(ranked[0], "lib/maths.py | defines add")
+        self.assertIn("lib/display.py | uses add, maths", ranked[1:3])
+        self.assertIn("lib/direct.py | defines compute | uses add", ranked[1:3])
+
     def test_index_entries_never_grant_access(self):
         excluded = [".git/unsafe.py", "LOCAL/run.py", "vendor/danger.js", "wp-config.php",
                     "credentials.php", "node_modules/index.js", "tests/.env.php", "../outside.py"]

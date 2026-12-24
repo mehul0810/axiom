@@ -26,7 +26,8 @@ Use a fresh report name each time.
 
 ## Compare the assisted workflow
 
-See the [measured scores, regressions and resource costs](ASSISTED.md).
+See the [2.9.0 comparison with 2.8.0](ASSISTED.md) and the earlier
+standalone model results.
 
 ```sh
 ./axiom bench --model qwen3-4b --output local/raw-code.json
@@ -36,6 +37,8 @@ See the [measured scores, regressions and resource costs](ASSISTED.md).
 ./axiom bench --transfer --model qwen3-4b --output local/transfer-code.json
 ./axiom bench --transfer --model qwen35-4b --output local/transfer-chat.json
 ./axiom bench --transfer --assist --output local/transfer-assisted.json
+./axiom bench --followup --check
+./axiom bench --followup --assist --output local/followup-assisted.json
 ```
 
 `--assist` uses the CLI's task selector and guidance on each fresh request.
@@ -46,6 +49,14 @@ short failure label. It never passes the reference implementation, assertion
 text, raw runtime log or expected answer to the model. Timeouts, skips,
 infrastructure errors and answer-only cases get no retry. The original
 assertions, exact matching and denominator apply to both attempts.
+
+On eligible quantitative questions, assistance can use the same model to
+propose a formula. Axiom accepts only bounded arithmetic and adds a checked
+value to the prompt if it fits. `calculation_tokens` and
+`calculation_prompt_tokens` report this extra work where applicable.
+Both counts are included in the corresponding totals. The formula uses
+up to 96 tokens from the existing generation budget. First visible text
+and elapsed time include that pass. Raw runs skip the formula pass.
 
 A report includes `first_pass`, `retries`, `recovered`, final `summary`, model
 `batches` and both `attempts` on retried cases. The top-level case answer and
@@ -64,6 +75,12 @@ explicit failing test before attempting a repair.
 per category, with 12 executable controls. Keep these results separate from
 the original 100. After the initial evaluation both sets are public regression
 checks. Use new unseen examples before making further generalization claims.
+
+`--followup` selects [15 additional cases](followup_cases.py), including
+six quantitative or logical questions, three chat tasks with two previous
+exchanges, and six Python and JavaScript tasks. This set was frozen before
+its first run and is now a separate public regression check. Keep each
+suite's denominator and comparison separate.
 
 ## Compare the LoRA adapters
 

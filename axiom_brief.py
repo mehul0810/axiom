@@ -1,7 +1,7 @@
 """Run local AI on Apple Silicon, manage models and work with project files."""
 
 import argparse
-from collections import Counter
+from collections import Counter, OrderedDict
 from dataclasses import dataclass
 import math
 import os
@@ -41,12 +41,38 @@ class Passage:
     terms: frozenset[str]
 
 
+def keyword(word):
+    if word in STOP_WORDS:
+        return None
+    return word[:-1] if len(word) > 4 and word.endswith("s") and not word.endswith("ss") else word
+
+
 def terms(value):
-    words = (word for word in WORD.findall(value.casefold()) if word not in STOP_WORDS)
-    return frozenset(
-        word[:-1] if len(word) > 4 and word.endswith("s") and not word.endswith("ss") else word
-        for word in words
-    )
+    return frozenset(term for word in WORD.findall(value.casefold()) if (term := keyword(word)))
+
+
+def whole_words(words):
+    # Pad both ends so a phrase cannot match inside a longer word.
+    return " " + " ".join(words) + " "
+
+
+def body_rank(body, phrase, keywords):
+    words = WORD.findall(body.casefold())
+    if phrase in whole_words(words):
+        return (0, 0, 0)
+
+    # The oldest last occurrence starts the shortest window ending here.
+    latest = OrderedDict()
+    span = math.inf
+    for index, word in enumerate(words):
+        term = keyword(word)
+        if term not in keywords:
+            continue
+        latest[term] = index
+        latest.move_to_end(term)
+        if len(latest) == len(keywords):
+            span = min(span, index - next(iter(latest.values())))
+    return (1, -len(latest), span)
 
 
 def passages(path, source):
@@ -138,6 +164,7 @@ def render(root, output, requirement):
 
     for topic in topics(requirement):
         keywords = terms(topic)
+        phrase = whole_words(WORD.findall(topic.casefold()))
         # Downweight words that occur in many notes. Require evidence for most
         # of a multiword topic so a shared generic word cannot carry a result.
         weights = {
@@ -150,7 +177,10 @@ def render(root, output, requirement):
             if len(matched) >= max(1, math.ceil(len(keywords) * 0.6)):
                 score = math.fsum(weights[word] for word in matched)
                 ranked.append((score, passage))
-        ranked.sort(key=lambda item: (-item[0], item[1].path, item[1].first))
+        # Break ties without changing which competing evidence clears the cutoff.
+        ranked.sort(key=lambda item: (
+            -item[0], body_rank(item[1].body, phrase, keywords), item[1].path, item[1].first,
+        ))
 
         lines.extend([f"## {topic}", ""])
         if not ranked:

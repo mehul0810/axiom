@@ -189,16 +189,20 @@ a saved choice while routing.
   `qwen35-4b`. If only one of these two is installed, Axiom can use it for
   both roles. If neither is installed, it uses the task's saved choice.
   A failed integrity check stops the request.
-- Local chat classifies each new message using keywords, filenames and API
-  names. It can misclassify ambiguous follow-ups. A switch clears the prompt
+- Local chat uses the request, API names and filenames. For short follow-ups
+  like “Make it handle empty input too”, it can consult the last two user
+  turns. A language change takes priority over an older example. Ambiguous
+  requests can still be misclassified. A switch clears the prompt
   cache and releases weights before loading the next model. Conversation
   history stays in the thread. Use `/model KEY` to stop routing and pin a model.
 - Use either `--route` or `--model KEY`. Shared daemons serve one model, so
   omit `--use-daemon` when routing. `--route` never grants tool permission.
 
-Chat, code and agent prompts can include up to three [bundled reference
-notes](axiom_knowledge.py) covering Blender, WordPress, PHP, Python and
-JavaScript. The lookup ranks matching APIs and topics locally. Its 700-character
+Chat, code and agent prompts can include up to three of the 44 [bundled
+reference notes](axiom_knowledge.py) covering Blender, WordPress, PHP, Python
+and JavaScript. Qualified calls like `json.loads` take priority over broad
+topics. For a single-file edit with no matching note in the request, Axiom
+also checks the supplied source for API clues. The 700-character
 budget is separate from existing skill sheets and project context. The notes
 are a small curated reference and may miss synonyms or version-specific behavior.
 No online lookup, embedding model or index of private files is required.
@@ -223,6 +227,35 @@ Chat streams responses on the GPU by default. CPU inference
 The reply limit defaults to 1,024 tokens. Set `--max-tokens` from 1 to 4,096,
 leaving room for the prompt in the selected profile.
 
+### Check a calculation or look up an API
+
+Inside chat, try these commands. They print local results without generating
+a reply, adding a conversation turn or changing the last answer.
+
+```text
+/calc ceil(143 / 12) * 2
+/calc (0.1 + 0.2) / 3
+/lookup Promise.all
+/lookup WordPress permission_callback
+```
+
+`/calc` returns exact decimals or fractions. It accepts decimal numbers,
+parentheses, `+ - * / // %`, `abs`, `floor`, `ceil`, `min` and `max`.
+Here `%` means remainder. Expressions are limited to 256 characters,
+96 syntax nodes and 256-bit intermediate numerators and denominators.
+`/lookup` searches only the bundled notes and shows their source labels.
+
+For a word problem, try `./axiom chat --route`. On short quantitative
+questions Axiom can ask the same local model for a formula and check its
+arithmetic before answering. The formula uses only the current message and
+up to a quarter of the response budget, capped at 96 tokens. This extra
+pass can delay the first visible token. It requires a budget of at least
+128 tokens and skips tool sessions, continuations and active thinking mode.
+The model can still choose the wrong formula or misinterpret a boundary.
+Use `/calc` when you know the expression.
+
+### Resume a conversation
+
 **Chat history is saved locally.** Axiom stores messages, tool feedback, a
 summary, a title derived from the first prompt, the project folder, tool
 permissions and the last saved script selection in `local/threads.db` under
@@ -231,7 +264,10 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.8.0.
+Restart open sessions and the shared daemon when upgrading to 2.9.0.
+As earlier messages leave the context, Axiom reserves part of its short
+summary for recent corrections and constraints. It can miss a correction
+or flag a long instruction as omitted. Restate critical details as needed.
 If another Terminal changes your thread, Axiom stops the stale operation.
 Use `/thread ID` to reload,
 check the active project and permissions, then retry. New replies remember
@@ -346,7 +382,8 @@ evidence. Each citation includes the note path and line numbers. Relative
 links point from the saved brief to the source files. Line navigation depends
 on your Markdown viewer.
 
-The workflow uses lexical retrieval and extractive excerpts. It can miss
+When evidence scores tie, Axiom favors an exact phrase in the body, then
+more matching words and a shorter span between them. It can miss
 synonyms and return passages that share words with the request. When notes
 disagree, review the sources to decide which applies. This command runs
 locally on the CPU with Python's standard library. It uses no model weights
@@ -390,6 +427,7 @@ suite returns a nonzero exit status. The optional report contains model replies.
 ./axiom bench --output local/workflows.json
 ./axiom bench --assist --output local/assisted.json
 ./axiom bench --transfer --assist --output local/transfer-assisted.json
+./axiom bench --followup --assist --output local/followup-assisted.json
 ```
 
 ## Experimental LoRA training
@@ -459,8 +497,10 @@ that exact proposal in separate sessions without loading a model again.
 
 Axiom includes a bounded excerpt from the project root's `AGENTS.md`
 (fallback `CLAUDE.md`) and relevant bundled skill notes as untrusted hints.
-The agent ranks likely files using symbol names, imports and WordPress
-hooks. It must read existing targets before proposing edits. The map
+The agent ranks explicit paths and named calls such as `round_money()`
+ahead of loose matches. It looks for definitions, callers, multiline imports,
+re-exports and WordPress hooks. It must read existing targets before
+proposing edits. The map
 samples up to 1,200 indexed entries, skipping sources over 8 KB and common
 credential names. Treat this as a search aid. Keep secrets out of the
 project and review each diff.
@@ -470,8 +510,10 @@ for clarification or finish. It cannot choose commands to run. Each search
 scans at most 1,200 text files and 16 MiB. The context ceiling for `code`
 and `agent` is 8,192 tokens, subject to the installed model and current
 resource limits. Python and JSON candidates get syntax checks. Preview,
-direct apply and repair use the same checks for missing static Python
-exports between edited files, even when you supply tests.
+direct apply and repair check top-level Python imports like
+`from .rates import price` when both files are edited. Dynamic bindings,
+wildcard imports, conditional definitions and unedited callers can escape
+these checks.
 Run the project's own tests to verify behavior.
 
 For an isolated preview, `agent --worktree /path/to/new-directory`
@@ -528,7 +570,7 @@ use `--save-proposal` and `patch apply` instead.
 | `--idle-timeout` | `120` | Seconds idle before unloading model weights (`0` disables) |
 | `--thread <id>` | new | Resume a persistent SQLite task thread (`local/threads.db`) |
 
-In-chat commands: `/continue`, `/save [path]`, `/check [path]`, `/blender [path]`, `/threads`, `/thread <id|new>`, `/models`, `/model KEY`, `/mode ask|auto`, `/status`, `/unload`, `/clear`, `/help`, `/quit`.
+In-chat commands include `/calc EXPRESSION`, `/lookup TOPIC`, `/continue`, `/save [path]`, `/check [path]`, `/blender [path]`, `/threads`, `/thread <id|new>`, `/models`, `/model KEY`, `/mode ask|auto`, `/status`, `/unload`, `/clear`, `/help` and `/quit`.
 
 ## Running generated code
 

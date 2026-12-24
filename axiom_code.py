@@ -30,7 +30,7 @@ def build_prompt(tokenizer, name, original, task, max_tokens, context_limit=None
     if feedback:
         user += "\n\n" + feedback
     limit = CONTEXT if context_limit is None else min(CONTEXT, context_limit)
-    guidance = coding_guidance(name + " " + task)
+    guidance = coding_guidance(name + " " + task, source=original)
     # Drop optional context before giving up. Never trim the file, task or repair request.
     for prefix in dict.fromkeys(((guidance + "\n\n" + hints).strip(), guidance, hints, "")):
         ids = encode_chat(tokenizer, [
