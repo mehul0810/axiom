@@ -19,6 +19,7 @@ from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_b
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom.tools.safety import safe_target
 from axiom_models import list_models, resolve_model_path
+from axiom_assist import add_model_selection, coding_request, reply_guidance, route_model
 from axiom_profiles import select_context_profile, session_ceiling
 from axiom_resources import ModelSlot, Planner, add_power_option
 from axiom_reasoning import choose_thinking
@@ -264,16 +265,27 @@ def _stream_reply(
     enable_thinking = choose_thinking(text, thinking_mode)
     clean_history = [{"role": m["role"], "content": m["content"]} for m in history]
     original_summary = summary
+    guidance = reply_guidance(text, tools=tools_enabled)
     removed = 0
     # The new summary also costs tokens. Rebudget it before generating this turn.
     while True:
         system_prompt = build_system_prompt(text, history, summary=summary, cwd=cwd, tools_enabled=tools_enabled)
-        ids, retained, extra = prepare_prompt(
-            tokenizer, clean_history[removed * 2:], text, max_tokens,
-            system_prompt=system_prompt,
-            context_limit=chosen["context"],
-            enable_thinking=enable_thinking,
-        )
+        if guidance:
+            system_prompt += "\n\n" + guidance
+        try:
+            ids, retained, extra = prepare_prompt(
+                tokenizer, clean_history[removed * 2:], text, max_tokens,
+                system_prompt=system_prompt, context_limit=chosen["context"], enable_thinking=enable_thinking,
+            )
+        except ValueError as error:
+            if not guidance or not str(error).startswith("Message is too long for"):
+                raise
+            guidance = ""
+            continue
+        if guidance and extra:
+            # Discard optional references before compacting any prior turn.
+            guidance = ""
+            continue
         if not extra:
             break
         removed += extra
@@ -370,6 +382,7 @@ def chat(
     daemon_device="gpu",
     slot=None,
     power="balanced",
+    route=False,
 ):
     def activate(target_id, requested_root=None, initial_mode="ask"):
         nonlocal thread_id, thread_cwd, permission_mode, history, summary, last_answer, last_truncated, last_script
@@ -398,6 +411,7 @@ def chat(
 
     history, summary, thread_cwd = [], "", None
     last_answer, last_truncated, last_script = "", False, None
+    continuation_key = None
     activate(thread_id, project, permission_mode)
 
     def active_project():
@@ -433,6 +447,8 @@ def chat(
     mem_label = (f"Chat and tool feedback saved in {store.db_path}" if store is not None else "Session memory only")
     daemon_label = " (daemon)" if getattr(generate, "_axiom_daemon", False) else ""
     print(f"Axiom chat · {model_key}{daemon_label} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
+    if route:
+        print("Local model routing on. /model KEY pins one model for this session.")
     print(f"{mem_label}. Commands: /continue, /save, /check, /blender, /threads, /models, /status, /unload, /clear, /help, /quit")
 
     def unload_model(reason="Idle timeout"):
@@ -448,6 +464,22 @@ def chat(
         if slot is not None:
             slot.release()
         print(f"\n[{reason}: model unloaded to free memory. Send a message to reload.]")
+
+    def switch_backend(key, path, spec):
+        nonlocal loader, unloader, generate, model_key, model_max_context
+        limit = spec["max_context"]
+        ceiling = session_ceiling(profile_mode, power, limit)
+        if max_tokens >= ceiling:
+            raise ValueError("Restart with a smaller --max-tokens for this model.")
+        # Build closures only. Unload the old weights before acquiring a new set.
+        next_backend = make_mlx_backend(path, device=local_device)
+        unload_model("Model change")
+        if cache is not None:
+            cache.clear()
+            cache.context = ceiling
+        loader, unloader, generate = next_backend
+        model_key, model_max_context = key, limit
+        print(f"Selected {key} for the next message. Saved defaults unchanged.")
 
     def ensure_model():
         nonlocal model, tokenizer
@@ -476,8 +508,14 @@ def chat(
         return ans in ("y", "yes")
 
     def run_turn(prompt_text, is_continue=False, allow_auto_continue=False, _tool_step=0):
-        nonlocal history, summary, last_answer, last_truncated
+        nonlocal history, summary, last_answer, last_truncated, continuation_key
         active_project()
+        # Keep continuations and tool feedback on their originating model.
+        if route and not _tool_step:
+            preferred = continuation_key if is_continue else route_model(
+                "chat", None, automatic=True, coding=not tools_enabled and coding_request(prompt_text))
+            if preferred and preferred != model_key:
+                switch_backend(*resolve_model_path(preferred, capability="chat"))
         if not ensure_model():
             return False
         answer, finish, retained, new_summary, compacted_upto = _stream_reply(
@@ -502,6 +540,7 @@ def chat(
                 message["id"] = message_id
         last_answer = combined
         last_truncated = finish == "length"
+        continuation_key = model_key if last_truncated else None
         if cache is not None:
             cache.commit()
         summary = new_summary
@@ -639,23 +678,12 @@ def chat(
             try:
                 key, path, spec = resolve_model_path(parts[1], capability="chat")
                 if key == model_key:
+                    route = False
                     print(f"Already using {key}.")
                     continue
                 if local_device is not None:
-                    limit = spec["max_context"]
-                    ceiling = session_ceiling(profile_mode, power, limit)
-                    if max_tokens >= ceiling:
-                        raise ValueError("Restart with a smaller --max-tokens for this model.")
-                    # Preparing the backend creates closures only. Never hold two
-                    # sets of weights or carry the previous tokenizer's cache over.
-                    next_backend = make_mlx_backend(path, device=local_device)
-                    unload_model("Model change")
-                    if cache is not None:
-                        cache.clear()
-                        cache.context = ceiling
-                    loader, unloader, generate = next_backend
-                    model_key, model_max_context = key, limit
-                    print(f"Selected {key} for the next message. Saved defaults unchanged.")
+                    switch_backend(key, path, spec)
+                    route = False
                     continue
             except KeyboardInterrupt:
                 print("\nModel selection interrupted.")
@@ -816,7 +844,7 @@ def main():
     parser.add_argument("--thread", help="Resume an existing saved thread ID")
     parser.add_argument("--project", default=None, help="Active project directory for AGENTS.md scope (default: current directory)")
     parser.add_argument("--no-auto-continue", action="store_true", help="Disable auto-continue for unclosed code fences")
-    parser.add_argument("--model", metavar="KEY", help="Installed chat model (default: configured chat model)")
+    add_model_selection(parser, "chat")
     parser.add_argument("--profile", choices=("auto", "low", "normal", "high"), default="auto", help="Context ceiling profile (4K/8K/16K)")
     parser.add_argument("--thinking", choices=("off", "on", "auto"), default="off", help="Adaptive reasoning effort toggle")
     parser.add_argument("--tools", action="store_true", help="Enable structured JSON tool calling")
@@ -828,6 +856,8 @@ def main():
         parser.error(f"--max-tokens must be between 1 and {MAX_OUTPUT_TOKENS}.")
     if args.idle_timeout < 0:
         parser.error("--idle-timeout must be zero or greater.")
+    if args.route and args.use_daemon:
+        parser.error("--route switches local models. Omit --use-daemon or select one fixed --model.")
     if args.auto and args.thread:
         parser.error("--auto applies only to new threads. Use /mode auto to change a saved thread.")
 
@@ -841,7 +871,8 @@ def main():
 
         if args.project is not None:
             args.project = _project_directory(args.project)
-        model_key, model_path, model_spec = resolve_model_path(args.model, capability="chat")
+        model_key, model_path, model_spec = resolve_model_path(
+            route_model("chat", args.model, automatic=args.route), capability="chat")
         model_max_ctx = int(model_spec.get("max_context", CONTEXT))
         ceiling = session_ceiling(args.profile, args.power, model_max_ctx)
         if args.max_tokens >= ceiling:
@@ -880,6 +911,7 @@ def main():
             auto_continue=not args.no_auto_continue,
             loader=load_backend,
             local_device=args.device,
+            route=args.route,
             unloader=release_backend,
             idle_timeout=max(0, args.idle_timeout),
             profile_mode=args.profile,

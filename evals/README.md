@@ -24,6 +24,47 @@ Use a fresh report name each time.
   known, and hashes of the selected cases and runner. Keep it in the ignored
   `local/` directory. Treat replies as untrusted text.
 
+## Compare the assisted workflow
+
+See the [measured scores, regressions and resource costs](ASSISTED.md).
+
+```sh
+./axiom bench --model qwen3-4b --output local/raw-code.json
+./axiom bench --model qwen35-4b --output local/raw-chat.json
+./axiom bench --assist --output local/assisted.json
+./axiom bench --transfer --check
+./axiom bench --transfer --model qwen3-4b --output local/transfer-code.json
+./axiom bench --transfer --model qwen35-4b --output local/transfer-chat.json
+./axiom bench --transfer --assist --output local/transfer-assisted.json
+```
+
+`--assist` uses the CLI's task selector and guidance on each fresh request.
+`--model KEY` pins all attempts to one model even with assistance. The runner
+groups cases by role and releases each model before loading the next. For a
+failed executable case it can retry once with the previous reply and a
+short failure label. It never passes the reference implementation, assertion
+text, raw runtime log or expected answer to the model. Timeouts, skips,
+infrastructure errors and answer-only cases get no retry. The original
+assertions, exact matching and denominator apply to both attempts.
+
+A report includes `first_pass`, `retries`, `recovered`, final `summary`, model
+`batches` and both `attempts` on retried cases. The top-level case answer and
+status are final. Token counts, inference time and elapsed time sum both
+attempts, first text uses the initial attempt and peak MLX is the larger
+allocation. Load times are separate. The per-attempt reply cap stays fixed.
+A workflow can spend more tokens and time than a single model response.
+
+This measures short answers and sandboxed snippets. It shares prompting and
+selection logic with Axiom but does not exercise a complete chat session or
+repository edit. In particular, the runner can retry a missing code block.
+The single-file command requires an applied, reviewed candidate and an
+explicit failing test before attempting a repair.
+
+`--transfer` selects a [separate set of 21 cases](transfer_cases.py), three
+per category, with 12 executable controls. Keep these results separate from
+the original 100. After the initial evaluation both sets are public regression
+checks. Use new unseen examples before making further generalization claims.
+
 ## How to read the results
 
 | Category | Cases | What counts as a pass |

@@ -49,7 +49,7 @@ any task that still points to it.
 | Task | Built-in model | Where the choice applies |
 | --- | --- | --- |
 | `chat` | `qwen35-4b` | Interactive chat and the shared `daemon` |
-| `code` | `qwen35-4b` | Single-file edits and both model benchmarks |
+| `code` | `qwen35-4b` | Single-file edits and raw model benchmarks |
 | `agent` | `qwen35-4b` | Repository coding agent |
 | `image` | `flux2-klein-4b-q4` | Generate a PNG from a prompt |
 | `vision` | `qwen35-4b` | Inspect an image with `vision` or chat's `inspect_image` tool |
@@ -80,6 +80,36 @@ can generate an image and inspect it with a different model.
 ./axiom image 'A red canoe on a still lake at dawn' --model flux2-klein-4b-q4 --output canoe.png
 ./axiom vision canoe.png 'What is reflected in the water?' --model qwen35-4b
 ```
+
+## Route tasks to installed models
+
+Use `--route` for a single invocation. Axiom never downloads a model or changes
+a saved choice while routing.
+
+```sh
+./axiom chat --route --profile low
+./axiom code ./project src/totals.php 'Fix the rounding error' --route
+./axiom agent ./project 'Review checkout totals' --route
+```
+
+- Coding requests and single-file edits prefer `qwen3-4b`. General chat,
+  tool-enabled chat, repository agents and single-file repair attempts prefer
+  `qwen35-4b`. If only one of these two is installed, Axiom can use it for
+  both roles. If neither is installed, it uses the task's saved choice.
+  A failed integrity check stops the request.
+- Local chat classifies each new message using keywords, filenames and API
+  names. It can misclassify ambiguous follow-ups. A switch clears the prompt
+  cache and releases weights before loading the next model. Conversation
+  history stays in the thread. Use `/model KEY` to stop routing and pin a model.
+- Use either `--route` or `--model KEY`. Shared daemons serve one model, so
+  omit `--use-daemon` when routing. `--route` never grants tool permission.
+
+Chat, code and agent prompts can include up to three [bundled reference
+notes](axiom_knowledge.py) covering Blender, WordPress, PHP, Python and
+JavaScript. The lookup ranks matching APIs and topics locally. Its 700-character
+budget is separate from existing skill sheets and project context. The notes
+are a small curated reference and may miss synonyms or version-specific behavior.
+No online lookup, embedding model or index of private files is required.
 
 ## Chat with Axiom
 
@@ -241,6 +271,8 @@ suite returns a nonzero exit status. The optional report contains model replies.
 ```sh
 ./axiom bench --check
 ./axiom bench --output local/workflows.json
+./axiom bench --assist --output local/assisted.json
+./axiom bench --transfer --assist --output local/transfer-assisted.json
 ```
 
 ## License
@@ -324,8 +356,25 @@ The existing `--apply` option generates and writes a fresh change without
 waiting for approval. It cannot reuse a previous preview. With `agent
 --apply`, a failed test can trigger one model repair using bounded test
 output followed by another run of the supplied checks. A timeout or a
-command that cannot launch stops the run. The single-file `code` command
-does not attempt repairs.
+command that cannot launch stops the run.
+
+For a single file, add `--repair` only if you want Axiom to write a second
+version after a failed test. Use a disposable checkout or save your work first.
+The commands run with your normal permissions and can run twice.
+
+```sh
+./axiom code ./project shipping.py 'Fix the fee calculation' \
+  --route --apply --repair --test 'python3 -m unittest test_shipping'
+```
+
+A test exit code from 1 through 123 triggers at most one repair. The model gets
+the applied file and a bounded excerpt from the failed check. Axiom checks
+the target for changes, reviews the new candidate, then reruns the original
+checks from the beginning if it writes the repair. A changed target, invalid
+candidate, timeout or launch failure stops the operation. Without `--route`,
+the repair uses the same model. A failed run can leave the last edit in place.
+Direct writes have no proposal or automatic undo. For review before writing,
+use `--save-proposal` and `patch apply` instead.
 
 ## Chat flags & slash commands
 
@@ -336,6 +385,7 @@ does not attempt repairs.
 | Flag | Default | Purpose |
 | --- | --- | --- |
 | `--model <key>` | Saved `chat` choice | Use an installed chat model for this session |
+| `--route` | off | Choose a model locally for each new request |
 | `--use-daemon` | off | Share one loaded model across Terminal sessions via `./axiom daemon` |
 | `--tools` | off | Enable structured JSON tool calling (`search_files`, `read_file`, `save_script`, `check_python`, `run_blender`, `inspect_image`, `ask_user`) |
 | `--project DIR` | current directory for new threads | Select project files and instructions. Must match the stored directory on resume. |

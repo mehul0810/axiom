@@ -9,6 +9,7 @@ import stat
 import sys
 
 from axiom_chat import ROLE_MARKERS
+from axiom_assist import add_model_selection, coding_guidance, route_model
 
 CONTEXT = 8192
 from axiom_code import MAX_TASK_CHARS
@@ -445,7 +446,7 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
     events, repaired, failure_context, touched, read_snapshots = [], False, None, set(), {}
     retry_targets = set()
     files = project_files(root, limit=MAX_INDEX_ENTRIES)
-    hints = project_context(root, task, files=files)
+    hints = coding_guidance(task) + "\n" + project_context(root, task, files=files)
     if len(files) > 60:
         files = files[:60] + ["[file list capped]"]
     steps = 0
@@ -625,7 +626,7 @@ def main():
     parser.add_argument("--allow-create", action="store_true",
                         help="Allow new text files and directories in a saved proposal only")
     parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
-    parser.add_argument("--model", metavar="KEY", help="Installed agent model (default: configured agent model)")
+    add_model_selection(parser, "agent")
     parser.add_argument("--steps", type=int, default=MAX_STEPS)
     parser.add_argument("--worktree", metavar="DIR",
                         help="Use a new detached checkout of HEAD outside the project. Keep it for review.")
@@ -639,7 +640,7 @@ def main():
     try:
         root = validate_request(args.project, args.task, args.steps)
         test_args = parse_tests(args.test)
-        key, path, spec = resolve_model_path(args.model, capability="agent")
+        key, path, spec = resolve_model_path(route_model("agent", args.model, automatic=args.route), capability="agent")
         context_limit = min(CONTEXT, spec["max_context"])
         print(f"Agent model: {key}", flush=True)
         if args.worktree is not None:

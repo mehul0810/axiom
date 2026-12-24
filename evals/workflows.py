@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import secrets
 from statistics import median
 import subprocess
@@ -26,6 +27,7 @@ from axiom_resources import model_session
 from axiom_tools import TOOL_SPEC_TEXT, parse_tool_call
 from evals.model_bench import _extract_code, _run_task, _runtime
 from evals.workflow_cases import CASES
+from evals.transfer_cases import CASES as TRANSFER_CASES
 
 LANGUAGES = {"python": "python", "php": "php", "javascript": "node"}
 TOOL_POLICY = TOOL_SPEC_TEXT + """
@@ -93,7 +95,15 @@ def runtime_for(case):
     return None
 
 
-def execute(case, source, runtime):
+def _failure_label(output):
+    # Never send the assertion source, expected value, or raw runtime output back.
+    match = re.search(r"\b(SyntaxError|TypeError|ValueError|IndexError|KeyError|AttributeError|"
+                      r"ReferenceError|NameError|ImportError|RuntimeError|AssertionError|"
+                      r"ZeroDivisionError|IndentationError|Parse error|Fatal error)\b", output)
+    return match[1] if match else ""
+
+
+def execute(case, source, runtime, diagnostics=None):
     with tempfile.TemporaryDirectory(prefix="axiom-case-") as tmp:
         if case.category == "blender":
             marker = "CHECKED_" + secrets.token_hex(16)
@@ -102,31 +112,57 @@ def execute(case, source, runtime):
             ok, output = run_blender_script(script, timeout=30)
             if not ok and output.startswith("Could not run Blender"):
                 raise RuntimeError(output)
+            if diagnostics is not None and not ok:
+                diagnostics.append("TimeoutExpired" if output.startswith("Blender timed out") else _failure_label(output))
             return ok and marker in output.splitlines()
         task = {"lang": LANGUAGES[case.category], "test": case.expected}
         result = _run_task(task, source, tmp, runtime=runtime)
         if "sandbox-exec:" in result.stdout and result.returncode:
             raise RuntimeError("The macOS sandbox could not start.")
+        if diagnostics is not None and result.returncode:
+            diagnostics.append(_failure_label(result.stdout))
         return result.returncode == 0
 
 
-def grade(case, answer, runtime):
+def grade(case, answer, runtime, *, feedback=False):
     if not case.reference:
         return ("pass", "") if matches(case, answer) else ("fail", "unexpected reply or tool arguments")
     source = _extract_code(answer)
     if not source:
         return "fail", "missing code block"
     try:
-        ok = execute(case, source, runtime)
+        diagnostics = [] if feedback else None
+        ok = execute(case, source, runtime, diagnostics)
     except (ValueError, subprocess.TimeoutExpired) as exc:
         return "fail", type(exc).__name__
-    return ("pass", "") if ok else ("fail", "execution or assertions failed")
+    if ok:
+        return "pass", ""
+    return "fail", (diagnostics and diagnostics[0]) or "execution or assertions failed"
 
 
-def infer(case, row, model, tokenizer, stream, mx, cap, context, step):
+def assisted_messages(conversation, previous=None):
+    from axiom_assist import repair_message, reply_guidance
+
+    # Only the visible conversation crosses this boundary, never the case object.
+    tools = conversation[0]["role"] == "system"
+    guide = reply_guidance(conversation[-1]["content"], tools=tools)
+    if tools:
+        guide = conversation[0]["content"] + "\n" + guide
+        conversation = conversation[1:]
+    result = [{"role": "system", "content": guide}, *conversation]
+    if previous:
+        result.extend([{"role": "assistant", "content": previous["answer"]},
+                       {"role": "user", "content": repair_message(previous["detail"])}])
+    return result
+
+
+def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assisted=False, previous=None):
     mx.reset_peak_memory()
     start = time.perf_counter()
-    ids = encode_chat(tokenizer, messages(case))
+    conversation = messages(case)
+    if assisted:
+        conversation = assisted_messages(conversation, previous)
+    ids = encode_chat(tokenizer, conversation)
     if len(ids) + cap > context:
         raise ValueError("Prompt and response exceed context.")
     parts = []
@@ -152,7 +188,7 @@ def summarize(rows):
             "max_mlx_peak_bytes": max(peaks, default=None)}
 
 
-def evaluate(cases, generate):
+def evaluate_rows(cases, generate, *, feedback=False):
     rows = []
     for case in cases:
         row = {"id": case.id, "category": case.category}
@@ -165,11 +201,19 @@ def evaluate(cases, generate):
             try:
                 answer = generate(case, row)
                 row["answer"] = answer
-                row["status"], row["detail"] = grade(case, answer, runtime)
+                row["status"], row["detail"] = grade(case, answer, runtime, feedback=feedback)
             except (ValueError, RuntimeError, OSError) as error:
                 row.update(status="error", detail=str(error)[:500])
         row["elapsed_s"] = round(time.perf_counter() - start, 4)
         print(f"[{row['status'].upper()}] {case.id} {row['elapsed_s']:.2f}s {row['detail']}", flush=True)
+    return rows
+
+
+def evaluate(cases, generate):
+    return results(evaluate_rows(cases, generate))
+
+
+def results(rows):
     summary = summarize(rows)
     categories = {name: summarize([r for r in rows if r["category"] == name])
                   for name in sorted({r["category"] for r in rows})}
@@ -187,24 +231,78 @@ def run(cases, args):
     if args.check:
         print("Handwritten executable controls only. No model inference.")
         return {**report, "mode": "controls", **evaluate(cases, lambda c, _: "```\n" + c.reference + "\n```")}
-    key, path, spec = resolve_model_path(args.model, capability="code")
+    if args.assist:
+        from axiom_assist import coding_request, route_model
+
+        report.update(mode="assisted", device="gpu", max_tokens=args.max_tokens, batches=[])
+        report["guidance_sha256"] = hashlib.sha256(b"".join(
+            (ROOT / name).read_bytes() for name in ("axiom_assist.py", "axiom_knowledge.py")
+        )).hexdigest()
+        # Resolve from task text and tool mode. Group requests to avoid reloading
+        # weights per case, then restore input order for paired comparisons.
+        groups = {}
+        for case in cases:
+            coding = case.category != "tools" and coding_request(case.prompt)
+            purpose = "code" if coding else "chat"
+            groups.setdefault(purpose, []).append(case)
+        initial = {}
+        for purpose, group in groups.items():
+            key = route_model(purpose, args.model, automatic=True)
+            batch, rows = run_batch(group, args, key, purpose)
+            report["batches"].append(batch)
+            initial.update((r["id"], r) for r in rows)
+        report["first_pass"] = summarize(list(initial.values()))
+        retry = [c for c in cases if c.reference and initial[c.id]["status"] == "fail"
+                 and initial[c.id]["detail"] != "TimeoutExpired"]
+        final = {name: dict(row) for name, row in initial.items()}
+        if retry:
+            key = route_model("code", args.model, automatic=True, retry=True)
+            batch, rows = run_batch(retry, args, key, "code", previous=initial)
+            report["batches"].append(batch)
+            for row in rows:
+                final[row["id"]] = combine_attempts(initial[row["id"]], row)
+        report["retries"] = len(retry)
+        report["recovered"] = sum(final[c.id]["status"] == "pass" for c in retry)
+        print(f"First pass: {report['first_pass']['pass']}/{len(cases)}. "
+              f"Recovered {report['recovered']}/{len(retry)} retries.")
+        return {**report, **results([final[c.id] for c in cases])}
+    batch, rows = run_batch(cases, args, args.model, "code")
+    return {**report, "mode": "live", **batch, **results(rows)}
+
+
+def combine_attempts(first, second):
+    """Report full cost and final outcome, retaining each unmodified attempt."""
+    row = {**second, "attempts": [first, second], "first_text_s": first.get("first_text_s")}
+    for metric in ("elapsed_s", "inference_s", "prompt_tokens", "generated_tokens"):
+        row[metric] = round(first.get(metric, 0) + second.get(metric, 0), 4)
+    row["mlx_peak_bytes"] = max(first.get("mlx_peak_bytes", 0), second.get("mlx_peak_bytes", 0))
+    return row
+
+
+def run_batch(cases, args, key, purpose, previous=None):
+    key, path, spec = resolve_model_path(key, capability=purpose)
     context = min(spec["max_context"], 4096)
     with model_session("benchmark") as plan:
         load, release, stream = make_mlx_backend(path)
         import mlx.core as mx
         step = plan.prefill_step_size
-        report.update(mode="live", device="gpu", model=key, repository=spec["repo"],
-                      revision=spec.get("revision"), context=context, max_tokens=args.max_tokens,
-                      prefill_step_size=step)
+        batch = dict(device="gpu", model=key, repository=spec["repo"],
+                     revision=spec.get("revision"), context=context, max_tokens=args.max_tokens,
+                     prefill_step_size=step, count=len(cases), retry=previous is not None)
         start = time.perf_counter()
         try:
             model, tokenizer = load()
             mx.synchronize()
-            report["load_s"] = round(time.perf_counter() - start, 4)
+            batch["load_s"] = round(time.perf_counter() - start, 4)
             print(f"Model {key} loaded. Running {len(cases)} cases.", flush=True)
+
             def generate(case, row):
-                return infer(case, row, model, tokenizer, stream, mx, args.max_tokens, context, step)
-            return {**report, **evaluate(cases, generate)}
+                if args.assist:
+                    row["model"] = key
+                return infer(case, row, model, tokenizer, stream, mx, args.max_tokens, context, step,
+                             assisted=args.assist, previous=previous[case.id] if previous else None)
+
+            return batch, evaluate_rows(cases, generate, feedback=args.assist)
         finally:
             model = tokenizer = None
             release()
@@ -212,16 +310,24 @@ def run(cases, args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", help="Installed text model. Defaults to the code model.")
+    parser.add_argument("--model", help="Pin an installed text model. Default raw runs use the code model.")
+    parser.add_argument("--assist", action="store_true",
+                        help="Use task routing, local guidance and one repair for failed executable cases")
+    parser.add_argument("--transfer", action="store_true", help="Use the separate 21-case transfer set")
     parser.add_argument("--max-tokens", type=int, default=384)
     parser.add_argument("--list", action="store_true", help="List matching cases without loading weights")
     parser.add_argument("--check", action="store_true", help="Run handwritten executable controls only")
     parser.add_argument("--output", type=Path, help="New local JSON report including model replies")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--category", choices=sorted({c.category for c in CASES}), action="append")
-    group.add_argument("--case", metavar="ID", action="append", choices=[c.id for c in CASES])
+    group.add_argument("--case", metavar="ID", action="append", choices=[c.id for c in CASES + TRANSFER_CASES])
     args = parser.parse_args(argv)
-    cases = [c for c in CASES if (not args.category or c.category in args.category)
+    if args.assist and args.check:
+        parser.error("Run controls separately from assisted inference.")
+    packet = TRANSFER_CASES if args.transfer else CASES
+    if args.case and set(args.case) - {c.id for c in packet}:
+        parser.error("Choose IDs from the selected case set. See --list or --transfer --list.")
+    cases = [c for c in packet if (not args.category or c.category in args.category)
              and (not args.case or c.id in args.case) and (not args.check or c.reference)]
     if not cases or not 1 <= args.max_tokens <= 1024:
         parser.error("Choose matching cases and 1–1024 reply tokens.")
