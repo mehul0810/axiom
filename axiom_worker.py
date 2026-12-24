@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+import sys
 import time
 
 from axiom_tasks import TaskQueue, notify_macos
@@ -12,20 +13,22 @@ DEFAULT_TASKS_DB = Path(__file__).resolve().parent / "local" / "tasks.db"
 def run_once(queue, handler=None, max_retries=2, notify=True):
     """Process all currently due pending tasks with bounded retries."""
     processed = 0
+    if handler is None and not notify:
+        return 0
     for task in queue.due():
         tid = task["id"]
         title = task["title"]
-        if handler is None:
-            if notify:
-                notify_macos("Axiom Reminder", title)
-            queue.set_status(tid, "done")
-            processed += 1
+        if not queue.claim(tid):
             continue
         ok = False
         last_err = ""
         for attempt in range(max_retries + 1):
             try:
-                handler(task)
+                if handler is None:
+                    if not notify_macos("Axiom Reminder", title):
+                        raise RuntimeError("macOS rejected the notification")
+                else:
+                    handler(task)
                 ok = True
                 break
             except Exception as error:
@@ -33,11 +36,14 @@ def run_once(queue, handler=None, max_retries=2, notify=True):
                 if attempt < max_retries:
                     time.sleep(0.05 * (attempt + 1))
         if ok:
-            queue.set_status(tid, "done")
-            if notify:
+            queue.finish(tid, "done")
+            if notify and handler is not None:
                 notify_macos("Axiom Task Done", title)
+        elif handler is None:
+            queue.finish(tid, "failed")
+            print(f"Reminder {tid} failed. Check notification permissions before retrying.", file=sys.stderr)
         else:
-            queue.set_status(tid, "cancelled")
+            queue.finish(tid, "cancelled")
             if notify:
                 notify_macos("Axiom Task Failed", f"{title}: {last_err[:120]}")
         processed += 1

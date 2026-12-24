@@ -26,7 +26,9 @@ TOOL_SPEC_TEXT = (
     '- {"tool":"save_script","path":"local/script.py","content":"python code"}\n'
     '- {"tool":"check_python","path":"local/script.py"}\n'
     '- {"tool":"run_blender","path":"local/script.py"}\n'
-    '- {"tool":"inspect_image","path":"local/preview.png","prompt":"what looks wrong?"}\n'
+    '- {"tool":"inspect_image","path":"relative/image.png","prompt":"what looks wrong?"}\n'
+    "For a new Blender render, inspect only the Preview path reported by run_blender. "
+    "If no preview was produced, report that instead.\n"
     '- {"tool":"ask_user","question":"short clarifying question"}\n'
     "Otherwise reply normally with concise text."
 )
@@ -90,6 +92,12 @@ def parse_tool_call(text):
     return obj
 
 
+def script_content(call):
+    """Return the exact UTF-8 source used by save_script and its thread selection."""
+    text = call["content"]
+    return text if text.endswith("\n") else text + "\n"
+
+
 def execute_tool(call, root, permission_mode="ask", confirm=None, vision_fn=None):
     """Validate permission and execute one structured tool call."""
     tool = call["tool"]
@@ -142,7 +150,7 @@ def execute_tool(call, root, permission_mode="ask", confirm=None, vision_fn=None
     if tool == "save_script":
         target = _safe_target(root, call["path"], allow_local=True)
         target.parent.mkdir(parents=True, exist_ok=True)
-        content = call["content"] if call["content"].endswith("\n") else call["content"] + "\n"
+        content = script_content(call)
         target.write_text(content, encoding="utf-8")
         return {"ok": True, "output": f"Saved {len(content.splitlines())} lines to {call['path']}"}
 
@@ -157,7 +165,7 @@ def execute_tool(call, root, permission_mode="ask", confirm=None, vision_fn=None
         target = _safe_target(root, call["path"], allow_local=True)
         if not target.is_file():
             return {"ok": False, "error": f"Script not found: {call['path']}"}
-        ok, msg = _shared_run_blender(target)
+        ok, msg = _shared_run_blender(target, project_root=root)
         return {"ok": ok, "output" if ok else "error": msg}
 
     if tool == "inspect_image":

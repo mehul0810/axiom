@@ -31,6 +31,7 @@ class ReviewFixTests(unittest.TestCase):
             ok, msg = run_blender_script(bad, timeout=60)
             self.assertFalse(ok, "Blender should return non-zero when --python-exit-code 1 precedes --python")
             self.assertIn("exit", msg.lower())
+            self.assertIn("INTENTIONAL_TEST_FAILURE", msg)
 
     def test_compaction_watermark_prevents_repeated_history(self):
         with tempfile.TemporaryDirectory() as tmp:

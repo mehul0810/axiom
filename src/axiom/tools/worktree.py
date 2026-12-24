@@ -26,6 +26,20 @@ def create_worktree(repo, target_dir, branch=None, base="HEAD"):
     return target
 
 
+def create_agent_worktree(repo, target_dir):
+    """Use only committed files from HEAD, leaving the result available for review."""
+    root = Path(repo).resolve(strict=True)
+    target = Path(target_dir).expanduser()
+    if target.is_symlink():
+        raise ValueError("Choose a new worktree directory outside the project.")
+    target = target.resolve()
+    if root != Path(_git(root, "rev-parse", "--show-toplevel")).resolve():
+        raise ValueError("--worktree requires the project to be the repository root.")
+    if root in target.parents or target == root:
+        raise ValueError("Choose a worktree directory outside the project.")
+    return create_worktree(root, target)
+
+
 def remove_worktree(repo, target_dir, force=False):
     args = ["worktree", "remove"]
     if force:

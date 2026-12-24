@@ -160,18 +160,12 @@ def main():
         if test_args is not None and (not test_args or not test_args[0]):
             raise ValueError("Test command is empty.")
         root, target, original_bytes, original = target_file(args.project, args.file)
-        # Offline model loading, with the same pinned model and device selection as chat.
-        os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
-        sys.path.insert(0, str(Path(__file__).resolve().parent / "model" / "qwen_eval"))
-        from speed import verify_model
+        from axiom.runtime.backend import make_mlx_backend
+        from axiom_models import resolve_model_path
         from axiom_resources import plan_turn
-        import mlx.core as mx
-        mx.set_default_device(getattr(mx, args.device))
-        from mlx_lm import load, stream_generate
-        model_path, _ = verify_model("qwen35-4b")
-        model, tokenizer = load(str(model_path), lazy=False, trust_remote_code=False,
-                                tokenizer_config={"trust_remote_code": False, "local_files_only": True})
-        mx.eval(model.parameters())
+        _, path, _ = resolve_model_path("qwen35-4b")
+        load, _, stream_generate = make_mlx_backend(path, device=args.device)
+        model, tokenizer = load()
         ids = build_prompt(tokenizer, args.file, original, args.task, args.max_tokens)
         plan = plan_turn(args.max_tokens)
         print(plan.status, flush=True)

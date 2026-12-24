@@ -67,8 +67,26 @@ class TaskQueue:
             ).fetchall()
         return [dict(r) for r in rows]
 
+    def claim(self, task_id):
+        """Only the worker that transitions a due row may perform the side effect."""
+        now = _now()
+        with self._connect() as con:
+            row = con.execute(
+                "UPDATE tasks SET status = 'running', updated_at = ? "
+                "WHERE id = ? AND status = 'pending' AND due_at != '' AND due_at <= ?",
+                (now, task_id, now),
+            )
+            return row.rowcount == 1
+
+    def finish(self, task_id, status):
+        if status not in ("done", "cancelled", "failed"):
+            raise ValueError("Invalid completion status.")
+        with self._connect() as con:
+            con.execute("UPDATE tasks SET status = ?, updated_at = ? WHERE id = ? AND status = 'running'",
+                        (status, _now(), task_id))
+
     def set_status(self, task_id, status):
-        if status not in ("pending", "done", "cancelled"):
+        if status not in ("pending", "done", "cancelled", "failed"):
             raise ValueError("Invalid task status.")
         with self._connect() as con:
             cur = con.execute(
@@ -81,8 +99,10 @@ class TaskQueue:
 
 def notify_macos(title, message):
     """Send a native macOS notification banner using osascript."""
-    safe_title = str(title).replace('"', "'")[:80]
-    safe_msg = str(message).replace('"', "'")[:240]
-    script = f'display notification "{safe_msg}" with title "{safe_title}"'
-    res = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, check=False)
+    script = "on run argv\n display notification (item 2 of argv) with title (item 1 of argv)\nend run"
+    try:
+        res = subprocess.run(["osascript", "-e", script, str(title)[:80], str(message)[:240]],
+                             capture_output=True, text=True, timeout=10, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
     return res.returncode == 0

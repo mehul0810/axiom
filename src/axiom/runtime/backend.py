@@ -3,6 +3,8 @@
 import gc
 import os
 
+REPETITION_CONTEXT_SIZE = 20
+
 
 def configure_offline_env():
     """Set offline and telemetry flags before importing Hugging Face or MLX-LM."""
@@ -45,4 +47,6 @@ def make_repetition_processors(penalty=1.08):
     if not penalty or penalty <= 1.0:
         return None
     from mlx_lm.sample_utils import make_logits_processors
-    return make_logits_processors(repetition_penalty=float(penalty))
+    return make_logits_processors(
+        repetition_penalty=float(penalty), repetition_context_size=REPETITION_CONTEXT_SIZE,
+    )

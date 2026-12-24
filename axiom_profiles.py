@@ -20,6 +20,6 @@ def select_context_profile(requested="auto", resource_plan=None, model_max_conte
     spec = PROFILES[chosen]
     ceiling = min(spec["context"], int(model_max_context))
     step = spec["prefill_step_size"]
-    if resource_plan is not None and getattr(resource_plan, "reason", ""):
+    if resource_plan is not None:
         step = min(step, getattr(resource_plan, "prefill_step_size", step))
     return {"profile": chosen, "context": ceiling, "prefill_step_size": step}

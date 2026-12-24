@@ -9,11 +9,13 @@ from unittest.mock import patch
 
 from axiom_cache import PromptCache
 from axiom_chat import prepare_prompt
+from axiom.runtime.backend import REPETITION_CONTEXT_SIZE, make_repetition_processors
 
 
 @unittest.skipUnless(os.environ.get("AXIOM_TEST_CACHE_GPU") == "1", "opt-in local Metal test")
 class MetalParity(unittest.TestCase):
-    def test_greedy_token_equivalence(self):
+    @classmethod
+    def setUpClass(cls):
         os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                           HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
         sys.path.insert(0, str(Path(__file__).resolve().parent / "model" / "qwen_eval"))
@@ -23,9 +25,17 @@ class MetalParity(unittest.TestCase):
         from mlx_lm import load, stream_generate
 
         path, _ = verify_model("qwen35-4b")
-        model, tokenizer = load(str(path), trust_remote_code=False,
-                                tokenizer_config={"trust_remote_code": False,
-                                                  "local_files_only": True})
+        cls.model, cls.tokenizer = load(str(path), trust_remote_code=False,
+                                        tokenizer_config={"trust_remote_code": False,
+                                                          "local_files_only": True})
+        cls.stream_generate = staticmethod(stream_generate)
+
+    @classmethod
+    def tearDownClass(cls):
+        del cls.model, cls.tokenizer
+
+    def test_greedy_token_equivalence(self):
+        model, tokenizer, stream_generate = self.model, self.tokenizer, self.stream_generate
         cache = PromptCache()
         history = []
         for label, text, cap, hit in (
@@ -42,7 +52,7 @@ class MetalParity(unittest.TestCase):
             if label == "reset":
                 cache.clear()
                 history.clear()
-            ids, kept, removed = prepare_prompt(tokenizer, history, text, cap)
+            ids, kept, removed = prepare_prompt(tokenizer, history, text, cap, context_limit=cache.context)
             self.assertEqual(bool(removed), label == "trim", label)
             messages = [*kept, {"role": "user", "content": text}]
             step = 128 if label in ("long", "trim", "after trim") else 2048
@@ -63,6 +73,27 @@ class MetalParity(unittest.TestCase):
                              [(x.token, x.text, x.finish_reason) for x in expected], label)
             if label == "cap":
                 self.assertEqual(actual[-1].finish_reason, "length")
+            answer = "".join(x.text for x in actual).strip()
+            self.assertTrue(answer)
+            history = [*messages, {"role": "assistant", "content": answer}]
+            cache.commit()
+
+    def test_repetition_penalty_token_equivalence(self):
+        model, tokenizer = self.model, self.tokenizer
+        cache = PromptCache()
+        history = []
+        for text in ("Our three jars are teal, coral and green. Remember the colors. Reply OK.",
+                     "What were the three colors? Only list the colors."):
+            ids, kept, removed = prepare_prompt(tokenizer, history, text, 16, context_limit=cache.context)
+            self.assertEqual(removed, 0)
+            messages = [*kept, {"role": "user", "content": text}]
+            actual = list(cache.stream(model, tokenizer, self.stream_generate, ids, 16, messages,
+                                       logits_processors=make_repetition_processors()))
+            expected = list(self.stream_generate(model, tokenizer, prompt=ids, max_tokens=16,
+                                                 logits_processors=make_repetition_processors()))
+            self.assertEqual(bool(cache.reused_tokens), bool(history))
+            self.assertEqual([(x.token, x.finish_reason) for x in actual],
+                             [(x.token, x.finish_reason) for x in expected])
             answer = "".join(x.text for x in actual).strip()
             self.assertTrue(answer)
             history = [*messages, {"role": "assistant", "content": answer}]
@@ -115,6 +146,37 @@ class CacheTests(unittest.TestCase):
         self.assertEqual(self.turn([1, 2]), 0)
         self.codec = SimpleNamespace(apply_chat_template=self.codec.apply_chat_template)
         self.assertEqual(self.turn([1, 2, 3]), 0)
+
+    def test_repetition_processor_gets_full_window_including_cache_hit(self):
+        processors = [object()]
+        first = list(range(50))
+        second = first + [51, 52, 53, 54, 55]
+        for ids, hit in ((first, 0), (second, len(first) - REPETITION_CONTEXT_SIZE)):
+            def generate(model, tokenizer, prompt, **options):
+                self.assertIs(options["logits_processors"], processors)
+                self.assertEqual(prompt, ids[-REPETITION_CONTEXT_SIZE:])
+                self.assertEqual(options["prompt_cache"] + prompt, ids)
+                yield SimpleNamespace(finish_reason="stop")
+
+            list(self.cache.stream(self.model, self.codec, generate, ids, 5, ids[:-3],
+                                   logits_processors=processors))
+            self.assertEqual(self.cache.reused_tokens, hit)
+            self.cache.commit()
+
+    def test_processor_and_cache_use_same_window(self):
+        from unittest.mock import Mock
+        factory = Mock()
+        with patch.dict(sys.modules, {"mlx_lm.sample_utils": SimpleNamespace(make_logits_processors=factory)}):
+            make_repetition_processors()
+        factory.assert_called_once_with(repetition_penalty=1.08, repetition_context_size=REPETITION_CONTEXT_SIZE)
+
+    def test_8k_and_16k_boundaries_with_cache(self):
+        for context in (8192, 16384):
+            self.cache = PromptCache(context=context)
+            prefix = [1] * (context - 2)
+            self.assertEqual(self.turn(prefix), 0)
+            with self.assertRaisesRegex(ValueError, "budget"):
+                self.turn(prefix + [1])
 
     def test_empty_mismatched_or_full_template_uses_uncached_generation(self):
         for rendered in ([], [3], [1, 99]):

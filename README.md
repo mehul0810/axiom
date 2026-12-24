@@ -4,8 +4,8 @@ Axiom is an Apple Silicon personal intelligence project. Its local chat,
 single-file coding workflow, and repository coding agent use the
 `Qwen3.5-4B-4bit` model selected in the
 [backend comparison](model/qwen_eval/RESULTS.md). The decoder weights are
-pretrained Qwen weights; earlier Axiom research experiments are archived under
-[`model/`](model/README.md).
+pretrained Qwen weights. See the [model guide](model/README.md) for the
+active verification tools and the archive of previous experiments.
 
 ## Quick Start
 
@@ -35,33 +35,48 @@ From the repository directory, run:
 ./axiom chat
 ```
 
-Type messages at the prompt. Use `/clear` to clear the session, `/status`
-for resource readings, `/help` for commands and `/quit` to exit. The default GPU backend streams responses.
-`./axiom chat --device cpu` selects CPU inference. On this M1 Max, a short
-CPU-only smoke test took more than a minute, while GPU chat responded promptly.
-MLX startup may still require Metal access in a restricted environment. You can set
-`--max-tokens` from 1 to 1,024; the default is 384.
+Use `/help` for commands, `/status` for resource readings and `/quit` to exit.
+Chat streams responses on the GPU by default. CPU inference
+(`--device cpu`) can be much slower. MLX startup may still require Metal.
+The reply limit defaults to 1,024 tokens. Set `--max-tokens` from 1 to 4,096,
+leaving room for the prompt in the selected profile.
 
-Chat keeps its history in memory for this session. The default context limit is
-8,192 tokens (`--profile low` 4K, `normal` 8K, `high` 16K), including the space
-reserved for the next response. When needed,
-Axiom omits the oldest complete exchanges and reports that. A message that
-cannot fit on its own is rejected. Individual messages are limited to 65,536
-characters. Chat uses local model files and offline
-inference. It handles text; web search, persistent memory and tool execution
-are separate capabilities.
+**Chat history is saved locally.** Axiom stores messages, tool feedback, a
+summary, a title derived from the first prompt, the project folder, tool
+permissions and the last saved script selection in `local/threads.db` under
+the Axiom installation. Use `/threads` to find a thread ID and
+`./axiom chat --thread ID` to resume it. `/clear` deletes this thread's
+messages, summary, derived title and script selection, and clears its prompt
+cache. It keeps the project and permission settings and leaves files on disk.
 
-Axiom caches one validated prompt prefix in session memory and clears it on
-`/clear`. It samples thermal state, low power mode, CPU load and the MLX
-process working set before each turn. When a valid reading signals pressure,
-it reduces prompt processing chunk size while retaining the requested output
-limit. `/status` displays the readings; unavailable values are shown as
-unknown. This is best-effort adaptation and does not measure overall system
-memory pressure or guarantee the responsiveness of other apps.
+Start a new project session with `./axiom chat --project /path/to/project --tools`.
+Read the project and approval mode shown at startup or after `/thread ID`.
+The destination thread's saved mode applies. New threads ask for permission
+unless started with `--auto`. Use `/mode ask` or `/mode auto` to change the
+current thread. Structured tools are optional. With tools enabled, file reads
+and searches can run without a prompt.
 
-The [Core ML experiment](model/coreml_probe/README.md) tests Neural Engine
-eligibility for an isolated block of an earlier Axiom model. It does not
-establish Neural Engine execution or accelerate Qwen chat.
+`/save` writes the last Python block to `local/thread_<id>_script.py` under
+the active project. Use `/save path.py` to choose another project file.
+`/check` and `/blender` use the saved selection. If the file changed or
+the selection is unknown, review it and give an explicit path or save again.
+
+The normal profile allows 8,192 tokens including the response. The low and
+high profiles allow 4,096 and 16,384 respectively, capped by the model.
+The default `auto` profile selects normal or low based on available resource
+readings. Chat summarizes older complete exchanges to fit the current turn.
+It rejects messages over 65,536 characters or too large to fit on their own.
+
+Local chat caches one prompt prefix in memory. `/unload` releases the model
+and cache. The next message reloads the weights. With `--use-daemon`,
+sessions share a single model and `/unload` affects all clients. A busy
+server refuses unload. If the selected model, snapshot or device differs
+from the running server, use a matching configuration or omit `--use-daemon`.
+Cancellation takes effect between generated tokens.
+
+Axiom samples thermal state, low power mode, CPU load and MLX process memory
+to adjust prompt processing. These readings are estimates of resource usage
+and do not guarantee system responsiveness.
 
 ### Set up chat on this Mac
 
@@ -113,9 +128,19 @@ check cannot catch missing imports or runtime errors.
 
 ## Verify
 
+After setup, run these checks from the repository root on Apple Silicon.
+
 ```sh
-python3 -B -m unittest -v
+./verify.sh
+./verify.sh --bench
 ```
+
+The first command checks shell syntax, the installation and hardware, compiles
+Python, runs both test suites and executes handwritten Python, PHP, Node and
+headless Blender examples. The second also compares cached and uncached
+generation on Metal and tests code produced by the default model. Missing
+runtimes appear as skips. An incomplete live model benchmark exits nonzero.
+Verification runs locally. See [SETUP.md](SETUP.md) for requirements.
 
 ## License
 
@@ -123,64 +148,10 @@ Licensed under the [MIT License](LICENSE).
 
 ## Archived model and training source
 
-> Earlier experiments under `model/` (other than `model/qwen_eval/`) are
-> archived research code that references local checkpoints outside this Git
-> repository. They are **not** required to run `./axiom`. See
-> [`model/README.md`](model/README.md) for the active vs. archived breakdown.
-
-The `model/v2.4/` directory preserves the latest existing neural model
-experiment, including its architecture, tokenizer, configuration, inference,
-training and evaluation scripts. Its decoder has 65,389,057 parameters and a
-2,048-token context. This is the existing v2.4 experiment; the v2.5 brief
-workflow above uses lexical retrieval independently of the neural model.
-
-The scripts were developed in the original local Axiom workspace and refer
-to earlier version directories and workspace-specific data paths. The trained
-checkpoint, datasets and earlier version dependencies are not included here,
-so this directory alone is not a self-contained chat or training installation.
-It uses Python 3.11 or newer, MLX, NumPy and Hugging Face Tokenizers. The
-archived launcher also refers to the original workspace environment. The original local experiment
-and its checkpoint remain available in `../axiom24/` when this checkout is in
-the original workspace.
-
-### Reproduce decoder inference
-
-The decoder-only entry point needs a directory containing compatible `meta.json`
-and `model.safetensors`. Compatibility does not identify a version by itself. It checks the model and source hashes from the
-metadata before loading the weights. The existing v2.4 workspace checkpoint is
-`../axiom24/foundation`, with model SHA-256
-`c480f70b9f918562a5f6d4acb00a4d016e7ef59b3a1899df23a31a2712dbeae6`. It is a local artifact and is not copied into Git.
-
-For a separate environment on Apple Silicon with Python 3.11:
-
-```sh
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r model/v2.4/requirements.txt
-.venv/bin/python -B model/v2.4/infer.py \
-  --checkpoint ../axiom24/foundation --device cpu \
-  "Explain what a Python function does."
-```
-
-Use `--device gpu` for Metal inference. The pinned versions reproduce the
-installed dependencies used in the baseline; package installation requires
-network access. Decoder inference is separate from the original chat router
-and its conversational memory.
-
-Run the same short diagnostic on CPU and GPU, using a fresh output path each
-time:
-
-```sh
-mkdir -p local
-.venv/bin/python -B model/v2.4/benchmark.py \
-  --checkpoint ../axiom24/foundation --device cpu --output local/cpu.json
-.venv/bin/python -B model/v2.4/benchmark.py \
-  --checkpoint ../axiom24/foundation --device gpu --output local/gpu.json
-```
-
-The benchmark records greedy responses, checkpoint and metadata hashes,
-elapsed generation times, load time, and the process high-water RSS reported
-by macOS. It is a small diagnostic, not a quality benchmark. RSS is not total
-system memory consumption. Review generated code and answers before use.
+The [model guide](model/README.md) explains how to find the earlier v2.4
+decoder, training code and Core ML probe in the `archive/scratch-experiments`
+tag. The current chat, code and agent commands use the installed Qwen
+snapshot. The brief command uses lexical retrieval.
 
 ### Experimental single-file coding workflow
 
@@ -202,7 +173,7 @@ checkout and inspect changes. The file writer limits its own edits to the select
 existing file, but does not defend against a concurrent hostile filesystem change.
 
 This first workflow handles one small file and one test command, with a shared
-2,048-token prompt/output budget. It cannot browse a repository, execute commands
+8,192-token prompt/output budget. It cannot browse a repository, execute commands
 chosen by the model, repair failed tests automatically, or use the Neural Engine.
 It reuses chat's GPU/CPU selection and per-turn resource planner; it does not
 monitor system-wide memory pressure or guarantee that other apps remain unaffected.
@@ -220,7 +191,13 @@ and can run one test command you supply explicitly:
 ./axiom agent /path/to/project 'Add a slugify helper and export it' --apply --test 'python3 -m unittest'
 ```
 
-The agent can choose only `search`, `read`, `patch`, or `finish` actions. It
+To keep the original checkout untouched by the agent's patch, pass
+`--worktree /path/to/new-directory`. Use the repository root as PROJECT and
+a new directory outside it. Axiom creates a detached checkout of HEAD,
+excludes uncommitted files and keeps the checkout for review. The test
+command still runs with your normal user permissions.
+
+The agent can choose `search`, `read`, `patch`, `ask_user` or `finish`. It
 cannot ask the CLI to execute a command. After a failed test, it receives the
 bounded test output and may make one repair patch; the same test runs once more.
 Tests run with your normal user permissions and are not sandboxed. A failing
@@ -249,7 +226,8 @@ interactive chat's in-session prompt cache.
 | `--model <key>` | `qwen35-4b` | Pick a model from [`models.json`](models.json) |
 | `--use-daemon` | off | Share one loaded model across Terminal sessions via `./axiom daemon` |
 | `--tools` | off | Enable structured JSON tool calling (`search_files`, `read_file`, `save_script`, `check_python`, `run_blender`, `inspect_image`, `ask_user`) |
-| `--auto` | off | Auto-approve `save_script` and `run_blender` tool calls |
+| `--project DIR` | current directory for new threads | Select project files and instructions. Must match the stored directory on resume. |
+| `--auto` | off | On a new thread, auto-approve `save_script` and `run_blender` tool calls |
 | `--profile` | `auto` | Context ceiling profile: `low` (4K), `normal` (8K), `high` (16K), or `auto` |
 | `--thinking` | `off` | Adaptive reasoning toggle: `off`, `on`, or `auto` |
 | `--idle-timeout` | `120` | Seconds idle before unloading model weights (`0` disables) |
@@ -257,11 +235,19 @@ interactive chat's in-session prompt cache.
 
 In-chat commands: `/continue`, `/save [path]`, `/check [path]`, `/blender [path]`, `/threads`, `/thread <id|new>`, `/models`, `/mode ask|auto`, `/status`, `/unload`, `/clear`, `/help`, `/quit`.
 
-## Shared core & execution evals
+## Running generated code
 
-- **`src/axiom/`** — shared paths (`config.py`), offline MLX backend (`runtime/backend.py`), path safety (`tools/safety.py`), and Python/Blender/sandbox checks (`tools/checks.py`).
-- **`evals/run_eval.py`** — run real execution checks across Python, PHP, Node, and headless Blender:
-  ```sh
-  python3 -B evals/run_eval.py --run-suite --blender
-  ```
-- **CI** — [`.github/workflows/ci.yml`](.github/workflows/ci.yml) verifies shell syntax, compilation, unit tests, and eval self-checks across Python 3.10–3.12.
+Chat's Blender runner and the [execution checks](evals/run_eval.py) require
+macOS `/usr/bin/sandbox-exec`. If the sandbox cannot start, execution stops.
+The child runs in a temporary directory with restricted reads, writes and
+network access. It cannot rely on project files or the caller's environment.
+Review scripts before running them. The sandbox has no disk quota.
+
+For Blender previews, set `scene.render.filepath = os.environ["AXIOM_PREVIEW_PATH"]`
+after importing `os`, then render with `write_still=True`. Chat reports a new
+`render-*` folder beside the script for exported assets. The creative loop
+checks each iteration's private preview before replacing the previous file.
+The export limit is 128 supported files totalling at most 512 MiB per run.
+
+The `--test` commands you provide to `code` and `agent` run with your normal
+user permissions. Only use them with a project and test command you trust.

@@ -1,46 +1,129 @@
-"""Single-user shared-weight local daemon over a Unix domain socket.
-
-Holds at most ONE loaded model across multiple sessions, supports true
-token-by-token streaming, request cancellation, model identity reporting,
-socket timeouts, and automatic idle unloading.
-"""
+"""A single local MLX model served over a private Unix socket."""
 
 import argparse
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
+import queue
+import select
 import socket
+import stat
 import subprocess
 import sys
 import threading
 import time
+from types import SimpleNamespace
+import uuid
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_SOCKET = ROOT / "local" / "axiom.sock"
+MAX_REQUEST_BYTES = 1024 * 1024
 
 
 def _model_identity(model_path):
-    p = Path(model_path)
+    # The registry already verifies pinned snapshots. Include local file
+    # identities so a same-key replacement also requires restarting the daemon.
+    p = Path(model_path).resolve()
+    identity = hashlib.sha256(os.fsencode(p))
     cfg = p / "config.json"
     if cfg.is_file():
-        return hashlib.sha256(cfg.read_bytes()).hexdigest()[:16]
-    return hashlib.sha256(str(p).encode("utf-8")).hexdigest()[:16]
+        identity.update(cfg.read_bytes())
+    for entry in sorted(p.iterdir()):
+        if entry.is_file():
+            info = entry.stat()
+            identity.update(repr((entry.name, info.st_ino, info.st_size, info.st_mtime_ns)).encode())
+    return identity.hexdigest()[:16]
+
+
+def _expected(model, model_path, device):
+    expected = {}
+    if model:
+        expected["model_key"] = model
+    if model_path:
+        expected["model_id"] = _model_identity(model_path)
+    if device:
+        expected["device"] = device
+    return expected
+
+
+def _snapshot_loader(loader, model_path, model_id):
+    """Keep a daemon and its existing clients on the same snapshot after idle unload."""
+    def load():
+        if _model_identity(model_path) != model_id:
+            raise RuntimeError("Model files changed. Restart the daemon and reopen chat.")
+        return loader()
+
+    return load
+
+
+def _check_identity(actual, expected):
+    for field, wanted in expected.items():
+        if actual.get(field) != wanted:
+            raise RuntimeError(
+                f"Daemon {field} mismatch: requested {wanted}, running {actual.get(field)}. "
+                "Use the matching daemon or start chat without --use-daemon."
+            )
+
+
+def _send(conn, message):
+    conn.sendall((json.dumps(message) + "\n").encode("utf-8"))
+
+
+def _socket_info(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    if not stat.S_ISSOCK(info.st_mode) or info.st_uid != os.getuid():
+        raise RuntimeError(f"Refusing to use a non-socket or another user's socket at {path}.")
+    return info
+
+
+@contextmanager
+def _listener(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Leave the lock file in place. Removing it would let a racing startup
+    # lock a different inode while the current owner is still cleaning up.
+    fd = os.open(str(path) + ".lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "r+b") as lock, socket.socket(socket.AF_UNIX) as srv:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise RuntimeError(f"An Axiom daemon already owns {path}.") from error
+        prior = _socket_info(path)
+        if prior is not None:
+            with socket.socket(socket.AF_UNIX) as probe:
+                probe.settimeout(1)
+                try:
+                    probe.connect(str(path))
+                except ConnectionRefusedError:
+                    if not os.path.samestat(prior, path.lstat()):
+                        raise RuntimeError("Socket changed during startup.")
+                    path.unlink()
+                else:
+                    raise RuntimeError(f"A live server already owns {path}.")
+        srv.bind(str(path))
+        owned = path.lstat()
+        try:
+            os.chmod(path, 0o600)
+            srv.listen(16)
+            yield srv
+        finally:
+            try:
+                if os.path.samestat(owned, path.lstat()):
+                    path.unlink()
+            except FileNotFoundError:
+                pass
 
 
 class SharedModelServer:
-    """Thread-safe serialized host for a single lazy-loaded model."""
+    """Keep all model operations on the serving thread and controls on the listener."""
 
-    def __init__(
-        self,
-        loader,
-        unloader,
-        generator,
-        idle_timeout=120,
-        stream_generator=None,
-        model_key="unknown",
-        model_id="",
-    ):
+    def __init__(self, loader, unloader, generator, idle_timeout=120,
+                 stream_generator=None, model_key="unknown", model_id="", device="gpu"):
         self._loader = loader
         self._unloader = unloader
         self._generator = generator
@@ -48,247 +131,320 @@ class SharedModelServer:
         self.idle_timeout = max(0, int(idle_timeout))
         self.model_key = model_key
         self.model_id = model_id
+        self._identity = {"model_key": model_key, "model_id": model_id, "device": device}
         self._lock = threading.Lock()
-        self._model = None
-        self._tokenizer = None
+        self._model = self._tokenizer = None
         self._last_used = 0.0
         self._stop = threading.Event()
         self._cancel = threading.Event()
+        self._jobs = queue.Queue(maxsize=8)
+        self._pending = {}
+        self._active = None
 
     def is_loaded(self):
-        with self._lock:
-            return self._model is not None
+        return self._model is not None
 
     def _unload_locked(self):
         if self._model is None and self._tokenizer is None:
             return False
-        self._model = None
-        self._tokenizer = None
+        self._model = self._tokenizer = None
         self._unloader()
         return True
 
-    def _ensure_locked(self):
-        if self._model is None or self._tokenizer is None:
-            self._model, self._tokenizer = self._loader()
-        self._last_used = time.monotonic()
-
     def check_idle(self):
-        if self.idle_timeout <= 0:
-            return False
-        with self._lock:
-            if self._model is not None and (time.monotonic() - self._last_used) >= self.idle_timeout:
-                return self._unload_locked()
+        if self.idle_timeout > 0 and self._active is None:
+            with self._lock:
+                if time.monotonic() - self._last_used >= self.idle_timeout:
+                    return self._unload_locked()
         return False
 
     def handle(self, request):
+        _check_identity(self._identity, request.get("expected", {}))
         op = request.get("op")
         if op == "ping":
-            return {"ok": True, "op": "ping", "model_key": self.model_key, "model_id": self.model_id}
+            return {"ok": True, "op": "ping", **self._identity}
         if op == "status":
-            with self._lock:
-                loaded = self._model is not None
-                idle_s = round(time.monotonic() - self._last_used, 1) if loaded else None
+            loaded, busy = self.is_loaded(), self._active is not None
             return {
-                "ok": True,
-                "loaded": loaded,
-                "idle_seconds": idle_s,
+                "ok": True, "loaded": loaded, "busy": busy, **self._identity,
+                "idle_seconds": round(time.monotonic() - self._last_used, 1) if loaded and not busy else None,
                 "idle_timeout": self.idle_timeout,
-                "model_key": self.model_key,
-                "model_id": self.model_id,
             }
         if op == "cancel":
+            target = request.get("request_id")
+            event = self._pending.get(target) if target else self._cancel
+            if event is not None:
+                event.set()
+            return {"ok": True, "cancelled": event is not None}
+        if op == "shutdown":
+            self._stop.set()
             self._cancel.set()
-            return {"ok": True, "cancelled": True}
+            return {"ok": True, "shutdown": True}
         if op == "unload":
             with self._lock:
-                unloaded = self._unload_locked()
-            return {"ok": True, "unloaded": unloaded}
-        if op == "shutdown":
-            with self._lock:
-                self._unload_locked()
-            self._stop.set()
-            return {"ok": True, "shutdown": True}
+                return {"ok": True, "unloaded": self._unload_locked()}
         if op == "generate":
-            messages = request.get("messages")
-            max_tokens = int(request.get("max_tokens", 1024))
-            enable_thinking = bool(request.get("enable_thinking", False))
-            if not isinstance(messages, list) or not messages:
-                return {"ok": False, "error": "messages must be a non-empty list."}
-            self._cancel.clear()
-            with self._lock:
-                self._ensure_locked()
-                text, finish = self._generator(
-                    self._model, self._tokenizer, messages, max_tokens,
-                    enable_thinking=enable_thinking,
-                )
-                self._last_used = time.monotonic()
-            return {
-                "ok": True,
-                "text": text,
-                "finish_reason": finish,
-                "model_key": self.model_key,
-                "model_id": self.model_id,
-            }
+            return self._generate(request)
         return {"ok": False, "error": f"Unknown op: {op}"}
 
-    def _handle_stream(self, conn, req):
+    def _generate(self, req, conn=None):
         messages = req.get("messages")
-        max_tokens = int(req.get("max_tokens", 1024))
-        enable_thinking = bool(req.get("enable_thinking", False))
+        max_tokens = req.get("max_tokens", 1024)
         if not isinstance(messages, list) or not messages:
-            conn.sendall((json.dumps({"event": "done", "ok": False, "error": "messages must be a non-empty list."}) + "\n").encode("utf-8"))
-            return
-        self._cancel.clear()
-        finish = "stop"
+            raise ValueError("messages must be a non-empty list.")
+        if type(max_tokens) is not int or not 1 <= max_tokens <= 4096:
+            raise ValueError("Invalid max_tokens.")
+        options = {"enable_thinking": bool(req.get("enable_thinking", False))}
+        if "prefill_step_size" in req:
+            step = req["prefill_step_size"]
+            if type(step) is not int or not 1 <= step <= 2048:
+                raise ValueError("Invalid prefill_step_size.")
+            options["prefill_step_size"] = step
         with self._lock:
-            self._ensure_locked()
-            if self._stream_generator is not None:
-                for piece, reason in self._stream_generator(
-                    self._model, self._tokenizer, messages, max_tokens,
-                    enable_thinking=enable_thinking,
-                ):
-                    if self._cancel.is_set():
-                        finish = "cancelled"
-                        break
-                    if piece:
-                        conn.sendall((json.dumps({"event": "token", "text": piece}) + "\n").encode("utf-8"))
-                    if reason is not None:
-                        finish = reason
-            else:
-                text, finish = self._generator(
-                    self._model, self._tokenizer, messages, max_tokens,
-                    enable_thinking=enable_thinking,
-                )
-                if text:
-                    conn.sendall((json.dumps({"event": "token", "text": text}) + "\n").encode("utf-8"))
-            self._last_used = time.monotonic()
-        conn.sendall((json.dumps({
-            "event": "done", "ok": True, "finish_reason": finish,
-            "model_key": self.model_key, "model_id": self.model_id,
-        }) + "\n").encode("utf-8"))
+            request_id = req.get("request_id") or uuid.uuid4().hex
+            self._cancel = self._pending.get(request_id, threading.Event())
+            self._active = request_id
+            try:
+                if self._stop.is_set() or self._cancel.is_set():
+                    return {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
+                if self._model is None:
+                    self._model, self._tokenizer = self._loader()
+                args = (self._model, self._tokenizer, messages, max_tokens)
+                if self._stream_generator is None:
+                    stream = (self._generator(*args, **options),)
+                else:
+                    stream = self._stream_generator(*args, **options)
+                pieces, finish = [], None
+                try:
+                    for piece, reason in stream:
+                        if self._cancel.is_set() or self._stop.is_set():
+                            finish = "cancelled"
+                            break
+                        if piece and conn is not None:
+                            _send(conn, {"event": "token", "text": piece})
+                        elif piece:
+                            pieces.append(piece)
+                        if reason:
+                            finish = reason
+                finally:
+                    if hasattr(stream, "close"):
+                        stream.close()
+                if finish is None:
+                    raise RuntimeError("Generation ended without a finish reason.")
+                return {"ok": True, "text": "".join(pieces), "finish_reason": finish, **self._identity}
+            finally:
+                self._last_used = time.monotonic()
+                self._active = None
 
-    def serve(self, socket_path=DEFAULT_SOCKET):
-        sock_path = Path(socket_path)
-        sock_path.parent.mkdir(parents=True, exist_ok=True)
-        if sock_path.exists():
-            sock_path.unlink()
-        srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        srv.bind(str(sock_path))
-        os.chmod(sock_path, 0o600)
-        srv.listen(8)
-        srv.settimeout(1.0)
+    def _dispatch(self, conn, raw):
+        """Transfer only model operations to the inference queue."""
+        try:
+            req = json.loads(raw)
+            if not isinstance(req, dict) or not isinstance(req.get("expected", {}), dict):
+                raise ValueError("Invalid request format.")
+            _check_identity(self._identity, req.get("expected", {}))
+            op = req.get("op")
+            if op in ("generate", "generate_stream", "unload"):
+                if op == "unload" and (self._active is not None or not self._jobs.empty()):
+                    raise RuntimeError("Daemon is busy. Retry unload after generation completes.")
+                if self._jobs.full():
+                    raise RuntimeError("Daemon queue full. Try again shortly.")
+                if op != "unload":
+                    rid = req.setdefault("request_id", uuid.uuid4().hex)
+                    if not isinstance(rid, str) or not rid or rid in self._pending:
+                        raise ValueError("Invalid or duplicate request ID.")
+                    self._pending[rid] = threading.Event()
+                self._jobs.put_nowait((conn, req))
+                return
+            response = self.handle(req)
+        except (ValueError, TypeError, RuntimeError, RecursionError) as exc:
+            response = {"ok": False, "event": "done", "error": str(exc)}
+        with conn:
+            try:
+                _send(conn, response)
+            except OSError:
+                pass
+
+    def _listen(self, srv):
+        # Never wait for one client to finish writing while another needs to cancel.
+        readers = {}
         try:
             while not self._stop.is_set():
-                try:
-                    conn, _ = srv.accept()
-                except socket.timeout:
-                    self.check_idle()
-                    continue
-                with conn:
-                    conn.settimeout(30.0)
-                    raw = b""
-                    while not raw.endswith(b"\n") and len(raw) < 1024 * 1024:
+                ready, _, _ = select.select([srv, *readers], [], [], 0.2)
+                for conn in ready:
+                    if conn is srv:
+                        incoming, _ = srv.accept()
+                        if len(readers) >= 16:
+                            incoming.close()
+                        else:
+                            incoming.settimeout(1)
+                            readers[incoming] = (bytearray(), time.monotonic() + 30)
+                        continue
+                    data, _ = readers[conn]
+                    try:
                         chunk = conn.recv(65536)
-                        if not chunk:
-                            break
-                        raw += chunk
-                    try:
-                        req = json.loads(raw.decode("utf-8"))
-                        if req.get("op") == "generate_stream":
-                            self._handle_stream(conn, req)
-                            continue
-                        resp = self.handle(req)
-                    except (json.JSONDecodeError, UnicodeDecodeError, ValueError, RuntimeError, OSError) as error:
-                        resp = {"ok": False, "error": str(error)}
-                    try:
-                        conn.sendall((json.dumps(resp) + "\n").encode("utf-8"))
                     except OSError:
-                        pass
+                        chunk = b""
+                    data.extend(chunk)
+                    if not chunk or len(data) > MAX_REQUEST_BYTES:
+                        del readers[conn]
+                        conn.close()
+                    elif b"\n" in chunk:
+                        del readers[conn]
+                        self._dispatch(conn, data)
+                        if self._stop.is_set():
+                            return
+                for conn, (_, deadline) in list(readers.items()):
+                    if time.monotonic() >= deadline:
+                        del readers[conn]
+                        conn.close()
         finally:
-            srv.close()
-            if sock_path.exists():
-                sock_path.unlink()
+            self._stop.set()
+            for conn in readers:
+                conn.close()
+
+    def _process(self, conn, req):
+        with conn:
+            streaming = req["op"] == "generate_stream"
+            try:
+                if self._stop.is_set():
+                    raise RuntimeError("Daemon shutting down.")
+                response = self._generate(req, conn) if streaming else self.handle(req)
+            except Exception as exc:
+                response = {"ok": False, "error": str(exc)}
+            finally:
+                if req["op"] != "unload":
+                    self._pending.pop(req["request_id"], None)
+            if streaming:
+                response["event"] = "done"
+            try:
+                _send(conn, response)
+            except OSError:
+                pass
+
+    def serve(self, socket_path=DEFAULT_SOCKET):
+        with _listener(Path(socket_path)) as srv:
+            listener = threading.Thread(target=self._listen, args=(srv,), daemon=True)
+            listener.start()
+            try:
+                while not self._stop.is_set():
+                    try:
+                        job = self._jobs.get(timeout=0.2)
+                    except queue.Empty:
+                        self.check_idle()
+                    else:
+                        self._process(*job)
+            finally:
+                self._stop.set()
+                listener.join()
+                while not self._jobs.empty():
+                    self._process(*self._jobs.get_nowait())
+                self._unload_locked()
 
 
 def send_request(request, socket_path=DEFAULT_SOCKET, timeout=180):
-    sock_path = Path(socket_path)
-    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as cli:
+    with socket.socket(socket.AF_UNIX) as cli:
         cli.settimeout(timeout)
-        cli.connect(str(sock_path))
-        cli.sendall((json.dumps(request) + "\n").encode("utf-8"))
-        data = b""
-        while not data.endswith(b"\n"):
-            chunk = cli.recv(65536)
-            if not chunk:
-                break
-            data += chunk
-    return json.loads(data.decode("utf-8"))
+        cli.connect(str(socket_path))
+        _send(cli, request)
+        with cli.makefile("rb") as reader:
+            response = reader.readline(MAX_REQUEST_BYTES)
+        if not response.endswith(b"\n"):
+            raise RuntimeError("Incomplete daemon response.")
+        return json.loads(response)
 
 
-def ensure_daemon(socket_path=DEFAULT_SOCKET, model=None, device="gpu", idle_timeout=120, wait_seconds=10.0):
-    """Return True if the shared daemon is running (auto-starting it if needed)."""
-    sock_path = Path(socket_path)
-    try:
-        if sock_path.exists() and send_request({"op": "ping"}, sock_path, timeout=2.0).get("ok"):
-            return True
-    except OSError:
-        pass
+def ensure_daemon(socket_path=DEFAULT_SOCKET, model=None, device="gpu", idle_timeout=120,
+                  wait_seconds=10.0, model_path=None):
+    """Reuse a matching server. A timeout is not evidence of a stale socket."""
+    path = Path(socket_path)
+    expected = _expected(model, model_path, device)
+
+    def running():
+        if _socket_info(path) is None:
+            return False
+        try:
+            info = send_request({"op": "ping"}, path, timeout=2)
+        except (ConnectionRefusedError, FileNotFoundError):
+            return False
+        except TimeoutError as exc:
+            raise RuntimeError("Daemon did not respond. Check the running server before retrying.") from exc
+        if not info.get("ok") or info.get("op") != "ping":
+            raise RuntimeError("Unexpected response from daemon socket.")
+        _check_identity(info, expected)
+        return True
+
+    if running():
+        return True
     cmd = [
         sys.executable, "-B", str(ROOT / "axiom_daemon.py"),
-        "--device", device, "--idle-timeout", str(idle_timeout), "--socket", str(sock_path),
+        "--device", device, "--idle-timeout", str(idle_timeout), "--socket", str(path),
     ]
     if model:
         cmd.extend(["--model", model])
-    subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
     deadline = time.monotonic() + wait_seconds
     while time.monotonic() < deadline:
-        try:
-            if sock_path.exists() and send_request({"op": "ping"}, sock_path, timeout=1.0).get("ok"):
-                return True
-        except OSError:
-            pass
+        if running():
+            return True
         time.sleep(0.1)
     return False
 
 
-def make_daemon_generate(socket_path=DEFAULT_SOCKET):
-    """Return a token-streaming stream_generate-compatible callable backed by the daemon."""
-    from types import SimpleNamespace
+def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=None, device=None):
+    """Return a stream with status and unload controls for the selected backend."""
+    expected = _expected(model, model_path, device)
+
+    def control(op):
+        response = send_request({"op": op, "expected": expected}, socket_path, timeout=5)
+        if not response.get("ok"):
+            raise RuntimeError(response.get("error", "Daemon request failed."))
+        return response
 
     def daemon_generate(_model, _tokenizer, prompt, max_tokens, **kwargs):
         messages = kwargs.get("messages")
         if not messages:
             raise ValueError("Daemon generation requires messages.")
+        rid = uuid.uuid4().hex
         req = {
-            "op": "generate_stream",
-            "messages": messages,
-            "max_tokens": max_tokens,
+            "op": "generate_stream", "request_id": rid, "expected": expected,
+            "messages": messages, "max_tokens": max_tokens,
             "enable_thinking": bool(kwargs.get("enable_thinking", False)),
-            "priority": kwargs.get("priority", "interactive"),
         }
-        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as cli:
+        if "prefill_step_size" in kwargs:
+            req["prefill_step_size"] = kwargs["prefill_step_size"]
+        with socket.socket(socket.AF_UNIX) as cli:
             cli.settimeout(180)
-            cli.connect(str(Path(socket_path)))
-            cli.sendall((json.dumps(req) + "\n").encode("utf-8"))
-            buf = b""
-            while True:
-                chunk = cli.recv(4096)
-                if not chunk:
-                    break
-                buf += chunk
-                while b"\n" in buf:
-                    line, buf = buf.split(b"\n", 1)
-                    if not line.strip():
-                        continue
-                    event = json.loads(line.decode("utf-8"))
-                    if event.get("event") == "token":
-                        yield SimpleNamespace(text=event.get("text", ""), finish_reason=None)
-                    elif event.get("event") == "done":
-                        if not event.get("ok", True):
-                            raise RuntimeError(event.get("error", "Daemon generation failed."))
-                        yield SimpleNamespace(text="", finish_reason=event.get("finish_reason", "stop"))
-                        return
+            cli.connect(str(socket_path))
+            _send(cli, req)
+            completed = False
+            try:
+                with cli.makefile("rb") as reader:
+                    for line in reader:
+                        event = json.loads(line)
+                        if event.get("event") == "token":
+                            yield SimpleNamespace(text=event["text"], finish_reason=None)
+                        elif event.get("event") == "done" or event.get("ok") is False:
+                            completed = True
+                            if not event.get("ok"):
+                                raise RuntimeError(event.get("error", "Daemon generation failed."))
+                            _check_identity(event, expected)
+                            yield SimpleNamespace(text="", finish_reason=event["finish_reason"])
+                            return
+                        else:
+                            raise RuntimeError("Unknown daemon stream event.")
+                    raise RuntimeError("Daemon stream closed before completion.")
+            finally:
+                if not completed:
+                    try:
+                        send_request({"op": "cancel", "request_id": rid}, socket_path, timeout=1)
+                    except (OSError, RuntimeError, ValueError):
+                        pass
 
+    daemon_generate._axiom_daemon = True
+    daemon_generate.status = lambda: control("status")
+    daemon_generate.unload = lambda: control("unload")
     return daemon_generate
 
 
@@ -306,35 +462,30 @@ def main():
     from axiom.runtime.backend import make_mlx_backend, make_repetition_processors
     from axiom_models import resolve_model_path
 
-    key, model_path, _ = resolve_model_path(args.model)
+    key, model_path, spec = resolve_model_path(args.model)
     model_id = _model_identity(model_path)
     loader, unloader, stream_generate = make_mlx_backend(model_path, device=args.device)
     processors = make_repetition_processors(1.08)
 
-    def iter_generator(model, tokenizer, messages, max_tokens, enable_thinking=False):
+    def iter_generator(model, tokenizer, messages, max_tokens, enable_thinking=False, prefill_step_size=2048):
         ids = tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True, enable_thinking=enable_thinking
         )
+        if len(ids) + max_tokens > int(spec.get("max_context", 8192)):
+            raise ValueError("Prompt and response exceed the selected model's context.")
         for r in stream_generate(
-            model, tokenizer, prompt=ids, max_tokens=max_tokens, logits_processors=processors
+            model, tokenizer, prompt=ids, max_tokens=max_tokens, logits_processors=processors,
+            prefill_step_size=prefill_step_size,
         ):
             yield r.text, r.finish_reason
 
-    def generator(model, tokenizer, messages, max_tokens, enable_thinking=False):
-        pieces, finish = [], "stop"
-        for piece, reason in iter_generator(model, tokenizer, messages, max_tokens, enable_thinking=enable_thinking):
-            pieces.append(piece)
-            if reason is not None:
-                finish = reason
-        return "".join(pieces).strip(), finish
-
     print(f"Axiom shared daemon · model={key} ({model_id}) · socket={args.socket} · idle={args.idle_timeout}s", flush=True)
     SharedModelServer(
-        loader, unloader, generator,
+        _snapshot_loader(loader, model_path, model_id), unloader, None,
         idle_timeout=args.idle_timeout,
         stream_generator=iter_generator,
         model_key=key,
-        model_id=model_id,
+        model_id=model_id, device=args.device,
     ).serve(args.socket)
     return 0
 

@@ -2,14 +2,15 @@
 
 import argparse
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
+from evals.model_bench import TASKS, _run_task
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 
 SELF_CHECK_CASES = [
@@ -35,12 +36,20 @@ print("BLENDER_EVAL_OK")
 """
 
 
-def _run_cmd(cmd, timeout=20):
-    try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
-        return res.returncode == 0, (res.stdout + res.stderr).strip()
-    except (OSError, subprocess.TimeoutExpired) as error:
-        return False, str(error)
+# Handwritten solutions exercise the same sandbox and assertions as --bench.
+SMOKE_SOLUTIONS = {
+    "py_median": ("python_exec", "from statistics import median"),
+    "py_flatten": ("python_flatten", """
+def flatten(items):
+    return [v for item in items for v in (flatten(item) if isinstance(item, list) else [item])]
+"""),
+    "php_array_key": ("php_exec", """<?php
+function has_key(array $a, string $k): bool {
+    return array_key_exists($k, $a);
+}
+?>"""),
+    "js_sort_desc": ("node_exec", "function sortDesc(nums) { return [...nums].sort((a,b) => b-a); }"),
+}
 
 
 def run_self_check():
@@ -64,53 +73,20 @@ def run_suite(include_blender=False):
     with tempfile.TemporaryDirectory() as tmp:
         tdir = Path(tmp)
 
-        # 1. Python execution check
-        py_file = tdir / "median.py"
-        py_file.write_text(
-            "def median(xs):\n"
-            "    s = sorted(xs)\n"
-            "    n = len(s)\n"
-            "    m = n // 2\n"
-            "    return s[m] if n % 2 else (s[m - 1] + s[m]) / 2\n"
-            "assert median([3, 1, 2]) == 2\n"
-            "assert median([4, 1, 3, 2]) == 2.5\n",
-            encoding="utf-8",
-        )
-        ok, out = _run_cmd([sys.executable, "-B", str(py_file)])
-        results.append(("python_exec", ok, out or "OK"))
+        for task in TASKS:
+            name, source = SMOKE_SOLUTIONS[task["id"]]
+            try:
+                res = _run_task(task, source, tmp)
+            except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as error:
+                results.append((name, False, str(error)))
+                continue
+            if res is None:
+                results.append((name, None, f"{task['lang']} runtime missing"))
+            else:
+                ok = res.returncode == 0
+                detail = "OK" if ok else (res.stdout.strip() or f"exit {res.returncode}")
+                results.append((name, ok, detail))
 
-        # 2. PHP / WordPress array-key vs null check (if php installed)
-        php_bin = shutil.which("php")
-        if php_bin:
-            php_file = tdir / "wp_keys.php"
-            php_file.write_text(
-                "<?php\n"
-                "$a = ['k' => null];\n"
-                "if (!array_key_exists('k', $a) || array_key_exists('missing', $a)) { exit(1); }\n"
-                "echo 'PHP_OK';\n",
-                encoding="utf-8",
-            )
-            ok, out = _run_cmd([php_bin, str(php_file)])
-            results.append(("php_exec", ok, out or "OK"))
-        else:
-            results.append(("php_exec", None, "php not installed (skipped)"))
-
-        # 3. JS / Node check (if node installed)
-        node_bin = shutil.which("node")
-        if node_bin:
-            js_file = tdir / "sort.js"
-            js_file.write_text(
-                "const out = [3, 1, 2].sort((a, b) => b - a);\n"
-                "if (out.join(',') !== '3,2,1') process.exit(1);\n"
-                "console.log('NODE_OK');\n",
-                encoding="utf-8",
-            )
-            ok, out = _run_cmd([node_bin, str(js_file)])
-            results.append(("node_exec", ok, out or "OK"))
-        else:
-            results.append(("node_exec", None, "node not installed (skipped)"))
-
-        # 4. Headless Blender bpy check (when --blender is passed and Blender is installed)
         if include_blender and find_blender():
             bl_file = tdir / "cricket_ball_smoke.py"
             bl_file.write_text(BLENDER_SMOKE_SCRIPT, encoding="utf-8")

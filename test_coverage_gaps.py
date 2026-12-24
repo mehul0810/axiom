@@ -59,15 +59,15 @@ class CoverageGapTests(unittest.TestCase):
             saved_paths = []
             orig_resolve = axiom_chat.resolve_local_script
 
-            def fake_resolve(raw, default_name="last_script.py"):
-                p = Path(tmp) / default_name
+            def fake_resolve(raw, default_name="last_script.py", root=None):
+                p = Path(tmp).resolve() / default_name
                 saved_paths.append(p)
                 return p
 
             with patch("axiom_chat.resolve_local_script", side_effect=fake_resolve), \
                  patch("builtins.input", side_effect=lambda _: next(inputs)), \
                  contextlib.redirect_stdout(out):
-                rc = axiom_chat.chat(None, FakeTok(), generate, 512, store=store)
+                rc = axiom_chat.chat(None, FakeTok(), generate, 512, store=store, project=tmp)
             self.assertEqual(rc, 0)
             self.assertIn("Script not found", out.getvalue())
             self.assertNotEqual(saved_paths[0].name, saved_paths[-1].name)
@@ -97,7 +97,7 @@ class CoverageGapTests(unittest.TestCase):
             bad.write_text(json.dumps({"default": "missing", "models": {}}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_registry(bad)
-            with self.assertRaises(ValueError):
+            with patch("axiom_models.MODELS_DIR", Path(tmp)), self.assertRaises(ValueError):
                 resolve_model_path("qwen35-9b")
 
     def test_daemon_idle_unload_and_cancel_mid_stream(self):
@@ -164,12 +164,15 @@ class CoverageGapTests(unittest.TestCase):
             script.write_text("v = 1\n", encoding="utf-8")
             preview.write_bytes(b"png")
             critiques = iter([(True, "Needs gloss"), (True, "OK - looks realistic")])
+            def render(path):
+                preview.write_bytes(preview.read_bytes() + b" frame")
+                return True, "ok"
             res = refine_loop(
                 script, preview,
                 fixer_fn=lambda src, detail, stage: "v = 2\n",
                 max_iterations=3,
                 syntax_checker=lambda _: (True, "ok"),
-                blender_runner=lambda _: (True, "ok"),
+                blender_runner=render,
                 vision_fn=lambda p, prompt: next(critiques),
             )
             self.assertTrue(res["ok"])
@@ -181,7 +184,7 @@ class CoverageGapTests(unittest.TestCase):
                 fixer_fn=lambda src, detail, stage: src,
                 max_iterations=2,
                 syntax_checker=lambda _: (True, "ok"),
-                blender_runner=lambda _: (True, "ok"),
+                blender_runner=render,
                 vision_fn=lambda p, prompt: (True, "Still flat"),
             )
             self.assertFalse(fail["ok"])
@@ -236,7 +239,10 @@ class CoverageGapTests(unittest.TestCase):
     def test_build_sandbox_cmd_require_sandbox(self):
         with tempfile.TemporaryDirectory() as tmp:
             with patch("axiom.tools.checks.shutil.which", return_value=None):
-                self.assertEqual(build_sandbox_cmd(["python3", "-c", "1"], tmp), ["python3", "-c", "1"])
+                cmd = ["python3", "-c", "1"]
+                with self.assertRaises(RuntimeError):
+                    build_sandbox_cmd(cmd, tmp)
+                self.assertEqual(build_sandbox_cmd(cmd, tmp, require_sandbox=False), cmd)
                 with self.assertRaises(RuntimeError):
                     build_sandbox_cmd(["python3", "-c", "1"], tmp, require_sandbox=True)
             with patch("axiom.tools.checks.shutil.which", return_value="/usr/bin/sandbox-exec"):

@@ -87,7 +87,7 @@ PYMODEL
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `AXIOM_SETUP_PYTHON` | `python3.11` / `python3` | Interpreter (3.11+) used by `./setup.sh` to create `local/qwen-env` |
-| `AXIOM_CHAT_PYTHON` | `./local/qwen-env/bin/python` | Python interpreter used by `./axiom chat`, `code`, and `agent` |
+| `AXIOM_CHAT_PYTHON` | `./local/qwen-env/bin/python` | Python interpreter used by `./axiom chat`, `code`, `agent` and `daemon` |
 | `AXIOM_PYTHON` | `python3` | Python interpreter used by `./axiom brief` and `check-python` |
 
 ## Offline use & privacy
@@ -95,16 +95,31 @@ PYMODEL
 - Model weights live under gitignored `local/qwen-models/qwen35-4b/` and are **not** stored in Git.
 - After `./setup.sh` completes, `./axiom chat`, `./axiom code`, `./axiom agent`,
   `./axiom brief`, and `./axiom check-python` run **locally and offline**.
-- Every model load verifies the local snapshot checksums before reading weights.
+- At startup, Axiom checks the snapshot against the file hashes in
+  [the verification package](model/qwen_eval/speed.py) for
+  [registry entries](models.json) with `pinned_eval: true`, including the
+  default model. The unpinned `qwen35-9b` entry checks for a local directory,
+  configuration and weights only. Bring your own trusted files for that entry.
+- Chat persists messages, tool feedback and thread settings in
+  `local/threads.db`. See [chat history and project settings](README.md#chat-with-axiom)
+  before working with private data.
 - Remember that `./axiom code` and `./axiom agent` run caller-supplied test commands with
   your normal user permissions (no sandbox).
 
-## What is *not* included in this repository
+## Verification and optional tools
 
-The `model/` directory preserves earlier research and from-scratch training experiments
-for reference. Those archived folders reference local checkpoints and datasets that live
-outside Git (`../axiom24/`, `../axiom13/`, `../../work/`). They are **not** required for
-any active `./axiom` command. See [`model/README.md`](model/README.md) for the breakdown.
+After setup, `./verify.sh` uses the installed Python environment. Install PHP
+and Node on PATH and Blender on PATH or in `/Applications/Blender.app` for
+all execution checks. These checks require macOS `/usr/bin/sandbox-exec`.
+`./verify.sh --bench` also exercises real Metal inference and the
+[generated-code tasks](evals/model_bench.py). The optional image inspection
+tool requires a separate compatible local MLX-VLM installation and model.
+
+## Earlier research
+
+The [model guide](model/README.md) identifies the active Qwen evaluation
+package and the Git archive tag for earlier experiments. Their training data
+and local checkpoints are unnecessary for the current commands.
 
 ## Troubleshooting
 

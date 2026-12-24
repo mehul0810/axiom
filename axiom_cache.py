@@ -1,6 +1,14 @@
 """Single-session prefill reuse for MLX-LM's hybrid Qwen3.5 text model."""
 
 from copy import deepcopy
+from pathlib import Path
+import sys
+
+_SRC = str(Path(__file__).resolve().parent / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
+
+from axiom.runtime.backend import REPETITION_CONTEXT_SIZE
 
 
 def _prefill(model, layers, tokens, step):
@@ -42,7 +50,7 @@ class PromptCache:
         self._pending = None
 
     def stream(self, model, tokenizer, generate, ids, max_tokens, messages, *,
-               trimmed=False, prefill_step_size=2048):
+               trimmed=False, prefill_step_size=2048, logits_processors=None, enable_thinking=False):
         previous = self._saved
         self.clear()
         if not ids or max_tokens < 1 or len(ids) + max_tokens > self.context:
@@ -50,6 +58,8 @@ class PromptCache:
         if type(prefill_step_size) is not int or not 1 <= prefill_step_size <= 2048:
             raise ValueError("Invalid prefill step size.")
         options = dict(max_tokens=max_tokens, prefill_step_size=prefill_step_size)
+        if logits_processors is not None:
+            options["logits_processors"] = logits_processors
         if not callable(getattr(model, "make_cache", None)):
             yield from generate(model, tokenizer, prompt=ids, **options)
             return
@@ -58,11 +68,15 @@ class PromptCache:
         # replies. ArraysCache cannot rewind, so stop *before* that header.
         try:
             prefix = tuple(tokenizer.apply_chat_template(
-                messages, tokenize=True, add_generation_prompt=False, enable_thinking=False))
+                messages, tokenize=True, return_dict=False, add_generation_prompt=False, enable_thinking=enable_thinking))
         except Exception:
             # Only the optional prefix rendering failed. The validated full
             # prompt still works. Never retry a stream that may have emitted text.
             prefix = ()
+        if logits_processors:
+            # MLX-LM passes only the decoder's input tokens to its processors.
+            # Leave the whole penalty window in the suffix on cold and warm turns.
+            prefix = prefix[:max(0, len(ids) - REPETITION_CONTEXT_SIZE)]
         if not prefix or len(prefix) >= len(ids) or tuple(ids[:len(prefix)]) != prefix:
             del previous
             yield from generate(model, tokenizer, prompt=ids, **options)

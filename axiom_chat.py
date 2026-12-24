@@ -1,14 +1,12 @@
 """Local interactive chat with Axiom's Qwen3.5 4B backend."""
 
 import argparse
-import gc
-import os
+import hashlib
+import json
 import select
 from pathlib import Path
 import re
-import shutil
-import json
-import subprocess
+import sqlite3
 import sys
 
 _SRC = str(Path(__file__).resolve().parent / "src")
@@ -17,10 +15,11 @@ if _SRC not in sys.path:
 
 from axiom.runtime.backend import configure_offline_env, make_mlx_backend, make_repetition_processors
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
+from axiom.tools.safety import safe_target
 from axiom_models import list_models, resolve_model_path
 from axiom_profiles import select_context_profile
 from axiom_reasoning import choose_thinking
-from axiom_tools import MAX_TOOL_STEPS, TOOL_SPEC_TEXT, execute_tool, parse_tool_call
+from axiom_tools import MAX_TOOL_STEPS, TOOL_SPEC_TEXT, execute_tool, parse_tool_call, script_content
 
 ROOT = Path(__file__).resolve().parent
 SKILLS_DIR = ROOT / "skills"
@@ -38,9 +37,8 @@ CONTINUE_PROMPT = "Continue exactly where you stopped without repeating previous
 PYTHON_BLOCK = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
 
 BASE_SYSTEM_PROMPT = (
-    "You are Axiom, a local offline text assistant running Qwen3.5 4B on Apple Silicon. "
-    "In chat mode you have NO sandbox, NO automatic code execution, NO web search, and NO automatic file access. "
-    "Never claim to run code, search a knowledge base, or modify files automatically. "
+    "You are Axiom, a local offline assistant on Apple Silicon. You have no web access. "
+    "Only claim a tool action succeeded when its result confirms that. "
     "Users can manually run /save, /check, /blender, and /threads here, or use "
     "./axiom agent, ./axiom code, ./axiom brief, and ./axiom check-python in the terminal. "
     "Be concise and direct. Skip filler preambles; put working code or answers first. "
@@ -61,8 +59,9 @@ def _read_bounded_file(path, limit=MAX_AGENTS_CHARS):
     if not path.is_file() or path.is_symlink():
         return ""
     try:
-        text = path.read_text(encoding="utf-8").strip()
-    except OSError:
+        with path.open(encoding="utf-8") as source:
+            text = source.read(limit).strip()
+    except (OSError, UnicodeError):
         return ""
     if not text:
         return ""
@@ -105,6 +104,8 @@ def build_system_prompt(text, history=(), summary="", cwd=None, tools_enabled=Fa
     sections = [BASE_SYSTEM_PROMPT]
     if tools_enabled:
         sections.append(TOOL_SPEC_TEXT)
+    else:
+        sections.append("Automatic tools are disabled. You cannot read files, save or run code yourself.")
     sections.extend(load_agents_instructions(cwd))
     sections.extend(select_skills(text, history))
     if summary.strip():
@@ -181,20 +182,20 @@ def extract_python_block(answer):
     return None
 
 
-def resolve_local_script(raw_path, default_name="last_script.py"):
-    """Resolve a safe script path inside the repository directory."""
-    if not raw_path:
-        target = ROOT / "local" / default_name
-    else:
-        candidate = Path(raw_path).expanduser()
-        target = candidate if candidate.is_absolute() else (Path.cwd() / candidate)
-    resolved_root = ROOT.resolve()
-    resolved_parent = target.parent.resolve()
-    if resolved_parent != resolved_root and resolved_root not in resolved_parent.parents:
-        raise ValueError(f"Script path must stay inside {resolved_root}.")
-    if target.is_symlink():
-        raise ValueError("Refusing to use a symlinked script path.")
-    return target
+def resolve_local_script(raw_path, default_name="last_script.py", *, root=None):
+    """Validate the path again on every use, including resumed scripts."""
+    project = Path(root or ROOT).resolve(strict=True)
+    candidate = Path(raw_path).expanduser() if raw_path else Path("local") / default_name
+    if candidate.is_absolute():
+        candidate = candidate.relative_to(project)
+    return safe_target(project, candidate, allow_local=True)
+
+
+def _project_directory(path):
+    root = Path(path).expanduser().resolve(strict=True)
+    if not root.is_dir() or any(part.lower() == ".git" for part in root.parts):
+        raise ValueError("Choose an existing project directory outside .git.")
+    return root
 
 
 def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None, context_limit=None, enable_thinking=False):
@@ -217,6 +218,7 @@ def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None, con
             ids = tokenizer.apply_chat_template(
                 convo,
                 tokenize=True,
+                return_dict=False,  # Count token IDs, including with the raw daemon client tokenizer.
                 add_generation_prompt=True,
                 enable_thinking=enable_thinking,
             )
@@ -238,16 +240,16 @@ def print_help():
     print(
         "Commands:\n"
         "  /continue         Continue the previous response if it hit the token limit\n"
-        "  /save [path]      Save the last fenced Python block (default: local/last_script.py)\n"
+        "  /save [path]      Save the last Python block in this project (default: local/thread_<id>_script.py)\n"
         "  /check [path]     Syntax-check the last saved script without running it\n"
-        "  /blender [path]   Run the last saved script in headless Blender (offers auto-repair on error)\n"
+        "  /blender [path]   Run the last saved script in sandboxed Blender (offers repair on error)\n"
         "  /threads          List saved SQLite task threads\n"
         "  /thread <id>      Switch to a saved thread (or '/thread new')\n"
         "  /status           Show resource readings\n"
         "  /models           List models from models.json registry\n"
         "  /mode ask|auto    Set tool permission mode for this thread\n"
         "  /unload           Unload the model now to free memory (reloads on next message)\n"
-        "  /clear            Clear this thread and prompt cache\n"
+        "  /clear            Clear chat, title, summary, script selection and cache. Saved files remain.\n"
         "  /help             Show this help\n"
         "  /quit             Exit"
     )
@@ -263,35 +265,35 @@ def _stream_reply(
     if plan is not None and plan.reason:
         print(f"Resource-aware prompt processing: {plan.reason} (profile={chosen['profile']}, {chosen['context']} tokens).")
     enable_thinking = choose_thinking(text, thinking_mode)
-    system_prompt = build_system_prompt(text, history, summary=summary, cwd=cwd, tools_enabled=tools_enabled)
     clean_history = [{"role": m["role"], "content": m["content"]} for m in history]
-    ids, retained, removed = prepare_prompt(
-        tokenizer, clean_history, text, max_tokens,
-        system_prompt=system_prompt,
-        context_limit=chosen["context"],
-        enable_thinking=enable_thinking,
-    )
-    compacted_upto = None
+    original_summary = summary
+    removed = 0
+    # The new summary also costs tokens. Rebudget it before generating this turn.
+    while True:
+        system_prompt = build_system_prompt(text, history, summary=summary, cwd=cwd, tools_enabled=tools_enabled)
+        ids, retained, extra = prepare_prompt(
+            tokenizer, clean_history[removed * 2:], text, max_tokens,
+            system_prompt=system_prompt,
+            context_limit=chosen["context"],
+            enable_thinking=enable_thinking,
+        )
+        if not extra:
+            break
+        removed += extra
+        summary = compact_dropped_turns(original_summary, history[:removed * 2])
+    compacted_upto = history[removed * 2 - 1].get("id") if removed else None
     if removed:
-        dropped = history[: removed * 2]
-        summary = compact_dropped_turns(summary, dropped)
-        last_dropped_id = dropped[-1].get("id")
-        if last_dropped_id:
-            compacted_upto = last_dropped_id
         print(f"Context limit: compacted {removed} older conversation turn(s) into thread summary.")
     print("axiom > ", end="", flush=True)
     pieces = []
     finish = None
-    logits_processors = None
+    options = {"prefill_step_size": chosen["prefill_step_size"]}
     if not getattr(generate, "_axiom_daemon", False):
         try:
-            logits_processors = make_repetition_processors(1.08)
-        except Exception:
-            logits_processors = None
+            options["logits_processors"] = make_repetition_processors(1.08)
+        except ImportError:
+            pass  # Injected offline backends can run without MLX.
     if cache is None:
-        options = {"prefill_step_size": plan.prefill_step_size} if plan is not None else {}
-        if logits_processors is not None and not getattr(generate, "_axiom_daemon", False):
-            options["logits_processors"] = logits_processors
         if getattr(generate, "_axiom_daemon", False):
             options["messages"] = [
                 {"role": "system", "content": system_prompt},
@@ -308,8 +310,7 @@ def _stream_reply(
         ]
         stream = cache.stream(
             model, tokenizer, generate, ids, max_tokens, messages,
-            trimmed=bool(removed),
-            prefill_step_size=plan.prefill_step_size if plan is not None else 2048,
+            trimmed=bool(removed), enable_thinking=enable_thinking, **options,
         )
     try:
         for response in stream:
@@ -321,7 +322,7 @@ def _stream_reply(
         stream.close()
     print()
     answer = "".join(pieces).strip()
-    return answer, finish, retained, summary, compacted_upto
+    return answer, finish, history[removed * 2:], summary, compacted_upto
 
 
 def _read_input(prompt, timeout=0):
@@ -358,27 +359,68 @@ def chat(
     tools_enabled=False,
     permission_mode="ask",
     model_key="qwen35-4b",
+    project=None,
 ):
-    history = []
-    summary = ""
-    if store is not None:
-        if thread_id is None:
-            thread_id = store.create("New task", cwd=str(Path.cwd()))
-        elif not store.exists(thread_id):
-            raise ValueError(f"Thread not found: {thread_id}")
-        loaded = store.load(thread_id)
-        history = loaded["messages"]
-        summary = loaded["summary"]
-        permission_mode = loaded.get("permission_mode") or permission_mode
-        thread_cwd = Path(loaded["cwd"]) if loaded.get("cwd") else Path.cwd()
-    else:
-        thread_cwd = Path.cwd()
+    def activate(target_id, requested_root=None, initial_mode="ask"):
+        nonlocal thread_id, thread_cwd, permission_mode, history, summary, last_answer, last_truncated, last_script
+        root = _project_directory(requested_root if requested_root is not None else Path.cwd())
+        loaded = {"messages": [], "summary": "", "permission_mode": initial_mode}
+        if store is not None:
+            if target_id is None:
+                target_id = store.create("New task", cwd=str(root), permission_mode=initial_mode)
+            loaded = store.load(target_id)
+            if loaded["cwd"]:
+                saved = _project_directory(loaded["cwd"])
+                if saved != Path(loaded["cwd"]) or (requested_root is not None and saved != root):
+                    raise ValueError("Thread project differs from the selected directory. Check the saved path.")
+                root = saved
+            else:
+                # Legacy threads have no trusted project for automatic actions.
+                loaded["permission_mode"] = "ask"
+                loaded["script_path"] = ""
+        thread_id, thread_cwd, permission_mode = target_id, root, loaded["permission_mode"]
+        history, summary = loaded["messages"], loaded["summary"]
+        last_answer = history[-1]["content"] if history and history[-1]["role"] == "assistant" else ""
+        last_truncated = False
+        last_script = ((loaded["script_path"], loaded["script_sha256"])
+                       if loaded.get("script_path") and loaded.get("script_sha256") else None)
+        print(f"Project: {thread_cwd} · tool permission: {permission_mode}")
 
-    last_answer = history[-1]["content"] if history and history[-1]["role"] == "assistant" else ""
-    last_truncated = False
-    last_script = None
+    history, summary, thread_cwd = [], "", None
+    last_answer, last_truncated, last_script = "", False, None
+    activate(thread_id, project, permission_mode)
+
+    def active_project():
+        if _project_directory(thread_cwd) != thread_cwd:
+            raise ValueError("Project path changed. Reopen the intended project before continuing.")
+        return thread_cwd
+
+    def remember_script(target, source):
+        nonlocal last_script
+        last_script = (target.relative_to(thread_cwd).as_posix(),
+                       hashlib.sha256(source.encode("utf-8")).hexdigest())
+        if store is not None:
+            store.remember_script(thread_id, *last_script)
+
+    def script_target(arg, *, saving=False):
+        default = f"thread_{thread_id}_script.py" if thread_id else "last_script.py"
+        implicit = not saving and not arg
+        path = last_script[0] if implicit and last_script else arg
+        target = resolve_local_script(path, default_name=default, root=active_project())
+        if implicit:
+            if not last_script or not target.is_file():
+                raise ValueError("Script not found in this thread. Use /save or specify a path.")
+            # Other threads can save to the same explicit project path.
+            digest = hashlib.sha256()
+            with target.open("rb") as source:
+                for chunk in iter(lambda: source.read(65536), b""):
+                    digest.update(chunk)
+            if digest.hexdigest() != last_script[1]:
+                raise ValueError("Script changed since this thread saved it. Review and specify a path or use /save.")
+        return target
+
     thread_label = f" · thread {thread_id}" if thread_id else ""
-    mem_label = "Persistent SQLite threads" if store is not None else "Session memory only"
+    mem_label = (f"Chat and tool feedback saved in {store.db_path}" if store is not None else "Session memory only")
     print(f"Axiom chat · {model_key} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
     print(f"{mem_label}. Commands: /continue, /save, /check, /blender, /threads, /status, /unload, /clear, /help, /quit")
 
@@ -404,13 +446,16 @@ def chat(
 
     def _confirm_tool(call):
         try:
-            ans = input(f"Allow tool '{call['tool']}' on {call.get('path', '')}? [y/N] ").strip().lower()
+            prompt = f"Allow {call['tool']} on {call['path']!r} in project {str(thread_cwd)!r}? [y/N] "
+            ans = input(prompt).strip().lower()
         except (EOFError, KeyboardInterrupt):
             return False
+        active_project()
         return ans in ("y", "yes")
 
     def run_turn(prompt_text, is_continue=False, allow_auto_continue=False, _tool_step=0):
         nonlocal history, summary, last_answer, last_truncated
+        active_project()
         if not ensure_model():
             return False
         answer, finish, retained, new_summary, compacted_upto = _stream_reply(
@@ -428,18 +473,17 @@ def chat(
             print("The response contained a reserved chat marker. The turn was not saved.")
             return False
         combined = (last_answer + "\n" + answer) if is_continue else answer
+        turn = [{"role": "user", "content": prompt_text}, {"role": "assistant", "content": answer}]
+        if store is not None and thread_id is not None:
+            ids = store.append_turn(thread_id, prompt_text, answer, summary=new_summary, compacted_upto_id=compacted_upto)
+            for message, message_id in zip(turn, ids):
+                message["id"] = message_id
         last_answer = combined
         last_truncated = finish == "length"
         if cache is not None:
             cache.commit()
         summary = new_summary
-        history = [
-            *retained,
-            {"role": "user", "content": prompt_text},
-            {"role": "assistant", "content": answer},
-        ]
-        if store is not None and thread_id is not None:
-            store.append_turn(thread_id, prompt_text, answer, summary=summary, compacted_upto_id=compacted_upto)
+        history = [*retained, *turn]
         if is_repetitive(combined):
             print("[Stopped: detected repetitive generation loop. Try rephrasing or switching models with /models.]")
             last_truncated = False
@@ -457,8 +501,10 @@ def chat(
                 if call["tool"] == "ask_user":
                     print(f"Axiom asks: {call['question']}")
                     return True
-                print(f"[Tool: {call['tool']} {call.get('path', call.get('query', ''))}]")
-                outcome = execute_tool(call, thread_cwd, permission_mode=permission_mode, confirm=_confirm_tool)
+                print(f"[Tool: {call['tool']} {call.get('path', call.get('query', ''))!r}]")
+                outcome = execute_tool(call, active_project(), permission_mode=permission_mode, confirm=_confirm_tool)
+                if call["tool"] == "save_script" and outcome.get("ok"):
+                    remember_script(script_target(call["path"], saving=True), script_content(call))
                 print(outcome.get("output") or outcome.get("error") or "")
                 tool_feedback = f"Tool result ({call['tool']}): {json.dumps(outcome, ensure_ascii=True)[:2000]}"
                 return run_turn(tool_feedback, is_continue=False, allow_auto_continue=False, _tool_step=_tool_step + 1)
@@ -467,7 +513,6 @@ def chat(
         return True
 
     def repair_loop(target, runner, label):
-        nonlocal last_script
         for attempt in range(MAX_REPAIRS):
             ok, message = runner(target)
             print(message)
@@ -490,8 +535,9 @@ def chat(
             if not code:
                 print("No fenced Python code block found in the repair reply.")
                 return
+            target = script_target(target, saving=True)
             target.write_text(code, encoding="utf-8")
-            last_script = target
+            remember_script(target, code)
             print(f"Updated {target} ({len(code.splitlines())} lines). Re-running {label}...")
         ok, message = runner(target)
         print(message)
@@ -516,16 +562,20 @@ def chat(
         if text == "/quit":
             return 0
         if text == "/clear":
+            if store is not None and thread_id is not None:
+                try:
+                    store.clear_thread(thread_id)
+                except sqlite3.Error as error:
+                    print(f"Could not clear this thread: {error}")
+                    continue
             history.clear()
             summary = ""
             last_answer = ""
             last_truncated = False
             last_script = None
-            if store is not None and thread_id is not None:
-                store.clear_thread(thread_id)
             if cache is not None:
                 cache.clear()
-            print("Conversation cleared.")
+            print("Conversation cleared. Saved files remain on disk.")
             continue
         if text == "/help":
             print_help()
@@ -541,9 +591,13 @@ def chat(
             if new_mode not in ("ask", "auto"):
                 print("Usage: /mode ask|auto")
                 continue
-            permission_mode = new_mode
             if store is not None and thread_id is not None:
-                store.set_permission_mode(thread_id, new_mode)
+                try:
+                    store.set_permission_mode(thread_id, new_mode)
+                except sqlite3.Error as error:
+                    print(f"Could not update permission mode: {error}")
+                    continue
+            permission_mode = new_mode
             print(f"Permission mode set to: {permission_mode}")
             continue
         if text == "/threads":
@@ -564,70 +618,78 @@ def chat(
             target_id = text[len("/thread "):].strip()
             try:
                 if target_id == "new":
-                    thread_id = store.create("New task", cwd=str(Path.cwd()))
+                    activate(None, active_project())
                 else:
-                    store.load(target_id)
-                    thread_id = target_id
-                loaded = store.load(thread_id)
-                history = loaded["messages"]
-                summary = loaded["summary"]
-                last_answer = history[-1]["content"] if history and history[-1]["role"] == "assistant" else ""
-                last_truncated = False
-                last_script = None
-                thread_cwd = Path(loaded["cwd"]) if loaded.get("cwd") else Path.cwd()
+                    activate(target_id)
                 if cache is not None:
                     cache.clear()
                 print(f"Switched to thread {thread_id} ({len(history)} messages).")
-            except ValueError as error:
+            except (OSError, ValueError, sqlite3.Error) as error:
                 print(error)
             continue
         if text == "/status":
             try:
+                if getattr(generate, "_axiom_daemon", False):
+                    status = generate.status()
+                    print(f"Daemon: {status['model_key']} · loaded={status['loaded']} · busy={status['busy']}")
+                    continue
                 state = "loaded" if model is not None else "unloaded (idle)"
                 reading = planner(max_tokens).status if planner is not None else "Resource monitor unavailable."
                 print(f"Model: {state} · {reading}")
             except KeyboardInterrupt:
                 print("\nResource check stopped.")
+            except (OSError, RuntimeError) as error:
+                print(f"Status failed: {error}")
             continue
         if text == "/unload":
+            if getattr(generate, "_axiom_daemon", False):
+                try:
+                    response = generate.unload()
+                    print("Daemon model unloaded." if response["unloaded"] else "Daemon model already unloaded.")
+                except (OSError, RuntimeError) as error:
+                    print(f"Unload failed: {error}")
+                continue
             if loader is None:
                 print("Unload requires a reloadable backend.")
                 continue
             unload_model("Requested")
             continue
-        if text.startswith("/save"):
+        if text == "/save" or text.startswith("/save "):
             arg = text[len("/save"):].strip()
             code = extract_python_block(last_answer)
             if not code:
                 print("No fenced Python code block found in the last reply.")
                 continue
             try:
-                target = resolve_local_script(arg, default_name=f"thread_{thread_id}_script.py" if thread_id else "last_script.py")
+                target = script_target(arg, saving=True)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(code, encoding="utf-8")
-                last_script = target
+                remember_script(target, code)
                 print(f"Saved {len(code.splitlines())} lines to {target}")
-            except (OSError, ValueError) as error:
+            except (OSError, ValueError, sqlite3.Error) as error:
                 print(f"Save failed: {error}")
             continue
-        if text.startswith("/check"):
+        if text == "/check" or text.startswith("/check "):
             arg = text[len("/check"):].strip()
             try:
-                target = resolve_local_script(arg, default_name=f"thread_{thread_id}_script.py" if thread_id else "last_script.py") if arg else (last_script or resolve_local_script(""))
+                target = script_target(arg)
                 if not target.is_file():
                     print(f"Script not found: {target}. Use /save first.")
                     continue
                 repair_loop(target, check_python_file, "syntax check")
-            except ValueError as error:
+            except (OSError, ValueError, sqlite3.Error) as error:
                 print(f"Check failed: {error}")
             continue
-        if text.startswith("/blender"):
+        if text == "/blender" or text.startswith("/blender "):
             arg = text[len("/blender"):].strip()
             try:
-                target = resolve_local_script(arg, default_name=f"thread_{thread_id}_script.py" if thread_id else "last_script.py") if arg else (last_script or resolve_local_script(""))
-                print(f"Running headless Blender on {target} ...")
+                target = script_target(arg)
+                if not target.is_file():
+                    print(f"Script not found: {target}. Use /save first.")
+                    continue
+                print(f"Running sandboxed Blender on {target} ...")
                 repair_loop(target, run_blender_script, "Blender")
-            except ValueError as error:
+            except (OSError, ValueError, sqlite3.Error) as error:
                 print(f"Blender failed: {error}")
             continue
 
@@ -642,7 +704,7 @@ def chat(
             run_turn(text, is_continue=is_continue, allow_auto_continue=not is_continue)
         except KeyboardInterrupt:
             print("\nGeneration stopped. The turn was not saved.")
-        except (OSError, RuntimeError, ValueError) as error:
+        except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
             print(f"\nAxiom: {error}", file=sys.stderr)
         finally:
             if cache is not None:
@@ -666,6 +728,10 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.max_tokens <= MAX_OUTPUT_TOKENS:
         parser.error(f"--max-tokens must be between 1 and {MAX_OUTPUT_TOKENS}.")
+    if args.idle_timeout < 0:
+        parser.error("--idle-timeout must be zero or greater.")
+    if args.auto and args.thread:
+        parser.error("--auto applies only to new threads. Use /mode auto to change a saved thread.")
 
     configure_offline_env()
     sys.path.insert(0, str(ROOT / "model" / "qwen_eval"))
@@ -674,17 +740,21 @@ def main():
         from axiom_resources import plan_turn
         from axiom_threads import ThreadStore
 
+        if args.project is not None:
+            args.project = _project_directory(args.project)
         model_key, model_path, model_spec = resolve_model_path(args.model)
         model_max_ctx = int(model_spec.get("max_context", CONTEXT))
+        ceiling = select_context_profile(args.profile, model_max_context=model_max_ctx)["context"]
+        if args.max_tokens >= ceiling:
+            parser.error("Reduce --max-tokens to leave space for the prompt in this profile.")
         store = ThreadStore(THREADS_DB)
         if args.use_daemon:
             from axiom_daemon import ensure_daemon, make_daemon_generate
             from transformers import AutoTokenizer
-            if not ensure_daemon(model=model_key, device=args.device, idle_timeout=max(0, args.idle_timeout)):
+            if not ensure_daemon(model=model_key, model_path=model_path, device=args.device, idle_timeout=args.idle_timeout):
                 parser.exit(2, "Axiom chat: could not start shared daemon.\n")
             tokenizer = AutoTokenizer.from_pretrained(str(model_path), local_files_only=True, trust_remote_code=False)
-            daemon_gen = make_daemon_generate()
-            daemon_gen._axiom_daemon = True
+            daemon_gen = make_daemon_generate(model=model_key, model_path=model_path, device=args.device)
             return chat(
                 None, tokenizer, daemon_gen, args.max_tokens,
                 cache=None, planner=plan_turn, store=store, thread_id=args.thread,
@@ -693,13 +763,14 @@ def main():
                 thinking_mode=args.thinking, tools_enabled=args.tools,
                 permission_mode="auto" if args.auto else "ask",
                 model_key=f"{model_key} (daemon)",
+                project=args.project,
             )
         load_backend, release_backend, stream_generate = make_mlx_backend(model_path, device=args.device)
         return chat(
-            *load_backend(),
+            None, None,
             stream_generate,
             args.max_tokens,
-            PromptCache(context=CONTEXT),
+            PromptCache(context=ceiling),
             plan_turn,
             store=store,
             thread_id=args.thread,
@@ -713,8 +784,9 @@ def main():
             tools_enabled=args.tools,
             permission_mode="auto" if args.auto else "ask",
             model_key=model_key,
+            project=args.project,
         )
-    except (ImportError, OSError, RuntimeError, ValueError) as error:
+    except (ImportError, OSError, RuntimeError, ValueError, sqlite3.Error) as error:
         parser.exit(2, f"Axiom chat: {error}\nSee SETUP.md for local setup.\n")
 
 

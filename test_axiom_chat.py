@@ -7,6 +7,7 @@ import builtins
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+import tempfile
 from unittest.mock import patch
 
 import axiom_chat
@@ -84,7 +85,8 @@ class ChatTests(unittest.TestCase):
             return real_import(name, *args, **kwargs)
 
         modules = {"mlx": mlx, "mlx.core": core, "mlx_lm": lm, "speed": speed}
-        with patch.dict(sys.modules, modules), patch.object(sys, "argv", ["axiom", "--device", "cpu"]), \
+        with tempfile.TemporaryDirectory() as tmp, patch.object(axiom_chat, "THREADS_DB", Path(tmp) / "threads.db"), \
+                patch.dict(sys.modules, modules), patch.object(sys, "argv", ["axiom", "--device", "cpu"]), \
                 patch("builtins.__import__", side_effect=checked_import), \
                 patch("builtins.input", side_effect=["/quit"]), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(axiom_chat.main(), 0)
@@ -216,20 +218,16 @@ class ChatTests(unittest.TestCase):
             yield SimpleNamespace(text=content, finish_reason=reason)
 
         inputs = iter(["write snippet", "/continue", "/save local/test_chat_snippet.py", "/check", "/quit"])
-        target = axiom_chat.ROOT / "local" / "test_chat_snippet.py"
-        out = io.StringIO()
-        try:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = io.StringIO()
             with patch("builtins.input", side_effect=lambda _: next(inputs)),                  contextlib.redirect_stdout(out):
-                self.assertEqual(axiom_chat.chat(None, tokenizer, generate, 1024, auto_continue=False), 0)
+                self.assertEqual(axiom_chat.chat(None, tokenizer, generate, 1024, auto_continue=False, project=tmp), 0)
             output = out.getvalue()
             self.assertIn("Type /continue", output)
             self.assertIn("Saved", output)
             self.assertIn("Syntax OK", output)
             self.assertEqual(seen_prompts, [1024, 1024])
             self.assertEqual(tokenizer.messages[1][-1]["content"], axiom_chat.CONTINUE_PROMPT)
-        finally:
-            if target.exists():
-                target.unlink()
 
     def test_additional_domain_skills_trigger(self):
         self.assertTrue(any("array_key_exists" in s for s in axiom_chat.select_skills("Fix a WordPress PHP array bug")))
