@@ -1,10 +1,31 @@
-# Axiom v2.5
+# Axiom
 
-Axiom is an Apple Silicon personal intelligence project. Its local chat
-uses the Qwen3.5 4B 4-bit model selected in the
+Axiom is an Apple Silicon personal intelligence project. Its local chat,
+single-file coding workflow, and repository coding agent use the
+`Qwen3.5-4B-4bit` model selected in the
 [backend comparison](model/qwen_eval/RESULTS.md). The decoder weights are
-pretrained Qwen weights. The earlier Axiom model experiments remain available
-in this workspace.
+pretrained Qwen weights; earlier Axiom research experiments are archived under
+[`model/`](model/README.md).
+
+## Quick Start
+
+On an Apple Silicon Mac with Python 3.11+:
+
+```sh
+git clone https://github.com/mehul0810/axiom.git
+cd axiom
+./setup.sh
+./axiom chat
+```
+
+`./setup.sh` checks your platform and Python version, installs the pinned MLX
+dependencies into `local/qwen-env`, and downloads + verifies the ~3.1 GB model
+snapshot. Use `./setup.sh --check` to verify an existing install, or see
+[`SETUP.md`](SETUP.md) for memory guidance, manual steps, environment variables,
+and troubleshooting.
+
+`./axiom brief` and `./axiom check-python` need **no setup or model** (Python
+3.10+ stdlib only).
 
 ## Chat with Axiom
 
@@ -43,31 +64,8 @@ establish Neural Engine execution or accelerate Qwen chat.
 
 ### Set up chat on this Mac
 
-The current checkout already has the model and Python environment under
-ignored `local/`. For a fresh checkout on a compatible Apple Silicon Mac,
-create a Python 3.11 environment and download the pinned model snapshot:
-
-```sh
-python3.11 -m venv local/qwen-env
-local/qwen-env/bin/python -m pip install -r model/qwen_eval/requirements-chat.txt
-HF_HOME="$PWD/local/qwen-hf" local/qwen-env/bin/python - <<'PYMODEL'
-from huggingface_hub import snapshot_download
-
-snapshot_download(
-    "mlx-community/Qwen3.5-4B-4bit",
-    revision="0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
-    local_dir="local/qwen-models/qwen35-4b",
-    allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
-)
-PYMODEL
-./axiom chat
-```
-
-The pinned dependency versions were tested on macOS 27 with an M1 Max.
-Downloading requires network access and approximately 3.1 GB of disk space.
-Chat verifies the downloaded snapshot before loading it. To use a different
-compatible Python environment for chat, set `AXIOM_CHAT_PYTHON` to its Python
-executable.
+Run `./setup.sh` from the repository root (see [`SETUP.md`](SETUP.md) for
+manual setup, version pins, `--skip-model`, `--check`, and `AXIOM_CHAT_PYTHON`).
 
 ## Project briefs
 
@@ -118,7 +116,16 @@ check cannot catch missing imports or runtime errors.
 python3 -B -m unittest -v
 ```
 
-## Model and training source
+## License
+
+Licensed under the [MIT License](LICENSE).
+
+## Archived model and training source
+
+> Earlier experiments under `model/` (other than `model/qwen_eval/`) are
+> archived research code that references local checkpoints outside this Git
+> repository. They are **not** required to run `./axiom`. See
+> [`model/README.md`](model/README.md) for the active vs. archived breakdown.
 
 The `model/v2.4/` directory preserves the latest existing neural model
 experiment, including its architecture, tokenizer, configuration, inference,
