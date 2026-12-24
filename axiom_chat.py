@@ -247,6 +247,13 @@ def _stream_reply(
     finish = None
     if cache is None:
         options = {"prefill_step_size": plan.prefill_step_size} if plan is not None else {}
+        if getattr(generate, "_axiom_daemon", False):
+            options["messages"] = [
+                {"role": "system", "content": system_prompt},
+                *retained,
+                {"role": "user", "content": text},
+            ]
+            options["enable_thinking"] = enable_thinking
         stream = generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, **options)
     else:
         messages = [
@@ -603,6 +610,7 @@ def main():
     parser.add_argument("--tools", action="store_true", help="Enable structured JSON tool calling")
     parser.add_argument("--auto", action="store_true", help="Auto-approve save_script/run_blender tool calls")
     parser.add_argument("--idle-timeout", type=int, default=120, help="Seconds idle before unloading model weights (0 disables)")
+    parser.add_argument("--use-daemon", action="store_true", help="Share one model instance across sessions via axiom daemon")
     args = parser.parse_args()
     if not 1 <= args.max_tokens <= MAX_OUTPUT_TOKENS:
         parser.error(f"--max-tokens must be between 1 and {MAX_OUTPUT_TOKENS}.")
@@ -616,9 +624,26 @@ def main():
 
         model_key, model_path, model_spec = resolve_model_path(args.model)
         model_max_ctx = int(model_spec.get("max_context", CONTEXT))
+        store = ThreadStore(THREADS_DB)
+        if args.use_daemon:
+            from axiom_daemon import ensure_daemon, make_daemon_generate
+            from transformers import AutoTokenizer
+            if not ensure_daemon(model=model_key, device=args.device, idle_timeout=max(0, args.idle_timeout)):
+                parser.exit(2, "Axiom chat: could not start shared daemon.\n")
+            tokenizer = AutoTokenizer.from_pretrained(str(model_path), local_files_only=True, trust_remote_code=False)
+            daemon_gen = make_daemon_generate()
+            daemon_gen._axiom_daemon = True
+            return chat(
+                None, tokenizer, daemon_gen, args.max_tokens,
+                cache=None, planner=plan_turn, store=store, thread_id=args.thread,
+                auto_continue=not args.no_auto_continue,
+                profile_mode=args.profile, model_max_context=model_max_ctx,
+                thinking_mode=args.thinking, tools_enabled=args.tools,
+                permission_mode="auto" if args.auto else "ask",
+                model_key=f"{model_key} (daemon)",
+            )
         load_backend, release_backend, stream_generate = make_mlx_backend(model_path, device=args.device)
         model, tokenizer = load_backend()
-        store = ThreadStore(THREADS_DB)
         return chat(
             model,
             tokenizer,

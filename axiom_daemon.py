@@ -141,6 +141,57 @@ def send_request(request, socket_path=DEFAULT_SOCKET, timeout=180):
     return json.loads(data.decode("utf-8"))
 
 
+def ensure_daemon(socket_path=DEFAULT_SOCKET, model=None, device="gpu", idle_timeout=120, wait_seconds=10.0):
+    """Return True if the shared daemon is running (auto-starting it if needed)."""
+    import subprocess
+    import sys
+
+    sock_path = Path(socket_path)
+    try:
+        if sock_path.exists() and send_request({"op": "ping"}, sock_path, timeout=2.0).get("ok"):
+            return True
+    except OSError:
+        pass
+    cmd = [sys.executable, "-B", str(ROOT / "axiom_daemon.py"), "--device", device,
+           "--idle-timeout", str(idle_timeout), "--socket", str(sock_path)]
+    if model:
+        cmd.extend(["--model", model])
+    subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    deadline = time.monotonic() + wait_seconds
+    while time.monotonic() < deadline:
+        try:
+            if sock_path.exists() and send_request({"op": "ping"}, sock_path, timeout=1.0).get("ok"):
+                return True
+        except OSError:
+            pass
+        time.sleep(0.1)
+    return False
+
+
+def make_daemon_generate(socket_path=DEFAULT_SOCKET):
+    """Return a stream_generate-compatible callable backed by the shared daemon."""
+    from types import SimpleNamespace
+
+    def daemon_generate(_model, _tokenizer, prompt, max_tokens, **kwargs):
+        messages = kwargs.get("messages")
+        if not messages:
+            raise ValueError("Daemon generation requires messages.")
+        resp = send_request(
+            {
+                "op": "generate",
+                "messages": messages,
+                "max_tokens": max_tokens,
+                "enable_thinking": bool(kwargs.get("enable_thinking", False)),
+            },
+            socket_path=socket_path,
+        )
+        if not resp.get("ok"):
+            raise RuntimeError(resp.get("error", "Daemon generation failed."))
+        yield SimpleNamespace(text=resp.get("text", ""), finish_reason=resp.get("finish_reason", "stop"))
+
+    return daemon_generate
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default=None, help="Registry model key from models.json")
