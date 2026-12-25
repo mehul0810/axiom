@@ -308,6 +308,7 @@ def main():
     commands.add_parser("agent", help="work on a coding task in a project")
     commands.add_parser("patch", help="show, apply, undo or reconcile a saved proposal without inference")
     commands.add_parser("bench", help="run the offline model benchmarks")
+    commands.add_parser("train", help="manage local Axiom Reason datasets, runs and comparisons")
     commands.add_parser("tune", help="train a local experimental LoRA adapter")
     commands.add_parser("image", help="generate, edit or upscale images offline")
     commands.add_parser("vision", help="ask a question about a local image")

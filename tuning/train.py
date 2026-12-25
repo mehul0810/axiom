@@ -17,6 +17,7 @@ from axiom_assist import reply_guidance
 from axiom_models import check_snapshot, resolve_model_path
 from axiom_memory import plan_model
 from axiom_resources import model_session
+from tuning import datasets
 from tuning.adapters import BASES, WEIGHTS, location, prepare, read_weights, recipe
 
 LIMIT = 512
@@ -111,6 +112,8 @@ def run(run_name, domain, steps=None):
         raise ValueError("Training needs a verified, pinned base.")
     plan_model(spec["size"], "training", context=BATCH * LIMIT)
     with model_session("training"):
+        if domain == "reasoning" and datasets.directory("runs", run_name).exists():
+            raise ValueError("This name is reserved by axiom train. Choose a new --run.")
         check_snapshot(path, spec)
         load, release, _ = make_mlx_backend(path)
         start = time.perf_counter()

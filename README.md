@@ -269,7 +269,7 @@ The parser recognizes a limited range of wording. It can miss a condition.
 Check the displayed assumptions before relying on a result. For unsupported
 requests, simplify the question or supply an expression to `/calc`.
 
-Try these additional questions in 2.9.4.
+Try these additional questions.
 
 ```text
 /solve How many minutes elapsed from 10:00 to 11:00 the next day?
@@ -312,7 +312,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.4.
+Restart open sessions and the shared daemon when upgrading to 2.9.5.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -525,6 +525,12 @@ suite returns a nonzero exit status. The optional report contains model replies.
 ```
 
 ## Experimental LoRA training
+
+Axiom 2.9.5 adds [resumable Axiom Reason training](tuning/README.md#axiom-reason).
+Run `./axiom train prepare` to generate 2,048 training examples, 64 validation
+examples and 200 held-out questions locally. Start with `./axiom train validate`
+to verify the files before spending GPU time. The comparison uses the same
+pinned Qwen3.5 4B base with and without the adapter.
 
 [Train a local adapter](tuning/README.md) for reasoning, JavaScript or
 Blender. The [60-case comparison](evals/LORA.md) measures each specialist
