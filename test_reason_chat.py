@@ -353,3 +353,29 @@ class ReasonTests(unittest.TestCase):
             self.assertEqual(reason.route(question, 64), ("", "fallback"))
             self.assertTrue(reason.clarification(question, 64))
             self.assertFalse(reason.fallback_guidance(question))
+
+    def test_reason3_is_opt_in_and_never_saves_the_menu(self):
+        task = "I run two jobs together lasting 28 minutes and 30 minutes. Then I clean for 10 minutes. Total minutes?"
+        with patch("axiom_reason30.choose", return_value="1") as choose, \
+             patch.object(chat, "_stream_reply") as plain, patch.object(chat, "parse_tool_call") as parse:
+            self.assertIn("--reason3", self.session(["/reason " + task]))
+            choose.assert_not_called()
+            self.assertIn("axiom [Reason] > 40", self.session(["/reason " + task], reason3=True, tools_enabled=True))
+            self.assertEqual(choose.call_args.args[4], task)
+            self.assertEqual(len(choose.call_args.args[5]), 3)
+            plain.assert_not_called()
+            parse.assert_not_called()
+        self.assertEqual([m["content"] for m in self.store.load(self.thread)["messages"]], [task, "40"])
+
+    def test_reason3_does_not_need_an_adapter_and_fallback_is_tool_free(self):
+        with patch.object(reason, "specialist") as load, patch.object(chat, "_stream_reply",
+                return_value=("fallback", "stop", [], "", None)) as plain:
+            out = self.session(["/reason Work 10 minutes then travel 25 minutes. How long in total?",
+                                "/reason " + QUESTION], reason3=True, tools_enabled=True)
+            self.assertIn("axiom [Reason] > 35", out)
+            load.assert_not_called()
+            plain.assert_called_once()
+            self.assertFalse(plain.call_args.kwargs["tools_enabled"])
+        with patch.object(sys, "argv", ["chat", "--reason3", "--use-daemon"]), \
+                redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            chat.main()

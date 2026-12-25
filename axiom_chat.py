@@ -293,7 +293,7 @@ def print_help():
     print(
         "Commands:\n"
         "  /calc EXPRESSION  Calculate with exact numbers locally, without a model\n"
-        "  /reason QUESTION  Try the selected Reason adapter, or fall back to chat without tools (needs --reason-run)\n"
+        "  /reason QUESTION  Check a standalone question without tools (--reason3 or --reason-run)\n"
         "  /solve QUESTION   Check a supported scheduling, ordering or counting question locally\n"
         "  /lookup TOPIC     Show matching bundled API notes without a model\n"
         "  /continue         Continue the previous response if it hit the token limit\n"
@@ -479,6 +479,7 @@ def chat(
     power="balanced",
     route=False,
     reason_run=None,
+    reason3=False,
 ):
     def activate(target_id, requested_root=None, initial_mode="ask"):
         nonlocal thread_id, thread_cwd, permission_mode, history, summary, last_answer, last_truncated, last_script
@@ -567,11 +568,13 @@ def chat(
     mem_label = (f"Chat and tool feedback saved in {store.db_path}" if store is not None else "Session memory only")
     daemon_label = " (daemon)" if getattr(generate, "_axiom_daemon", False) else ""
     print(f"Axiom chat · {model_key}{daemon_label} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
-    if reason_run:
+    if reason3:
+        print("Experimental Reason 3.0: /reason QUESTION checks one standalone question without tools.")
+    elif reason_run:
         print(f"Experimental Reason: /reason QUESTION uses {reason_run} for one standalone question. Tools off for that turn.")
     if route:
         print("Local model routing on. /model KEY pins one model for this session.")
-    reason_command = "/reason, " if reason_run else ""
+    reason_command = "/reason, " if reason_run or reason3 else ""
     print(f"{mem_label}. Commands: /calc, /solve, {reason_command}/lookup, /continue, /save, /check, /blender, /threads, "
           "/models, /status, /unload, /clear, /help, /quit")
 
@@ -644,11 +647,25 @@ def chat(
 
         active_project()
         validate_message(question)
+        if reason3:
+            from axiom_reason30 import choose, decide
+
+            def select(text, options):
+                if max_tokens < 8:
+                    return ""
+                ensure_model()
+                return choose(model, tokenizer, generate, planner, text, options)
+
+            value, label = decide(question, select)
+            if value:
+                return (value, label) if len(value) <= max_tokens else ("", "")
         expected, source = reason_route(question, max_tokens)
         if source == "fallback":
             return clarification(question, max_tokens), "Clarification"
         if source == "rule":
             return expected, "Reason"
+        if not reason_run:
+            return "", ""
         unload_model("Preparing isolated Reason model")
         try:
             with specialist(reason_run, device=local_device or "gpu", power=power) as (ask, _):
@@ -1076,8 +1093,8 @@ def chat(
 
         reason = text.split(maxsplit=1)[0] == "/reason"
         if reason:
-            if not reason_run:
-                print("To enable /reason, start local chat with --reason-run RUN using a roles-v1 adapter.")
+            if not (reason_run or reason3):
+                print("To enable /reason, start local chat with --reason3 or --reason-run RUN using a roles-v1 adapter.")
                 continue
             text = text[len("/reason"):].strip()
             if not text:
@@ -1114,6 +1131,7 @@ def main():
     parser.add_argument("--tools", action="store_true", help="Enable structured JSON tool calling")
     parser.add_argument("--auto", action="store_true", help="Auto-approve save_script/run_blender tool calls")
     parser.add_argument("--idle-timeout", type=int, default=120, help="Seconds idle before unloading model weights (0 disables)")
+    parser.add_argument("--reason3", action="store_true", help="Enable experimental local Reason 3.0 for /reason")
     parser.add_argument("--reason-run", metavar="RUN", help="Enable /reason for one question at a time with a local roles-v1 adapter")
     parser.add_argument("--use-daemon", action="store_true", help="Share one model instance across sessions via axiom daemon")
     args = parser.parse_args()
@@ -1121,6 +1139,8 @@ def main():
         parser.error(f"--max-tokens must be between 1 and {MAX_OUTPUT_TOKENS}.")
     if args.idle_timeout < 0:
         parser.error("--idle-timeout must be zero or greater.")
+    if args.reason3 and args.use_daemon:
+        parser.error("--reason3 requires local chat. Omit --use-daemon.")
     if args.reason_run is not None:
         if args.use_daemon:
             parser.error("--reason-run requires a local session. Omit --use-daemon.")
@@ -1184,6 +1204,7 @@ def main():
             loader=guarded_loader(load_backend, model_path, model_spec),
             local_device=args.device,
             reason_run=args.reason_run,
+            reason3=args.reason3,
             route=args.route,
             unloader=release_backend,
             idle_timeout=max(0, args.idle_timeout),

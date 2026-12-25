@@ -399,6 +399,9 @@ def run_batch(cases, args, key, purpose, previous=None, *, domain=None):
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
+    if argv and argv[0] == "--reason30":
+        from evals.reason30 import main as reason30_main
+        return reason30_main(argv[1:])
     if argv and argv[0] == "--chat-reason":
         from evals.chat_reason import main as chat_reason_main
         return chat_reason_main(argv[1:])

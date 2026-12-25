@@ -362,3 +362,66 @@ ordering logic. Agreement does not imply independent proof or a calibrated
 probability. The rules alone accepted more correct answers with no observed
 errors on these small samples. Keep the specialist opt-in and measure
 new wording before expanding its use.
+
+## Reason 3.0
+
+Use the pinned qwen35-4b snapshot and a verified local roles-v1 reasoning
+adapter. Choose fresh report names. Append the same packet flag to each
+command for the 60-question confirmation set (`--confirm`) or 30-question
+audit (`--audit`). Omit both for the 300-question primary set.
+
+```sh
+mkdir -p local/reason30
+./axiom bench --reason30 reason297-pilot --arm baseline --output local/reason30/base.json
+./axiom bench --reason30 reason297-pilot --arm routed --output local/reason30/routed.json
+./axiom bench --reason30 reason297-pilot --arm combined --baseline local/reason30/base.json --output local/reason30/combined.json
+```
+
+Baseline runs 2.9.10 Reason with a 64-token cap. Routed uses ordinary routing
+with its 1,024-token cap. Combined runs the new engine first, then baseline
+for handoffs. Omit `--baseline` to generate those answers live. Reuse requires
+matching configuration and ordered cases. Only use trusted local reports.
+Each question starts without history, tools or continuation. Exact answers
+require a complete integer reply. For incomplete problems we count any reply
+containing digits as a guess unless marked as a local clarification. A pair
+passes if both the original answer and the response to its omission are
+correct. Check individual answers too, since a guess count alone cannot
+measure usefulness.
+
+### Local measurements
+
+Apple M1 Max, MLX GPU, eco, qwen35-4b revision `0e7ffd5c629e`,
+reason297-pilot digest prefix `af6267a11b19`. Each row loaded one model.
+Times in ms exclude model loading. Reused handoffs include the saved turn
+time and token counts. These timings describe this packet mix only. The
+primary replay made just ten model calls, so its p95 misses all ten.
+
+| Packet and engine | Exact | Numeric guesses | Pairs | Median / p95 ms | Prompt / generated tokens | Reused |
+|---|---:|---:|---:|---:|---:|---:|
+| Primary baseline | 60/200 | 28/100 | 22/100 | 606 / 676 | 91018 / 1062 | 0 |
+| Primary routed | 116/200 | 46/100 | 26/100 | 1238 / 1456 | 144035 / 3510 | 0 |
+| Primary first snapshot | 65/200 | 4/100 | 30/100 | 0.07 / 607 | 11742 / 124 | 15 |
+| Primary tuned replay | 197/200 | 0/100 | 98/100 | 0.10 / 0.26 | 1724 / 20 | 0 |
+| Confirmation baseline | 11/40 | 12/20 | 1/20 | 744 / 910 | 17953 / 223 | 0 |
+| Confirmation first snapshot | 14/40 | 5/20 | 4/20 | 0.09 / 405 | 1462 / 16 | 2 |
+| Confirmation tuned replay | 40/40 | 0/20 | 20/20 | 0.09 / 0.23 | 171 / 2 | 0 |
+| Audit baseline | 5/20 | 5/10 | 0/10 | 756 / 965 | 9138 / 140 | 0 |
+| Audit first attempt | 8/20 | 1/10 | 3/10 | 0.09 / 746 | 816 / 8 | 2 |
+| Audit corrected replay | 8/20 | 0/10 | 4/10 | 0.09 / 746 | 992 / 10 | 2 |
+
+The first two snapshots were frozen before inspecting each respective set
+and evaluated separately using local copies of those engines. The commands
+above evaluate the checked-out engine. The primary set repeats 20 patterns
+and explicitly labels missing durations. On its tuned replay deterministic
+plans alone got 190/200. Model selection added seven correct answers.
+The independently written audit exposed omitted activities and incorrect
+assignment of setup time. Two wrong numbers became clarifications on replay.
+Unfamiliar dependencies, percentage wording and implicit sequencing remain
+weak. All three packets are now development data.
+
+A routing comparison against 222 earlier questions changed only four
+incomplete questions to clarifications. This did not regenerate model
+outputs. Keep Reason 3.0 opt-in. Before changing defaults, require a new
+independent 200-answer / 100-control test with at least 15 percentage points
+over the stronger baseline, at most two numerical guesses, at most two
+points lost on earlier suites, and independent replication.
