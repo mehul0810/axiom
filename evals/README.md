@@ -425,3 +425,54 @@ outputs. Keep Reason 3.0 opt-in. Before changing defaults, require a new
 independent 200-answer / 100-control test with at least 15 percentage points
 over the stronger baseline, at most two numerical guesses, at most two
 points lost on earlier suites, and independent replication.
+
+## Reason 3.1
+
+Reason 3.1 keeps the [3.0 benchmark](#reason-30), including the CLI name
+and grading rules. The combined arm uses the checked-out engine. Baseline
+still means 2.9.10. To compare versions locally, use a separate fresh output
+name on each revision. The 3.1 packets are available in this checkout.
+
+```sh
+mkdir -p local/reason31
+./axiom bench --reason30 reason297-pilot --arm combined --transfer31 --output local/reason31/mixed.json
+./axiom bench --reason30 reason297-pilot --arm combined --audit31 --output local/reason31/schedules.json
+./axiom bench --reason30 reason297-pilot --arm combined --holdout31 --output local/reason31/holdout.json
+```
+
+### Results and limits
+
+These are paired local measurements on the same pinned qwen35-4b and
+reason297-pilot setup described above. The 3.0 comparison used the engine
+from commit `86c4636` with the same harness and inputs. Each 3.1 first
+attempt used the snapshot frozen before looking at that packet. The three
+snapshots differ because we revised the parser between evaluations. Replays
+use the final implementation. No saved baseline answers were reused.
+
+| Packet | 3.0 exact | 3.1 first attempt | 3.1 replay | Control guesses in the same order | Replay pairs |
+|---|---:|---:|---:|---:|---:|
+| Mixed transfer | 4/40 | 4/40 | 31/40 | 3, 0, 0 of 20 | 17/20 |
+| Schedule audit | 5/16 | 1/16 | 10/16 | 1, 1, 0 of 8 | 7/8 |
+| Final transfer check | 3/12 | 0/12 | 9/12 | 0, 0, 0 of 6 | 5/6 |
+
+All three sets are now development data. None of the first attempts improved
+exact accuracy. The stricter parser initially declined solvable schedules
+that the earlier model fallback sometimes answered correctly. The replays
+benefited from revised handling of shared units, task declarations, timing
+conditions and dependency wording. The mixed set includes 24 schedules built
+from four phrasing patterns. Two solvable mixed cases still got incorrect
+numbers from ordinary fallback on replay, both involving parallel work.
+The zero guesses column applies only to incomplete cases.
+
+On the older primary, confirmation and audit packets the final engine scored
+197/200, 40/40 and 20/20, with zero guesses on 130 controls. The 3.0 scores
+were 197/200, 40/40 and 8/20. The 222 older routing checks intercepted only
+the same four incomplete questions as 3.0. These checks did not regenerate
+the old model responses.
+
+`test_reason31.py` checks every subset of the ten possible forward edges
+on five tasks in a fixed order against a minute-by-minute simulation.
+All 1,024 schedules matched and all 1,024 missing-duration variants elicited
+clarifications. This exercises one grammar and one duration vector.
+Independent testing of broader wording is still needed before changing
+defaults. The [3.0 promotion criteria](#local-measurements) remain unmet.

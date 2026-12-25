@@ -1,10 +1,11 @@
-"""Bounded duration plans for opt-in Reason 3.0. No generated expressions."""
+"""Bounded duration plans for opt-in Reason 3.1. No generated expressions."""
 from dataclasses import dataclass
 from itertools import combinations
 import re
 
 from axiom_calculator import calculate
 from axiom_plans import schedule
+from axiom_duration_graph import project_duration
 
 _MIN = r"(?:minutes?|mins?)"
 _FACT = re.compile(rf"\b([1-9]\d{{0,2}})(?:[ -]*(?:more )?({_MIN})\b| *(%|percent\b))", re.I)
@@ -14,7 +15,7 @@ _PARALLEL = re.compile(
 _SEQUENCE = re.compile(
     r"\b(?:then|after|before|followed by|back[- ]to[- ]back|one (?:right )?after|in (?:order|sequence|succession)|"
     r"consecutive(?:ly)?|sequential(?:ly)?|one at a time|in turn|no overlap|without overlap|serial(?:ly)?|"
-    r"first|finally|next|afterward|following|straight through|no breaks|one by one|successively|in a row|immediately|right away|successive)\b")
+    r"first|finally|next|afterward|following|straight through|no breaks|one by one|successively|in a row|immediately|right away|successive|subsequent|straight into|at the end)\b")
 _LEFT = re.compile(r"\b(?:remain\w*|left|spare|unused|available|free time|slack|time over|to spare|still have)\b")
 _UNCLEAR = re.compile(
     r"\b(?:unknown|unreported|unspecified|undisclosed|unrecorded|unmeasured|unclear|unlisted|missing|"
@@ -86,124 +87,29 @@ def choose(model, tokenizer, generate, planner, question, options):
     return reply.strip() if finish == "stop" else ""
 
 
-def _project(text, facts):
-    """Resolve named durations, then consume each dependency clause once."""
-    if not re.search(r"\b(?:earliest|minimum|concurrent\w*|parallel|unlimited|independent\w*)\b", text, re.I):
-        return None
-    if re.search(r"\b(?:or|except|unless|single worker|one worker|cannot|not|only one|delay|slack|idle|latest)\b",
-                 text, re.I):
-        return None
-    # Replace durations with inert markers so numbers cannot be mistaken for names.
-    for i, fact in reversed(list(enumerate(facts))):
-        text = text[:fact.start()] + f"@{i}" + text[fact.end():]
-    durations, needs = {}, {}
-
-    def bind(name, index):
-        if name in durations:
-            raise ValueError
-        durations[name] = int(facts[int(index)][1])
-
-    def pair(m):
-        bind(m[1], m[3])
-        bind(m[2], m[4])
-        return f"{m[1]} and {m[2]}"
-
-    text = re.sub(r"\b([A-Z]) and ([A-Z]) (?:can |may )?run in parallel after ([A-Z]) ends, taking "
-                  r"@(\d) and @(\d) respectively", r"Once \3 ends, \1 and \2 take @\4 and @\5 respectively", text)
-    text = re.sub(r"\b([A-Z]) and ([A-Z]) (?:can |may )?(?:start together and |run (?:in parallel|concurrently) for )?"
-                  r"(?:(?:take|last|need) )?@(\d) and @(\d),? respectively", pair, text)
-    for match in re.finditer(r"@(\d)", text):
-        prefix = text[:match.start()]
-        left = re.search(r"\b([A-Z])\b\s*(?:[(:=]|,? (?:which )?(?:takes|lasts|needs|runs for|requires|is))?\s*$", prefix)
-        if not left:
-            left = re.search(r"\b([A-Z]) (?:needs|requires|waits for) (?:both )?[A-Z](?: and [A-Z])?"
-                             r"(?: finished| complete| to finish)? and (?:takes|lasts) $", prefix)
-        if not left:
-            left = re.search(r"\b([A-Z]) (?:needs both complete|follows [A-Z]) and (?:takes|lasts) $", prefix)
-        if not left:
-            return None
-        bind(left[1], match[1])
-    if len(durations) != len(facts) or not set(re.findall(r"\b[A-Z]\b", text)) <= durations.keys():
-        return None
-    text = re.sub(r"\s*(?:\(@\d\)|(?:takes|lasts|needs|runs for|requires|is|:) @\d|@\d)", "", text)
-    target = re.search(r"\b(?i:what|how|when)\b[^?!.]*\b([A-Z])\b", text)
-    if target and re.search(r"\b(?:all tasks|whole project)\b", text[target.start():], re.I):
-        text = text[:target.start()]
-        target = None
-    if target:
-        text = text[:target.start()]
-    # Separate independent edge assertions before extracting their subjects.
-    text = re.sub(r" and (?=[A-Z] (?:after|follows|depends on|requires|waits for|must follow) )", ". ", text)
-    text = text.replace("must follow ", "follows ")
-    previous = []
-    for clause in re.split(r"[.;?!]", text):
-        labels = re.findall(r"\b[A-Z]\b", clause)
-        if not labels:
-            continue
-        fork = re.fullmatch(r"\s*(?:Once|After) ([A-Z]) (?:ends|finishes), ([A-Z]) and ([A-Z])", clause)
-        if fork:
-            for job in fork[2], fork[3]:
-                needs.setdefault(job, set()).add(fork[1])
-            previous = labels[1:]
-            continue
-        if (not re.match(r"\s*(?:only )?after it (?:ends|finishes)", clause, re.I)
-                and re.search(r"\b[A-Z] and [A-Z] (?:both )?(?:follow|depend|start|begin|wait|need|require)\b", clause)):
-            return None
-        if len(re.findall(r"\b(?:after|before|precedes|depends on|follows|requires|needs|waits for)\b", clause)) > 1:
-            return None
-        if re.search(r"\b(?:before|precedes)\b", clause):
-            if len(labels) != 2 or not re.search(r"\b[A-Z] (?:and )?(?:must finish )?(?:before|precedes) (?:task )?[A-Z]\b", clause):
-                return None
-            needs.setdefault(labels[1], set()).add(labels[0])
-        elif re.match(r"\s*(?:only )?after it (?:ends|finishes)", clause, re.I):
-            if len(previous) != 1:
-                return None
-            for job in labels:
-                needs.setdefault(job, set()).add(previous[0])
-        elif re.search(r"\b(?:depends on|requires|needs|waits for|follows|after)\b", clause):
-            if len(labels) == 1 and re.search(r"\b(?:needs|requires|waits for) both\b", clause) and len(previous) == 2:
-                parents = previous
-            elif len(labels) >= 2 and re.search(
-                    r"\b[A-Z] (?:and )?(?:(?:can |must )?(?:starts?|begins?|runs?) )?"
-                    r"(?:depends on|requires|needs|waits for|follows|after) (?:both )?(?:task )?[A-Z]\b", clause):
-                relation = re.search(r"\b(?:depends on|requires|needs|waits for|follows|after)\b", clause)
-                if len(re.findall(r"\b[A-Z]\b", clause[:relation.start()])) != 1:
-                    return None
-                parents = labels[1:]
-            else:
-                return None
-            needs.setdefault(labels[0], set()).update(parents)
-        if re.search(r"\b(?:until|prerequisite|following|later than|subsequent|blocked|once|when|prior|"
-                     r"immediately|start together)\b", clause, re.I):
-            return None
-        previous = labels
-    if not needs:
-        return None
-    if target:
-        # Only answer a named target if the target requires every other job.
-        ancestors = {target[1]}
-        for _ in durations:
-            ancestors.update(p for job in tuple(ancestors) for p in needs.get(job, ()))
-        if ancestors != set(durations):
-            return None
-    return schedule(durations, needs).value
-
-
 def _adjust(text, facts):
     rates = [f for f in facts if f[3]]
     jobs = [f for f in facts if f[2]]
-    if len(rates) != 1 or len(jobs) != 2 or _PARALLEL.search(re.split(r"\bhow\b", text)[0]):
+    if len(rates) != 1 or len(jobs) not in (1, 2) or _PARALLEL.search(re.split(r"\bhow\b", text)[0]):
         return None
-    up = re.search(r"\b(?:longer|more|increase\w*|extend\w*|extra|added|grow\w*|ris\w*|slower)\b", text)
-    down = re.search(r"\b(?:shorter|less|cut\w*|reduc\w*|decrease\w*|shorten\w*|trim\w*|save\w*|shrink\w*|drop\w*)\b", text)
-    if bool(up) == bool(down) or not (_SEQUENCE.search(text) or re.search(r"\b(?:append\w*|follows?|precedes?|starts with)\b", text)):
+    up = re.search(r"\b(?:longer|more|increase\w*|extend\w*|extra|adds?|added|grow\w*|ris\w*|slower)\b", text)
+    down = re.search(r"\b(?:shorter|less|cut\w*|reduc\w*|decrease\w*|shorten\w*|trim\w*|save\w*|shrink\w*|fallen|drop\w*)\b", text)
+    if bool(up) == bool(down):
+        return None
+    if len(jobs) == 2 and not (_SEQUENCE.search(text) or re.search(r"\b(?:append\w*|follows?|precedes?|starts with)\b", text)):
         return None
     if re.search(r"\b(?:speed|faster|slower|overall duration|remaining|left|original total)\b", text):
         return None
     rate = rates[0]
     if int(rate[1]) > 100:
         return None
-    if rate.start() > jobs[1].end():
+    if len(jobs) == 1:
+        if re.search(r"\b(?:saved|save|added|change|reduction|increase|decrease|less|more|difference|extra)\b", text[rate.end():]):
+            return None
+        if (rate.start() < jobs[0].end() or re.search(r"\b(?:original|before|then|followed|after|remaining|was|used to)\b", text[rate.end():])
+                or not re.search(r"\b(?:usual|normally|originally|used to|previously)\b", text[:jobs[0].start()])):
+            return None
+    elif rate.start() > jobs[1].end():
         if not re.search(r"\b(?:usual\w*|normally|originally)\b", text[jobs[0].end():jobs[1].start()]):
             return None
         jobs.reverse()
@@ -212,7 +118,8 @@ def _adjust(text, facts):
         return None
     if re.search(r"\b(?:(?:second|last) (?:task|stage|step|part)|than (?:the |its |a )?|of the normal|of its normal)", text):
         return None
-    first, second = (int(j[1]) for j in jobs)
+    first = int(jobs[0][1])
+    second = int(jobs[1][1]) if len(jobs) == 2 else 0
     factor = 100 + int(rate[1]) * (1 if up else -1)
     result = calculate(f"{first}*{factor}/100+{second}")
     return result if result.isdigit() and int(result)*100 == first*factor+second*100 else None
@@ -225,7 +132,7 @@ def _budget_slots(text, facts):
         before = text[:fact.start()].lower()
         after = text[fact.end():].lower()
         if (re.search(r"\b(?:have|has|given|allow(?:s|ed)?|budget(?:ed)?|limit|available|allocated|"
-                      r"booking|break|window|slot|session|deadline|from a|of a|covers|reserved?|booked|total|timebox|is in|limit of|booked the room)"
+                      r"leaves in|departs in|booking|break|window|slot|session|deadline|from a|of (?:a|my|our|the)|covers|reserved?|booked|total|timebox|is in|limit of|booked the room)"
                       r"(?: (?:of|for|is|lasts|exactly|only|a|an|the|me|us|my|our|total)){0,3} $", before)
                 or re.match(r" (?:of (?:free )?time|available|until|to spare|set aside|in total|"
                             r"before (?:my|the|i|we)|(?:time )?(?:budget|limit|window|slot|booking|break|session))\b", after)):
@@ -285,9 +192,11 @@ def decide(question, choose=None):
         return defer
     body = _FORMAT.sub("", question.strip()).strip()
     text = body.lower()
+    named = len(set(re.findall(r"\b[A-Z]\b", body)) - {"I"}) >= 2
     if (not re.search(r"\b(?:minutes?|mins?)\b", text)
-            or not re.search(r"\b(?:how (?:many|much|long)|elapsed|total|earliest|minimum|time left|duration|makespan|time remaining)\b", text)
-            or re.search(r"\d:\d|\d[.,]\d|[-+]\s*\d|[{}<>@#$*/=\\]|\b(?:seconds?|hours?|days?|per|"
+            or not (re.search(r"\b(?:how (?:many|much|long|soon)|what minute|when can|elapsed|total|earliest|minimum|time left|duration|makespan|time remaining)\b", text)
+                    or named and re.search(r"\b(?:finish\w*|complete\w*|fewest|shortest|done)\b", text))
+            or re.search(r"\d:\d|\d[.,]\d|[-+]\s*\d|[{}<>@#$*/=\\]|\b(?:(?<!the )second|seconds|hours?|days?|per|"
                          r"average|median|ratio|distance|cost|explain|show your|write|translate|ignore|"
                          r"code|script|delete|save|file|list|round|approximately|at least|at most)\b", text)
             or text.count("?") > 1):
@@ -301,14 +210,38 @@ def decide(question, choose=None):
     facts = list(_FACT.finditer(body))
     if re.search(r"\b(?:reply|give|return|output|answer)\b.*\d", text):
         return defer
+    # Route named schedules before the generic fallback. A compact list such
+    # as "12 and 17 minutes" has two slots sharing a unit.
+    if named and not any(f[3] for f in facts):
+        expanded = re.sub(r"\b([1-9]\d{0,2})(?=(?:, [1-9]\d{0,2}){0,3},? and [1-9]\d{0,2} minutes?\b)",
+                          r"\1 minutes", body)
+        expanded = re.sub(r"(\b[A-Z] (?:takes|lasts|needs) \d+ minutes?, [A-Z] (?:takes|lasts|needs) \d+)(?=[.;?!])",
+                          r"\1 minutes", expanded)
+        expanded = re.sub(r"\b(?:minute|time) 0\b", "time zero", expanded, flags=re.I)
+        slots = list(_FACT.finditer(expanded))
+        if (2 <= len(slots) <= 5 and len(re.findall(r"\d+", expanded)) == len(slots)
+                and not _UNCLEAR.search(text)):
+            try:
+                value = project_duration(expanded, slots)
+            except ValueError:
+                value = None
+            if value:
+                return value, "Reason"
+        return ask("What are the durations and prerequisites for each task?")
     if not facts or len(facts) > 5 or len(re.findall(r"\d+", text)) != len(facts):
         return defer
+    if re.search(r"\b(?:two|three|four|five|six) (?:consecutive |successive )?\d+[- ]minutes? \w+s\b", text):
+        return ask("How many repetitions and intervening breaks should count?")
+    if re.search(r"\d+ minutes? after (?:the |a )?\w+ (?:starts|begins)", text):
+        return ask("How much of the two activities overlaps?")
+    if re.search(r"\b(?:two|three|four|five|six) \w+ (?:take |lasting )?\d+ minutes? each\b", text):
+        return ask("Please give the total duration of the repeated stage.")
     if len(facts) >= 4 and not any(f[3] for f in facts) and not _LEFT.search(text):
         # Preserve the existing setup / parallel / cleanup agreement check.
         from axiom_reason_chat import route
         if route(question, 64)[1] == "specialist":
             return defer
-    if re.search(r"\b(?:percentage|percent|reduction|cut|discount|increase|shorter|longer)\b", text) and not any(f[3] for f in facts):
+    if re.search(r"\b(?:percentage|percent|reduction|cut by|discount|increase|shorter|longer)\b", text) and not any(f[3] for f in facts):
         return ask("What is the percentage change?")
     if re.search(r"\b(?:pause|rest|wait|gap|break|delay) (?:of )?(?:some|a few|several|a while)\b", text):
         return ask("How long is the wait?")
@@ -317,11 +250,8 @@ def decide(question, choose=None):
         return defer
     if re.search(r"\b(?:then|and|after|before) (?:i |we )?(?:wait|rest|pause|stop|take a break)\s*[,.;]", text):
         return ask("How long is the pause?")
-    named = len(set(re.findall(r"\b[A-Z]\b", body)) - {"I"}) >= 2
-    if named:
-        text = re.sub(r"\b(?:can|may) overlap\b", "may run concurrently", text)
     if (_UNCLEAR.search(text) or re.search(r"\b(?:overlaps?|overlapping|a pause|a delay|a gap|a short|"
-                                          r"wait for the|wait for a|have to wait|additional wait|some time|later than|a few|not sure)\b",
+                                          r"wait for (?:the|a) (?!\w+ for \d+ minutes?\b)|have to wait|additional wait|some time|later than|a few|not sure)\b",
                                           re.sub(r"\b(?:no|without) (?:any )?(?:overlap|a gap|a delay)\b", "", text))):
         return ask("What duration or overlap is missing?")
     if re.search(r"\b(?:either|unless|except|instead|not|never|skip|cancel\w*|optional|estimated|maybe)\b", text):
@@ -338,13 +268,6 @@ def decide(question, choose=None):
         return (value, "Reason") if value else ask("Which duration changes by what percentage, and in which direction?")
     if re.search(r"\b(?:percent|percentage|discount|reduction|increased|decreased|shortened|reduced)\b", text):
         return ask("What is the percentage change and the original duration?")
-    if named:
-        try:
-            value = _project(body, facts)
-        except ValueError:
-            value = None
-        return (value, "Reason") if value else ask("What are the durations and prerequisites for each task?")
-
     if re.search(r"\b(?:opens?|starts?|ends?|closes?) with (?:a |an |the )?[a-z ]+[,.;]|"
                  r"\b(?:after|before) (?:a |the )?\w+ing,|\b(?:set up|take a break|wait|rest),|"
                  r", [a-z]+(?:ing|s) [a-z]+ and (?:spends? |takes? )?\d|"
@@ -386,10 +309,18 @@ def decide(question, choose=None):
     if len(work) == 4 and parallel:
         if budget is not None:
             return ask("Which stages run together within the budget?")
-        if re.search(r"\b(?:after|follows) all\b", narrative):
-            return str(Plan(None, tuple(work[:3])).execute(values)), "Reason"
-        if re.search(r"\bthree simultaneous\b", narrative):
-            return str(Plan(None, tuple(work[1:])).execute(values)), "Reason"
+        # Locate the serial stage relative to the group, in either order.
+        group = re.search(r"\bthree simultaneous\b", narrative)
+        join = re.search(r"\b(?:after|follows) all\b", narrative)
+        if group or join:
+            boundary = (join or group).start()
+            index = sum(f.end() <= boundary for f in facts)
+            if index == 1:
+                return str(Plan(None, tuple(work[1:])).execute(values)), "Reason"
+            if index == 4 or (group and index == 0 and re.search(
+                    r"\b(?:then|finally|afterward)\b", narrative[facts[2].end():facts[3].start()])):
+                return str(Plan(None, tuple(work[:3])).execute(values)), "Reason"
+            return ask("Which three stages start together?")
         return defer
     if parallel:
         if len(work) == 2 or re.search(r"\ball (?:three |four )?(?:start|run|begin) (?:together|at once|simultaneously)", text):
@@ -399,7 +330,12 @@ def decide(question, choose=None):
             # Resolve a unique independent stage without inference.
             if len(work) == 3:
                 serial = [i for i in work if _serial_evidence(text, facts, i)]
-                if re.search(r"\b(?:after|before) \d+ minutes? of |\bpreparing\b", narrative) and _PARALLEL.search(
+                between = narrative[facts[work[0]].end():facts[work[1]].start()]
+                if (re.search(r"\b(?:then|afterward|next)\b", between)
+                        and (_PARALLEL.search(between) or
+                             re.search(r"\bwhile\b", narrative[facts[work[1]].end():facts[work[2]].start()]))):
+                    candidates = [Plan(budget, tuple(work[1:]))]
+                elif re.search(r"\b(?:after|before) \d+ minutes? of |\bpreparing\b", narrative) and _PARALLEL.search(
                         narrative[facts[work[0]].end():facts[work[1]].start()] + narrative[facts[work[1]].end():]):
                     candidates = [Plan(budget, tuple(work[1:]))]
                 elif re.search(r"\bthen\b[^.?!]*\b(?:start|run|begin)\b[^.?!]*\b(?:together|parallel|simultaneously)\b",

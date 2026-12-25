@@ -202,6 +202,9 @@ def main(argv):
     parser.add_argument("run", help="local roles-v1 run used by the 2.9.10 baseline")
     parser.add_argument("--arm", required=True, choices=("baseline", "routed", "combined"))
     packet = parser.add_mutually_exclusive_group()
+    packet.add_argument("--transfer31", action="store_true", help="use the 3.1 mixed transfer set")
+    packet.add_argument("--holdout31", action="store_true", help="use the final 3.1 transfer check")
+    packet.add_argument("--audit31", action="store_true", help="use the 3.1 schedule audit")
     packet.add_argument("--audit", action="store_true", help="use the final audit set")
     packet.add_argument("--confirm", action="store_true", help="use the independently authored confirmation set")
     parser.add_argument("--output", type=Path, required=True, help="new private JSON report")
@@ -210,7 +213,13 @@ def main(argv):
     if args.baseline and args.arm != "combined":
         parser.error("--baseline only applies to combined")
     try:
-        if args.audit:
+        if args.transfer31:
+            from evals.reason31_cases import CASES
+        elif args.holdout31:
+            from evals.reason31_holdout import CASES
+        elif args.audit31:
+            from evals.reason31_audit import CASES
+        elif args.audit:
             from evals.reason30_audit import CASES
         elif args.confirm:
             from evals.reason30_confirm import CASES

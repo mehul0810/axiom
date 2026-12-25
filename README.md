@@ -312,7 +312,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 3.0.0.
+Restart open sessions and the shared daemon when upgrading to 3.1.0.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -526,7 +526,7 @@ suite returns a nonzero exit status. The optional report contains model replies.
 
 ## Optional Reason chat
 
-### Reason 3.0
+### Reason 3.1
 
 Start local chat with the experimental duration engine. No new weights
 or training are required.
@@ -546,13 +546,19 @@ of the wait. Include the missing facts when repeating a standalone question.
 
 Use explicit positive integer minutes for consecutive stages, concurrent
 work, remaining time, named tasks or a percentage change to one of two
-durations. When multiple plans fit, the local model can choose a numbered
+durations. Reason 3.1 supports two to five tasks labeled with uppercase
+letters. It can match lists of durations to tasks in order and check
+whether dependencies conflict with simultaneous starts. State each
+duration and prerequisite explicitly. The schedule assumes enough
+workers to start each task as soon as its prerequisites finish.
+
+When multiple plans fit, the local model can choose a numbered
 option. Axiom checks the choice against the wording and computes the result
 locally. A clarification asks for missing information. If requested, it can
 return `UNKNOWN` instead. Always check assumptions on unfamiliar wording.
 
 Ordinary chat is unchanged. The command disables tools for the turn and
-requires a local session. For the same fallback as the [benchmark](evals/README.md#reason-30),
+requires a local session. For the same fallback as the [benchmark](evals/README.md#reason-31),
 add `--reason-run reason297-pilot` if that adapter is installed. Without
 an adapter, questions needing its agreement go to ordinary chat.
 Restart without either flag to disable Reason.
