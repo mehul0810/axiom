@@ -1,17 +1,34 @@
 """Exercise the wire protocol with local sockets and a stub model."""
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import json
 import socket
 import tempfile
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import axiom_daemon as daemon
 
 
 MESSAGES = [{"role": "user", "content": "hi"}]
+
+
+class FakeConnection:
+    """One protocol connection without opening a Unix socket."""
+    def __init__(self):
+        self.responses = []
+
+    def sendall(self, data):
+        self.responses.append(json.loads(data))
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        pass
 
 
 class DaemonTests(unittest.TestCase):
@@ -89,6 +106,115 @@ class DaemonTests(unittest.TestCase):
             self.assertTrue(call["request_id"])
         self.release.set()
         self.assertEqual(list(gen(None, None, [], 64, messages=MESSAGES))[-1].finish_reason, "stop")
+
+    def test_idle_cancel_does_not_cancel_future_request(self):
+        server = daemon.SharedModelServer(lambda: (object(), object()), lambda: None,
+                                          lambda *a, **kw: ("ok", "stop"))
+        self.assertFalse(server.handle({"op": "cancel"})["cancelled"])
+        self.assertEqual(server.handle({"op": "generate", "messages": MESSAGES})["text"], "ok")
+        self.assertFalse(server.handle({"op": "cancel"})["cancelled"])
+
+    def test_cancel_during_model_load_skips_generation_and_preserves_next_request(self):
+        def loader():
+            self.started.set()
+            if not self.release.wait(3):
+                raise RuntimeError("fixture timed out")
+            return object(), object()
+
+        generator = Mock(side_effect=lambda *args, **kwargs: iter([("next", "stop")]))
+        server = daemon.SharedModelServer(loader, lambda: None, None, stream_generator=generator)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            first = pool.submit(server.handle, {
+                "op": "generate", "request_id": "loading", "messages": MESSAGES,
+            })
+            try:
+                self.assertTrue(self.started.wait(1))
+                self.assertTrue(server.handle({"op": "cancel", "request_id": "loading"})["cancelled"])
+            finally:
+                self.release.set()
+            result = first.result(timeout=3)
+        self.assertEqual(result["finish_reason"], "cancelled")
+        generator.assert_not_called()
+        result = server.handle({"op": "generate", "request_id": "next", "messages": MESSAGES})
+        self.assertEqual(result["text"], "next")
+        generator.assert_called_once()
+
+    def test_queued_work_is_busy_and_scoped_cancel_does_not_cancel_active(self):
+        # Dispatch real protocol messages to fake connections, so this test
+        # covers the listener/serving thread boundary without opening sockets.
+        server = daemon.SharedModelServer(lambda: (object(), object()), lambda: None, None,
+                                          stream_generator=self.stream)
+        active, queued, unload = FakeConnection(), FakeConnection(), FakeConnection()
+        server._dispatch(active, json.dumps({
+            "op": "generate", "request_id": "active", "messages": MESSAGES,
+        }))
+        self.assertTrue(server.handle({"op": "status"})["busy"])
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            job = pool.submit(server._process, *server._jobs.get_nowait())
+            self.assertTrue(self.started.wait(1))
+            try:
+                server._dispatch(queued, json.dumps({
+                    "op": "generate", "request_id": "queued", "messages": MESSAGES,
+                }))
+                self.assertTrue(server.handle({"op": "cancel", "request_id": "queued"})["cancelled"])
+                for invalid in ("", None, "x" * 129):
+                    with self.assertRaises(ValueError):
+                        server.handle({"op": "cancel", "request_id": invalid})
+                self.assertTrue(server.handle({"op": "status"})["busy"])
+                server._dispatch(unload, json.dumps({"op": "unload"}))
+                self.assertFalse(unload.responses[-1]["ok"])
+            finally:
+                self.release.set()
+            job.result(timeout=3)
+            pool.submit(server._process, *server._jobs.get_nowait()).result(timeout=3)
+        self.assertEqual(active.responses[-1]["finish_reason"], "stop")
+        self.assertEqual(queued.responses[-1]["finish_reason"], "cancelled")
+        self.assertEqual(len(self.calls), 1)
+        self.assertFalse(server.handle({"op": "status"})["busy"])
+
+    def test_shutdown_drains_queued_requests_without_loading_and_refuses_late_admission(self):
+        loader = Mock(return_value=(object(), object()))
+        generator = Mock(return_value=("unexpected", "stop"))
+        server = daemon.SharedModelServer(loader, lambda: None, generator)
+        a, b, late = FakeConnection(), FakeConnection(), FakeConnection()
+        for connection, req_id in ((a, "first"), (b, "second")):
+            server._dispatch(connection, json.dumps({
+                "op": "generate", "request_id": req_id, "messages": MESSAGES,
+            }))
+        self.assertTrue(server.handle({"op": "shutdown"})["shutdown"])
+        server._dispatch(late, json.dumps({
+            "op": "generate", "request_id": "late", "messages": MESSAGES,
+        }))
+        self.assertFalse(late.responses[-1]["ok"])
+        while not server._jobs.empty():
+            server._process(*server._jobs.get_nowait())
+        self.assertEqual(a.responses[-1]["finish_reason"], "cancelled")
+        self.assertEqual(b.responses[-1]["finish_reason"], "cancelled")
+        self.assertFalse(server.handle({"op": "status"})["busy"])
+        loader.assert_not_called()
+        generator.assert_not_called()
+
+    def test_two_task_requests_reuse_weights_without_sharing_messages(self):
+        model, tokenizer = object(), object()
+        loader = Mock(return_value=(model, tokenizer))
+        generator = Mock(side_effect=lambda m, tok, messages, n, **kw: (
+            messages[-1]["content"], "stop"))
+        server = daemon.SharedModelServer(loader, lambda: None, generator)
+        first, second = FakeConnection(), FakeConnection()
+        for connection, req_id, text in ((first, "first", "alpha"), (second, "second", "beta")):
+            server._dispatch(connection, json.dumps({
+                "op": "generate", "request_id": req_id,
+                "messages": [{"role": "user", "content": text}],
+            }))
+        while not server._jobs.empty():
+            server._process(*server._jobs.get_nowait())
+        self.assertEqual(first.responses[-1]["text"], "alpha")
+        self.assertEqual(second.responses[-1]["text"], "beta")
+        loader.assert_called_once()
+        self.assertEqual([call.args[:3] for call in generator.call_args_list], [
+            (model, tokenizer, [{"role": "user", "content": "alpha"}]),
+            (model, tokenizer, [{"role": "user", "content": "beta"}]),
+        ])
 
     def test_busy_timeout_does_not_replace_server(self):
         self.start()

@@ -23,6 +23,11 @@ from axiom_profiles import PROFILES
 ROOT = Path(__file__).resolve().parent
 DEFAULT_SOCKET = ROOT / "local" / "axiom.sock"
 MAX_REQUEST_BYTES = 1024 * 1024
+MAX_REQUEST_ID_LENGTH = 128
+
+
+def _valid_request_id(value):
+    return isinstance(value, str) and 1 <= len(value) <= MAX_REQUEST_ID_LENGTH
 
 
 def _model_identity(model_path):
@@ -138,6 +143,8 @@ class SharedModelServer:
         self.model_id = model_id
         self._identity = {"model_key": model_key, "model_id": model_id, "device": device}
         self._lock = threading.Lock()
+        # Listener controls never wait for a model load or inference step.
+        self._state_lock = threading.Lock()
         self._model = self._tokenizer = None
         self._last_used = 0.0
         self._stop = threading.Event()
@@ -159,8 +166,15 @@ class SharedModelServer:
         return True
 
     def check_idle(self):
-        if self._active is None and self.is_loaded():
+        with self._state_lock:
+            if self._active is not None or self._pending:
+                return False
+        if self.is_loaded():
             with self._lock:
+                # A request may have arrived while entering the model lock.
+                with self._state_lock:
+                    if self._active is not None or self._pending:
+                        return False
                 expired = self.idle_timeout > 0 and time.monotonic() - self._last_used >= self.idle_timeout
                 if expired or (self._slot is not None and self._slot.idle_reason()):
                     return self._unload_locked()
@@ -172,21 +186,38 @@ class SharedModelServer:
         if op == "ping":
             return {"ok": True, "op": "ping", "coordination": self._slot is not None, **self._identity}
         if op == "status":
-            loaded, busy = self.is_loaded(), self._active is not None
+            with self._state_lock:
+                busy = self._active is not None or bool(self._pending)
+            loaded = self.is_loaded()
             return {
                 "ok": True, "loaded": loaded, "busy": busy, **self._identity,
                 "idle_seconds": round(time.monotonic() - self._last_used, 1) if loaded and not busy else None,
                 "idle_timeout": self.idle_timeout,
             }
         if op == "cancel":
+            targeted = "request_id" in request
             target = request.get("request_id")
-            event = self._pending.get(target) if target else self._cancel
-            if event is not None:
-                event.set()
+            if targeted and not _valid_request_id(target):
+                raise ValueError("Invalid request ID.")
+            with self._state_lock:
+                if targeted:
+                    event = self._pending.get(target)
+                    if event is None and self._active == target:
+                        event = self._cancel
+                else:
+                    # An unqualified operator cancel only targets the current
+                    # generation. It must not affect an idle or future request.
+                    event = self._cancel if self._active is not None else None
+                if event is not None:
+                    event.set()
             return {"ok": True, "cancelled": event is not None}
         if op == "shutdown":
-            self._stop.set()
-            self._cancel.set()
+            with self._state_lock:
+                self._stop.set()
+                if self._active is not None:
+                    self._cancel.set()
+                for event in self._pending.values():
+                    event.set()
             return {"ok": True, "shutdown": True}
         if op == "unload":
             with self._lock:
@@ -212,34 +243,54 @@ class SharedModelServer:
             if type(step) is not int or not 1 <= step <= 2048:
                 raise ValueError("Invalid prefill_step_size.")
             options["prefill_step_size"] = step
+        request_id = req.get("request_id", uuid.uuid4().hex)
+        if not _valid_request_id(request_id):
+            raise ValueError("Invalid request ID.")
         with self._lock:
-            request_id = req.get("request_id") or uuid.uuid4().hex
-            self._cancel = self._pending.get(request_id, threading.Event())
-            self._active = request_id
+            with self._state_lock:
+                cancel = self._pending.get(request_id)
+                if cancel is None:
+                    cancel = threading.Event()
+                self._cancel = cancel
+                self._active = request_id
+
+            def cancelled():
+                return self._stop.is_set() or cancel.is_set()
+
+            def cancelled_response():
+                return {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
+
             try:
-                if self._stop.is_set() or self._cancel.is_set():
-                    return {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
+                if cancelled():
+                    return cancelled_response()
                 if self._model is None:
                     if self._slot is not None:
                         self._slot.acquire()
                     try:
                         if self._planner:
                             self._planner.before_load()
-                        if self._cancel.is_set() or self._stop.is_set():
+                        if cancelled():
                             if self._slot is not None:
                                 self._slot.release()
-                            return {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
+                            return cancelled_response()
                         self._model, self._tokenizer = self._loader()
                     except BaseException:
                         if self._slot is not None:
                             self._slot.release()
                         raise
+                # Loading can be slow and is not interruptible. A cancel or
+                # shutdown during loading must not enter prompt processing
+                # or the first decode step afterward.
+                if cancelled():
+                    return cancelled_response()
                 if self._planner:
                     plan = self._planner(max_tokens).check()
                     options["prefill_step_size"] = min(plan.prefill_step_size, options.get("prefill_step_size", 2048))
                     if plan.profile == "low" or req.get("eco") is True:
                         options["context_limit"] = PROFILES["low"]["context"]
                         options["prefill_step_size"] = min(options["prefill_step_size"], PROFILES["low"]["prefill_step_size"])
+                if cancelled():
+                    return cancelled_response()
                 args = (self._model, self._tokenizer, messages, max_tokens)
                 if self._stream_generator is None:
                     stream = (self._generator(*args, **options),)
@@ -247,9 +298,13 @@ class SharedModelServer:
                     stream = self._stream_generator(*args, **options)
                 pieces, finish = [], None
                 try:
-                    for piece, reason in stream:
-                        if self._cancel.is_set() or self._stop.is_set():
-                            finish = "cancelled"
+                    iterator = iter(stream)
+                    while not cancelled():
+                        try:
+                            piece, reason = next(iterator)
+                        except StopIteration:
+                            break
+                        if cancelled():
                             break
                         if piece and conn is not None:
                             _send(conn, {"event": "token", "text": piece})
@@ -260,12 +315,15 @@ class SharedModelServer:
                 finally:
                     if hasattr(stream, "close"):
                         stream.close()
+                if cancelled():
+                    return {"ok": True, "text": "".join(pieces), "finish_reason": "cancelled", **self._identity}
                 if finish is None:
                     raise RuntimeError("Generation ended without a finish reason.")
                 return {"ok": True, "text": "".join(pieces), "finish_reason": finish, **self._identity}
             finally:
-                self._last_used = time.monotonic()
-                self._active = None
+                with self._state_lock:
+                    self._last_used = time.monotonic()
+                    self._active = None
 
     def _dispatch(self, conn, raw):
         """Transfer only model operations to the inference queue."""
@@ -276,16 +334,19 @@ class SharedModelServer:
             _check_identity(self._identity, req.get("expected", {}))
             op = req.get("op")
             if op in ("generate", "generate_stream", "unload"):
-                if op == "unload" and (self._active is not None or not self._jobs.empty()):
-                    raise RuntimeError("Daemon is busy. Retry unload after generation completes.")
-                if self._jobs.full():
-                    raise RuntimeError("Daemon queue full. Try again shortly.")
-                if op != "unload":
-                    rid = req.setdefault("request_id", uuid.uuid4().hex)
-                    if not isinstance(rid, str) or not rid or rid in self._pending:
-                        raise ValueError("Invalid or duplicate request ID.")
-                    self._pending[rid] = threading.Event()
-                self._jobs.put_nowait((conn, req))
+                with self._state_lock:
+                    if self._stop.is_set():
+                        raise RuntimeError("Daemon shutting down.")
+                    if op == "unload" and (self._active is not None or self._pending or not self._jobs.empty()):
+                        raise RuntimeError("Daemon is busy. Retry unload after generation completes.")
+                    if self._jobs.full():
+                        raise RuntimeError("Daemon queue full. Try again shortly.")
+                    if op != "unload":
+                        rid = req.setdefault("request_id", uuid.uuid4().hex)
+                        if not _valid_request_id(rid) or rid in self._pending or self._active == rid:
+                            raise ValueError("Invalid or duplicate request ID.")
+                        self._pending[rid] = threading.Event()
+                    self._jobs.put_nowait((conn, req))
                 return
             response = self.handle(req)
         except (ValueError, TypeError, RuntimeError, RecursionError) as exc:
@@ -339,16 +400,22 @@ class SharedModelServer:
             streaming = req["op"] == "generate_stream"
             try:
                 if self._stop.is_set():
-                    raise RuntimeError("Daemon shutting down.")
-                response = self._generate(req, conn) if streaming else self.handle(req)
+                    if req["op"] == "unload":
+                        raise RuntimeError("Daemon shutting down.")
+                    response = {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
+                else:
+                    response = self._generate(req, conn) if streaming else self.handle(req)
             except Exception as exc:
                 response = {"ok": False, "error": str(exc)}
             finally:
                 if req["op"] != "unload":
-                    self._pending.pop(req["request_id"], None)
-                    if self._slot is not None and (self._slot.requested() or req.get("eco") is True
-                                                   or getattr(self._planner, "mode", None) == "eco"):
-                        self._unload_locked()
+                    try:
+                        if self._slot is not None and (self._slot.requested() or req.get("eco") is True
+                                                       or getattr(self._planner, "mode", None) == "eco"):
+                            self._unload_locked()
+                    finally:
+                        with self._state_lock:
+                            self._pending.pop(req["request_id"], None)
             if streaming:
                 response["event"] = "done"
             try:
@@ -476,7 +543,7 @@ def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=N
             finally:
                 if not completed:
                     try:
-                        send_request({"op": "cancel", "request_id": rid}, socket_path, timeout=1)
+                        send_request({"op": "cancel", "request_id": rid, "expected": expected}, socket_path, timeout=1)
                     except (OSError, RuntimeError, ValueError):
                         pass
 

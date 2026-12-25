@@ -45,7 +45,7 @@ class P0Tests(unittest.TestCase):
                 time.sleep(0.05)
             status = send_request({"op": "status"}, sock)
             self.assertEqual((status["model_key"], status["model_id"]), ("qwen35-4b", "abc123"))
-            self.assertTrue(send_request({"op": "cancel"}, sock)["cancelled"])
+            self.assertFalse(send_request({"op": "cancel"}, sock)["cancelled"])
             gen = make_daemon_generate(sock)
             events = list(gen(None, None, [], 64, messages=[{"role": "user", "content": "hi"}]))
             self.assertEqual([e.text for e in events if e.text], ["hel", "lo"])
