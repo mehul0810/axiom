@@ -3,6 +3,7 @@ import hashlib
 from importlib.metadata import version
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import time
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "local"
 CONTEXT = 2048
 CAP = 384
+NANO = "axiom-nano-1.0"
 MODELS = ("axiom65", "axiom156", "qwen35-4b")
 # From archive/scratch-experiments model/pilot_evaluation and the two
 # matched post-supervision checkpoints. Never import an arbitrary model path.
@@ -34,17 +36,30 @@ def verified(path, sha):
     return data
 
 
-def axiom(key, stage, mx):
-    params, digest, config = CHECKPOINTS[key]
-    size = key.removeprefix("axiom")
+def nano_weights(digest):
+    if not digest or not re.fullmatch("[0-9a-f]{64}", digest):
+        raise ValueError("Nano requires the expected lowercase SHA-256")
+    return verified(LOCAL / "nano/1.0/model.safetensors", digest)
+
+
+def axiom(key, stage, mx, nano=None):
+    pilot = "axiom65" if key == NANO else key
+    params, digest, config = CHECKPOINTS[pilot]
+    size = pilot.removeprefix("axiom")
     runtime = LOCAL / "pilot-variants" / (size + "m")
     files = dict(PINS, **{"config.json": config})
     for name, sha in files.items():
         (stage / name).write_bytes(verified(runtime / name, sha))
-    weights = LOCAL / ("pilot" + size) / "foundation/model.safetensors"
-    with weights.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
-            raise ValueError(f"Wrong {key} checkpoint")
+    if key == NANO:
+        # A training export may be replaced while a comparison is running.
+        digest = nano
+        weights = stage / "model.safetensors"
+        weights.write_bytes(nano_weights(digest))
+    else:
+        weights = LOCAL / ("pilot" + size) / "foundation/model.safetensors"
+        with weights.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                raise ValueError(f"Wrong {key} checkpoint")
     sys.path.insert(0, str(stage))
     from model import Decoder
     from tokenizer import ASSISTANT, BOS, EOS, USER, Tokenizer
@@ -101,8 +116,8 @@ def reference(mx):
     return generate, dict(revision=spec["revision"], precision="4bit", mlx_lm=version("mlx-lm"))
 
 
-def run(key, prompts):
-    if key not in MODELS:
+def run(key, prompts, nano=None):
+    if (key not in MODELS and key != NANO) or (key == NANO) != bool(nano):
         raise ValueError("Unknown benchmark model")
     sys.path[:0] = [str(ROOT), str(ROOT / "src")]
     from axiom_resources import Planner, model_session
@@ -110,7 +125,7 @@ def run(key, prompts):
     with model_session("benchmark", planner=planner), tempfile.TemporaryDirectory() as tmp:
         import mlx.core as mx
         mx.set_default_device(mx.gpu)
-        generate, info = reference(mx) if key == MODELS[-1] else axiom(key, Path(tmp), mx)
+        generate, info = reference(mx) if key == MODELS[-1] else axiom(key, Path(tmp), mx, nano)
         rows = []
         for row in prompts:
             if planner(CAP).check().max_tokens < CAP:
@@ -120,4 +135,4 @@ def run(key, prompts):
 
 
 if __name__ == "__main__":
-    json.dump(run(sys.argv[1], json.load(sys.stdin)), sys.stdout)
+    json.dump(run(sys.argv[1], json.load(sys.stdin), *sys.argv[2:]), sys.stdout)

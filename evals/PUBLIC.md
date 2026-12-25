@@ -41,7 +41,40 @@ For the original training protocol, see
 The external reference uses the [pinned comparison model](../model/qwen_eval/RESULTS.md).
 There is no substitution if a pilot or reference is unavailable.
 
-## Local results
+## Evaluate a Nano 1.0 export
+
+Supply the expected lowercase SHA-256 from the completed training export.
+The evaluator stages the verified bytes from `local/nano/1.0/model.safetensors`
+and uses the same pinned architecture, tokenizer and FP16 decoding as the
+65M pilot. Adding Nano retains all three original comparison arms. A missing
+or mismatched file stops the run. `--check --nano` also checks the export digest.
+
+```sh
+./axiom bench --public --expanded --check
+./axiom bench --public --transfer --check
+./axiom bench --public --expanded --nano "$NANO_SHA256" --output local/public/nano-expanded.json
+./axiom bench --public --transfer --nano "$NANO_SHA256" --output local/public/nano-transfer.json
+```
+
+Keep the reports separate. The expanded public packet includes all 21
+original cases and seven additional cases per suite, for 70 total. Use
+case IDs to separate familiar tasks from additions. The same grading rules
+apply. Polyglot adds connect, forth, hangman, proverb, react, wordy and
+zipper. The expanded prompt and ID digest is
+`142829705629ce9090f39935ec955ddeef8a3f0cfee2a180b7ac9ed4b8cbcfda`.
+
+The independently authored [transfer packet](nano_transfer.json) has six
+tasks each for Python, PHP, JavaScript, math, reasoning, structured JSON,
+tool calls and instruction following. The [grader](public_transfer.py)
+checks 36 exact answers after trimming outer whitespace and 12 typed JSON
+objects with key order ignored. It rejects duplicate keys. No tool calls
+or code are executed. The prompt and ID digest is
+`0a12340f43f183f742aa5b177c920d713aaa4d5672b24e5dda45b61599682a5d`.
+Keep this packet out of training and checkpoint selection. Once inspected
+for improvements it becomes regression material. Use fresh independent
+tasks for subsequent claims of generalization.
+
+## Local results for the original 21 cases
 
 | Adapted suite | Raw Axiom 65M | Raw Axiom 156M | Raw Qwen3.5 4B |
 |---|---:|---:|---:|

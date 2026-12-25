@@ -1,0 +1,61 @@
+{
+  "dev": {
+    "examples": 1024,
+    "tasks": {
+      "trace": 106,
+      "json": 117,
+      "logic": 115,
+      "reading": 112,
+      "tool": 104,
+      "write": 110,
+      "story": 115,
+      "format": 128,
+      "arithmetic": 117
+    },
+    "windows": 496,
+    "targets": 48401,
+    "max_length": 93,
+    "sha256": "8f26671dd0b670cc911d9de224e1641212801e6e9392ad39f0a703049c0dc88d"
+  },
+  "basic": {
+    "examples": 40000,
+    "tasks": {
+      "format": 5305,
+      "arithmetic": 4500,
+      "logic": 4897,
+      "reading": 5088,
+      "write": 3285,
+      "tool": 2092,
+      "trace": 4686,
+      "json": 4995,
+      "story": 5152
+    },
+    "windows": 14876,
+    "targets": 1516380,
+    "max_length": 78,
+    "sha256": "5c065420e8cfb32befa3ada283ea267e8c474558fd7a3777390b6fb27a96f8f9"
+  },
+  "mixed": {
+    "examples": 160000,
+    "tasks": {
+      "reading": 18611,
+      "trace": 18607,
+      "write": 18310,
+      "story": 18794,
+      "logic": 16419,
+      "json": 18534,
+      "format": 18624,
+      "arithmetic": 17231,
+      "tool": 14870
+    },
+    "windows": 76994,
+    "targets": 7557213,
+    "max_length": 95,
+    "sha256": "2de1a6d5be874764384f23edf3ca4cd2fcb3c1242c98f466fd4d97a03e530a91"
+  },
+  "executed": {
+    "Python": 13632,
+    "JavaScript": 13491,
+    "PHP": 13520
+  }
+}

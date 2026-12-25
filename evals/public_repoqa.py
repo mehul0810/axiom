@@ -27,11 +27,16 @@ def prepare(cache):
             out.write(data)
 
 
-def cases(cache):
+def cases(cache, expanded=False):
     with (cache / FILE).open("rb") as stream:
         repos = _read(stream.read(72_000_001))
     result = []
-    for target, (index, choices) in enumerate(PICKS):
+    picks = PICKS
+    if expanded:
+        picks += ((3, (3, 8, 0)), (4, (8, 9, 4)), (5, (9, 8, 2)), (6, (4, 3, 7)),
+                  (7, (7, 8, 2)), (8, (8, 0, 5)), (0, (6, 4, 2)))
+    for position, (index, choices) in enumerate(picks):
+        target = position % 3
         repo = repos[index]
         snippets = []
         for i in choices:

@@ -66,17 +66,23 @@ def _rows(cache, name):
     return [json.loads(line) for line in _cached(cache, name).splitlines()]
 
 
-def cases(cache: Path):
+def cases(cache: Path, expanded=False):
     selected = []
     instructions = {r["key"]: r for r in _rows(cache, "input_data.jsonl")}
-    for key in (2015, 2314, 3091):
+    keys = (2015, 2314, 3091)
+    if expanded:
+        keys += (102, 122, 1286, 1393, 1498, 1634, 1776)
+    for key in keys:
         row = instructions[key]
         selected.append(dict(suite="ifeval", id=f"ifeval_{key}", prompt=row["prompt"],
                              rule=row["instruction_id_list"][0], params=row["kwargs"][0]))
 
     questions = {r["id"]: r for r in _rows(cache, _FILE)}
     refs = {r["id"]: r for r in _rows(cache, "answers_" + _FILE)}
-    for index in (1, 24, 272):
+    indexes = (1, 24, 272)
+    if expanded:
+        indexes += (4, 11, 18, 27, 140, 259, 336)
+    for index in indexes:
         key = f"simple_python_{index}"
         row = questions[key]
         question = row["question"][0][0]["content"]
@@ -88,7 +94,10 @@ def cases(cache: Path):
                              params=refs[key]["ground_truth"][0][name]))
 
     math = _rows(cache, "test.jsonl")
-    for index in (462, 305, 595):
+    indexes = (462, 305, 595)
+    if expanded:
+        indexes += tuple(range(7))
+    for index in indexes:
         row = math[index]
         prompt = row["question"] + "\nReply only with the final integer."
         selected.append(dict(suite="gsm8k", id=f"gsm8k_{index}", prompt=prompt,

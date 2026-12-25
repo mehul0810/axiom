@@ -1,0 +1,387 @@
+[
+  {
+    "id": "nano-python-01",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 code print? Reply with only the output.\ntiles = [6, 12, 4, 7]\nprint(tiles[-2])",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "nano-python-02",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 code print? Reply with only the output.\nprint(\"orchard\"[1:4])",
+    "grade": "exact",
+    "expected": "rch"
+  },
+  {
+    "id": "nano-python-03",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 code print? Reply with only the output.\nprint(sum(range(2, 10, 3)))",
+    "grade": "exact",
+    "expected": "15"
+  },
+  {
+    "id": "nano-python-04",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 code print? Reply with only the output.\nstock = {\"ink\": 3, \"wax\": 5}\nprint(stock.get(\"clay\", 8) - stock[\"ink\"])",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "nano-python-05",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 code print? Reply with only the output.\nx = [4, 7]\ny = x[:]\nx.append(9)\nprint(len(y))",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "nano-python-06",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 code print? Reply with only the output.\ndef mark(n):\n    return n // 3 if n % 2 else n + 1\nprint(mark(13) + mark(6))",
+    "grade": "exact",
+    "expected": "11"
+  },
+  {
+    "id": "nano-php-01",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 code print? Reply with only the output.\n<?php\n$box = [9, 2, 6];\necho $box[1];",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "nano-php-02",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 code print? Reply with only the output.\n<?php\necho \"sun\" . \"set\";",
+    "grade": "exact",
+    "expected": "sunset"
+  },
+  {
+    "id": "nano-php-03",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 code print? Reply with only the output.\n<?php\n$bins = [\"oak\" => 4, \"ash\" => 6];\necho $bins[\"elm\"] ?? 17;",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "nano-php-04",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 code print? Reply with only the output.\n<?php\necho substr(\"cobalt\", -3);",
+    "grade": "exact",
+    "expected": "alt"
+  },
+  {
+    "id": "nano-php-05",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 code print? Reply with only the output.\n<?php\n$sum = 0;\nforeach ([1, 6, 4] as $n) {\n    $sum += $n * 2;\n}\necho $sum;",
+    "grade": "exact",
+    "expected": "22"
+  },
+  {
+    "id": "nano-php-06",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 code print? Reply with only the output.\n<?php\n$a = [8, 6, 1];\n$b = $a;\narray_pop($b);\necho count($a) . \":\" . count($b);",
+    "grade": "exact",
+    "expected": "3:2"
+  },
+  {
+    "id": "nano-js-01",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript code print? Reply with only the output.\nconst tags = [\"lime\", \"plum\", \"fig\"];\nconsole.log(tags[0]);",
+    "grade": "exact",
+    "expected": "lime"
+  },
+  {
+    "id": "nano-js-02",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript code print? Reply with only the output.\nconsole.log(26 % 7);",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "nano-js-03",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript code print? Reply with only the output.\nconsole.log(\"4\" + 3 + 2);",
+    "grade": "exact",
+    "expected": "432"
+  },
+  {
+    "id": "nano-js-04",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript code print? Reply with only the output.\nconst prices = [2, 5, 9];\nconsole.log(prices.map(n => n + 1).join(\"-\"));",
+    "grade": "exact",
+    "expected": "3-6-10"
+  },
+  {
+    "id": "nano-js-05",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript code print? Reply with only the output.\nconst x = {score: 0};\nconsole.log(x.score ?? 12);",
+    "grade": "exact",
+    "expected": "0"
+  },
+  {
+    "id": "nano-js-06",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript code print? Reply with only the output.\nlet n = 1;\nfor (let j = 0; j < 3; j++) {\n  n = n * 2 + 1;\n}\nconsole.log(n);",
+    "grade": "exact",
+    "expected": "15"
+  },
+  {
+    "id": "nano-math-01",
+    "suite": "nano-math",
+    "prompt": "What is 38 + 27? Reply with just the number.",
+    "grade": "exact",
+    "expected": "65"
+  },
+  {
+    "id": "nano-math-02",
+    "suite": "nano-math",
+    "prompt": "Subtract 58 from 103. Reply with just the number.",
+    "grade": "exact",
+    "expected": "45"
+  },
+  {
+    "id": "nano-math-03",
+    "suite": "nano-math",
+    "prompt": "What is 7 + 6 * 8? Reply with just the number.",
+    "grade": "exact",
+    "expected": "55"
+  },
+  {
+    "id": "nano-math-04",
+    "suite": "nano-math",
+    "prompt": "Tess fills 7 trays with 9 rolls each and sells 16 rolls. How many rolls remain? Reply with just the number.",
+    "grade": "exact",
+    "expected": "47"
+  },
+  {
+    "id": "nano-math-05",
+    "suite": "nano-math",
+    "prompt": "A shop discounts an 80 dollar lamp by 15 percent. What is the new price in dollars? Reply with just the number.",
+    "grade": "exact",
+    "expected": "68"
+  },
+  {
+    "id": "nano-math-06",
+    "suite": "nano-math",
+    "prompt": "Two machines each stamp 5 cards per minute for 6 minutes. Of those cards, 4 are discarded. How many complete packs of 7 can be made from the rest? Reply with just the number.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "nano-reason-01",
+    "suite": "nano-reason",
+    "prompt": "Ada runs faster than Bea. Bea runs faster than Paz. Who is slowest? Answer with just a name.",
+    "grade": "exact",
+    "expected": "Paz"
+  },
+  {
+    "id": "nano-reason-02",
+    "suite": "nano-reason",
+    "prompt": "All terns are birds. Pip is a tern. Is Pip a bird? Reply only yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "nano-reason-03",
+    "suite": "nano-reason",
+    "prompt": "There are only three lockers, A, B and C. The key is in one locker. A and C are empty. Return the letter of the locker with the key.",
+    "grade": "exact",
+    "expected": "B"
+  },
+  {
+    "id": "nano-reason-04",
+    "suite": "nano-reason",
+    "prompt": "If a badge is gold, it is round. A badge is round. Is it necessarily gold? Reply only yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "nano-reason-05",
+    "suite": "nano-reason",
+    "prompt": "You face west, turn right a quarter turn, then turn halfway around. Which way do you face? Give just one lowercase compass direction.",
+    "grade": "exact",
+    "expected": "south"
+  },
+  {
+    "id": "nano-reason-06",
+    "suite": "nano-reason",
+    "prompt": "Four runners finish without ties. Teo finishes before Mae but after Rui. Kai finishes last. Who finishes third? Return the name only.",
+    "grade": "exact",
+    "expected": "Mae"
+  },
+  {
+    "id": "nano-json-01",
+    "suite": "nano-json",
+    "prompt": "Give only a JSON object with key \"fruit\" and string value \"pear\".",
+    "grade": "json",
+    "expected": {
+      "fruit": "pear"
+    }
+  },
+  {
+    "id": "nano-json-02",
+    "suite": "nano-json",
+    "prompt": "Return only JSON with keys \"city\" and \"days\". The trip is to Oslo for 4 days. Use a number for days.",
+    "grade": "json",
+    "expected": {
+      "city": "Oslo",
+      "days": 4
+    }
+  },
+  {
+    "id": "nano-json-03",
+    "suite": "nano-json",
+    "prompt": "The switch is off. Output a JSON object only, with \"on\" set to the corresponding boolean.",
+    "grade": "json",
+    "expected": {
+      "on": false
+    }
+  },
+  {
+    "id": "nano-json-04",
+    "suite": "nano-json",
+    "prompt": "Return only a JSON object. Under \"colors\" list mint, gold and navy as strings in that order in an array.",
+    "grade": "json",
+    "expected": {
+      "colors": [
+        "mint",
+        "gold",
+        "navy"
+      ]
+    }
+  },
+  {
+    "id": "nano-json-05",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Record unit code 007 as a string under \"unit\" and a missing owner as null under \"owner\".",
+    "grade": "json",
+    "expected": {
+      "unit": "007",
+      "owner": null
+    }
+  },
+  {
+    "id": "nano-json-06",
+    "suite": "nano-json",
+    "prompt": "Nora bought 2 pens at 6 coins each. Return just a JSON object with keys \"buyer\" (name) and \"total\" (number of coins).",
+    "grade": "json",
+    "expected": {
+      "buyer": "Nora",
+      "total": 12
+    }
+  },
+  {
+    "id": "nano-tools-01",
+    "suite": "nano-tools",
+    "prompt": "Available tools: get_time(). Get the current time. Reply with only a JSON object with keys \"name\" (tool name) and \"arguments\" (object of named inputs).",
+    "grade": "json",
+    "expected": {
+      "name": "get_time",
+      "arguments": {}
+    }
+  },
+  {
+    "id": "nano-tools-02",
+    "suite": "nano-tools",
+    "prompt": "Available tools: weather(city: string). Check the weather in Quito. Reply with only a JSON object with keys \"name\" (tool name) and \"arguments\" (object of named inputs).",
+    "grade": "json",
+    "expected": {
+      "name": "weather",
+      "arguments": {
+        "city": "Quito"
+      }
+    }
+  },
+  {
+    "id": "nano-tools-03",
+    "suite": "nano-tools",
+    "prompt": "Available tools: timer(seconds: integer), counter(value: integer). Set a timer for 45 seconds. Reply with only a JSON object with keys \"name\" (tool name) and \"arguments\" (object of named inputs).",
+    "grade": "json",
+    "expected": {
+      "name": "timer",
+      "arguments": {
+        "seconds": 45
+      }
+    }
+  },
+  {
+    "id": "nano-tools-04",
+    "suite": "nano-tools",
+    "prompt": "Available tools: find_book(title: string), find_song(title: string). Look up the song Blue Kite. Reply with only a JSON object with keys \"name\" (tool name) and \"arguments\" (object of named inputs).",
+    "grade": "json",
+    "expected": {
+      "name": "find_song",
+      "arguments": {
+        "title": "Blue Kite"
+      }
+    }
+  },
+  {
+    "id": "nano-tools-05",
+    "suite": "nano-tools",
+    "prompt": "Available tools: set_light(room: string, on: boolean). Turn off the light in the den. Reply with only a JSON object with keys \"name\" (tool name) and \"arguments\" (object of named inputs).",
+    "grade": "json",
+    "expected": {
+      "name": "set_light",
+      "arguments": {
+        "room": "den",
+        "on": false
+      }
+    }
+  },
+  {
+    "id": "nano-tools-06",
+    "suite": "nano-tools",
+    "prompt": "Available tools: route(start: string, end: string), traffic(city: string). Plan a route to Riga from Tallinn. Reply with only a JSON object with keys \"name\" (tool name) and \"arguments\" (object of named inputs).",
+    "grade": "json",
+    "expected": {
+      "name": "route",
+      "arguments": {
+        "start": "Tallinn",
+        "end": "Riga"
+      }
+    }
+  },
+  {
+    "id": "nano-instructions-01",
+    "suite": "nano-instructions",
+    "prompt": "Respond with only the word copper in uppercase.",
+    "grade": "exact",
+    "expected": "COPPER"
+  },
+  {
+    "id": "nano-instructions-02",
+    "suite": "nano-instructions",
+    "prompt": "In the list planet, comet, moon, star, give only the second word.",
+    "grade": "exact",
+    "expected": "comet"
+  },
+  {
+    "id": "nano-instructions-03",
+    "suite": "nano-instructions",
+    "prompt": "Repeat the word fog exactly three times, separated by single spaces. Give nothing else.",
+    "grade": "exact",
+    "expected": "fog fog fog"
+  },
+  {
+    "id": "nano-instructions-04",
+    "suite": "nano-instructions",
+    "prompt": "Extract the text between the brackets and return it unchanged, without brackets. Ticket [Q7-m2] is closed.",
+    "grade": "exact",
+    "expected": "Q7-m2"
+  },
+  {
+    "id": "nano-instructions-05",
+    "suite": "nano-instructions",
+    "prompt": "Put the words oak, elm, birch in alphabetical order. Return only the words separated by commas with no spaces.",
+    "grade": "exact",
+    "expected": "birch,elm,oak"
+  },
+  {
+    "id": "nano-instructions-06",
+    "suite": "nano-instructions",
+    "prompt": "Replace every digit in H7-K92 with X. Preserve everything else and give only the result.",
+    "grade": "exact",
+    "expected": "HX-KXX"
+  }
+]

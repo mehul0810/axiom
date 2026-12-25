@@ -6,6 +6,16 @@ if [ "${1-}" = "help" ]; then
     set -- "$@" --help
 fi
 case "${1-}" in
+  nano)
+    shift
+    nano_python="${AXIOM_NANO_PYTHON:-$axiom_dir/local/nano-env/bin/python}"
+    if ! command -v "$nano_python" >/dev/null 2>&1; then
+        echo "Install the Nano environment as described in model/nano/README.md." >&2
+        exit 2
+    fi
+    cd "$axiom_dir"
+    exec "$nano_python" -B -m model.nano "$@"
+    ;;
   patch)
     shift
     exec "${AXIOM_PYTHON:-python3}" -B "$axiom_dir/axiom_patch.py" "$@"

@@ -1,9 +1,10 @@
 # `model/` Directory Guide
 
-`main` keeps **only the active backend verification package** under `model/`:
+`main` keeps the standalone Nano model and backend verification package under `model/`:
 
 | Directory | Purpose |
 | --- | --- |
+| [`nano/`](nano/README.md) | Standalone Axiom Nano 1.0 model, verified data generator, trainer and inference command. |
 | [`qwen_eval/`](qwen_eval/) | Pinned dependencies (`requirements-chat.txt`), model integrity verification (`speed.py`), 24-case Qwen backend comparison ([`RESULTS.md`](qwen_eval/RESULTS.md)), prefix-cache benchmark ([`CACHE.md`](qwen_eval/CACHE.md)), and repository agent smoke checks ([`agent_smoke.md`](qwen_eval/agent_smoke.md)). |
 
 ## Archived experiments

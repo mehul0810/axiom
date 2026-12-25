@@ -39,8 +39,8 @@ class PublicCodeTests(unittest.TestCase):
         cache = Path(__file__).resolve().parent / "local/public"
         if not all((cache / name).is_file() for name, _, _ in pilot._FILES.values()):
             self.skipTest("Prepare the public Python data to run sandbox controls")
-        cases = pilot.cases(cache)
-        self.assertEqual(len(cases), 9)
+        cases = pilot.cases(cache, expanded=True)
+        self.assertEqual(len(cases), 30)
         for case in cases:
             key = case["id"]
             with self.subTest(key=key):

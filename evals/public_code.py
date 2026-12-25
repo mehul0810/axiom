@@ -42,7 +42,28 @@ _ORACLES = {
     "Mbpp/227": min,
     "Mbpp/477": str.lower,
 }
-_EXERCISES = {"poker": 37, "dominoes": 13, "transpose": 12}
+_PILOT = frozenset(_ORACLES)
+_ORACLES.update({
+    "HumanEval/28": "".join,
+    "HumanEval/34": lambda items: sorted(dict.fromkeys(items)),
+    "HumanEval/35": max,
+    "HumanEval/41": lambda n: n * n,
+    "HumanEval/42": lambda items: [1 + value for value in items],
+    "HumanEval/48": lambda s: s == "".join(reversed(s)),
+    "HumanEval/54": lambda a, b: sorted(set(a)) == sorted(set(b)),
+    "Mbpp/17": lambda side: side * 4,
+    "Mbpp/101": lambda items, k: items[k - 1],
+    "Mbpp/168": lambda items, x: sum(item == x for item in items),
+    "Mbpp/257": lambda x, y: (y, x),
+    "Mbpp/269": ord,
+    "Mbpp/565": list,
+    "Mbpp/600": lambda n: (n & 1) == 0,
+})
+_PILOT_EXERCISES = {"poker": 37, "dominoes": 13, "transpose": 12}
+_EXERCISES = {
+    **_PILOT_EXERCISES, "connect": 10, "forth": 54, "hangman": 7,
+    "proverb": 8, "react": 14, "wordy": 25, "zipper": 14,
+}
 _PREFIX = "Return only the complete Python implementation.\n"
 _LIMIT = 12 * 1024 * 1024
 
@@ -88,14 +109,16 @@ def _exercise(cache, name):
             ".docs/instructions.md", f"{name}.py", f"{name}_test.py", ".meta/example.py"))
 
 
-def cases(cache):
+def cases(cache, expanded=False):
     result = []
     for suite in ("humanevalplus", "mbppplus"):
         for key, row in sorted(_evalplus(cache, suite).items()):
+            if not expanded and key not in _PILOT:
+                continue
             result.append(dict(suite=suite, id=key, prompt=_PREFIX + row["prompt"].strip(),
                                tests=len(row["base_input"]) + len(row["plus_input"]),
                                source=_FILES[suite][1], _cache=str(cache)))
-    for name, count in _EXERCISES.items():
+    for name, count in (_EXERCISES if expanded else _PILOT_EXERCISES).items():
         instructions, stub, _, _ = _exercise(cache, name)
         result.append(dict(suite="polyglot", id=f"python/{name}", tests=count,
                            prompt=_PREFIX + instructions.strip() + "\n\n" + stub.strip(),

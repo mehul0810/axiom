@@ -7,6 +7,11 @@ Face or imported from disk. The starting model is the pretrained
 [backend comparison](model/qwen_eval/RESULTS.md). Optional runtimes let you
 generate PNGs and ask questions about images.
 
+[Axiom Nano 1.0](model/nano/README.md) is a separate 65M-parameter
+research model trained from random weights on verified short instructions.
+Use `./axiom nano` for local single-turn inference. It has no Qwen dependency
+and does not change the model used by `./axiom chat`.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
