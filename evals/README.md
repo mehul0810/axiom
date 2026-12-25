@@ -26,7 +26,7 @@ Use a fresh report name each time.
 
 ## Compare the assisted workflow
 
-See the [2.9.0 comparison with 2.8.0](ASSISTED.md) and the earlier
+See the [version comparisons](ASSISTED.md) and the earlier
 standalone model results.
 
 ```sh
@@ -51,6 +51,22 @@ text, raw runtime log or expected answer to the model. Timeouts, skips,
 infrastructure errors and answer-only cases get no retry. The original
 assertions, exact matching and denominator apply to both attempts.
 
+Use `./axiom bench --transfer294 --assist` for the 100 questions first used
+to evaluate 2.9.4. Use `--confirm294` instead for the second independent
+set of 100 questions. Both cover dates, clocks, task dependencies, ordering
+and arithmetic. Use the same packet and cap for comparisons. For example,
+
+```sh
+./axiom bench --assist --category reasoning --thinking off --output local/off.json
+./axiom bench --assist --category reasoning --thinking auto --output local/auto.json
+```
+
+Thinking modes use the chat selector and the same answer budget and visible
+text handling. A row's `thinking` flag records the request to the template.
+Token counts include hidden generation. The answer field contains the visible
+text. A thinking block left open at the cap is an error. Raw runs keep
+thinking off. The benchmark uses its own system context and no saved chat.
+
 The `--reasoning` suite contains 100 exact-answer questions. The first
 34 cover calendars, clocks and scheduling, the next 33 cover constraints
 and ordering, and the last 33 cover arithmetic, rates and boundaries.
@@ -59,7 +75,8 @@ They are public regression cases after their first evaluation.
 Assistance tries the same local planner as routed chat. A candidate is a
 hint and only the model’s visible answer is graded. When no plan matches
 an eligible quantitative question, assistance can use the same model to
-propose a formula. Axiom accepts only bounded arithmetic and adds a checked
+propose a formula or dependency graph with thinking off. Axiom accepts only
+bounded operations and adds a checked
 value to the prompt if it fits. `calculation_tokens` and
 `calculation_prompt_tokens` report this extra work where applicable.
 Both counts are included in the corresponding totals. The formula uses

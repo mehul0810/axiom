@@ -1,5 +1,72 @@
 # Assisted workflow results
 
+## Axiom 2.9.4 compared with 2.9.3
+
+On a second independent set, Axiom answered **44/100** correctly on first
+exposure, up from 41/100 on 2.9.3. All three new passes were ordering
+or scheduling questions. The 50/100 target remains open.
+
+| Reasoning set | 2.9.3 | First 2.9.4 comparison | After reviewing misses |
+| --- | ---: | ---: | ---: |
+| [Established 100](reasoning_cases.py) | 28 | 40 | 64 |
+| [Transfer 294](transfer294_cases.py) | 37 | 37 | 46 |
+| [Confirmation 294](transfer294_cases.py) | 41 | 44 | 47 |
+
+The established set was already public. Each additional set consists of
+100 independently authored questions with 20 each on dates, clocks,
+scheduling, ordering and arithmetic. The prompts and keys were frozen
+before inference. Only the first comparison for each new set measures
+unseen performance. After inspecting the first packet we expanded time
+interval and schedule parsing. After inspecting the second we corrected
+backward date offsets, known finish times and fractional hours.
+
+On the confirmation set the first candidate scored 8/20 on dates,
+11/20 on clocks, 2/20 on scheduling, 6/20 on ordering and 17/20 on
+arithmetic. The corresponding baseline was 8, 11, 1, 4 and 17.
+The largest remaining gap is extracting dependencies from prose.
+The solver can still misread a condition, and the model can ignore a
+correct candidate. Grading uses only the visible reply with the existing
+exact-match rules.
+
+## Regression suites
+
+| Suite | 2.9.3 first attempt | 2.9.3 final | 2.9.4 first attempt | 2.9.4 final |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 79/100 | 89/100 | 80/100 | 89/100 |
+| Transfer | 14/21 | 14/21 | 14/21 | 14/21 |
+| Follow-up | 13/15 | 14/15 | 13/15 | 14/15 |
+
+The earlier reports used 2,048-token prefill. Resource management selected
+128 tokens here. Five cases changed relative to the previous reports.
+Replaying all five on both versions at 128-token prefill produced identical
+answers. Both versions passed `bpy_shared_mesh` and `tool_decline` and
+missed `py_version`, `js_ordinal` and `plan_c_05`. There is no evidence
+from that replay that the new planner caused those differences.
+
+Runs used local MLX on an M1 Max, Python 3.11.17, the existing Qwen
+models, a 4,096-token context and a 384-token response cap. Both new
+packets used matched 128-token prefill. Regression suites ran during
+development. Subsequent fixes left local plan results unchanged across the
+136 public prompts. We reran affected checks, including the confirmation
+packet, on the corrected build. No weights were trained or changed.
+
+### Thinking comparison
+
+On the same 24 reasoning cases from the three regression suites,
+automatic mode selected thinking eight times. An early run exhausted
+the response budget on eight questions. Reserving half the reply for
+the visible answer eliminated those errors. The final comparison still
+favored the default off setting.
+
+| Mode | Passed | Median inference | Total inference | Generated tokens | Peak MLX |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Off | 23/24 | 0.37 s | 13.17 s | 202 | 2.60 GiB |
+| Auto | 18/24 | 0.80 s | 48.08 s | 2,659 | 2.60 GiB |
+
+Both runs used Qwen3.5 4B with 128-token prefill. Timings exclude model
+load and reflect one local run each. Generated tokens include intermediate
+work. See [benchmark instructions](README.md) for the suite flags.
+
 ## Axiom 2.9.3 compared with 2.9.2
 
 The biggest improvement came on familiar reasoning problems. On the

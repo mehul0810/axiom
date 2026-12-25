@@ -172,6 +172,33 @@ class DaemonTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
         self.assertFalse(server.handle({"op": "status"})["busy"])
 
+    def test_completed_request_stays_busy_but_cannot_be_cancelled_during_unload(self):
+        def unload():
+            self.started.set()
+            self.release.wait(3)
+
+        slot = Mock()
+        slot.requested.return_value = False
+        server = daemon.SharedModelServer(lambda: (1, 2), unload, Mock(return_value=("done", "stop")), slot=slot)
+        request = {"op": "generate", "request_id": "finishing", "messages": MESSAGES, "eco": True}
+        active, duplicate = FakeConnection(), FakeConnection()
+        server._dispatch(active, json.dumps(request))
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            job = pool.submit(server._process, *server._jobs.get_nowait())
+            try:
+                self.assertTrue(self.started.wait(1))
+                self.assertTrue(server.handle({"op": "status"})["busy"])
+                self.assertFalse(server.handle({"op": "cancel", "request_id": "finishing"})["cancelled"])
+                server._dispatch(duplicate, json.dumps(request))
+                self.assertIn("duplicate", duplicate.responses[-1]["error"])
+                self.assertTrue(server.handle({"op": "shutdown"})["shutdown"])
+            finally:
+                self.release.set()
+            job.result(timeout=3)
+        self.assertEqual(active.responses[-1]["finish_reason"], "stop")
+        self.assertFalse(server.handle({"op": "status"})["busy"])
+        slot.release.assert_called_once()
+
     def test_shutdown_drains_queued_requests_without_loading_and_refuses_late_admission(self):
         loader = Mock(return_value=(object(), object()))
         generator = Mock(return_value=("unexpected", "stop"))

@@ -99,7 +99,102 @@ class CalculationCheck(NamedTuple):
     generated_tokens: int = 0
 
 
-def check_calculation(text, tokenizer, generate, cap, context):
+_DURATION_PROMPT = (
+    "Convert this schedule into ONE arithmetic expression for the total elapsed minutes. "
+    "Ignore the starting clock time. Add consecutive stages. For simultaneous branches use "
+    "max(a,b) to wait for both. Example: prep 8, parallel 7 and 4, then clean 2 gives 8+max(7,4)+2. "
+    "Use each original minute duration once. Output only the expression or NONE."
+)
+
+
+def _clock_schedule(text):
+    """Extract an anchor for parallel work, without giving the model a clock to add."""
+    clocks = re.findall(r"\b\d{1,2}:\d\d\b", text)
+    if (len(clocks) != 1 or not re.search(r"\b(?:earliest|finish|complete|end time)\b", text, re.I)
+            or not re.search(r"\b(?:both|overlap|parallel|simultaneously|concurrently|independent)\b", text, re.I)
+            or re.search(r"\b(?:am|pm|seconds?|deadline|latest|delay\w*|slack|how many|before noon|time zone|hours)\b", text, re.I)):
+        return None
+    stem = re.sub(r"\b(?:12|24)[- ]hour\b", "", text.replace(clocks[0], "the start"))
+    values = re.findall(r"\b\d+\b", stem)
+    if 2 <= len(values) <= 12 and all(0 < int(n) <= 1440 for n in values):
+        return clocks[0], stem, sorted(map(int, values))
+
+
+def _duration_hint(anchor, expression):
+    from axiom_plans import _clock, _display
+
+    clock, _, durations = anchor
+    if (len(expression) > 256 or not re.fullmatch(r"(?:max|[0-9+(), \t])+", expression)
+            or "max(" not in expression or sorted(map(int, re.findall(r"\d+", expression))) != durations):
+        return ""
+    try:
+        elapsed = int(calculate(expression))
+        end = _display(_clock(clock) + elapsed)
+    except ValueError:
+        return ""
+    if not max(durations) <= elapsed <= sum(durations):
+        return ""
+    return (f"Possible critical path: {expression} = {elapsed} minutes from {clock}. "
+            f"Check concurrency assumptions. If they match, the finish time is {end}.")
+
+
+_GRAPH_PROMPT = (
+    "Extract a finish-to-start dependency graph. Each job takes an integer number of minutes. "
+    "Write one record per job as NAME:DURATION>PARENTS. Use original job names, comma-separated "
+    "parents, no > for independent jobs. Separate records by semicolons. Example: "
+    "Paint:12;Cut:7;Pack:4>Paint,Cut. Don't calculate. If impossible return NONE. Only records."
+)
+
+
+def _graph_question(text):
+    return (bool(re.search(r"\b(?:dependency|depends?|parallel|prerequisites?|simultaneously|concurrently|"
+                           r"after both|once both|waits? for)\b", text, re.I))
+            and len(re.findall(r"\b\d+\b", text)) >= 2 and "minute" in text.lower()
+            and bool(re.search(r"\b(?:earliest|how long|minimum|total|finish|makespan|completion)\b", text, re.I))
+            and not re.search(r"\d:|\b(?:workers?|hours?|seconds?|delay|slack|latest|not|except|"
+                              r"earliest start|when can \w+ start)\b", text, re.I))
+
+
+def _graph_hint(text, expression):
+    """Accept only named jobs and the exact duration multiset in the question."""
+    from axiom_plans import schedule
+
+    if len(expression) > 512:
+        return ""
+    source = text.casefold()
+    names = set(re.findall(r"\b[a-z]\w*\b", source))
+    durations, parents = {}, {}
+    for record in re.split(r"[;\n]", expression.casefold()):
+        match = re.fullmatch(r"\s*([a-z]\w{0,30})\s*:\s*(\d{1,6})(?:\s*>\s*([a-z]\w*(?:,\s*[a-z]\w*)*))?\s*", record)
+        if not match or match[1] not in names or match[1] in durations:
+            return ""
+        name = match[1]
+        durations[name] = int(match[2])
+        parents[name] = re.split(r",\s*", match[3]) if match[3] else []
+    if not any(parents.values()) or sorted(durations.values()) != sorted(map(int, re.findall(r"\b\d{1,6}\b", source))):
+        return ""
+    for name, n in re.findall(r"\b(\w+) (?:takes?|lasts?|needs?|requires?) (\d+) minutes?\b", source):
+        if durations.get(name) != int(n):
+            return ""
+    # Do not invent a dependency simply because two tasks have durations.
+    for job, deps in parents.items():
+        if not deps:
+            continue
+        clauses = re.findall(
+            rf"\b{re.escape(job)}\b[^.;?!]*?\b(?:after|depends? on|waits? for|needs?|requires?)\s+([^.;?!]+)",
+            source)
+        if not any(set(deps) == (set(re.findall(r"\b\w+\b", clause)) & durations.keys())
+                   for clause in clauses):
+            return ""
+    try:
+        result = schedule(durations, parents)
+    except ValueError:
+        return ""
+    return (f"Possible schedule assuming unlimited parallelism. {result.check} "
+            f"Minimum elapsed time: {result.value} minutes. Check dependencies against the question.")
+
+
+def check_calculation(text, tokenizer, generate, cap, context, *, thinking=False):
     """Use only the visible question, with a share of the existing reply budget.
 
     A formula can misinterpret the question. Only its arithmetic is verified.
@@ -111,12 +206,20 @@ def check_calculation(text, tokenizer, generate, cap, context):
         return CalculationCheck()
     plan = solve(text)
     if plan:
-        return CalculationCheck(f"Local calculation: {plan.check} Result: {plan.value}. "
-                                "Use only if the assumptions match. Respect the requested answer format.")
-    if len(text) > 2048 or not quantitative(text) or _ARITHMETIC.fullmatch(text):
+        return CalculationCheck(
+            f"Local calculation: {plan.check} Check that these assumptions match the request. "
+            "If they do, use the computed result below. For answer-only requests copy the result "
+            f"in the requested format, without explanation.\nComputed result: {plan.value}")
+    if thinking or len(text) > 2048 or _ARITHMETIC.fullmatch(text):
+        return CalculationCheck()
+    anchor = _clock_schedule(text)
+    graph = _graph_question(text)
+    if not anchor and not graph and not quantitative(text):
         return CalculationCheck()
     limit = min(96, cap // 4)
-    messages = [{"role": "system", "content": _FORMULA_PROMPT}, {"role": "user", "content": text}]
+    instruction = _DURATION_PROMPT if anchor else _GRAPH_PROMPT if graph else _FORMULA_PROMPT
+    messages = [{"role": "system", "content": instruction},
+                {"role": "user", "content": anchor[1] if anchor else text}]
     ids = encode_chat(tokenizer, messages)
     if len(ids) + limit > context:
         return CalculationCheck()
@@ -132,6 +235,12 @@ def check_calculation(text, tokenizer, generate, cap, context):
         raise ValueError("Incomplete calculation request.")
     used = item.generation_tokens
     expression = "".join(pieces).strip()
+    if anchor:
+        hint = _duration_hint(anchor, expression) if finish == "stop" else ""
+        return CalculationCheck(hint, len(ids), used)
+    if graph:
+        hint = _graph_hint(text, expression) if finish == "stop" else ""
+        return CalculationCheck(hint, len(ids), used)
     hint = ""
     if finish == "stop" and re.search(r"[-+*/%(]", expression):
         # One local repair for an omitted closing parenthesis. Never run generated code.
@@ -149,36 +258,54 @@ def check_calculation(text, tokenizer, generate, cap, context):
     return CalculationCheck(hint, len(ids), used)
 
 
-THINK_TRIGGERS = (
-    "debug",
-    "root cause",
-    "architecture",
-    "design ",
-    "trade-off",
-    "tradeoff",
-    "prove",
-    "step by step",
-    "optimize",
-    "refactor",
-    "order ",
-    "arrange ",
-    "before ",
-    "after ",
-    "prerequisite",
-    "depend",
-    "earliest",
-    "minimum time",
-    "schedule",
-)
+_THINK = re.compile(
+    r"\b(?:debug(?:ging)?|root cause|architecture|design|trade-?offs?|prove|step by step|"
+    r"optimi[sz](?:e|ing|ation)|refactor(?:ing)?|prerequisites?|depend(?:s|ent|ence|encies|ency)?|"
+    r"earliest|minimum time|schedul(?:e|ing)|arrange|ordering)\b", re.I)
+_RELATION = re.compile(r"\b(?:order|before|after)\b", re.I)
 
 
 def choose_thinking(text, mode="off"):
-    """Return True/False for enable_thinking based on mode ('off', 'on', 'auto')."""
-    if mode == "on":
-        return True
-    if mode == "off":
-        return False
+    if mode in ("on", "off"):
+        return mode == "on"
     if mode != "auto":
         raise ValueError(f"Unknown thinking mode '{mode}'. Choose off, on, or auto.")
-    lower = (text or "").casefold()
-    return any(trigger in lower for trigger in THINK_TRIGGERS)
+    query = text or ""
+    return bool(_THINK.search(query) or (_RELATION.search(query) and (
+        re.search(r"\d|\b(?:first|last|second|third|time|date|letter|tasks?|sequence)\b", query, re.I)
+        or len(re.findall(r"\b[A-Z]\b", query)) >= 2)))
+
+
+class VisibleAnswer:
+    """Qwen templates may open a thinking block inside the encoded prompt."""
+
+    def __init__(self, tokenizer, ids, thinking):
+        from axiom.runtime.backend import opens_thinking
+
+        self.pending = ""
+        self.hidden = thinking and opens_thinking(tokenizer, ids)
+        self.detect = thinking and not self.hidden
+
+    def feed(self, piece):
+        if self.detect:
+            self.pending += piece
+            start = self.pending.lstrip()
+            if "<think>".startswith(start) and len(start) < 7 and len(self.pending) < 64:
+                return ""
+            self.detect = False
+            self.hidden = start.startswith("<think>")
+            piece, self.pending = self.pending, ""
+        if not self.hidden:
+            return piece
+        marker = "</think>"
+        self.pending += piece
+        if marker not in self.pending:
+            self.pending = self.pending[-(len(marker) - 1):]
+            return ""
+        self.hidden = False
+        return self.pending.split(marker, 1)[1]
+
+    def finish(self):
+        if self.hidden:
+            raise ValueError("Thinking ended without an answer. Try --thinking off or increase --max-tokens.")
+        return self.pending if self.detect else ""

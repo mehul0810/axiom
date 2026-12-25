@@ -16,7 +16,7 @@ _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend, make_repetition_processors
+from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend, make_repetition_processors, reserve_answer_tokens
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom.tools.safety import safe_target
 from axiom_models import check_snapshot, guarded_loader, list_models, resolve_model_path
@@ -28,7 +28,7 @@ from axiom_edits import replay_prompt
 from axiom_knowledge import lookup
 from axiom_profiles import select_context_profile, session_ceiling
 from axiom_resources import ModelSlot, Planner, add_power_option
-from axiom_reasoning import check_calculation, choose_thinking
+from axiom_reasoning import VisibleAnswer, check_calculation, choose_thinking
 from axiom_threads import ScriptSelectionError, ThreadStore
 from axiom_tools import MAX_TOOL_STEPS, TOOL_SPEC_TEXT, execute_tool, parse_tool_call, write_script
 
@@ -367,18 +367,19 @@ def _stream_reply(
             pass  # Injected offline backends can run without MLX.
     # Keep the optional formula pass out of the thread and the prefix cache.
     # Routing is local only. Keep manual model pins and tool turns single-pass.
-    if (route and not tools_enabled and not continuing and not enable_thinking
+    if (route and not tools_enabled and not continuing
             and guidance and not coding_request(text, clean_history)):
         check = check_calculation(
             text, tokenizer, lambda prompt, limit: generate(model, tokenizer, prompt=prompt,
                                                           max_tokens=limit, **options),
-            max_tokens, chosen["context"],
+            max_tokens, chosen["context"], thinking=enable_thinking,
         )
         max_tokens -= check.generated_tokens
         if check.hint:
             proposed = system_prompt + "\n" + check.hint
             checked = encode_chat(tokenizer, [{"role": "system", "content": proposed},
-                                              *retained, {"role": "user", "content": text}])
+                                              *retained, {"role": "user", "content": text}],
+                                  enable_thinking=enable_thinking)
             if len(checked) + max_tokens <= chosen["context"]:
                 ids, system_prompt = checked, proposed
     messages = [{"role": "system", "content": system_prompt}, *retained, {"role": "user", "content": text}]
@@ -386,6 +387,9 @@ def _stream_reply(
         replay = replay_prompt(tokenizer, messages, chosen["context"] - max_tokens, thinking=enable_thinking)
         if replay:
             ids, messages[-1] = replay
+    if enable_thinking and not getattr(generate, "_axiom_daemon", False):
+        options["logits_processors"] = reserve_answer_tokens(
+            options.get("logits_processors"), tokenizer, ids, max_tokens)
     if cache is None:
         if getattr(generate, "_axiom_daemon", False):
             options["messages"] = messages
@@ -398,15 +402,20 @@ def _stream_reply(
             model, tokenizer, generate, ids, max_tokens, messages,
             trimmed=bool(removed), enable_thinking=enable_thinking, **options,
         )
+    visible = VisibleAnswer(tokenizer, ids, enable_thinking)
     try:
         for response in stream:
-            piece = CONTROL.sub("", response.text)
+            piece = CONTROL.sub("", visible.feed(response.text))
             pieces.append(piece)
             print(piece, end="", flush=True)
             finish = response.finish_reason
     finally:
         stream.close()
     print()
+    tail = CONTROL.sub("", visible.finish())
+    if tail:
+        pieces.append(tail)
+        print(tail)
     # A continuation can split a token, newline or Python indentation.
     answer = "".join(pieces)
     return answer, finish, history[removed * 2:], summary, compacted_upto

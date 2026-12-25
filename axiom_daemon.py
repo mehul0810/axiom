@@ -217,7 +217,8 @@ class SharedModelServer:
                 if self._active is not None:
                     self._cancel.set()
                 for event in self._pending.values():
-                    event.set()
+                    if event is not None:
+                        event.set()
             return {"ok": True, "shutdown": True}
         if op == "unload":
             with self._lock:
@@ -315,15 +316,20 @@ class SharedModelServer:
                 finally:
                     if hasattr(stream, "close"):
                         stream.close()
-                if cancelled():
-                    return {"ok": True, "text": "".join(pieces), "finish_reason": "cancelled", **self._identity}
-                if finish is None:
-                    raise RuntimeError("Generation ended without a finish reason.")
-                return {"ok": True, "text": "".join(pieces), "finish_reason": finish, **self._identity}
             finally:
                 with self._state_lock:
+                    # Decide the terminal result atomically with closing cancellation.
+                    # Keep the ID reserved until _process finishes model cleanup.
+                    was_cancelled = cancelled()
+                    if request_id in self._pending:
+                        self._pending[request_id] = None
                     self._last_used = time.monotonic()
                     self._active = None
+            if was_cancelled:
+                finish = "cancelled"
+            if finish is None:
+                raise RuntimeError("Generation ended without a finish reason.")
+            return {"ok": True, "text": "".join(pieces), "finish_reason": finish, **self._identity}
 
     def _dispatch(self, conn, raw):
         """Transfer only model operations to the inference queue."""
@@ -565,7 +571,7 @@ def main():
     _src = str(ROOT / "src")
     if _src not in sys.path:
         sys.path.insert(0, _src)
-    from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
+    from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors, reserve_answer_tokens
     from axiom_models import check_snapshot, guarded_loader, resolve_model_path
 
     try:
@@ -586,8 +592,9 @@ def main():
         if len(ids) + max_tokens > ceiling:
             raise ValueError(f"Prompt and response exceed the daemon's {ceiling}-token context. "
                              "Shorten the prompt or retry with --profile low.")
+        active = reserve_answer_tokens(processors, tokenizer, ids, max_tokens) if enable_thinking else processors
         for r in stream_generate(
-            model, tokenizer, prompt=ids, max_tokens=max_tokens, logits_processors=processors,
+            model, tokenizer, prompt=ids, max_tokens=max_tokens, logits_processors=active,
             prefill_step_size=prefill_step_size,
         ):
             yield r.text, r.finish_reason

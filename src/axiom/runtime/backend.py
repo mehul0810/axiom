@@ -77,3 +77,40 @@ def make_repetition_processors(penalty=1.08):
     return make_logits_processors(
         repetition_penalty=float(penalty), repetition_context_size=REPETITION_CONTEXT_SIZE,
     )
+
+
+def opens_thinking(tokenizer, ids):
+    decode = getattr(tokenizer, "decode", None)
+    return callable(decode) and str(decode(ids[-16:])).rstrip().endswith("<think>")
+
+
+def reserve_answer_tokens(processors, tokenizer, ids, cap):
+    """For templates that opened thinking, reserve half the reply for the answer.
+
+    The closure belongs to a single generation. Look only at generated tokens,
+    since earlier messages can contain their own end markers.
+    """
+    if not opens_thinking(tokenizer, ids) or not callable(getattr(tokenizer, "encode", None)):
+        return processors
+    closing = tokenizer.encode("</think>", add_special_tokens=False)
+    if not isinstance(closing, list) or len(closing) != 1:
+        return processors
+    limit = cap // 2
+    step = 0
+
+    def close_if_needed(tokens, logits):
+        nonlocal step
+        step += 1
+        if step != limit + 1:
+            return logits
+        import mlx.core as mx
+
+        marker = closing[0]
+        if not 0 <= marker < logits.shape[-1]:
+            return logits
+        forced = mx.where(mx.arange(logits.shape[-1]) == marker, 0.0, -float("inf")).astype(logits.dtype)
+        if limit == 0:
+            return mx.broadcast_to(forced, logits.shape)
+        return mx.where(mx.any(tokens[-limit:] == marker), logits, forced)
+
+    return [*(processors or ()), close_if_needed]

@@ -4,9 +4,12 @@ mflux==0.25.0
 mlx==0.32.5
 mlx-metal==0.32.5
 torch==2.16.0
+# GHSA-p9cj-vqc4-6qf6 affects Transformers Serve. Do not serve models from this env.
+# Revisit 5.25+ when MFLUX supports huggingface-hub >=2.4 instead of <2.
 transformers==5.24.1
 tokenizers==0.23.3
 huggingface-hub==1.33.0
+# GHSA-rr9w-vmjp-9cg9 affects ImageMath. Upgrade when a fixed Pillow is available.
 pillow==13.0.0
 diffusers==0.43.0
 accelerate==1.16.0

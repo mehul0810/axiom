@@ -226,8 +226,8 @@ Shared-daemon sessions reuse one resident model, but each generation has its
 own messages and cancellation request ID. The daemon serializes admitted
 inference, reports queued requests as busy, and refuses unload until queued
 generation and cleanup finish. A scoped cancellation does not cancel other
-requests; an operator cancellation without an ID targets only the currently
-running generation. Cancellation is cooperative: an in-progress model load or
+requests. An operator cancellation without an ID targets only the currently
+running generation. An in-progress model load or
 backend step may finish, but a cancelled load never enters generation.
 Restart an existing daemon before using the updated lifecycle controls.
 
@@ -269,15 +269,38 @@ The parser recognizes a limited range of wording. It can miss a condition.
 Check the displayed assumptions before relying on a result. For unsupported
 requests, simplify the question or supply an expression to `/calc`.
 
-For a word problem, try `./axiom chat --route`. On short quantitative
-questions Axiom first tries the same local operations. Otherwise it can ask the same local model for a formula and check its
-arithmetic before answering. It can retry an invalid expression once by
-adding a missing closing parenthesis locally. The formula uses only the current message and
-up to a quarter of the response budget, capped at 96 tokens. This extra
-pass can delay the first visible token. It requires a budget of at least
-128 tokens and skips tool sessions, continuations and active thinking mode.
-The model can still choose the wrong formula or misinterpret a boundary.
-Use `/calc` when you know the expression.
+Try these additional questions in 2.9.4.
+
+```text
+/solve How many minutes elapsed from 10:00 to 11:00 the next day?
+/solve A is second. C immediately follows A. B before A. Give the letters in order.
+/solve Start with 2,4,9. Double each number. Reverse the list. Reply with comma-separated numbers.
+```
+
+The results are `1500`, `BAC` and `18,8,4`. Working-day offsets count
+Monday through Friday without a holiday calendar. For complex orderings
+Axiom checks up to seven labels and 24 constraints, requiring a unique
+solution. Simple precedence chains can have up to 26 single-letter labels.
+List transformations support up to ten steps.
+
+For word problems, use `./axiom chat --route`. The local solver can suggest
+a result even when thinking is active. If no plan matches and thinking is
+off, the model can propose arithmetic or a task graph. Axiom checks the
+arithmetic or computes the longest dependency path, then supplies a hint
+when space permits. It can repair a single missing closing parenthesis.
+A valid operation can still represent the wrong question. Only the final
+answer is shown. Use `/calc` when you know the expression.
+
+These checks need at least 128 reply tokens and skip coding requests, tool
+sessions and continuations. The optional model pass uses only the current
+message and at most one quarter of the reply budget, capped at 96 tokens.
+
+Thinking defaults to `off`. Use `--thinking auto` for selected prompts or
+`--thinking on` to request it explicitly. On Qwen templates that open a
+thinking block and support a single closing token, Axiom reserves half the
+reply budget for the visible answer. Some templates ignore the thinking
+option. In the [local comparison](evals/ASSISTED.md) automatic thinking
+was slower and less accurate on short reasoning questions.
 
 ### Resume a conversation
 
@@ -289,7 +312,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.3.
+Restart open sessions and the shared daemon when upgrading to 2.9.4.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -498,6 +521,7 @@ suite returns a nonzero exit status. The optional report contains model replies.
 ./axiom bench --transfer --assist --output local/transfer-assisted.json
 ./axiom bench --followup --assist --output local/followup-assisted.json
 ./axiom bench --reasoning --assist --output local/reasoning-assisted.json
+./axiom bench --transfer294 --assist --output local/transfer294.json
 ```
 
 ## Experimental LoRA training

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
+from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors, reserve_answer_tokens
 from axiom.tools.checks import find_blender, run_blender_script
 from axiom_models import check_snapshot, resolve_model_path, storage_roots, validate_key
 from axiom_resources import model_session
@@ -28,6 +28,7 @@ from axiom_tools import TOOL_SPEC_TEXT, parse_tool_call
 from evals.model_bench import _extract_code, _run_task, _runtime
 from evals.workflow_cases import CASES
 from evals.transfer_cases import CASES as TRANSFER_CASES
+from evals.transfer294_cases import CASES as TRANSFER_294_CASES, CONFIRM as CONFIRM_294_CASES
 from evals.reasoning_cases import CASES as REASONING_CASES
 from evals.followup_cases import CASES as FOLLOWUP_CASES
 from evals.independent_cases import CASES as INDEPENDENT_CASES
@@ -160,10 +161,14 @@ def assisted_messages(conversation, previous=None):
     return result
 
 
-def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assisted=False, previous=None):
+def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assisted=False, previous=None, thinking="off"):
     mx.reset_peak_memory()
     start = time.perf_counter()
     conversation = messages(case)
+    from axiom_reasoning import VisibleAnswer, choose_thinking
+
+    enabled = choose_thinking(conversation[-1]["content"], thinking)
+    row["thinking"] = enabled
     extra_prompt = extra_generated = 0
     if assisted:
         from axiom_assist import coding_request
@@ -179,7 +184,7 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
                 return stream(model, tokenizer, prompt=prompt, max_tokens=limit,
                               prefill_step_size=step, logits_processors=make_repetition_processors(1.08))
 
-            check = check_calculation(question, tokenizer, formula, cap, context)
+            check = check_calculation(question, tokenizer, formula, cap, context, thinking=enabled)
             extra_prompt, extra_generated = check.prompt_tokens, check.generated_tokens
             cap -= extra_generated
             if extra_prompt:
@@ -187,27 +192,32 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
             if check.hint:
                 proposed = [{"role": "system", "content": conversation[0]["content"] + "\n" + check.hint},
                             *conversation[1:]]
-                if len(encode_chat(tokenizer, proposed)) + cap <= context:
+                if len(encode_chat(tokenizer, proposed, enable_thinking=enabled)) + cap <= context:
                     conversation = proposed
-            replay = replay_prompt(tokenizer, conversation, context - cap)
+            replay = replay_prompt(tokenizer, conversation, context - cap, thinking=enabled)
             if replay:
                 conversation[-1] = replay[1]
-    ids = encode_chat(tokenizer, conversation)
+    ids = encode_chat(tokenizer, conversation, enable_thinking=enabled)
+    visible = VisibleAnswer(tokenizer, ids, enabled)
     if len(ids) + cap > context:
         raise ValueError("Prompt and response exceed context.")
     parts = []
+    processors = make_repetition_processors(1.08)
+    if enabled:
+        processors = reserve_answer_tokens(processors, tokenizer, ids, cap)
     for item in stream(model, tokenizer, prompt=ids, max_tokens=cap, prefill_step_size=step,
-                       logits_processors=make_repetition_processors(1.08)):
-        if item.text and "first_text_s" not in row:
+                       logits_processors=processors):
+        piece = visible.feed(item.text)
+        if piece and "first_text_s" not in row:
             row["first_text_s"] = round(time.perf_counter() - start, 4)
-        parts.append(item.text)
+        parts.append(piece)
     mx.synchronize()
     if not parts or item.finish_reason not in ("stop", "length"):
         raise ValueError("Missing terminal generation event.")
     row.update(inference_s=round(time.perf_counter() - start, 4), mlx_peak_bytes=mx.get_peak_memory(),
                prompt_tokens=len(ids) + extra_prompt, generated_tokens=item.generation_tokens + extra_generated,
                finish=item.finish_reason)
-    return "".join(parts)
+    return "".join(parts) + visible.finish()
 
 
 def summarize(rows):
@@ -269,11 +279,12 @@ def run(cases, args):
     if args.assist:
         from axiom_assist import coding_request, route_model
 
-        report.update(mode="assisted", device="gpu", max_tokens=args.max_tokens, batches=[])
+        report.update(thinking=getattr(args, "thinking", "off"), mode="assisted", device="gpu", max_tokens=args.max_tokens, batches=[])
         report["guidance_sha256"] = hashlib.sha256(b"".join(
             (ROOT / name).read_bytes() for name in ("axiom_assist.py", "axiom_knowledge.py",
                                                     "axiom_reasoning.py", "axiom_calculator.py", "axiom_edits.py",
-                                                    "axiom_plans.py")
+                                                    "axiom_plans.py", "axiom_constraints.py",
+                                                    "src/axiom/runtime/backend.py")
         )).hexdigest()
         # Group requests to avoid reloading weights per case, then restore
         # input order for paired comparisons.
@@ -358,7 +369,8 @@ def run_batch(cases, args, key, purpose, previous=None, *, domain=None):
                 if args.assist:
                     row["model"] = key
                 return infer(case, row, model, tokenizer, stream, mx, args.max_tokens, context, step,
-                             assisted=args.assist, previous=previous[case.id] if previous else None)
+                             assisted=args.assist, thinking=getattr(args, "thinking", "off"),
+                             previous=previous[case.id] if previous else None)
 
             return batch, evaluate_rows(cases, generate, feedback=args.assist)
         finally:
@@ -371,6 +383,7 @@ def main(argv=None):
     parser.add_argument("--model", help="Pin an installed text model. Default raw runs use the code model.")
     parser.add_argument("--assist", action="store_true",
                         help="Use task routing, local guidance and one repair for failed executable cases")
+    parser.add_argument("--thinking", choices=("off", "auto", "on"), default="off")
     experiment = parser.add_mutually_exclusive_group()
     experiment.add_argument("--adapters", metavar="RUN",
                             help="With --assist, use local LoRA by labelled domain on first attempts")
@@ -378,9 +391,12 @@ def main(argv=None):
                             help="Use the same labelled bases without the adapters for comparison")
     suite = parser.add_mutually_exclusive_group()
     packets = {"original": CASES, "transfer": TRANSFER_CASES, "independent": INDEPENDENT_CASES,
-               "followup": FOLLOWUP_CASES, "reasoning": REASONING_CASES}
+               "followup": FOLLOWUP_CASES, "reasoning": REASONING_CASES,
+               "transfer294": TRANSFER_294_CASES, "confirm294": CONFIRM_294_CASES}
     for key, label in (("independent", "LoRA evaluation"), ("transfer", "transfer"),
-                       ("reasoning", "reasoning"), ("followup", "reasoning, multi-turn chat and coding")):
+                       ("confirm294", "2.9.4 reasoning confirmation"),
+                       ("transfer294", "2.9.4 reasoning transfer"), ("reasoning", "reasoning"),
+                       ("followup", "reasoning, multi-turn chat and coding")):
         suite.add_argument("--" + key, dest="packet", action="store_const", const=key, default="original",
                            help=f"Use the separate {len(packets[key])}-case {label} set")
     parser.add_argument("--max-tokens", type=int, default=384)
@@ -392,6 +408,8 @@ def main(argv=None):
     group.add_argument("--case", metavar="ID", action="append",
                        choices=[c.id for packet in packets.values() for c in packet])
     args = parser.parse_args(argv)
+    if args.thinking != "off" and not args.assist:
+        parser.error("Use --assist for thinking comparisons.")
     if args.assist and args.check:
         parser.error("Run controls separately from assisted inference.")
     labelled = args.domain_bases or args.adapters is not None
