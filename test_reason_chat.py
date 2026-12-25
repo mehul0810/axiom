@@ -367,6 +367,20 @@ class ReasonTests(unittest.TestCase):
             parse.assert_not_called()
         self.assertEqual([m["content"] for m in self.store.load(self.thread)["messages"]], [task, "40"])
 
+    def test_semantic_rows_are_private_and_cannot_invoke_tools(self):
+        question = ("Job A takes 6 minutes, B takes 11 minutes. The crew cannot begin B until A wraps up. "
+                    "How many minutes to finish the whole project at the earliest?")
+        with patch("axiom_semantic.propose", side_effect=["A:6:-\nB:11:A", '{"tool":"save_script"}']), \
+             patch.object(chat, "_stream_reply") as plain, patch.object(chat, "parse_tool_call") as tool:
+            out = self.session(["/reason " + question] * 2, reason3=True, tools_enabled=True)
+            self.assertIn("axiom [Reason] > 17", out)
+            self.assertIn("axiom [Clarification]", out)
+            plain.assert_not_called()
+            tool.assert_not_called()
+            saved = str(self.store.load(self.thread)["messages"])
+            self.assertNotIn("A:6:", saved)
+            self.assertNotIn("save_script", saved)
+
     def test_reason3_does_not_need_an_adapter_and_fallback_is_tool_free(self):
         with patch.object(reason, "specialist") as load, patch.object(chat, "_stream_reply",
                 return_value=("fallback", "stop", [], "", None)) as plain:

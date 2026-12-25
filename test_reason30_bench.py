@@ -66,13 +66,31 @@ class ReasonBenchmarkTests(unittest.TestCase):
             self.assertEqual(call.kwargs["reason_fallback"], not routed)
             self.assertFalse(call.kwargs["tools_enabled"])
 
+    def test_semantic_ablation_preserves_the_older_arm(self):
+        cases = (("job_01", "Job A takes 6 minutes, B takes 11 minutes. The crew cannot begin B until "
+                  "A wraps up. How many minutes to finish the whole project at the earliest?", "17"),)
+        runtime = Mock(key="model", digest="digest", loads=[], load_s=0)
+        runtime.spec = {"revision": "rev"}
+        runtime.parse.return_value = "A:6:-\nB:11:A"
+        with patch.object(bench, "Runtime", return_value=runtime), \
+                patch.object(bench, "model_session", return_value=nullcontext()):
+            before = bench.evaluate("reason31", "trial", cases)
+            runtime.parse.assert_not_called()
+            self.assertEqual(before["totals"], {"miss": 1})
+            after = bench.evaluate("combined", "trial", cases)
+            self.assertEqual(after["totals"], {"correct": 1})
+            self.assertEqual(after["deterministic"], before["deterministic"])
+            self.assertTrue(after["cases"][0]["semantic_accepted"])
+            self.assertNotIn("B:11:", json.dumps(after))
+            runtime.parse.assert_called_once()
+
     def test_replay_regrades_original_replies_and_checks_packet_identity(self):
         cases = (("time_01", "plain", "21"), ("time_missing_01", "partial", None))
         runtime = Mock(key="model", digest="digest", loads=[], load_s=0)
         runtime.spec = {"revision": "rev"}
         runtime.baseline.return_value = ("21", "stop", "fallback")
 
-        def decide(text, choose):
+        def decide(text, choose, parse=None):
             if text == "plain":
                 return "", ""
             return "How long?", "Clarification"

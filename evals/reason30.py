@@ -91,6 +91,11 @@ class Runtime:
             source = "Clarification"
         return (value, "stop", source) if value else self.chat(question, cwd, False)
 
+    def parse(self, question):
+        from axiom_semantic import propose
+        self.use()
+        return propose(self.model, self.tokenizer, self.counted, self.planner, question)
+
     def choose(self, question, options):
         from axiom_reason30 import choose
         self.use()
@@ -156,7 +161,16 @@ def evaluate(arm, run, cases, baseline=None):
                     rules[rule_grade] += 1
                     row.update(deterministic=direct, deterministic_grade=rule_grade)
                     start = perf_counter()
-                    answer, source = decide(question, runtime.choose)
+                    if arm == "reason31":
+                        answer, source = decide(question, runtime.choose)
+                    else:
+                        def parse(text):
+                            row["semantic_attempt"] = True
+                            return runtime.parse(text)
+
+                        answer, source = decide(question, runtime.choose, parse)
+                        if row.get("semantic_attempt"):
+                            row["semantic_accepted"] = source == "Reason"
                     finish = "stop"
                     if len(answer) > LIMIT:
                         # Chat hands an over-budget local answer straight to the regular model.
@@ -200,8 +214,10 @@ def evaluate(arm, run, cases, baseline=None):
 def main(argv):
     parser = argparse.ArgumentParser(prog="axiom bench --reason30")
     parser.add_argument("run", help="local roles-v1 run used by the 2.9.10 baseline")
-    parser.add_argument("--arm", required=True, choices=("baseline", "routed", "combined"))
+    parser.add_argument("--arm", required=True, choices=("baseline", "routed", "reason31", "combined"))
     packet = parser.add_mutually_exclusive_group()
+    packet.add_argument("--holdout32", action="store_true", help="use the independent 3.2 confirmation set")
+    packet.add_argument("--transfer32", action="store_true", help="use the 3.2 schedule transfer set")
     packet.add_argument("--transfer31", action="store_true", help="use the 3.1 mixed transfer set")
     packet.add_argument("--holdout31", action="store_true", help="use the final 3.1 transfer check")
     packet.add_argument("--audit31", action="store_true", help="use the 3.1 schedule audit")
@@ -213,7 +229,11 @@ def main(argv):
     if args.baseline and args.arm != "combined":
         parser.error("--baseline only applies to combined")
     try:
-        if args.transfer31:
+        if args.holdout32:
+            from evals.reason32_holdout import CASES
+        elif args.transfer32:
+            from evals.reason32_cases import CASES
+        elif args.transfer31:
             from evals.reason31_cases import CASES
         elif args.holdout31:
             from evals.reason31_holdout import CASES

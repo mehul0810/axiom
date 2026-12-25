@@ -1,4 +1,4 @@
-"""Bounded duration plans for opt-in Reason 3.1. No generated expressions."""
+"""Bounded duration plans for opt-in Reason 3.2. No generated expressions."""
 from dataclasses import dataclass
 from itertools import combinations
 import re
@@ -185,7 +185,7 @@ def _select(question, text, facts, values, candidates, selector):
     return "", "Which tasks run together, and which run separately?"
 
 
-def decide(question, choose=None):
+def decide(question, choose=None, parse=None):
     """Return a checked duration, a clarification or an empty handoff to 2.9.10."""
     defer = ("", "")
     if not 1 <= len(question) <= 768 or not question.isprintable() or not question.isascii():
@@ -227,6 +227,11 @@ def decide(question, choose=None):
                 value = None
             if value:
                 return value, "Reason"
+            if parse:
+                from axiom_semantic import solve
+                value = solve(expanded, slots, parse)
+                if value:
+                    return value, "Reason"
         return ask("What are the durations and prerequisites for each task?")
     if not facts or len(facts) > 5 or len(re.findall(r"\d+", text)) != len(facts):
         return defer

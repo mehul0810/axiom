@@ -569,7 +569,7 @@ def chat(
     daemon_label = " (daemon)" if getattr(generate, "_axiom_daemon", False) else ""
     print(f"Axiom chat · {model_key}{daemon_label} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
     if reason3:
-        print("Experimental Reason 3.1: /reason QUESTION checks one standalone question without tools.")
+        print("Experimental Reason 3.2: /reason QUESTION checks one standalone question without tools.")
     elif reason_run:
         print(f"Experimental Reason: /reason QUESTION uses {reason_run} for one standalone question. Tools off for that turn.")
     if route:
@@ -656,7 +656,14 @@ def chat(
                 ensure_model()
                 return choose(model, tokenizer, generate, planner, text, options)
 
-            value, label = decide(question, select)
+            def parse(text):
+                from axiom_semantic import LIMIT, propose
+                if max_tokens < LIMIT:
+                    return ""
+                ensure_model()
+                return propose(model, tokenizer, generate, planner, text)
+
+            value, label = decide(question, select, parse)
             if value:
                 return (value, label) if len(value) <= max_tokens else ("", "")
         expected, source = reason_route(question, max_tokens)
@@ -1131,7 +1138,7 @@ def main():
     parser.add_argument("--tools", action="store_true", help="Enable structured JSON tool calling")
     parser.add_argument("--auto", action="store_true", help="Auto-approve save_script/run_blender tool calls")
     parser.add_argument("--idle-timeout", type=int, default=120, help="Seconds idle before unloading model weights (0 disables)")
-    parser.add_argument("--reason3", action="store_true", help="Enable experimental local Reason 3.1 for /reason")
+    parser.add_argument("--reason3", action="store_true", help="Enable experimental local Reason 3.2 for /reason")
     parser.add_argument("--reason-run", metavar="RUN", help="Enable /reason for one question at a time with a local roles-v1 adapter")
     parser.add_argument("--use-daemon", action="store_true", help="Share one model instance across sessions via axiom daemon")
     args = parser.parse_args()

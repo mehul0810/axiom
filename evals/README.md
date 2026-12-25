@@ -476,3 +476,54 @@ All 1,024 schedules matched and all 1,024 missing-duration variants elicited
 clarifications. This exercises one grammar and one duration vector.
 Independent testing of broader wording is still needed before changing
 defaults. The [3.0 promotion criteria](#local-measurements) remain unmet.
+
+## Reason 3.2
+
+Use the [Reason benchmark](#reason-30) with the same local model and
+adapter. The `reason31` arm runs the prior path with semantic proposals
+disabled. The `combined` arm allows one bounded proposal after an unresolved
+named schedule. The CLI retains the existing `--reason30` entry point.
+Reports mark attempts and accepted proposals without storing model rows.
+
+```sh
+mkdir -p local/reason32
+for packet in transfer32 holdout32; do
+    for arm in reason31 combined; do
+        ./axiom bench --reason30 reason297-pilot --arm "$arm" "--$packet" --output "local/reason32/$packet-$arm.json"
+    done
+done
+```
+
+### Paired measurements
+
+Local MLX GPU, eco, 64-token cap, qwen35-4b revision `0e7ffd5c629e`,
+reason297-pilot digest prefix `af6267a11b19`. No baseline reuse.
+Each packet was independently authored. The first parser was frozen before
+reading the transfer questions. After review and changes to the evidence
+checks, the revised parser ran on the untouched confirmation questions.
+The two first attempts therefore used different parser snapshots.
+
+| Packet and engine | Exact | Guesses on controls | Correct pairs | Proposals accepted / tried | Generated tokens | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Transfer, 3.1 | 1/24 | 0/12 | 1/12 | 0/0 | 3 | 1 |
+| Transfer, first 3.2 | 5/24 | 0/12 | 4/12 | 4/7 | 138 | 1096 |
+| Transfer, revised replay | 11/24 | 0/12 | 9/12 | 10/14 | 269 | 713 |
+| Confirmation, 3.1 | 2/20 | 0/10 | 1/10 | 0/0 | 5 | 637 |
+| Confirmation, revised 3.2 | 5/20 | 0/10 | 3/10 | 3/7 | 173 | 750 |
+
+The extra model pass has a real cost. Times exclude model loading and
+include all turns, including immediate clarifications. The transfer 3.1
+p95 misses its single generation. All accepted proposals in these runs
+gave the correct number. The ordinary chat fallback still gave a wrong
+number on one solvable question in each packet. On confirmation, 14 other
+solvable questions received UNKNOWN. A verified graph calculation cannot
+guarantee the interpretation of arbitrary language. The samples are small
+and the promotion criteria remain unmet. Both packets are now development data.
+
+The six older replays scored 197/200, 40/40 and 20/20 on the 3.0 sets,
+then 31/40, 10/16 and 10/12 on the 3.1 sets, with no numerical guesses
+on their 164 controls. The last result improved from 9/12. The other five
+scores held. A separate offline comparison found unchanged routing on
+222 earlier questions. After the measurements we tightened rejection of
+partial starts, shared workers and unrecognized relations. The proposal
+requests were identical across all eight packets in an offline comparison.
