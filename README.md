@@ -509,6 +509,10 @@ generation on Metal and tests code produced by the configured `code` model. Miss
 runtimes appear as skips. An incomplete live model benchmark exits nonzero.
 Verification runs locally. See [SETUP.md](SETUP.md) for requirements.
 
+For the [seven-suite public pilot](evals/PUBLIC.md), use
+`./axiom bench --public --check` after preparing the data. The comparison
+requires both locally trained Axiom pilots and a separate raw Qwen reference.
+
 For a broader model evaluation, run the [100-task benchmark](evals/README.md).
 Use a fresh output path. Run the reference solutions first to check the
 environment, then measure the installed model. An incomplete or failing

@@ -399,6 +399,9 @@ def run_batch(cases, args, key, purpose, previous=None, *, domain=None):
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
+    if argv and argv[0] == "--public":
+        from evals.public import main as public_main
+        return public_main(argv[1:])
     if argv and argv[0] == "--reason30":
         from evals.reason30 import main as reason30_main
         return reason30_main(argv[1:])
