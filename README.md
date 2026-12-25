@@ -312,7 +312,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.8.
+Restart open sessions and the shared daemon when upgrading to 2.9.9.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -526,7 +526,7 @@ suite returns a nonzero exit status. The optional report contains model replies.
 
 ## Optional Reason chat
 
-Axiom 2.9.8 can try a local [roles-v1 adapter](tuning/README.md#operation-classification)
+Axiom 2.9.9 can try a local [roles-v1 adapter](tuning/README.md#operation-classification)
 for one standalone question. Use a completed run name from this installation.
 The example assumes you trained `reason297-pilot`. No adapter ships with the
 checkout.
@@ -544,8 +544,13 @@ question about a clock shift, parallel jobs, score ranking or a chain of
 ordering clues. Include all relevant facts in the question. The specialist
 sees only this question. It receives no history, project files or tools.
 
-Axiom first looks for explicit clues it can solve locally. It accepts a
-specialist reply only when a complete plan yields the same answer. This
+Axiom can answer explicit rankings and unique before/after chains of
+four to six single-letter labels directly, without loading the adapter.
+Ask for the full order as joined letters. For example, try
+`/reason Scores A 4 B 5 C 3 D 1. Highest first. Return only the letters.`
+
+For time shifts and parallel jobs, Axiom accepts a specialist reply
+only when a complete plan yields the same answer as the local rules. This
 agreement check is a heuristic. Both paths can misinterpret the same
 wording. If the input is unsupported, the adapter is unavailable or the
 checks disagree, Axiom announces the handoff and sends the original

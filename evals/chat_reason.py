@@ -1,11 +1,16 @@
-"""Measure accepted specialist answers and handoffs independently of normal chat quality."""
+"""Measure Reason routing and optionally the actual tool-free regular chat replies."""
 import argparse
 from collections import Counter
+from contextlib import redirect_stdout
 import hashlib
+from io import StringIO
 import json
+from tempfile import TemporaryDirectory
 
-from axiom_reason_chat import candidate, specialist
+from axiom_reason_chat import route, specialist
 from evals.real298 import CASES
+
+LIMIT = 64
 
 
 def evaluate(run, cases=CASES):
@@ -14,8 +19,8 @@ def evaluate(run, cases=CASES):
     rows = []
     with specialist(run, power="eco") as (ask, weights):
         for key, question, expected in cases:
-            check = candidate(question)
-            answer = ask(question, check) if check else ""
+            check, source = route(question, LIMIT)
+            answer = ask(question, check) if source == "specialist" else check
             if check:
                 check_only["correct" if check == expected else "wrong"] += 1
             if answer:
@@ -24,23 +29,86 @@ def evaluate(run, cases=CASES):
                 outcome = "deferred" if expected is not None else "required_fallback"
             group = groups.setdefault(key.rsplit("_", 1)[0], Counter())
             group[outcome] += 1
-            rows.append(dict(id=key, answer=answer, outcome=outcome, eligible=bool(check)))
+            rows.append(dict(id=key, answer=answer, outcome=outcome, eligible=bool(check),
+                             source=source if answer else "fallback"))
     return dict(run=run, weights_sha256=weights,
                 cases_sha256=hashlib.sha256(json.dumps(cases).encode()).hexdigest(),
                 check_only=check_only, groups=groups, totals=sum(groups.values(), Counter()), cases=rows)
 
 
+def regular_replies(questions):
+    """One fresh chat per question. No specialist, tools, thread store or project files."""
+    from axiom_chat import CONTEXT, _stream_reply
+    from axiom_models import guarded_loader, resolve_model_path
+    from axiom_resources import Planner, model_session
+    from axiom.runtime.backend import make_mlx_backend
+    from tuning.adapters import BASES
+
+    key, path, spec = resolve_model_path(BASES["reasoning"], capability="chat")
+    planner = Planner("eco")
+    replies = []
+    with model_session("chat", planner=planner), TemporaryDirectory() as cwd:
+        load, release, generate = make_mlx_backend(path, device="gpu")
+        try:
+            model, tokenizer = guarded_loader(load, path, spec)()
+            for question in questions:
+                with redirect_stdout(StringIO()):
+                    answer, finish, *_ = _stream_reply(
+                        model, tokenizer, generate, [], question, LIMIT, "", None, planner,
+                        model_max_context=int(spec.get("max_context", CONTEXT)), cwd=cwd, tools_enabled=False)
+                replies.append((answer, finish))
+        finally:
+            model = tokenizer = None
+            release()
+    return dict(model=key, revision=spec["revision"], max_tokens=LIMIT), replies
+
+
+def end_to_end(report, cases, fallback_keys):
+    """Compare routed and plain answers on identical inputs, reusing each plain reply."""
+    config, replies = regular_replies([q for _, q, _ in cases])
+    scores = {name: Counter() for name in ("plain", "fallback", "final")}
+    for row, (key, _, expected), (plain, finish) in zip(report["cases"], cases, replies, strict=True):
+        target = expected if expected is not None else fallback_keys.get(key)
+        answer = row["answer"] or plain
+        row.update(plain=plain, finish=finish, final=answer)
+        if target is None:
+            row["final_outcome"] = "ungraded"
+            continue
+        plain_grade = "correct" if finish == "stop" and plain.strip() == target else "wrong"
+        scores["plain"][plain_grade] += 1
+        if not row["answer"]:
+            scores["fallback"][plain_grade] += 1
+            grade = plain_grade
+        else:
+            grade = "correct" if answer == target else "wrong"
+        scores["final"][grade] += 1
+        row["final_outcome"] = grade
+    report["end_to_end"] = dict(**config, **scores)
+
+
 def main(argv):
     parser = argparse.ArgumentParser(prog="axiom bench --chat-reason")
     parser.add_argument("run", help="completed roles-v1 training run")
-    parser.add_argument("--audit", action="store_true", help="use the independent chat audit")
+    packet = parser.add_mutually_exclusive_group()
+    packet.add_argument("--audit", action="store_true", help="use the independent chat audit")
+    packet.add_argument("--transfer", action="store_true", help="use the 2.9.9 transfer questions")
+    packet.add_argument("--confirm", action="store_true", help="use the independent 2.9.9 confirmation set")
+    parser.add_argument("--end-to-end", action="store_true", help="also generate and grade regular chat answers")
     try:
         args = parser.parse_args(argv)
-        cases = CASES
+        cases, keys = CASES, {}
         if args.audit:
             from evals.audit298 import CASES as audit
             cases = audit
+        if args.transfer:
+            from evals.transfer299 import CASES as transfer, FALLBACK_KEYS
+            cases, keys = transfer, FALLBACK_KEYS
+        if args.confirm:
+            from evals.confirm299 import CASES as confirm
+            cases = confirm
         result = evaluate(args.run, cases)
+        if args.end_to_end:
+            end_to_end(result, cases, keys)
     except (OSError, ImportError, RuntimeError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))

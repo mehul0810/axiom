@@ -242,14 +242,70 @@ acceptances. A deferred solvable question counts against coverage.
 ```sh
 ./axiom bench --chat-reason reason297-pilot
 ./axiom bench --chat-reason reason297-pilot --audit
+./axiom bench --chat-reason reason297-pilot --transfer --end-to-end
+./axiom bench --chat-reason reason297-pilot --confirm --end-to-end
 ```
 
 The [development set](real298.py) and [independent audit](audit298.py)
 contain synthetic everyday requests and ambiguous or unrelated controls.
-Both use the same eligibility check and short plan generation as
-`/reason`. For throughput, the benchmark loads the adapter once per set.
-It measures handoffs without generating or grading the regular chat replies.
-The answer keys and group names are used only for scoring.
+The [transfer set](transfer299.py) also includes ten unrelated questions
+with exact answer keys. They must go to regular chat. Ten ambiguous
+questions have no final answer key. Keys and group names are used only
+for scoring.
+
+By default the command measures routing. It uses the same rules and
+short plans as `/reason`, loading the adapter once per set. The
+`check_only` counts describe candidate values before plan verification.
+An accepted label order uses the rules directly. Numeric candidates
+still need agreement.
+
+Add `--end-to-end` to any set to release the adapter and generate one
+plain Qwen3.5 4B reply per question. Each generation uses normal chat
+guidance, an empty project and history, eco power, thinking off, 64
+output tokens and no cache or tools. Global instructions still apply.
+The report uses that same reply for any handoff and includes raw text.
+Keep it private. This measures single turns, excluding thread persistence
+and model switching latency.
+
+`plain` and `final` use the same graded questions. `fallback` counts
+only graded handoffs. A regular reply must finish normally and match
+the key exactly after trimming whitespace. Explanations, punctuation
+differences and truncated answers fail. The exit code checks routing
+only. The older sets do not consistently ask for terse output, so use
+the transfer set for the exact-answer comparison.
+
+### Axiom 2.9.9
+
+The two earlier sets went from 30 to 47 correct checked answers out of
+72, retaining every prior success. Development reached 23/40 and audit
+24/32. All 36 required handoffs were preserved. No incorrect answers
+were accepted. These sets informed development.
+
+| Transfer run | Checked correct | Required handoffs | Plain exact | Graded fallback exact | Final exact |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First unseen run | 15/40 | 20/20 | 15/50 | 13/35 | 28/50 |
+| Replay after rule changes | 25/40 | 20/20 | 15/50 | 12/25 | 37/50 |
+
+Neither run accepted a wrong checked answer. On the first run a missing
+parallel duration produced an incorrect candidate that the adapter did
+not confirm. The revised rules reject that input earlier and recognize
+more explicit list directions and concurrent starts. The replay used
+the same questions, so its gain does not measure generalization.
+
+Regular chat answered all ten unrelated questions exactly on replay,
+but only two of the remaining fifteen solvable handoffs. The final
+answers included four correct clock shifts, ten elapsed times, seven
+rankings and six orders. This small synthetic set used the same pilot
+adapter as 2.9.8. It provides no evidence of a change in model weights.
+
+The separate [confirmation set](confirm299.py) was unseen when the
+revised rules were evaluated. Six of 18 solvable questions received
+correct checked answers. All six controls were handed off. Plain chat
+matched 1/18 answers and the complete route matched 7/18, including
+1/12 graded handoffs. Wording still matters, particularly explicit
+24-hour format instructions and variations in ranking requests.
+
+### Axiom 2.9.8
 
 | Final run | Solvable | Correct accepted | Incorrect accepted | Solvable deferred | Required handoffs | Correct with rules alone |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

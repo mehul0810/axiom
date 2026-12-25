@@ -49,7 +49,8 @@ def _parallel_value(text, numbers):
     if len(numbers) not in (4, 5) or any(not re.fullmatch("[1-9][0-9]?", n) for n in numbers):
         return ""
     if re.search(r"\b(?:first|earliest|fastest|shortest|combined|sum|worker|person|labor|"
-                 r"separately|individually|aggregate|each|before both|before all)\b", text, re.I):
+                 r"longer|shorter|varies|unknown|unspecified|missing|separately|individually|"
+                 r"aggregate|each|before both|before all)\b", text, re.I):
         return ""
     request = re.split(r"[.!;]", text.rstrip(" .!?"))[-1]
     if re.search(
@@ -57,13 +58,15 @@ def _parallel_value(text, numbers):
         return ""
     if not re.search(r"\b(?:elapsed|total|overall|how long|how many minutes)\b", text, re.I):
         return ""
+    if len(numbers) == 4 and re.search(r"\bthree\b", text, re.I):
+        return ""
     positions = list(re.finditer(r"[0-9]+", text))
     setup = text[:positions[1].start()]
     final = text[positions[-2].end():]
-    if not re.search(r"\b(?:setup|set up|prep|preparation|prepar\w+|warmup|boot|brief|load|initial\w*|starting up)\b",
+    if not re.search(r"\b(?:setup|set up|prep|preparation|prepar\w+|setting up|warmup|boot|brief|load|initial\w*|starting up)\b",
                      setup, re.I):
         return ""
-    if not re.search(r"\b(?:parallel|concurrently|simultaneously|together|same time|all at once)\b",
+    if not re.search(r"\b(?:parallel|concurrently|simultaneous(?:ly)?|together|same (?:start|time)|all (?:[a-z]+ )?at once)\b",
                      text[positions[0].end():positions[-1].start()], re.I):
         return ""
     if not re.search(r"\b(?:then|after|once|finally|followed by|cleanup|wrap|follows)\b", final, re.I):
@@ -79,11 +82,69 @@ def _parallel_value(text, numbers):
     return str(times[0] + max(times[1:-1]) + times[-1])
 
 
+# Only promote explicit label/value pairs and complete binary clues. The
+# surrounding words may describe the list and its format, not additional rules.
+_SCORE = re.compile(r"\b[A-Z](?:\s*[:=]\s*|\s+(?:(?:scored|got|earned|has|with|at)\s+)?)[1-9][0-9]?\b")
+_FRAME = set("""
+a the these those this here are is was were came in as our my for from by on of at with and to
+please can you help me we need give list sort order rank put appear arrange reconstruct return reply output
+answer only just all full whole final complete correct exact unique sequence ranking lineup
+them print chapter relay run what what's which how should did do they be ordered line up goes go when who speaks
+letters labels codes ids teams players entries items tasks steps scores points votes totals score
+amount bids leaderboard penalty error quiz squads samples sample team judges gave golf rally choirs
+dance finals contest results marks places positions acts running slides stops route arrivals parcels
+arrive pieces display workshop sessions printer finished tasting queue tracks playlist events
+joined together unbroken concatenated concatenate uppercase string single continuous uninterrupted
+""".split())
+
+
+_OTHER_OUTPUT = re.compile(
+    r"\b(?:only|just) (?:the )?(?:highest|lowest|scores?|points?|votes?|totals?)\b"
+    r"|\b(?:give|list|return|output|reply|answer|print|what are) (?:me )?(?:with )?"
+    r"(?:(?:all|the|these|those) ){0,2}(?:scores?|points?|votes?|totals?)\b"
+    r"|\b(?:and|with) (?:the )?(?:scores|points|votes|totals)\b"
+    r"|(?:^|[.!?;])\s*(?:is|was|are|were|did|does|do|should)\b"
+    r"|\b(?:who|which) (?:goes|is|was|comes|has|got|scored)\b", re.I)
+
+
+def _label_value(text):
+    # Explicit cardinality must agree with the complete label set.
+    count = len(set(re.findall(r"\b[A-Z]\b", text)))
+    if 4 <= count <= 6:
+        word = ("four", "five", "six")[count - 4]
+        text = re.sub(rf"\ball {word}\b", "all", text, flags=re.I)
+    if _OTHER_OUTPUT.search(text):
+        return ""
+    text = re.sub(r"\b(?:came|played|ran|belongs|must happen) (before|after)\b", r"\1", text)
+    if re.search(r"[0-9]", text):
+        text = re.sub(r"\b(highest|lowest) (?:score|points?) to (lowest|highest)\b",
+                      r"\1 to \2", text, flags=re.I)
+        text = re.sub(r"\bmost (?:points )?to (?:fewest|least)\b", "highest to lowest", text, flags=re.I)
+        text = re.sub(r"\bfewest (?:points )?to most\b", "lowest to highest", text, flags=re.I)
+        # A rank qualifier must describe the measured value.
+        for match in recovery._RANK.finditer(text):
+            words = match.group().lower().split()
+            if len(words) == 3 and words[-1] == "first" and words[1] not in {"score", "points", "value", "votes"}:
+                return ""
+        remainder = recovery._RANK.sub(" ", _SCORE.sub(" ", text))
+    else:
+        text = re.sub(r"\bfrom (?:first to last|front to back)\b", " ", text, flags=re.I)
+        remainder = recovery._PAIR.sub(" ", text)
+        # Allow a concrete plural object in a list request (e.g. "Arrange the books").
+        remainder = re.sub(r"\b(?:arrange|order|sort|list|schedule) (?:the|these) [a-z]{3,20}s\b",
+                           " ", remainder, flags=re.I)
+    if re.search(r"[^a-zA-Z\s.,?!:;']|\b[A-Z]\b", remainder):
+        return ""
+    if not set(re.findall(r"[a-z']+", remainder.lower())) <= _FRAME:
+        return ""
+    return recovery.recover(text)
+
+
 def candidate(question):
     """Conservative eligibility check. Empty means defer to the normal chat model."""
     if not 1 <= len(question) <= 768 or not question.isascii() or not question.isprintable():
         return ""
-    text = re.sub(r"\bwithout (?:spaces|punctuation|separators)\b", "", question, flags=re.I)
+    text = recovery._FORMAT.sub(" ", question)
     if (_UNSUPPORTED.search(text) or text.count("?") > 1
             or re.search(r"[<>{}\[\]@#$%/\\|*+]|-\s*[0-9]|[0-9]\.[0-9]|n't\b", text)):
         return ""
@@ -93,14 +154,22 @@ def candidate(question):
         return _clock_value(text, clocks[0], numbers) if len(clocks) == 1 else ""
     if _DURATION.search(text):
         return _parallel_value(text, numbers)
-    if re.search(r"\b(?:the|just|only) (?:very )?(?:first|last|best|worst|highest|lowest) (?:letter|label|item|entry|player|team|bid|score)\b"
+    if re.search(r"\b(?:the|just|only) (?:very )?(?:first|last|best|worst|highest|lowest) (?:letter|label|item|entry|player|team|bid|score(?! first\b))\b"
                  r"|\b(?:second|third|fourth|fifth|sixth|runner[- ]up|who wins|one label|one letter)\b", text, re.I):
         return ""
     if re.search(r"\b(?:who|which|what) (?:\w+ )?(?:first|last|second|third|next|winner|highest|lowest)\b"
                  r"|\b(?:alphabetic\w*|by (?:letter|label|name|id)s?|position|index|only the first|winner)\b",
                  text, re.I):
         return ""
-    return recovery.recover(question)
+    return _label_value(text)
+
+
+def route(question, limit):
+    """Label orders are complete locally. Numeric answers still need a plan."""
+    value = candidate(question)
+    if not value or len(value) > limit:
+        return "", "fallback"
+    return value, "rule" if value.isalpha() else "specialist"
 
 
 def predict(question, expected, model, tokenizer, generate, planner, limit):

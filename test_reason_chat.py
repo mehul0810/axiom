@@ -11,7 +11,7 @@ from unittest.mock import Mock, patch
 import axiom_chat as chat
 import axiom_reason_chat as reason
 from axiom_threads import ThreadStore
-from evals import audit298, chat_reason, real298
+from evals import audit298, chat_reason, confirm299, real298, transfer299
 from tuning import roles, roles_corpus, transfer297, confirm297, audit297
 from tuning.datasets import template
 
@@ -132,7 +132,7 @@ class ReasonTests(unittest.TestCase):
     def test_unseen_and_no_keys_sent_to_predictor(self):
         old = [r["prompt"] for packet in (transfer297, confirm297, audit297) for r in packet.rows()]
         old.extend(r["prompt"] for split in ("train", "valid") for r in roles_corpus.rows(split))
-        for packet in (real298.CASES, audit298.CASES):
+        for packet in (real298.CASES, audit298.CASES, transfer299.CASES, confirm299.CASES):
             self.assertFalse(set(map(template, old)) & {template(q) for _, q, _ in packet})
             old.extend(q for _, q, _ in packet)
         ask = Mock(return_value="00:15")
@@ -140,3 +140,87 @@ class ReasonTests(unittest.TestCase):
             data = chat_reason.evaluate("trial", [("clock_01", QUESTION, "wrong"), ("other_02", "Hello", None)])
         ask.assert_called_once_with(QUESTION, "00:15")
         self.assertEqual(data["totals"], {"wrong": 1, "required_fallback": 1})
+
+    def test_rule_orders_do_not_load_weights_or_call_tools(self):
+        scores = "Scores A 4 B 5 C 3 D 1. Highest first. Return only the letters."
+        chain = "D played after C. A ran before B. C came after B. Give the order."
+        ranking = "A scored 24, B scored 50, C scored 12, D scored 38. Rank all four from highest to lowest."
+        self.assertEqual(reason.route(ranking, 64), ("BDAC", "rule"))
+        self.assertEqual(reason.route(ranking.replace("four", "five"), 64), ("", "fallback"))
+        self.assertEqual(reason.route(scores, 3), ("", "fallback"))
+        with patch.object(reason, "specialist") as load, patch.object(chat, "_stream_reply") as plain, \
+             patch.object(chat, "parse_tool_call") as parse:
+            out = self.session(["/reason " + scores, "/reason " + chain], reason_run="trial", tools_enabled=True)
+            self.assertIn("axiom [Reason] > BACD", out)
+            self.assertIn("axiom [Reason] > ABCD", out)
+            load.assert_not_called()
+            plain.assert_not_called()
+            parse.assert_not_called()
+        saved = self.store.load(self.thread)
+        self.assertEqual([m["content"] for m in saved["messages"]], [scores, "BACD", chain, "ABCD"])
+
+    def test_only_full_unconditional_label_answers(self):
+        scores = "Scores A 4 B 5 C 3 D 1. "
+        order = "A before B. B before C. C before D. "
+        self.assertEqual(reason.route(scores + "Rank with the highest score first.", 64), ("BACD", "rule"))
+        for text in (
+            scores + "List only the scores highest first.",
+            scores + "Highest first. Give labels and scores.",
+            scores + "Give only the highest score first.",
+            scores + "Highest first after applying a penalty.",
+            scores + "Lowest first, then descending.",
+            scores + "Highest first. Return letters with spaces.",
+            "Scores A 4 B 4 C 3 D 1. Highest first.",
+            "A 4 B 5 C 3 D. Highest first.",
+            order + "Is this order possible?",
+            order + "Who goes at the front?",
+            order + "Is this a unique order?",
+            order + "Is this correct?",
+            order + "Are these in order?",
+            scores + "List all the scores highest first.",
+            scores + "Highest first. Return all four scores.",
+            order + "Except D. List the order.",
+            order + "D before A.",
+            "A before C. B before C. C before D. Return order.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(reason.route(text, 64), ("", "fallback"))
+
+    def test_end_to_end_counts_only_graded_completed_answers(self):
+        cases = [("rank_1", "Scores A 4 B 5 C 3 D 1. Highest first.", "BACD"),
+                 ("clock_1", QUESTION, "00:15"), ("other_1", "Name a color.", None),
+                 ("other_2", "Reply blue.", None)]
+        with patch.object(chat_reason, "specialist", return_value=nullcontext((Mock(return_value=""), "h"))):
+            report = chat_reason.evaluate("trial", cases)
+        replies = [("ACDB", "stop"), ("00:15", "length"), ("red", "stop"), (" blue ", "stop")]
+        with patch.object(chat_reason, "regular_replies", return_value=({}, replies)) as plain:
+            chat_reason.end_to_end(report, cases, {"other_2": "blue"})
+        plain.assert_called_once_with([q for _, q, _ in cases])
+        self.assertEqual(report["end_to_end"]["plain"], {"correct": 1, "wrong": 2})
+        self.assertEqual(report["end_to_end"]["fallback"], {"correct": 1, "wrong": 1})
+        self.assertEqual(report["end_to_end"]["final"], {"correct": 2, "wrong": 1})
+        self.assertEqual(report["cases"][2]["final_outcome"], "ungraded")
+
+    def test_frozen_questions_only_pass_safe_candidates(self):
+        for cases in (real298.CASES, audit298.CASES, transfer299.CASES, confirm299.CASES):
+            for key, question, expected in cases:
+                with self.subTest(key=key, question=question):
+                    value, source = reason.route(question, 64)
+                    if value:
+                        self.assertEqual(value, expected)
+                    if expected is None:
+                        self.assertEqual(source, "fallback")
+
+    def test_regular_benchmark_uses_isolated_tool_free_turns_and_releases_on_error(self):
+        release = Mock()
+        with patch("axiom_models.resolve_model_path", return_value=("key", ".", dict(revision="r"))), \
+             patch("axiom_models.check_snapshot"), patch("axiom_resources.model_session", return_value=nullcontext()), \
+             patch("axiom.runtime.backend.make_mlx_backend", return_value=(lambda: (1, 2), release, 3)), \
+             patch.object(chat, "_stream_reply", side_effect=[("yes", "stop"), RuntimeError("abort")]) as reply:
+            with self.assertRaisesRegex(RuntimeError, "abort"):
+                chat_reason.regular_replies(["one", "two"])
+        release.assert_called_once()
+        for call, text in zip(reply.call_args_list, ["one", "two"], strict=True):
+            self.assertEqual(call.args[3:8], ([], text, 64, "", None))
+            self.assertFalse(call.kwargs["tools_enabled"])
+            self.assertFalse(Path(call.kwargs["cwd"]).exists())

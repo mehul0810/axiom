@@ -635,13 +635,13 @@ def chat(
         return ensure_model()
 
     def reason_answer(question):
-        from axiom_reason_chat import candidate, specialist
+        from axiom_reason_chat import route as reason_route, specialist
 
         active_project()
         validate_message(question)
-        expected = candidate(question)
-        if not expected or len(expected) > max_tokens:
-            return ""
+        expected, source = reason_route(question, max_tokens)
+        if source != "specialist":
+            return expected
         unload_model("Preparing isolated Reason model")
         try:
             with specialist(reason_run, device=local_device or "gpu", power=power) as (ask, _):
