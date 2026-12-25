@@ -316,7 +316,7 @@ def print_help():
 def _stream_reply(
     model, tokenizer, generate, history, text, max_tokens, summary, cache, planner,
     profile_mode="auto", model_max_context=CONTEXT, thinking_mode="off",
-    tools_enabled=False, cwd=None, continuing=False, route=False,
+    tools_enabled=False, cwd=None, continuing=False, route=False, reason_fallback=False,
 ):
     plan = planner(max_tokens) if planner is not None else None
     if getattr(plan, "blocked", ""):
@@ -328,6 +328,11 @@ def _stream_reply(
     clean_history = [{"role": m["role"], "content": m["content"]} for m in history]
     original_summary = summary
     guidance = reply_guidance(text, tools=tools_enabled, history=clean_history)
+    if reason_fallback:
+        from axiom_reason_chat import fallback_guidance
+        hint = fallback_guidance(text)
+        if hint:
+            guidance = (guidance + "\n" + hint).strip()
     removed = 0
     # The new summary also costs tokens. Rebudget it before generating this turn.
     while True:
@@ -635,26 +640,28 @@ def chat(
         return ensure_model()
 
     def reason_answer(question):
-        from axiom_reason_chat import route as reason_route, specialist
+        from axiom_reason_chat import clarification, route as reason_route, specialist
 
         active_project()
         validate_message(question)
         expected, source = reason_route(question, max_tokens)
-        if source != "specialist":
-            return expected
+        if source == "fallback":
+            return clarification(question, max_tokens), "Clarification"
+        if source == "rule":
+            return expected, "Reason"
         unload_model("Preparing isolated Reason model")
         try:
             with specialist(reason_run, device=local_device or "gpu", power=power) as (ask, _):
-                return ask(question, expected, max_tokens)
+                return ask(question, expected, max_tokens), "Reason"
         except (OSError, ValueError, ImportError, RuntimeError) as error:
             print(f"[Reason unavailable: {error}]")
-            return ""
+            return "", ""
 
     def run_turn(prompt_text, is_continue=False, allow_auto_continue=False, _tool_step=0, reason=False):
         nonlocal history, summary, last_answer, last_truncated, continuation_key, revision
-        answer = reason_answer(prompt_text) if reason else ""
-        checked = bool(answer)
-        if checked:
+        answer, label = reason_answer(prompt_text) if reason else ("", "")
+        local_reply = bool(answer)
+        if local_reply:
             # This path skips ordinary prompt budgeting. Bound the active suffix
             # and advance the same transactional compaction watermark as chat.
             dropped = history[:-30]
@@ -670,7 +677,7 @@ def chat(
                 model, tokenizer, generate, history, prompt_text, max_tokens, summary, cache, planner,
                 profile_mode=profile_mode, model_max_context=model_max_context,
                 thinking_mode=thinking_mode, tools_enabled=tools_enabled and not is_continue and not reason,
-                cwd=thread_cwd, continuing=is_continue, route=route,
+                cwd=thread_cwd, continuing=is_continue, route=route, reason_fallback=reason,
             )
         if finish not in ("stop", "length"):
             print("Generation stopped unexpectedly. The turn was not saved.")
@@ -694,12 +701,12 @@ def chat(
             revision += 1
             for message, message_id in zip(turn, ids):
                 message["id"] = message_id
-        if checked:
-            print(f"axiom [Reason] > {answer}")
+        if local_reply:
+            print(f"axiom [{label}] > {answer}")
         last_answer = combined
         last_truncated = truncated
         continuation_key = model_key if last_truncated else None
-        if cache is not None and not checked:
+        if cache is not None and not local_reply:
             cache.commit()
         summary = new_summary
         history = [*retained, *turn]

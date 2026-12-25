@@ -7,7 +7,7 @@ from io import StringIO
 import json
 from tempfile import TemporaryDirectory
 
-from axiom_reason_chat import route, specialist
+from axiom_reason_chat import clarification, fallback_guidance, route, specialist
 from evals.real298 import CASES
 
 LIMIT = 64
@@ -21,6 +21,7 @@ def evaluate(run, cases=CASES):
         for key, question, expected in cases:
             check, source = route(question, LIMIT)
             answer = ask(question, check) if source == "specialist" else check
+            follow_up = clarification(question, LIMIT) if source == "fallback" else ""
             if check:
                 check_only["correct" if check == expected else "wrong"] += 1
             if answer:
@@ -30,13 +31,13 @@ def evaluate(run, cases=CASES):
             group = groups.setdefault(key.rsplit("_", 1)[0], Counter())
             group[outcome] += 1
             rows.append(dict(id=key, answer=answer, outcome=outcome, eligible=bool(check),
-                             source=source if answer else "fallback"))
+                             clarification=follow_up, source="clarification" if follow_up else source if answer else "fallback"))
     return dict(run=run, weights_sha256=weights,
                 cases_sha256=hashlib.sha256(json.dumps(cases).encode()).hexdigest(),
                 check_only=check_only, groups=groups, totals=sum(groups.values(), Counter()), cases=rows)
 
 
-def regular_replies(questions):
+def regular_replies(questions, *, guided=False):
     """One fresh chat per question. No specialist, tools, thread store or project files."""
     from axiom_chat import CONTEXT, _stream_reply
     from axiom_models import guarded_loader, resolve_model_path
@@ -55,7 +56,8 @@ def regular_replies(questions):
                 with redirect_stdout(StringIO()):
                     answer, finish, *_ = _stream_reply(
                         model, tokenizer, generate, [], question, LIMIT, "", None, planner,
-                        model_max_context=int(spec.get("max_context", CONTEXT)), cwd=cwd, tools_enabled=False)
+                        model_max_context=int(spec.get("max_context", CONTEXT)), cwd=cwd, tools_enabled=False,
+                        reason_fallback=guided)
                 replies.append((answer, finish))
         finally:
             model = tokenizer = None
@@ -66,19 +68,29 @@ def regular_replies(questions):
 def end_to_end(report, cases, fallback_keys):
     """Compare routed and plain answers on identical inputs, reusing each plain reply."""
     config, replies = regular_replies([q for _, q, _ in cases])
-    scores = {name: Counter() for name in ("plain", "fallback", "final")}
+    guided = [(row, question) for row, (_, question, _) in zip(report["cases"], cases, strict=True)
+              if not row["answer"] and not row.get("clarification") and fallback_guidance(question)]
+    if guided:
+        _, extra = regular_replies([question for _, question in guided], guided=True)
+        for (row, _), (reply, stop) in zip(guided, extra, strict=True):
+            row.update(guided=reply, guided_finish=stop)
+    scores = {name: Counter() for name in ("plain", "plain_fallback", "fallback", "final")}
     for row, (key, _, expected), (plain, finish) in zip(report["cases"], cases, replies, strict=True):
         target = expected if expected is not None else fallback_keys.get(key)
-        answer = row["answer"] or plain
+        answer = row["answer"] or row.get("clarification") or row.get("guided", plain)
         row.update(plain=plain, finish=finish, final=answer)
         if target is None:
             row["final_outcome"] = "ungraded"
             continue
         plain_grade = "correct" if finish == "stop" and plain.strip() == target else "wrong"
         scores["plain"][plain_grade] += 1
-        if not row["answer"]:
-            scores["fallback"][plain_grade] += 1
-            grade = plain_grade
+        if row.get("clarification"):
+            grade = "wrong"
+        elif not row["answer"]:
+            scores["plain_fallback"][plain_grade] += 1
+            completed = row.get("guided_finish", finish) == "stop"
+            grade = "correct" if completed and answer.strip() == target else "wrong"
+            scores["fallback"][grade] += 1
         else:
             grade = "correct" if answer == target else "wrong"
         scores["final"][grade] += 1
@@ -93,6 +105,7 @@ def main(argv):
     packet.add_argument("--audit", action="store_true", help="use the independent chat audit")
     packet.add_argument("--transfer", action="store_true", help="use the 2.9.9 transfer questions")
     packet.add_argument("--confirm", action="store_true", help="use the independent 2.9.9 confirmation set")
+    packet.add_argument("--clock", action="store_true", help="use the independent 2.9.10 clock questions")
     parser.add_argument("--end-to-end", action="store_true", help="also generate and grade regular chat answers")
     try:
         args = parser.parse_args(argv)
@@ -106,6 +119,9 @@ def main(argv):
         if args.confirm:
             from evals.confirm299 import CASES as confirm
             cases = confirm
+        if args.clock:
+            from evals.clock2910 import CASES as clocks
+            cases = clocks
         result = evaluate(args.run, cases)
         if args.end_to_end:
             end_to_end(result, cases, keys)

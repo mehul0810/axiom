@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 import re
 
+import axiom_clock
 from axiom_models import check_snapshot, resolve_model_path
 from axiom_resources import Planner, model_session
 from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors
@@ -16,18 +17,51 @@ _UNSUPPORTED = re.compile(
     r"zones?|utc|gmt|dst|yesterday|tomorrow|previous|above|following day|"
     r"explain|show|write|code|script|command|file|translate|email|delete|save|run tool|"
     r"percent|per|average|median|difference|ties|tied|omit|exclude|reverse|filter|top|bottom)\b", re.I)
-_MIN = r"(?:minutes?|mins?)"
+_MIN = axiom_clock.MINUTES
 _DURATION = re.compile(rf"\b([1-9][0-9]?)[ -]*{_MIN}\b", re.I)
-_CLOCK = re.compile(r"\b([01][0-9]|2[0-3]):([0-5][0-9])\b")
+_CLOCK = axiom_clock.CLOCK
 _LATER = r"(?:plus|add|delayed|delay|postponed|later|late|after|extended)"
 _EARLIER = r"(?:minus|subtract|earlier|early|before|ago|advanced|sooner)"
 
 
+def _missing_clock_fact(text):
+    durations = list(_DURATION.finditer(text))
+    if len(durations) == 1:
+        if (re.search(r"\b(?:ends?|finishes?) at \d\d:\d\d", text, re.I)
+                and re.search(r"\bbefore (?:\w+ ){0,3}(?:starts?|begins?)\b", text, re.I)):
+            return "What time does the event start?"
+        if re.search(r"\b(?:for|takes?) \d+[- ]minutes? after \w+ing\b", text, re.I):
+            return "How long does the preceding step take?"
+        if (re.search(r"\b(?:drive|walk|ride) to [^.?!]+ and wait \d+", text, re.I)
+                or re.search(r"\bminutes? (?:parking|waiting) after (?:my|the) (?:drive|ride|walk)\b", text, re.I)):
+            return "How long is the journey?"
+        if re.search(r"\b(?:clock|watch)\b.*\boff by\b", text, re.I) and not re.search(
+                r"\b(?:fast|slow|ahead|behind)\b", text, re.I):
+            return "Is the clock fast or slow?"
+    departure = re.search(r"\b(?:when|what time)\b[^?.!]*\b(?:leave|depart|set (?:out|off)|start (?:driving|walking))\b",
+                          text, re.I)
+    if (departure and len(durations) == 1
+            and re.search(rf"\b{_MIN} (?:early|before|ahead)\b", text, re.I)
+            and re.search(r"\b(?:arrive|arrival|reach|get (?:to|there)|catch|be (?:there|at))\b", text, re.I)):
+        return "How long is the journey?"
+    if len(durations) == 2 and re.fullmatch(
+            r"\s*(?:(?:earlier|later|before|after) )?and (?:add |subtract )?",
+            text[durations[0].end():durations[1].start()], re.I):
+        return "Are the shifts sequential or separate?"
+    clock = _CLOCK.search(text)
+    if (clock and re.search(r"\b(?:moved|rescheduled|shifted) by\b", text[clock.end():], re.I)
+            and not re.search(r"\b(?:earlier|later|ahead|delayed|postponed|forward|back|backward)\b", text, re.I)):
+        return "Was it moved earlier or later?"
+    return ""
+
+
 def _clock_value(text, clock, numbers):
+    if _missing_clock_fact(text):
+        return ""
     shifts = numbers[2:]
     if not 1 <= len(shifts) <= 2 or clock.groups() != tuple(numbers[:2]):
         return ""
-    if re.search(r"\b(?:forward|back|elapsed|duration|how many|how long|deadline|by when|until)\b", text, re.I):
+    if re.search(r"\b(?:around|roughly|about|approximately|unknown|perhaps|forward|back|elapsed|duration|how many|how long|deadline|by when|until)\b", text, re.I):
         return ""
     if re.search(r"\b(?:original(?:ly)?|scheduled time|on time|should have|was due to|"
                  r"arrived|departed|actual|would have|was supposed|should it have)\b", text, re.I):
@@ -38,11 +72,8 @@ def _clock_value(text, clock, numbers):
     cues = re.findall(rf"\b(?:{_LATER}|{_EARLIER})\b", rest, re.I)
     if len(cues) != len(shifts):
         return ""
-    minute = int(clock[1]) * 60 + int(clock[2])
-    for cue, amount in zip(cues, shifts):
-        minute += int(amount) * (1 if re.fullmatch(_LATER, cue, re.I) else -1)
-    hour, minute = divmod(minute % 1440, 60)
-    return f"{hour:02d}:{minute:02d}"
+    return axiom_clock.shifted(clock, [int(amount) * (1 if re.fullmatch(_LATER, cue, re.I) else -1)
+                                       for cue, amount in zip(cues, shifts)])
 
 
 def _parallel_value(text, numbers):
@@ -94,7 +125,7 @@ letters labels codes ids teams players entries items tasks steps scores points v
 amount bids leaderboard penalty error quiz squads samples sample team judges gave golf rally choirs
 dance finals contest results marks places positions acts running slides stops route arrivals parcels
 arrive pieces display workshop sessions printer finished tasting queue tracks playlist events
-joined together unbroken concatenated concatenate uppercase string single continuous uninterrupted
+their scored awarded joined together unbroken concatenated concatenate uppercase string single continuous uninterrupted
 """.split())
 
 
@@ -113,6 +144,8 @@ def _label_value(text):
     if 4 <= count <= 6:
         word = ("four", "five", "six")[count - 4]
         text = re.sub(rf"\ball {word}\b", "all", text, flags=re.I)
+        text = re.sub(rf"\b{word} (?=letters|labels|bids|teams|players|entries)", "", text, flags=re.I)
+    text = re.sub(r"\bin one string\b", "in a single string", text, flags=re.I)
     if _OTHER_OUTPUT.search(text):
         return ""
     text = re.sub(r"\b(?:came|played|ran|belongs|must happen) (before|after)\b", r"\1", text)
@@ -121,6 +154,10 @@ def _label_value(text):
                       r"\1 to \2", text, flags=re.I)
         text = re.sub(r"\bmost (?:points )?to (?:fewest|least)\b", "highest to lowest", text, flags=re.I)
         text = re.sub(r"\bfewest (?:points )?to most\b", "lowest to highest", text, flags=re.I)
+        text = re.sub(r"\blow to high\b", "lowest to highest", text, flags=re.I)
+        text = re.sub(r"\bhigh to low\b", "highest to lowest", text, flags=re.I)
+        text = re.sub(r"\bdescending order, highest first\b", "descending", text, flags=re.I)
+        text = re.sub(r"\bascending order, lowest first\b", "ascending", text, flags=re.I)
         # A rank qualifier must describe the measured value.
         for match in recovery._RANK.finditer(text):
             words = match.group().lower().split()
@@ -140,10 +177,8 @@ def _label_value(text):
     return recovery.recover(text)
 
 
-def candidate(question):
+def _candidate(question):
     """Conservative eligibility check. Empty means defer to the normal chat model."""
-    if not 1 <= len(question) <= 768 or not question.isascii() or not question.isprintable():
-        return ""
     text = recovery._FORMAT.sub(" ", question)
     if (_UNSUPPORTED.search(text) or text.count("?") > 1
             or re.search(r"[<>{}\[\]@#$%/\\|*+]|-\s*[0-9]|[0-9]\.[0-9]|n't\b", text)):
@@ -165,11 +200,61 @@ def candidate(question):
 
 
 def route(question, limit):
-    """Label orders are complete locally. Numeric answers still need a plan."""
-    value = candidate(question)
+    """Use whole-question clock rules before the broader plan-assisted candidates."""
+    if not 1 <= len(question) <= 768 or not question.isascii() or not question.isprintable():
+        return "", "fallback"
+    direct = axiom_clock.direct(question)
+    if direct:
+        return (direct, "rule") if len(direct) <= limit else ("", "fallback")
+    value = _candidate(axiom_clock.operands(question))
     if not value or len(value) > limit:
         return "", "fallback"
     return value, "rule" if value.isalpha() else "specialist"
+
+
+def candidate(question):
+    return route(question, 768)[0]
+
+
+def clarification(text, limit):
+    """Ask directly when the request lacks a necessary input. Never label this a solution."""
+    if len(text) > 768 or not text.isascii() or not text.isprintable():
+        return ""
+    body = axiom_clock.operands(text)
+    intent = re.sub(r"\b(?:the|a|my) show\b", "event", body, flags=re.I)
+    if len(_CLOCK.findall(body)) != 1 or not _DURATION.search(body) or _UNSUPPORTED.search(intent):
+        return ""
+    question = _missing_clock_fact(body)
+    return question if len(question) <= limit else ""
+
+
+def fallback_guidance(text):
+    """Give chat arithmetic options, never a guessed direction or a checked answer."""
+    if len(text) > 768 or not text.isascii() or not text.isprintable():
+        return ""
+    body = axiom_clock.operands(text)
+    if body == text.strip() or not re.search(r"\bonly\b", text[len(body):], re.I):
+        return ""
+    clocks = list(_CLOCK.finditer(body))
+    amounts = _DURATION.findall(body)
+    if _missing_clock_fact(body):
+        return ""
+    if re.search(r"\b(?:around|about|roughly|rescheduled|unknown|approximately|while|perhaps|unsure|maybe|varies)\b", body, re.I):
+        return ""
+    if len(clocks) != 1 or not 1 <= len(amounts) <= 2 or _UNSUPPORTED.search(body):
+        return ""
+    clock = clocks[0]
+    if re.findall(r"[0-9]+", body[:clock.start()] + " " + body[clock.end():]) != amounts:
+        return ""
+    # All signs are possible here. Let regular chat interpret the question.
+    options = []
+    for first in (int(amounts[0]), -int(amounts[0])):
+        for second in ((int(amounts[1]), -int(amounts[1])) if len(amounts) == 2 else (0,)):
+            offsets = f"{first:+d}" + (f" {second:+d}" if second else "")
+            options.append(f"{offsets} min = {axiom_clock.shifted(clock, (first, second))}")
+    return (f"Clock arithmetic from {clock[0]}: " + ", ".join(options) +
+            ". Use only if applicable. Determine the signs from the request. Work backwards for a start "
+            "time. If information is missing, ask for clarification. Otherwise give just HH:MM.")
 
 
 def predict(question, expected, model, tokenizer, generate, planner, limit):
@@ -194,7 +279,7 @@ def predict(question, expected, model, tokenizer, generate, planner, limit):
             finish = event.finish_reason
     finally:
         stream.close()
-    if finish != "stop" or not expected or roles.solve(question, line) != expected:
+    if finish != "stop" or not expected or roles.solve(axiom_clock.operands(question), line) != expected:
         return ""
     return expected
 

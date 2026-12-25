@@ -312,7 +312,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.9.
+Restart open sessions and the shared daemon when upgrading to 2.9.10.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -526,7 +526,7 @@ suite returns a nonzero exit status. The optional report contains model replies.
 
 ## Optional Reason chat
 
-Axiom 2.9.9 can try a local [roles-v1 adapter](tuning/README.md#operation-classification)
+Axiom 2.9.10 can try a local [roles-v1 adapter](tuning/README.md#operation-classification)
 for one standalone question. Use a completed run name from this installation.
 The example assumes you trained `reason297-pilot`. No adapter ships with the
 checkout.
@@ -549,13 +549,24 @@ four to six single-letter labels directly, without loading the adapter.
 Ask for the full order as joined letters. For example, try
 `/reason Scores A 4 B 5 C 3 D 1. Highest first. Return only the letters.`
 
-For time shifts and parallel jobs, Axiom accepts a specialist reply
+Axiom also handles some clock shifts directly. For example, try
+`/reason What time is 17 minutes before 00:08? Reply only HH:MM.`
+Use one 24-hour clock and one or two explicit minute offsets (1–99).
+Use “then” for consecutive steps. For missing travel times, unspecified directions or two possibly
+independent offsets, Axiom can ask a question labeled
+`axiom [Clarification]`. Repeat the full request with the missing detail
+when using `/reason` again. Other ambiguous shifts may go to regular chat.
+
+For other eligible time shifts and parallel jobs, Axiom accepts a specialist reply
 only when a complete plan yields the same answer as the local rules. This
 agreement check is a heuristic. Both paths can misinterpret the same
 wording. If the input is unsupported, the adapter is unavailable or the
 checks disagree, Axiom announces the handoff and sends the original
 question to regular chat with its usual context and tools disabled for
-that turn. Regular replies do not carry the Reason label. The thread
+that turn. For a clock question ending in a request for only HH:MM,
+regular chat may also get a short list of possible times calculated
+by adding and subtracting each duration. It can still choose the wrong
+direction. Regular replies do not carry the Reason label. The thread
 records the question and final answer, never the hidden plan.
 
 This option requires local chat. Omit `--use-daemon`. Axiom unloads the

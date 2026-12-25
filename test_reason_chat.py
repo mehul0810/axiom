@@ -11,7 +11,7 @@ from unittest.mock import Mock, patch
 import axiom_chat as chat
 import axiom_reason_chat as reason
 from axiom_threads import ThreadStore
-from evals import audit298, chat_reason, confirm299, real298, transfer299
+from evals import audit298, chat_reason, clock2910, confirm299, real298, transfer299
 from tuning import roles, roles_corpus, transfer297, confirm297, audit297
 from tuning.datasets import template
 
@@ -132,7 +132,7 @@ class ReasonTests(unittest.TestCase):
     def test_unseen_and_no_keys_sent_to_predictor(self):
         old = [r["prompt"] for packet in (transfer297, confirm297, audit297) for r in packet.rows()]
         old.extend(r["prompt"] for split in ("train", "valid") for r in roles_corpus.rows(split))
-        for packet in (real298.CASES, audit298.CASES, transfer299.CASES, confirm299.CASES):
+        for packet in (real298.CASES, audit298.CASES, transfer299.CASES, confirm299.CASES, clock2910.CASES):
             self.assertFalse(set(map(template, old)) & {template(q) for _, q, _ in packet})
             old.extend(q for _, q, _ in packet)
         ask = Mock(return_value="00:15")
@@ -202,7 +202,7 @@ class ReasonTests(unittest.TestCase):
         self.assertEqual(report["cases"][2]["final_outcome"], "ungraded")
 
     def test_frozen_questions_only_pass_safe_candidates(self):
-        for cases in (real298.CASES, audit298.CASES, transfer299.CASES, confirm299.CASES):
+        for cases in (real298.CASES, audit298.CASES, transfer299.CASES, confirm299.CASES, clock2910.CASES):
             for key, question, expected in cases:
                 with self.subTest(key=key, question=question):
                     value, source = reason.route(question, 64)
@@ -224,3 +224,132 @@ class ReasonTests(unittest.TestCase):
             self.assertEqual(call.args[3:8], ([], text, 64, "", None))
             self.assertFalse(call.kwargs["tools_enabled"])
             self.assertFalse(Path(call.kwargs["cwd"]).exists())
+
+    def test_clock_rules_bind_units_before_or_after_the_clock(self):
+        for question, answer in (
+            ("What time is 17 minutes before 00:08? Reply only in HH:MM, 24-hour time.", "23:51"),
+            ("Set a reminder 39 minutes before my 08:09 meeting.", "07:30"),
+            ("Start a 17-minute timer at 23:59. When will it ring?", "00:16"),
+            ("It is 23:28. What time will it be after 32 minutes and then another 9 minutes?", "00:09"),
+            ("Move the 00:07 start 20 minutes earlier, then 3 minutes later.", "23:50"),
+            ("The bus leaves at 23:40 and takes 42 minutes. When does it arrive?", "00:22"),
+            ("A trip starts at 11:24. We walk for 40 minutes then rest for 5 minutes. When does the rest end?", "12:09"),
+        ):
+            with self.subTest(question=question):
+                self.assertEqual(reason.route(question, 5), (answer, "rule"))
+                self.assertEqual(reason.route(question, 4), ("", "fallback"))
+        for question in (
+            "What time is 10 minutes before 24:02?",
+            "What time is 20 minutes before 00:12 or 00:22?",
+            "Set a reminder 5 minutes before my 11:03 meeting unless it moves.",
+            "It is 18:00. What time will it be in 5 minutes and 24 hours?",
+            "Start a 15-minute timer at 09:00. Pause it for a while. When will it ring?",
+            "It is 20:00. What time will it be in 3 minutes? Also give the date.",
+            "What time is 15 minutes after 08:15? Explain why.",
+        ):
+            self.assertEqual(reason.route(question, 64), ("", "fallback"), question)
+
+    def test_guided_handoff_and_plain_control_are_scored_separately(self):
+        question = "It is 08:30. Lunch lasts 15 minutes. When do I finish? Reply only HH:MM."
+        cases = [("example_1", question, "08:45")]
+        report = {"cases": [{"answer": ""}]}
+        with patch.object(chat_reason, "regular_replies", side_effect=[
+                ({}, [("08:30", "stop")]), ({}, [("08:45", "stop")])]) as reply:
+            chat_reason.end_to_end(report, cases, {})
+        self.assertEqual(reply.call_count, 2)
+        reply.assert_called_with([question], guided=True)
+        self.assertEqual(report["end_to_end"]["plain_fallback"], {"wrong": 1})
+        self.assertEqual(report["end_to_end"]["fallback"], {"correct": 1})
+        self.assertEqual(report["cases"][0]["final"], "08:45")
+        self.assertEqual(report["cases"][0]["plain"], "08:30")
+        self.assertFalse(reason.fallback_guidance("Reply only with the word purple."))
+
+    def test_no_inference_from_independent_offsets_or_unrelated_formats(self):
+        for question in (
+            "It is 12:00. What time will it be in 10 minutes and 20 minutes?",
+            "At 12:00, what time is 10 minutes earlier and 20 minutes later?",
+            "Only give the first of these letters A B C D.",
+            "It is 12:00. Which format is HH:MM? Answer only yes or no.",
+            "My ferry leaves around 10:30 and takes 37 minutes. When does it dock? Reply HH:MM only.",
+            "At 12:00, use 5 minutes or 15 minutes. Reply only HH:MM.",
+        ):
+            self.assertEqual(reason.route(question, 64), ("", "fallback"), question)
+            self.assertFalse(reason.fallback_guidance(question))
+        formatted = QUESTION + " Answer only in HH:MM, 24-hour time."
+        self.assertEqual(reason.route(formatted, 64), ("00:15", "specialist"))
+        self.assertEqual(reason.axiom_clock.operands(formatted), QUESTION)
+        guidance = reason.fallback_guidance("At 00:02 do 8 minutes then 4 minutes. Give only HH:MM.")
+        for value in ("00:14", "00:06", "23:58", "23:50"):
+            self.assertIn(value, guidance)
+
+    def test_label_count_and_direction_must_agree(self):
+        scores = "A 12 B 9 C 45 D 27. "
+        self.assertEqual(reason.route(scores + "Sort low to high. Give four letters in one string.", 64),
+                         ("BADC", "rule"))
+        self.assertEqual(reason.route(scores + "Sort low to high. Give five letters.", 64), ("", "fallback"))
+        self.assertEqual(reason.route(scores + "Sort in ascending order, highest first.", 64), ("", "fallback"))
+
+    def test_arrival_target_does_not_determine_departure(self):
+        question = "The show begins at 19:00. What time do we leave home to arrive 15 minutes early? HH:MM only."
+        self.assertEqual(reason.route(question, 64), ("", "fallback"))
+        self.assertEqual(reason.clarification(question, 64), "How long is the journey?")
+        self.assertNotIn("18:45", reason.fallback_guidance(question))
+        inverse = "A class starts at 09:00. I need to arrive 10 minutes early. When do I leave home? Return only HH:MM."
+        self.assertEqual(reason.route(inverse, 64), ("", "fallback"))
+        self.assertEqual(reason.clarification(inverse, 64), "How long is the journey?")
+        separate = "It is 12:00. What time will it be in 10 minutes and 20 minutes? Answer HH:MM only."
+        self.assertIn("sequential or separate", reason.clarification(separate, 64))
+        self.assertEqual(reason.route("From 00:11 go back 35 minutes then forward 6 minutes.", 64),
+                         ("23:42", "rule"))
+
+    def test_clock_arithmetic_wraps_each_minute_of_day(self):
+        from datetime import datetime, timedelta
+        from axiom_clock import CLOCK, shifted
+
+        for minute in range(1440):
+            start = datetime(2024, 1, 2) + timedelta(minutes=minute)
+            clock = CLOCK.fullmatch(start.strftime("%H:%M"))
+            for first, second in ((99, 98), (-99, -98), (-23, 14), (56, -3)):
+                expected = start + timedelta(minutes=first) + timedelta(minutes=second)
+                self.assertEqual(shifted(clock, (first, second)), expected.strftime("%H:%M"))
+
+    def test_reason_guidance_is_scoped_to_one_turn(self):
+        question = "I set out at 06:21 for a 33-minute walk. What time will I finish? HH:MM only."
+        with patch.object(chat, "_stream_reply", return_value=("06:54", "stop", [], "", None)) as reply:
+            self.session(["/reason " + question, question], reason_run="trial", tools_enabled=True)
+        first, ordinary = reply.call_args_list
+        self.assertTrue(first.kwargs["reason_fallback"])
+        self.assertFalse(first.kwargs["tools_enabled"])
+        self.assertFalse(ordinary.kwargs["reason_fallback"])
+        self.assertTrue(ordinary.kwargs["tools_enabled"])
+        saved = self.store.load(self.thread)
+        self.assertEqual([m["content"] for m in saved["messages"]], [question, "06:54", question, "06:54"])
+
+    def test_clarification_is_a_question_not_a_checked_answer(self):
+        prompt = "My train leaves at 08:25. When should I leave the house to arrive 10 minutes early? HH:MM only."
+        with patch.object(chat, "_stream_reply") as plain, patch.object(reason, "specialist") as load:
+            out = self.session(["/reason " + prompt], reason_run="trial", tools_enabled=True)
+            self.assertIn("axiom [Clarification] > How long is the journey?", out)
+            self.assertNotIn("08:15", out)
+            plain.assert_not_called()
+            load.assert_not_called()
+        self.assertEqual(self.store.load(self.thread)["last_answer"], "How long is the journey?")
+        self.assertFalse(reason.clarification(prompt, 1))
+
+    def test_clarification_does_not_repeat_provided_information(self):
+        for question in (
+            "The trip takes 15 minutes. When should I leave to arrive at 09:00?",
+            "My appointment moved by 15 minutes to 14:00. When is my appointment?",
+            "The 14:00 call moved by 15 minutes later. When is it now?",
+        ):
+            self.assertFalse(reason.clarification(question, 64))
+
+    def test_clarify_when_the_given_clock_is_not_the_reference_time(self):
+        for question in (
+            "My lesson ends at 12:00. Remind me 5 minutes before it begins. When does the alarm ring?",
+            "We start at 14:20 and bake for 45 minutes after kneading dough. When will it finish?",
+            "My clock reads 23:17 and is off by 6 minutes. What time is it really?",
+        ):
+            self.assertEqual(reason.route(question, 64), ("", "fallback"))
+            self.assertTrue(reason.clarification(question, 64))
+            self.assertFalse(reason.fallback_guidance(question))

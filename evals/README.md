@@ -244,6 +244,7 @@ acceptances. A deferred solvable question counts against coverage.
 ./axiom bench --chat-reason reason297-pilot --audit
 ./axiom bench --chat-reason reason297-pilot --transfer --end-to-end
 ./axiom bench --chat-reason reason297-pilot --confirm --end-to-end
+./axiom bench --chat-reason reason297-pilot --clock --end-to-end
 ```
 
 The [development set](real298.py) and [independent audit](audit298.py)
@@ -256,23 +257,59 @@ for scoring.
 By default the command measures routing. It uses the same rules and
 short plans as `/reason`, loading the adapter once per set. The
 `check_only` counts describe candidate values before plan verification.
-An accepted label order uses the rules directly. Numeric candidates
-still need agreement.
+Label orders and some complete clock expressions use rules directly.
+Other eligible questions still need agreement with the specialist.
 
 Add `--end-to-end` to any set to release the adapter and generate one
 plain Qwen3.5 4B reply per question. Each generation uses normal chat
 guidance, an empty project and history, eco power, thinking off, 64
 output tokens and no cache or tools. Global instructions still apply.
-The report uses that same reply for any handoff and includes raw text.
+For clock handoffs with arithmetic guidance the benchmark generates a
+second reply using the same chat path with the guidance enabled. Other
+handoffs reuse the plain reply. A deterministic clarification appears
+in the `clarification` field and replaces the model reply. It counts
+as abstention, never as a solved question. The report includes raw text.
 Keep it private. This measures single turns, excluding thread persistence
 and model switching latency.
 
 `plain` and `final` use the same graded questions. `fallback` counts
-only graded handoffs. A regular reply must finish normally and match
+only graded handoffs. Compare it with `plain_fallback` to measure the
+effect of guidance on exactly those questions. A regular reply must finish normally and match
 the key exactly after trimming whitespace. Explanations, punctuation
 differences and truncated answers fail. The exit code checks routing
 only. The older sets do not consistently ask for terse output, so use
 the transfer set for the exact-answer comparison.
+
+### Axiom 2.9.10
+
+The [clock set](clock2910.py) contains 20 exact answers and 10 controls.
+A control passes the routing check when no checked time is returned.
+This does not establish that regular chat gave a useful answer.
+
+| Set | Checked correct | Incorrect acceptances | Plain exact | Plain on graded handoffs | Guided path on graded handoffs | Final exact |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clock, first unseen run | 7/20 | 1 control | 9/20 | 4/13 | 9/13 | 16/20 |
+| Clock, replay | 10/20 | 0 | 9/20 | 3/10 | 7/10 | 17/20 |
+| Familiar transfer | 31/40 | 0 | 15/50 | 10/19 | 12/19 | 43/50 |
+| Familiar confirmation | 13/18 | 0 | 1/18 | 0/5 | 0/5 | 13/18 |
+
+The first clock run confused the desired arrival time with departure
+from home. Even a prompt asking the model to clarify produced a guess.
+Axiom now asks directly about the missing journey, an unspecified
+direction or whether offsets are consecutive. The replay includes
+changes prompted by these examples. Its score measures regression
+coverage. The exact-answer counts exclude ungraded controls.
+
+A separate unseen local audit matched 8/12 exact answers, compared
+with 5/12 in plain chat. Two of six controls produced incorrect checked
+times. The parser assumed no prep time and treated an event end as
+its start. After adding clarification rules, all six controls asked
+questions in a routing replay. This replay is not new unseen evidence.
+
+The earlier transfer and confirmation scores were 37/50 and 7/18.
+These are single runs on the same local Qwen3.5 4B and pilot adapter.
+The clock hint supplies both signs for each duration. It can still
+mislead the model when schedule language is ambiguous.
 
 ### Axiom 2.9.9
 
