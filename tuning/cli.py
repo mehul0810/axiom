@@ -7,7 +7,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
-from tuning import comparison, datasets, plans, session
+from tuning import comparison, datasets, roles, session
+from tuning.protocols import PROFILES
 
 
 def dispatch(args):
@@ -27,13 +28,23 @@ def dispatch(args):
     if record["status"] != "completed":
         raise ValueError("Complete training before evaluation.")
     cfg = record["config"]
-    splits, manifest = datasets.validate(cfg["dataset"])
+    splits, manifest = datasets.validate(cfg["dataset"], expected_profile=cfg.get("profile", datasets.DEFAULT))
     if datasets.digest(datasets.serialize(manifest)) != cfg["dataset_sha256"]:
         raise ValueError("Dataset changed after training.")
+    profile = cfg.get("profile")
+    if (args.extra or args.recover) and profile != roles.PROFILE:
+        raise ValueError("Extra evaluations and recovery require a roles-v1 run.")
+    if args.extra:
+        splits, _ = datasets.build(profile, extra=args.extra)
     cases = datasets.cases(splits["holdout"])
-    output = datasets.directory("runs", args.run) / "comparison.json"
-    operation = comparison.evaluate if action == "evaluate" else comparison.compare
-    return operation(args.run, cases, output, profile=cfg.get("profile"))
+    name = f"{args.extra}.json" if args.extra else "comparison.json"
+    output = datasets.directory("runs", args.run) / name
+    if action == "evaluate":
+        return comparison.evaluate(args.run, cases, output, profile=profile)
+    if not output.exists():
+        flag = f" --{args.extra}" if args.extra else ""
+        raise ValueError(f"No saved report. Run axiom train evaluate --run {args.run}{flag} first.")
+    return comparison.compare(args.run, cases, output, profile=profile, recover=args.recover)
 
 
 def main():
@@ -49,8 +60,16 @@ def main():
         ("compare", "verify and summarize the saved comparison without inference"),
     ):
         cmd = commands.add_parser(action, help=help_text)
+        if action in ("evaluate", "compare"):
+            packet = cmd.add_mutually_exclusive_group()
+            for name in ("confirmation", "audit"):
+                packet.add_argument("--" + name, action="store_const", const=name, dest="extra",
+                                    help=f"use the separate roles-v1 {name} questions")
+            cmd.set_defaults(recover=False)
+        if action == "compare":
+            cmd.add_argument("--recover", action="store_true", help="also replay explicit clues for rejected roles")
         if action == "prepare":
-            cmd.add_argument("--profile", choices=[datasets.DEFAULT, plans.PROFILE])
+            cmd.add_argument("--profile", choices=[datasets.DEFAULT, *PROFILES])
             cmd.add_argument("--dataset", help="snapshot name (defaults to the selected profile)")
         if action in ("validate", "start"):
             cmd.add_argument("--dataset", default=datasets.DEFAULT, help="snapshot name (default: reason-v1)")

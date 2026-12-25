@@ -32,7 +32,8 @@ from evals.transfer294_cases import CASES as TRANSFER_294_CASES, CONFIRM as CONF
 from evals.reasoning_cases import CASES as REASONING_CASES
 from evals.followup_cases import CASES as FOLLOWUP_CASES
 from evals.independent_cases import CASES as INDEPENDENT_CASES
-from tuning import datasets, plans, transfer296
+from tuning import datasets, transfer296, transfer297
+from tuning.protocols import PROFILES
 from tuning.adapters import BASES, STORAGE, attach, verified_adapter
 
 LANGUAGES = {"python": "python", "php": "php", "javascript": "node"}
@@ -172,8 +173,8 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *,
     enabled = choose_thinking(conversation[-1]["content"], thinking)
     row["thinking"] = enabled
     extra_prompt = extra_generated = 0
-    if profile == plans.PROFILE:
-        conversation.insert(0, {"role": "system", "content": plans.SYSTEM})
+    if profile in PROFILES:
+        conversation.insert(0, {"role": "system", "content": PROFILES[profile].SYSTEM})
     elif assisted:
         from axiom_assist import coding_request
         from axiom_edits import replay_prompt
@@ -202,7 +203,7 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *,
             if replay:
                 conversation[-1] = replay[1]
     ids = encode_chat(tokenizer, conversation, enable_thinking=enabled)
-    if profile == plans.PROFILE:
+    if profile in PROFILES:
         row["prompt_sha256"] = hashlib.sha256(json.dumps(ids).encode()).hexdigest()
     visible = VisibleAnswer(tokenizer, ids, enabled)
     if len(ids) + cap > context:
@@ -224,9 +225,9 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *,
                prompt_tokens=len(ids) + extra_prompt, generated_tokens=item.generation_tokens + extra_generated,
                finish=item.finish_reason)
     reply = "".join(parts) + visible.finish()
-    if profile == plans.PROFILE:
+    if profile in PROFILES:
         row["plan"] = reply
-        return plans.solve(case.prompt, reply) if item.finish_reason == "stop" else ""
+        return PROFILES[profile].solve(case.prompt, reply) if item.finish_reason == "stop" else ""
     return reply
 
 
@@ -302,9 +303,9 @@ def run(cases, args):
         labelled = labelled_experiment(args)
         profile = getattr(args, "profile", None)
         if profile:
-            if profile != plans.PROFILE or not labelled or any(c.category != "reasoning" for c in cases):
+            if profile not in PROFILES or not labelled or any(c.category != "reasoning" for c in cases):
                 raise ValueError("Plan evaluation needs a labelled reasoning comparison.")
-            report.update(profile=profile, protocol_sha256=plans.protocol_digest())
+            report.update(profile=profile, protocol_sha256=PROFILES[profile].protocol_digest())
         if labelled:
             report.update(adapter_run=adapter_run, adapter_selection="labelled-first-attempt")
         groups = {}
@@ -407,17 +408,21 @@ def main(argv=None):
     experiment.add_argument("--domain-bases", action="store_true",
                             help="Use the same labelled bases without the adapters for comparison")
     suite = parser.add_mutually_exclusive_group()
-    packets = {"transfer296": datasets.cases(transfer296.rows()),
+    packets = {"transfer297": datasets.cases(transfer297.rows()),
+               "transfer296": datasets.cases(transfer296.rows()),
                "original": CASES, "transfer": TRANSFER_CASES, "independent": INDEPENDENT_CASES,
                "followup": FOLLOWUP_CASES, "reasoning": REASONING_CASES,
                "transfer294": TRANSFER_294_CASES, "confirm294": CONFIRM_294_CASES}
-    for key, label in (("transfer296", "2.9.6 direct answer transfer"),
+    for key, label in (("transfer297", "2.9.7 reasoning transfer"),
+                       ("transfer296", "2.9.6 reasoning transfer"),
                        ("independent", "LoRA evaluation"), ("transfer", "transfer"),
                        ("confirm294", "2.9.4 reasoning confirmation"),
                        ("transfer294", "2.9.4 reasoning transfer"), ("reasoning", "reasoning"),
                        ("followup", "reasoning, multi-turn chat and coding")):
         suite.add_argument("--" + key, dest="packet", action="store_const", const=key, default="original",
                            help=f"Use the separate {len(packets[key])}-case {label} set")
+    parser.add_argument("--profile", choices=list(PROFILES),
+                        help="Use a plan protocol with --transfer296 or --transfer297 and a labelled model")
     parser.add_argument("--max-tokens", type=int, default=384)
     parser.add_argument("--list", action="store_true", help="List matching cases without loading weights")
     parser.add_argument("--check", action="store_true", help="Run handwritten executable controls only")
@@ -434,6 +439,10 @@ def main(argv=None):
     labelled = args.domain_bases or args.adapters is not None
     if labelled and (not args.assist or args.model is not None):
         parser.error("Use --assist without --model to compare domain bases and adapters.")
+    if args.profile and (not labelled or args.packet not in ("transfer296", "transfer297")
+                         or args.thinking != "off" or args.max_tokens != 384):
+        parser.error("Use a plan profile with --transfer296 or --transfer297, --assist, "
+                     "--adapters RUN or --domain-bases, thinking off and the default token cap.")
     if args.adapters is not None:
         try:
             validate_key(args.adapters)
@@ -454,8 +463,8 @@ def main(argv=None):
         return 0
     path = args.output
     if path and (path.exists() or path.is_symlink() or path.suffix != ".json" or not path.parent.is_dir()
-                 or any(path.resolve().is_relative_to(root) for root in (*storage_roots(), STORAGE))):
-        parser.error("Choose a new .json path in an existing directory outside model storage.")
+                 or any(path.resolve().is_relative_to(root) for root in (*storage_roots(), STORAGE, datasets.ROOT))):
+        parser.error("Choose a new .json path in an existing directory outside model and training storage.")
     try:
         report = run(cases, args)
         if path:

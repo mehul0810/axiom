@@ -12,7 +12,8 @@ import tempfile
 
 from axiom_models import get_model, read_object
 from evals import workflows
-from tuning import adapters, plans
+from tuning import adapters, recovery, roles
+from tuning.protocols import PROFILES
 
 CAP = 384
 DOMAIN = "reasoning"
@@ -36,10 +37,10 @@ def _identity(run, cases, profile):
     key, spec = get_model(adapters.BASES[DOMAIN], capability="chat")
     if not spec.get("pinned_eval") or not spec.get("revision"):
         raise ValueError("Axiom Reason evaluation needs a pinned base model.")
-    if profile not in (None, plans.PROFILE):
+    if profile not in (None, *PROFILES):
         raise ValueError("Unknown comparison profile.")
     _, weights = adapters.verified_adapter(run, DOMAIN, key, spec["revision"], profile=profile)
-    protocol = dict(profile=profile, protocol_sha256=plans.protocol_digest()) if profile else {}
+    protocol = dict(profile=profile, protocol_sha256=PROFILES[profile].protocol_digest()) if profile else {}
     return dict(**protocol, run=run, cases_sha256=digest, model=key, revision=spec["revision"],
                 repository=spec["repo"], context=min(4096, spec["max_context"]),
                 weights_sha256=weights, recipe=adapters.recipe(DOMAIN))
@@ -75,10 +76,10 @@ def _metrics(report, cases, identity, *, tuned):
                 or not isinstance(row["answer"], str)
                 or workflows.matches(case, row["answer"]) != (row["status"] == "pass")):
             raise ValueError(f"Incomplete or mismatched evaluation result for {case.id}.")
-        if identity.get("profile") == plans.PROFILE:
+        if identity.get("profile") in PROFILES:
             if not isinstance(row.get("plan"), str):
                 raise ValueError("Missing plan.")
-            answer = plans.solve(case.prompt, row["plan"]) if row["finish"] == "stop" else ""
+            answer = PROFILES[identity["profile"]].solve(case.prompt, row["plan"]) if row["finish"] == "stop" else ""
             if row["answer"] != answer:
                 raise ValueError("Answer does not match the recorded plan.")
         if (any(type(row[k]) is not int or row[k] <= 0
@@ -91,7 +92,7 @@ def _metrics(report, cases, identity, *, tuned):
     if report["summary"] != summary or report["first_pass"] != summary or report["categories"] != {DOMAIN: summary}:
         raise ValueError("Recorded scores disagree with the graded replies.")
     diagnostics = {}
-    if identity.get("profile") == plans.PROFILE:
+    if identity.get("profile") in PROFILES:
         diagnostics["rejected_plans"] = sum(not r["answer"] for r in rows)
     return dict(**diagnostics, first_pass=summary["pass"], final_pass=summary["pass"],
                 prompt_tokens=sum(r["prompt_tokens"] for r in rows),
@@ -112,7 +113,7 @@ def _summarize(identity, cases, reports):
         raise ValueError("Incomplete or malformed reasoning evaluation.") from exc
     families = {}
     for a, b in zip(base["cases"], adapter["cases"]):
-        if identity.get("profile") == plans.PROFILE:
+        if identity.get("profile") in PROFILES:
             fingerprint = a.get("prompt_sha256")
             if (not isinstance(fingerprint, str) or not re.fullmatch("[a-f0-9]{64}", fingerprint)
                     or fingerprint != b.get("prompt_sha256") or a["prompt_tokens"] != b["prompt_tokens"]):
@@ -156,11 +157,15 @@ def evaluate(run, cases, output, *, profile=None):
     return summary
 
 
-def compare(run, cases, output, *, profile=None):
+def compare(run, cases, output, *, profile=None, recover=False):
     """Read and regrade saved responses without loading the model."""
     cases = tuple(cases)
     report = read_object(Path(output))
     summary = _summarize(_identity(run, cases, profile), cases, report)
     if report.get("summary") != summary:
         raise ValueError("Comparison summary does not match the current adapter, recipe or evaluation.")
+    if recover:
+        if profile != roles.PROFILE:
+            raise ValueError("Recovery is only available for roles-v1.")
+        return dict(summary, recovery=recovery.replay(cases, report))
     return summary

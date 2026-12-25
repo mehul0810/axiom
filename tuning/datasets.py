@@ -6,7 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from axiom_models import LOCAL, read_object, validate_key
-from tuning import plans
+from tuning import roles
+from tuning.protocols import PROFILES
 
 ROOT = LOCAL / "training"
 DEFAULT = "reason-v1"
@@ -38,10 +39,14 @@ def normalized(prompt):
     return " ".join(re.findall(r"\w+", prompt.casefold()))
 
 
-def check_splits(splits, reserved):
+def template(prompt):
+    return re.sub(r"\b(?:\d+|[a-z])\b", "_", normalized(prompt))
+
+
+def check_splits(splits, reserved, *, held_out=()):
     seen = {normalized(prompt) for prompt in reserved}
     families = set()
-    templates = set()
+    templates = {template(prompt) for prompt in held_out}
     for split, count in COUNTS.items():
         rows = splits[split]
         if len(rows) != count:
@@ -57,7 +62,7 @@ def check_splits(splits, reserved):
                 raise ValueError(f"Duplicate or reserved prompt in {split}.")
             seen.add(key)
             current.add(row["family"])
-            patterns.add(re.sub(r"\b(?:\d+|[a-z])\b", "_", key))
+            patterns.add(template(key))
         if current & families or patterns & templates:
             raise ValueError(f"Family or template overlap in {split}.")
         families.update(current)
@@ -70,10 +75,12 @@ def cases(holdout):
             for i, r in enumerate(holdout)]
 
 
-def build(profile=DEFAULT):
+def build(profile=DEFAULT, *, extra=None):
     from evals import workflows as w
     from tuning import reason_corpus, reason_holdout, reason_data
 
+    if extra is not None and (profile != roles.PROFILE or extra not in ("confirmation", "audit")):
+        raise ValueError("Choose confirmation or audit for a roles-v1 run.")
     splits = {s: reason_corpus.rows(s) for s in ("train", "valid")}
     splits["holdout"] = reason_holdout.rows()
     reserved = [c.prompt for suite in (w.CASES, w.TRANSFER_CASES, w.INDEPENDENT_CASES, w.FOLLOWUP_CASES,
@@ -81,19 +88,42 @@ def build(profile=DEFAULT):
                 for c in suite]
     reserved += [q for s in ("train", "valid") for q, _ in reason_data.examples(s)]
     attributes = {}
-    if profile == plans.PROFILE:
+    held_out = []
+    if not isinstance(profile, str):
+        raise ValueError("Invalid training profile.")
+    if profile in PROFILES:
         from tuning import plan_corpus, transfer296
 
         reserved.extend(row["prompt"] for split in splits.values() for row in split)
-        splits = {s: plan_corpus.rows(s) for s in ("train", "valid")}
+        corpus, packet = plan_corpus, transfer296
+        if profile == roles.PROFILE:
+            from tuning import roles_corpus, transfer297
+
+            for split in ("train", "valid"):
+                reserved.extend(row["prompt"] for row in plan_corpus.rows(split))
+            reserved.extend(row["prompt"] for row in transfer296.rows())
+            corpus, packet = roles_corpus, transfer297
+            if extra:
+                from tuning import confirm297
+
+                held_out = [row["prompt"] for row in transfer297.rows()]
+                packet = confirm297
+                if extra == "audit":
+                    from tuning import audit297
+
+                    held_out.extend(row["prompt"] for row in confirm297.rows())
+                    packet = audit297
+                reserved.extend(held_out)
+        protocol = PROFILES[profile]
+        splits = {s: corpus.rows(s) for s in ("train", "valid")}
         for split in splits.values():
-            if any(not plans.solve(row["prompt"], row["answer"]) for row in split):
+            if any(not protocol.solve(row["prompt"], row["answer"]) for row in split):
                 raise ValueError("Invalid extraction target in the plan corpus.")
-        splits["holdout"] = transfer296.rows()
-        attributes = dict(profile=profile, system_sha256=digest(plans.SYSTEM.encode()))
+        splits["holdout"] = packet.rows()
+        attributes = dict(profile=profile, system_sha256=digest(protocol.SYSTEM.encode()))
     elif profile != DEFAULT:
         raise ValueError("Unknown training profile.")
-    check_splits(splits, reserved)
+    check_splits(splits, reserved, held_out=held_out)
     metadata = {s: dict(count=len(rows), sha256=digest(serialize(rows)),
                         families=sorted({r["family"] for r in rows})) for s, rows in splits.items()}
     return splits, {"schema": 1, "source": "original Axiom Reason generators", "splits": metadata, **attributes}
@@ -101,8 +131,8 @@ def build(profile=DEFAULT):
 
 def _profile(name, profile):
     if profile is None:
-        profile = plans.PROFILE if name == plans.PROFILE else DEFAULT
-    if name in (plans.PROFILE, DEFAULT) and name != profile:
+        profile = name if name in PROFILES else DEFAULT
+    if name in (*PROFILES, DEFAULT) and name != profile:
         raise ValueError("Use the matching profile or choose a custom dataset name.")
     return profile
 
@@ -123,10 +153,13 @@ def prepare(name, profile=None):
     return manifest
 
 
-def validate(name):
+def validate(name, *, expected_profile=None):
     target = directory("datasets", name)
     if not target.is_dir():
-        raise ValueError(f"Missing dataset. Run axiom train prepare --dataset {name} first.")
+        if expected_profile is None and name not in (*PROFILES, DEFAULT):
+            raise ValueError(f"Missing dataset {name}. Prepare it with its original --profile and --dataset.")
+        profile_flag = f" --profile {expected_profile}" if expected_profile in PROFILES else ""
+        raise ValueError(f"Missing dataset. Run axiom train prepare --dataset {name}{profile_flag} first.")
     saved = read_object(target / "manifest.json")
     expected, manifest = build(_profile(name, saved.get("profile", DEFAULT)))
     if serialize(saved) != serialize(manifest):

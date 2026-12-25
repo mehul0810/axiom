@@ -6,6 +6,138 @@ the same offline MLX installation as chat. Only the benchmark loads an
 adapter, and only when you select one. Chat, code, agent, daemon and saved
 model choices stay unchanged.
 
+## Operation classification
+
+Axiom 2.9.7 adds `roles-v1` for the pinned Qwen3.5 4B model. The adapter
+selects operations while a [local parser](roles.py) binds those operations
+to the original labels and numbers. For example, given “B follows A.
+B precedes C. D follows C.” the target is `order after before after`.
+The solver constructs the three edges AB, BC and CD and returns `ABCD`
+only if there is a unique valid order.
+
+This is a bounded benchmark with four types of input. Time shifts start
+with a 24-hour time and have one or two minute offsets. Parallel jobs
+list setup, two or three durations and cleanup in that order. Ranking uses
+four to six single uppercase labels each followed by a distinct score.
+Precedence questions supply one pair of labels per clue in a chain of
+four to six items. The model must emit one direction per pair in reading
+order. An invalid plan counts as a miss. A valid plan can still express
+the wrong direction.
+
+Follow the [local setup](#axiom-reason) and choose a fresh run name.
+Skip preparation for an existing snapshot. The default dataset is still
+`reason-v1`. The pilot used the following commands.
+
+```sh
+./axiom train prepare --profile roles-v1
+./axiom train validate --dataset roles-v1
+./axiom train start --dataset roles-v1 --model axiom-reason --run reason297-pilot --steps 256
+./axiom train evaluate --run reason297-pilot
+./axiom train compare --run reason297-pilot
+```
+
+The [corpus](roles_corpus.py) has 2,048 examples across 32 training
+templates and 64 validation examples from eight other templates. The
+[200 independent questions](transfer297.py) use new wording in the same
+four domains. The paired evaluation uses equal tokenized prompts for the
+base and adapter. The separate cross-version checks below use each
+adapter's own instructions and solver on the same visible questions.
+Run the [2.9.6 pilot](#plan-extraction) first if its adapter is missing,
+substituting its run name below. Each benchmark needs a fresh output path.
+
+```sh
+./axiom bench --transfer297 --assist --adapters reason296-pilot --profile plans-v1 --output local/previous297.json
+./axiom bench --transfer296 --assist --adapters reason297-pilot --profile roles-v1 --output local/regression297.json
+./axiom bench --transfer297 --assist --domain-bases --output local/direct297.json
+```
+
+A benchmark exits 1 if any answer is wrong. Check for skipped cases and
+errors before interpreting totals. Reports include generated text and
+belong outside the managed dataset, training run and adapter directories.
+
+### Independent confirmation and recovery
+
+The first trial exposed missing directions in many ordering plans. We
+then added [optional recovery](recovery.py) and froze a [second set of
+200 questions](confirm297.py) for confirmation. It excludes earlier
+prompts and checks for shared templates with the first set after masking
+numbers and individual letters. Its answers were checked independently
+from the visible questions.
+
+```sh
+./axiom train compare --run reason297-pilot --recover
+./axiom train evaluate --run reason297-pilot --confirmation
+./axiom train compare --run reason297-pilot --confirmation --recover
+./axiom train evaluate --run reason297-pilot --audit
+./axiom train compare --run reason297-pilot --audit --recover
+```
+
+The run stores the three reports in `comparison.json`, `confirmation.json`
+and `audit.json`. Recovery is an offline replay with no further model
+calls or changes to the reports. The ordinary scores remain at the top
+level. The `recovery` section shows both arms after applying the same
+rules to rejected plans with a normal stop. Only explicit ordering and
+ranking cues qualify. An accepted answer stays unchanged even when wrong.
+Truncated replies cannot recover. The parser uses the question alone
+and shares the same bounds and unique-order check as the first attempt.
+This limited grammar assumes the input conventions above. It is unsuitable
+for arbitrary chat instructions.
+
+### 2.9.7 pilot results
+
+Training used 256 updates on 512 examples. Validation loss for the new
+operation targets fell from 2.9124 to 0.2155. The 2.9.6 pilot used 128
+updates on 256 examples. Both use the pinned 4-bit base and rank 8 LoRA.
+The comparison changes the training budget, data, instructions and solver
+together. It cannot isolate a change in model ability.
+
+On the first 200 questions the 2.9.7 adapter gained 30 answers and lost
+28 relative to 2.9.6 before recovery. The unadapted base produced no
+accepted role plans. Standard direct assistance answered 38 of 200
+correctly on this set. The first set became development data when it
+informed recovery. Its replay score cannot establish generalization.
+
+| First set | 2.9.6 | 2.9.7 | 2.9.7 with recovery |
+| --- | ---: | ---: | ---: |
+| Clock changes | 49 | 45 | 45 |
+| Parallel work | 43 | 44 | 44 |
+| Score ranking | 43 | 33 | 48 |
+| Precedence | 0 | 15 | 49 |
+| **Total** | **135/200** | **137/200** | **186/200** |
+
+On the familiar 2.9.6 regression set, first attempts improved from 129
+to 151 of 200 with 29 gains and seven losses. All seven losses were
+ranking questions. Precedence improved from zero to 12 of 50. Keep
+this result separate from the new packets.
+
+On the second packet the adapter scored 132/200, or 143/200 with the
+initial recovery code (SHA-256 prefix `81d10fefdd35`). That missed the
+75% goal. The parser interpreted “without spaces or punctuation” as a
+logical alternative and missed passive constructions like “is placed
+before”. After correcting these rules, replay scored 186/200. This
+second packet is also development data. The original adapter responses
+are unchanged. Ten truncated responses remained failures.
+
+The [final audit](audit297.py) uses another 200 independently written
+questions with the corrected rules frozen before inference. It passed the
+75% target on this packet before recovery. The unadapted base yielded
+zero accepted role plans and 100/200 after recovery. The rules alone
+could handle all the explicit ranking and ordering cues on this packet.
+
+| Final audit | Adapter and solver | With optional recovery |
+| --- | ---: | ---: |
+| Clock changes | 44/50 | 44/50 |
+| Parallel work | 50/50 | 50/50 |
+| Score ranking | 44/50 | 45/50 |
+| Precedence | 27/50 | 50/50 |
+| **Total** | **165/200 (82.5%)** | **189/200 (94.5%)** |
+
+The same adapter scored 137, 132 and 165 on the three packets before
+recovery. It did not consistently meet the target. Keep this feature
+opt-in. These synthetic tests only measure transfer within the four
+supported question types. Reuse the packets for regression checks and
+reserve new questions for future generalization claims.
+
 ## Plan extraction
 
 Axiom 2.9.6 adds an opt-in training and evaluation profile for Qwen3.5 4B.

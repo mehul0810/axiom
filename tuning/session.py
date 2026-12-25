@@ -14,7 +14,8 @@ from axiom.runtime.backend import make_mlx_backend
 from axiom_memory import plan_model
 from axiom_models import check_snapshot, read_object, resolve_model_path
 from axiom_resources import Planner, model_session
-from tuning import adapters, datasets, plans
+from tuning import adapters, datasets
+from tuning.protocols import PROFILES
 from tuning.datasets import digest, serialize
 from tuning.train import BATCH, LIMIT, LR, SEED, assistant_loss, encode_pair
 
@@ -137,7 +138,8 @@ def _fit(folder, state, splits, model, tokenizer, stop, planner, checkpoint):
     from mlx_lm.tuner.trainer import TrainingArgs, evaluate, iterate_batches, train
     from mlx.utils import tree_flatten
 
-    system = plans.SYSTEM if state["config"].get("profile") == plans.PROFILE else None
+    profile = state["config"].get("profile")
+    system = PROFILES[profile].SYSTEM if profile else None
     data = {s: [encode_pair(tokenizer, r["prompt"], r["answer"], system=system) for r in splits[s]]
             for s in ("train", "valid")}
     fingerprint = digest(serialize(data))
@@ -225,7 +227,8 @@ def execute(run, *, dataset=None, steps=None, pause_after=None):
     if resume:
         _, state = _read(run)
         dataset, steps = state["config"]["dataset"], state["config"]["steps"]
-    splits, manifest = datasets.validate(dataset)
+    expected = state["config"].get("profile", datasets.DEFAULT) if resume else None
+    splits, manifest = datasets.validate(dataset, expected_profile=expected)
     _, path, spec = resolve_model_path(adapters.BASES[DOMAIN], capability="code")
     if not spec.get("pinned_eval") or not spec.get("revision"):
         raise ValueError("Expected a pinned training model.")

@@ -312,7 +312,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.6.
+Restart open sessions and the shared daemon when upgrading to 2.9.7.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -526,7 +526,12 @@ suite returns a nonzero exit status. The optional report contains model replies.
 
 ## Experimental LoRA training
 
-Axiom 2.9.6 adds an experimental [plan extraction profile](tuning/README.md#plan-extraction).
+Axiom 2.9.7 adds [operation classification](tuning/README.md#operation-classification).
+Run `./axiom train prepare --profile roles-v1` to create its offline dataset.
+The model identifies operations and the solver reads labels and numbers
+from the question. This experiment runs only in the benchmark.
+
+Axiom 2.9.6 introduced the [plan extraction profile](tuning/README.md#plan-extraction).
 The model translates a question into a short instruction for a local solver.
 Use `./axiom train prepare --profile plans-v1` for this experiment.
 Chat and the default training profile stay unchanged.
