@@ -232,3 +232,40 @@ found that factory render settings could satisfy assertions and that
 JavaScript tests missed edge cases. The table uses the strengthened
 checks and a clarified queue prompt. The two runs cannot establish a
 change in model quality.
+
+## Reason chat evaluation
+
+Use a completed local roles-v1 run. These commands print JSON to stdout.
+An exit code of 1 means at least one incorrect acceptance or zero correct
+acceptances. A deferred solvable question counts against coverage.
+
+```sh
+./axiom bench --chat-reason reason297-pilot
+./axiom bench --chat-reason reason297-pilot --audit
+```
+
+The [development set](real298.py) and [independent audit](audit298.py)
+contain synthetic everyday requests and ambiguous or unrelated controls.
+Both use the same eligibility check and short plan generation as
+`/reason`. For throughput, the benchmark loads the adapter once per set.
+It measures handoffs without generating or grading the regular chat replies.
+The answer keys and group names are used only for scoring.
+
+| Final run | Solvable | Correct accepted | Incorrect accepted | Solvable deferred | Required handoffs | Correct with rules alone |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development | 40 | 14 | 0 | 26 | 20/20 | 23 |
+| Audit | 32 | 16 | 0 | 16 | 16/16 | 19 |
+
+The first development run accepted 12 correct and one incorrect reply.
+The clock parser got the directions of “pushed back” and “brought
+forward” wrong. It now defers those requests. The initial audit accepted
+17 correct replies with no errors. Stricter checks for partial answers
+and unsupported constraints reduced this to 16 on replay. Keep the initial
+and replay results separate.
+
+Both sets used Qwen3.5 4B and the 2.9.7 pilot adapter (SHA-256 prefix
+`af6267a11b19`). The model and local checker share some parsing and
+ordering logic. Agreement does not imply independent proof or a calibrated
+probability. The rules alone accepted more correct answers with no observed
+errors on these small samples. Keep the specialist opt-in and measure
+new wording before expanding its use.

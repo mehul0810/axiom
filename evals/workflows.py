@@ -397,7 +397,13 @@ def run_batch(cases, args, key, purpose, previous=None, *, domain=None):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="axiom bench", description=__doc__)
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == "--chat-reason":
+        from evals.chat_reason import main as chat_reason_main
+        return chat_reason_main(argv[1:])
+    parser = argparse.ArgumentParser(prog="axiom bench", description=__doc__,
+                                     epilog="Use axiom bench --chat-reason RUN separately to measure /reason answers and handoffs.")
     parser.add_argument("--model", help="Pin an installed text model. Default raw runs use the code model.")
     parser.add_argument("--assist", action="store_true",
                         help="Use task routing, local guidance and one repair for failed executable cases")

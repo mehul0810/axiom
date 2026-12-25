@@ -312,7 +312,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.7.
+Restart open sessions and the shared daemon when upgrading to 2.9.8.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -524,12 +524,48 @@ suite returns a nonzero exit status. The optional report contains model replies.
 ./axiom bench --transfer294 --assist --output local/transfer294.json
 ```
 
+## Optional Reason chat
+
+Axiom 2.9.8 can try a local [roles-v1 adapter](tuning/README.md#operation-classification)
+for one standalone question. Use a completed run name from this installation.
+The example assumes you trained `reason297-pilot`. No adapter ships with the
+checkout.
+
+```sh
+./axiom chat --reason-run reason297-pilot
+```
+
+```text
+/reason My train was due at 23:48 and is running 27 minutes late. What is the new arrival time?
+```
+
+A checked reply appears as `axiom [Reason] > 00:15`. Use one short English
+question about a clock shift, parallel jobs, score ranking or a chain of
+ordering clues. Include all relevant facts in the question. The specialist
+sees only this question. It receives no history, project files or tools.
+
+Axiom first looks for explicit clues it can solve locally. It accepts a
+specialist reply only when a complete plan yields the same answer. This
+agreement check is a heuristic. Both paths can misinterpret the same
+wording. If the input is unsupported, the adapter is unavailable or the
+checks disagree, Axiom announces the handoff and sends the original
+question to regular chat with its usual context and tools disabled for
+that turn. Regular replies do not carry the Reason label. The thread
+records the question and final answer, never the hidden plan.
+
+This option requires local chat. Omit `--use-daemon`. Axiom unloads the
+chat model before loading the specialist, releases the specialist after
+the attempt and reloads regular chat when needed. This adds latency.
+Ordinary messages bypass Reason. Restart without `--reason-run` to disable
+the command. Saved model choices do not change. See the [chat evaluation](evals/README.md#reason-chat-evaluation)
+for measured coverage and limitations.
+
 ## Experimental LoRA training
 
 Axiom 2.9.7 adds [operation classification](tuning/README.md#operation-classification).
 Run `./axiom train prepare --profile roles-v1` to create its offline dataset.
 The model identifies operations and the solver reads labels and numbers
-from the question. This experiment runs only in the benchmark.
+from the question. You can also try it with [optional Reason chat](#optional-reason-chat).
 
 Axiom 2.9.6 introduced the [plan extraction profile](tuning/README.md#plan-extraction).
 The model translates a question into a short instruction for a local solver.
@@ -680,7 +716,7 @@ use `--save-proposal` and `patch apply` instead.
 | `--idle-timeout` | `120` | Seconds idle before unloading model weights (`0` disables) |
 | `--thread <id>` | new | Resume a persistent SQLite task thread (`local/threads.db`) |
 
-In-chat commands include `/calc EXPRESSION`, `/solve QUESTION`, `/lookup TOPIC`, `/continue`, `/save [path]`, `/check [path]`, `/blender [path]`, `/threads`, `/thread <id|new>`, `/models`, `/model KEY`, `/mode ask|auto`, `/status`, `/unload`, `/clear`, `/help` and `/quit`.
+In-chat commands include `/reason QUESTION` (opt-in), `/calc EXPRESSION`, `/solve QUESTION`, `/lookup TOPIC`, `/continue`, `/save [path]`, `/check [path]`, `/blender [path]`, `/threads`, `/thread <id|new>`, `/models`, `/model KEY`, `/mode ask|auto`, `/status`, `/unload`, `/clear`, `/help` and `/quit`.
 
 ## Running generated code
 

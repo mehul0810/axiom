@@ -2,9 +2,10 @@
 
 Axiom can train a separate, small set of weights for reasoning, JavaScript or
 Blender on Apple Silicon. These experiments use the pinned 4-bit models and
-the same offline MLX installation as chat. Only the benchmark loads an
-adapter, and only when you select one. Chat, code, agent, daemon and saved
-model choices stay unchanged.
+the same offline MLX installation as chat. Benchmarks can load a selected
+adapter. [Optional Reason chat](../README.md#optional-reason-chat) also
+accepts a completed roles-v1 run. Training leaves chat defaults, code,
+agent and daemon behavior unchanged.
 
 ## Operation classification
 

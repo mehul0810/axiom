@@ -19,7 +19,7 @@ if _SRC not in sys.path:
 from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend, make_repetition_processors, reserve_answer_tokens
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom.tools.safety import safe_target
-from axiom_models import check_snapshot, guarded_loader, list_models, resolve_model_path
+from axiom_models import check_snapshot, guarded_loader, list_models, resolve_model_path, validate_key
 from axiom_patch import MAX_FILE_BYTES, check_target, commit_edits, render_diff, safe_text, target_file, target_version
 from axiom_assist import add_model_selection, coding_request, reply_guidance, route_model
 from axiom_calculator import calculate
@@ -256,8 +256,7 @@ def _project_directory(path):
     return root
 
 
-def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None, context_limit=None, enable_thinking=False):
-    """Retain complete recent turns while reserving space for the reply."""
+def validate_message(text):
     if not text.strip():
         raise ValueError("Enter a message.")
     if len(text) > MAX_MESSAGE_CHARS:
@@ -266,6 +265,11 @@ def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None, con
         raise ValueError("Message contains a reserved chat role marker. Remove it and retry.")
     if text.strip().startswith("<tool_response>") and text.strip().endswith("</tool_response>"):
         raise ValueError("Add a question around the tool response text and retry.")
+
+
+def prepare_prompt(tokenizer, history, text, max_tokens, system_prompt=None, context_limit=None, enable_thinking=False):
+    """Retain complete recent turns while reserving space for the reply."""
+    validate_message(text)
     sys_msg = {"role": "system", "content": system_prompt} if system_prompt else None
     current = {"role": "user", "content": text}
     kept = list(history)
@@ -289,6 +293,7 @@ def print_help():
     print(
         "Commands:\n"
         "  /calc EXPRESSION  Calculate with exact numbers locally, without a model\n"
+        "  /reason QUESTION  Try the selected Reason adapter, or fall back to chat without tools (needs --reason-run)\n"
         "  /solve QUESTION   Check a supported scheduling, ordering or counting question locally\n"
         "  /lookup TOPIC     Show matching bundled API notes without a model\n"
         "  /continue         Continue the previous response if it hit the token limit\n"
@@ -468,6 +473,7 @@ def chat(
     slot=None,
     power="balanced",
     route=False,
+    reason_run=None,
 ):
     def activate(target_id, requested_root=None, initial_mode="ask"):
         nonlocal thread_id, thread_cwd, permission_mode, history, summary, last_answer, last_truncated, last_script
@@ -556,9 +562,12 @@ def chat(
     mem_label = (f"Chat and tool feedback saved in {store.db_path}" if store is not None else "Session memory only")
     daemon_label = " (daemon)" if getattr(generate, "_axiom_daemon", False) else ""
     print(f"Axiom chat · {model_key}{daemon_label} · profile={profile_mode} · thinking={thinking_mode} · tools={'on' if tools_enabled else 'off'} · {max_tokens}-token cap{thread_label}")
+    if reason_run:
+        print(f"Experimental Reason: /reason QUESTION uses {reason_run} for one standalone question. Tools off for that turn.")
     if route:
         print("Local model routing on. /model KEY pins one model for this session.")
-    print(f"{mem_label}. Commands: /calc, /solve, /lookup, /continue, /save, /check, /blender, /threads, "
+    reason_command = "/reason, " if reason_run else ""
+    print(f"{mem_label}. Commands: /calc, /solve, {reason_command}/lookup, /continue, /save, /check, /blender, /threads, "
           "/models, /status, /unload, /clear, /help, /quit")
 
     def unload_model(reason="Idle timeout"):
@@ -625,16 +634,44 @@ def chat(
                 switch_backend(*resolve_model_path(preferred, capability="chat"))
         return ensure_model()
 
-    def run_turn(prompt_text, is_continue=False, allow_auto_continue=False, _tool_step=0):
+    def reason_answer(question):
+        from axiom_reason_chat import candidate, specialist
+
+        active_project()
+        validate_message(question)
+        expected = candidate(question)
+        if not expected or len(expected) > max_tokens:
+            return ""
+        unload_model("Preparing isolated Reason model")
+        try:
+            with specialist(reason_run, device=local_device or "gpu", power=power) as (ask, _):
+                return ask(question, expected, max_tokens)
+        except (OSError, ValueError, ImportError, RuntimeError) as error:
+            print(f"[Reason unavailable: {error}]")
+            return ""
+
+    def run_turn(prompt_text, is_continue=False, allow_auto_continue=False, _tool_step=0, reason=False):
         nonlocal history, summary, last_answer, last_truncated, continuation_key, revision
-        if not prepare_generation(prompt_text, is_continue=is_continue, tool_feedback=bool(_tool_step)):
-            return False
-        answer, finish, retained, new_summary, compacted_upto = _stream_reply(
-            model, tokenizer, generate, history, prompt_text, max_tokens, summary, cache, planner,
-            profile_mode=profile_mode, model_max_context=model_max_context,
-            thinking_mode=thinking_mode, tools_enabled=tools_enabled and not is_continue, cwd=thread_cwd,
-            continuing=is_continue, route=route,
-        )
+        answer = reason_answer(prompt_text) if reason else ""
+        checked = bool(answer)
+        if checked:
+            # This path skips ordinary prompt budgeting. Bound the active suffix
+            # and advance the same transactional compaction watermark as chat.
+            dropped = history[:-30]
+            retained, finish = history[-30:], "stop"
+            new_summary = compact_dropped_turns(summary, dropped) if dropped else summary
+            compacted_upto = dropped[-1].get("id") if dropped else None
+        else:
+            if reason:
+                print("[Reason could not confirm an answer. Using regular chat without tools.]")
+            if not prepare_generation(prompt_text, is_continue=is_continue, tool_feedback=bool(_tool_step)):
+                return False
+            answer, finish, retained, new_summary, compacted_upto = _stream_reply(
+                model, tokenizer, generate, history, prompt_text, max_tokens, summary, cache, planner,
+                profile_mode=profile_mode, model_max_context=model_max_context,
+                thinking_mode=thinking_mode, tools_enabled=tools_enabled and not is_continue and not reason,
+                cwd=thread_cwd, continuing=is_continue, route=route,
+            )
         if finish not in ("stop", "length"):
             print("Generation stopped unexpectedly. The turn was not saved.")
             return False
@@ -657,10 +694,12 @@ def chat(
             revision += 1
             for message, message_id in zip(turn, ids):
                 message["id"] = message_id
+        if checked:
+            print(f"axiom [Reason] > {answer}")
         last_answer = combined
         last_truncated = truncated
         continuation_key = model_key if last_truncated else None
-        if cache is not None:
+        if cache is not None and not checked:
             cache.commit()
         summary = new_summary
         history = [*retained, *turn]
@@ -671,7 +710,7 @@ def chat(
             print("[Auto-continuing unclosed code block...]")
             return run_turn(CONTINUE_PROMPT, is_continue=True, allow_auto_continue=False)
         # A fragment cannot authorize a tool, even if the resumed session enables tools.
-        if tools_enabled and finish == "stop" and not is_continue and _tool_step < MAX_TOOL_STEPS:
+        if tools_enabled and not reason and finish == "stop" and not is_continue and _tool_step < MAX_TOOL_STEPS:
             try:
                 call = parse_tool_call(answer)
             except ValueError as err:
@@ -1028,7 +1067,16 @@ def chat(
                 print(f"Blender failed: {error}")
             continue
 
-        is_continue = text == "/continue"
+        reason = text.split(maxsplit=1)[0] == "/reason"
+        if reason:
+            if not reason_run:
+                print("To enable /reason, start local chat with --reason-run RUN using a roles-v1 adapter.")
+                continue
+            text = text[len("/reason"):].strip()
+            if not text:
+                print("Usage: /reason QUESTION")
+                continue
+        is_continue = not reason and text == "/continue"
         if is_continue:
             if not last_truncated:
                 print("The last reply did not hit the token limit.")
@@ -1036,7 +1084,7 @@ def chat(
             text = CONTINUE_PROMPT
 
         try:
-            run_turn(text, is_continue=is_continue, allow_auto_continue=not is_continue)
+            run_turn(text, is_continue=is_continue, allow_auto_continue=not (is_continue or reason), reason=reason)
         except KeyboardInterrupt:
             print("\nGeneration stopped. The turn was not saved.")
         except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
@@ -1059,12 +1107,20 @@ def main():
     parser.add_argument("--tools", action="store_true", help="Enable structured JSON tool calling")
     parser.add_argument("--auto", action="store_true", help="Auto-approve save_script/run_blender tool calls")
     parser.add_argument("--idle-timeout", type=int, default=120, help="Seconds idle before unloading model weights (0 disables)")
+    parser.add_argument("--reason-run", metavar="RUN", help="Enable /reason for one question at a time with a local roles-v1 adapter")
     parser.add_argument("--use-daemon", action="store_true", help="Share one model instance across sessions via axiom daemon")
     args = parser.parse_args()
     if not 1 <= args.max_tokens <= MAX_OUTPUT_TOKENS:
         parser.error(f"--max-tokens must be between 1 and {MAX_OUTPUT_TOKENS}.")
     if args.idle_timeout < 0:
         parser.error("--idle-timeout must be zero or greater.")
+    if args.reason_run is not None:
+        if args.use_daemon:
+            parser.error("--reason-run requires a local session. Omit --use-daemon.")
+        try:
+            validate_key(args.reason_run)
+        except ValueError:
+            parser.error("Choose a valid local training run name.")
     if args.route and args.use_daemon:
         parser.error("--route switches local models. Omit --use-daemon or select one fixed --model.")
     if args.auto and args.thread:
@@ -1120,6 +1176,7 @@ def main():
             auto_continue=not args.no_auto_continue,
             loader=guarded_loader(load_backend, model_path, model_spec),
             local_device=args.device,
+            reason_run=args.reason_run,
             route=args.route,
             unloader=release_backend,
             idle_timeout=max(0, args.idle_timeout),
