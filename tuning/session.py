@@ -14,7 +14,7 @@ from axiom.runtime.backend import make_mlx_backend
 from axiom_memory import plan_model
 from axiom_models import check_snapshot, read_object, resolve_model_path
 from axiom_resources import Planner, model_session
-from tuning import adapters, datasets
+from tuning import adapters, datasets, plans
 from tuning.datasets import digest, serialize
 from tuning.train import BATCH, LIMIT, LR, SEED, assistant_loss, encode_pair
 
@@ -48,7 +48,8 @@ def _owner(folder):
 def _config(run, name, manifest, spec, steps):
     if type(steps) is not int or not 1 <= steps <= MAX_STEPS:
         raise ValueError(f"Choose 1 to {MAX_STEPS} updates.")
-    return dict(schema=1, run=run, model=MODEL, domain=DOMAIN, base=adapters.BASES[DOMAIN],
+    profile = dict(profile=manifest["profile"]) if "profile" in manifest else {}
+    return dict(**profile, schema=1, run=run, model=MODEL, domain=DOMAIN, base=adapters.BASES[DOMAIN],
                 revision=spec["revision"], repository=spec["repo"], dataset=name,
                 dataset_sha256=digest(serialize(manifest)), steps=steps, seed=SEED,
                 learning_rate=LR, batch_size=BATCH, limit=LIMIT, recipe=adapters.recipe(DOMAIN),
@@ -98,7 +99,7 @@ def status(run):
         if (state["completed"] != cfg["steps"] or
                 any(record.get(key) != value for key, value in state.items())):
             raise ValueError("Adapter does not belong to this run.")
-        adapters.verified_adapter(run, DOMAIN, cfg["base"], cfg["revision"])
+        adapters.verified_adapter(run, DOMAIN, cfg["base"], cfg["revision"], profile=cfg.get("profile"))
         return dict(record, status="completed", evaluation=(folder / "comparison.json").is_file())
     if state["completed"]:
         _checkpoint(folder, state)
@@ -136,7 +137,8 @@ def _fit(folder, state, splits, model, tokenizer, stop, planner, checkpoint):
     from mlx_lm.tuner.trainer import TrainingArgs, evaluate, iterate_batches, train
     from mlx.utils import tree_flatten
 
-    data = {s: [encode_pair(tokenizer, r["prompt"], r["answer"]) for r in splits[s]]
+    system = plans.SYSTEM if state["config"].get("profile") == plans.PROFILE else None
+    data = {s: [encode_pair(tokenizer, r["prompt"], r["answer"], system=system) for r in splits[s]]
             for s in ("train", "valid")}
     fingerprint = digest(serialize(data))
     done = state["completed"]

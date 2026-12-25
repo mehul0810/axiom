@@ -312,7 +312,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 2.9.5.
+Restart open sessions and the shared daemon when upgrading to 2.9.6.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”
@@ -526,7 +526,12 @@ suite returns a nonzero exit status. The optional report contains model replies.
 
 ## Experimental LoRA training
 
-Axiom 2.9.5 adds [resumable Axiom Reason training](tuning/README.md#axiom-reason).
+Axiom 2.9.6 adds an experimental [plan extraction profile](tuning/README.md#plan-extraction).
+The model translates a question into a short instruction for a local solver.
+Use `./axiom train prepare --profile plans-v1` for this experiment.
+Chat and the default training profile stay unchanged.
+
+For [direct answer training](tuning/README.md#axiom-reason), use the original profile.
 Run `./axiom train prepare` to generate 2,048 training examples, 64 validation
 examples and 200 held-out questions locally. Start with `./axiom train validate`
 to verify the files before spending GPU time. The comparison uses the same

@@ -34,8 +34,8 @@ def examples(domain, split):
     return code_data.examples(domain, split)
 
 
-def encode_pair(tokenizer, prompt, answer):
-    prefix = encode_chat(tokenizer, [{"role": "system", "content": reply_guidance(prompt)},
+def encode_pair(tokenizer, prompt, answer, *, system=None):
+    prefix = encode_chat(tokenizer, [{"role": "system", "content": system or reply_guidance(prompt)},
                                      {"role": "user", "content": prompt}])
     # Rendering a completed conversation can inject a thinking block missing
     # from the generation prefix. Use the exact runtime prefix and a single EOS.

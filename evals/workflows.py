@@ -32,6 +32,7 @@ from evals.transfer294_cases import CASES as TRANSFER_294_CASES, CONFIRM as CONF
 from evals.reasoning_cases import CASES as REASONING_CASES
 from evals.followup_cases import CASES as FOLLOWUP_CASES
 from evals.independent_cases import CASES as INDEPENDENT_CASES
+from tuning import datasets, plans, transfer296
 from tuning.adapters import BASES, STORAGE, attach, verified_adapter
 
 LANGUAGES = {"python": "python", "php": "php", "javascript": "node"}
@@ -161,7 +162,8 @@ def assisted_messages(conversation, previous=None):
     return result
 
 
-def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assisted=False, previous=None, thinking="off"):
+def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *,
+          assisted=False, previous=None, thinking="off", profile=None):
     mx.reset_peak_memory()
     start = time.perf_counter()
     conversation = messages(case)
@@ -170,7 +172,9 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
     enabled = choose_thinking(conversation[-1]["content"], thinking)
     row["thinking"] = enabled
     extra_prompt = extra_generated = 0
-    if assisted:
+    if profile == plans.PROFILE:
+        conversation.insert(0, {"role": "system", "content": plans.SYSTEM})
+    elif assisted:
         from axiom_assist import coding_request
         from axiom_edits import replay_prompt
         from axiom_reasoning import check_calculation
@@ -198,6 +202,8 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
             if replay:
                 conversation[-1] = replay[1]
     ids = encode_chat(tokenizer, conversation, enable_thinking=enabled)
+    if profile == plans.PROFILE:
+        row["prompt_sha256"] = hashlib.sha256(json.dumps(ids).encode()).hexdigest()
     visible = VisibleAnswer(tokenizer, ids, enabled)
     if len(ids) + cap > context:
         raise ValueError("Prompt and response exceed context.")
@@ -217,7 +223,11 @@ def infer(case, row, model, tokenizer, stream, mx, cap, context, step, *, assist
     row.update(inference_s=round(time.perf_counter() - start, 4), mlx_peak_bytes=mx.get_peak_memory(),
                prompt_tokens=len(ids) + extra_prompt, generated_tokens=item.generation_tokens + extra_generated,
                finish=item.finish_reason)
-    return "".join(parts) + visible.finish()
+    reply = "".join(parts) + visible.finish()
+    if profile == plans.PROFILE:
+        row["plan"] = reply
+        return plans.solve(case.prompt, reply) if item.finish_reason == "stop" else ""
+    return reply
 
 
 def summarize(rows):
@@ -290,6 +300,11 @@ def run(cases, args):
         # input order for paired comparisons.
         adapter_run = getattr(args, "adapters", None)
         labelled = labelled_experiment(args)
+        profile = getattr(args, "profile", None)
+        if profile:
+            if profile != plans.PROFILE or not labelled or any(c.category != "reasoning" for c in cases):
+                raise ValueError("Plan evaluation needs a labelled reasoning comparison.")
+            report.update(profile=profile, protocol_sha256=plans.protocol_digest())
         if labelled:
             report.update(adapter_run=adapter_run, adapter_selection="labelled-first-attempt")
         groups = {}
@@ -352,7 +367,8 @@ def run_batch(cases, args, key, purpose, previous=None, *, domain=None):
                      revision=spec.get("revision"), context=context, max_tokens=args.max_tokens,
                      prefill_step_size=step, count=len(cases), retry=previous is not None)
         if domain:
-            weights, digest = verified_adapter(args.adapters, domain, key, batch["revision"])
+            weights, digest = verified_adapter(args.adapters, domain, key, batch["revision"],
+                                               profile=getattr(args, "profile", None))
             batch.update(adapter=domain, weights_sha256=digest)
         start = time.perf_counter()
         try:
@@ -369,7 +385,8 @@ def run_batch(cases, args, key, purpose, previous=None, *, domain=None):
                 if args.assist:
                     row["model"] = key
                 return infer(case, row, model, tokenizer, stream, mx, args.max_tokens, context, step,
-                             assisted=args.assist, thinking=getattr(args, "thinking", "off"),
+                             profile=getattr(args, "profile", None), assisted=args.assist,
+                             thinking=getattr(args, "thinking", "off"),
                              previous=previous[case.id] if previous else None)
 
             return batch, evaluate_rows(cases, generate, feedback=args.assist)
@@ -390,10 +407,12 @@ def main(argv=None):
     experiment.add_argument("--domain-bases", action="store_true",
                             help="Use the same labelled bases without the adapters for comparison")
     suite = parser.add_mutually_exclusive_group()
-    packets = {"original": CASES, "transfer": TRANSFER_CASES, "independent": INDEPENDENT_CASES,
+    packets = {"transfer296": datasets.cases(transfer296.rows()),
+               "original": CASES, "transfer": TRANSFER_CASES, "independent": INDEPENDENT_CASES,
                "followup": FOLLOWUP_CASES, "reasoning": REASONING_CASES,
                "transfer294": TRANSFER_294_CASES, "confirm294": CONFIRM_294_CASES}
-    for key, label in (("independent", "LoRA evaluation"), ("transfer", "transfer"),
+    for key, label in (("transfer296", "2.9.6 direct answer transfer"),
+                       ("independent", "LoRA evaluation"), ("transfer", "transfer"),
                        ("confirm294", "2.9.4 reasoning confirmation"),
                        ("transfer294", "2.9.4 reasoning transfer"), ("reasoning", "reasoning"),
                        ("followup", "reasoning, multi-turn chat and coding")):

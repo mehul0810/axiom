@@ -7,14 +7,14 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
-from tuning import comparison, datasets, session
-from evals.workflow_cases import Case
+from tuning import comparison, datasets, plans, session
 
 
 def dispatch(args):
     action = args.action
     if action == "prepare":
-        return datasets.prepare(args.dataset)
+        name = args.dataset if args.dataset is not None else args.profile or datasets.DEFAULT
+        return datasets.prepare(name, args.profile)
     if action == "validate":
         return datasets.validate(args.dataset)[1]
     if action == "start":
@@ -30,11 +30,10 @@ def dispatch(args):
     splits, manifest = datasets.validate(cfg["dataset"])
     if datasets.digest(datasets.serialize(manifest)) != cfg["dataset_sha256"]:
         raise ValueError("Dataset changed after training.")
-    cases = [Case(f"{r['family']}_{i:03d}", "reasoning", r["prompt"], r["answer"])
-             for i, r in enumerate(splits["holdout"])]
+    cases = datasets.cases(splits["holdout"])
     output = datasets.directory("runs", args.run) / "comparison.json"
     operation = comparison.evaluate if action == "evaluate" else comparison.compare
-    return operation(args.run, cases, output)
+    return operation(args.run, cases, output, profile=cfg.get("profile"))
 
 
 def main():
@@ -50,8 +49,11 @@ def main():
         ("compare", "verify and summarize the saved comparison without inference"),
     ):
         cmd = commands.add_parser(action, help=help_text)
-        if action in ("prepare", "validate", "start"):
-            cmd.add_argument("--dataset", default=datasets.DEFAULT)
+        if action == "prepare":
+            cmd.add_argument("--profile", choices=[datasets.DEFAULT, plans.PROFILE])
+            cmd.add_argument("--dataset", help="snapshot name (defaults to the selected profile)")
+        if action in ("validate", "start"):
+            cmd.add_argument("--dataset", default=datasets.DEFAULT, help="snapshot name (default: reason-v1)")
         if action not in ("prepare", "validate"):
             cmd.add_argument("--run", required=True)
         if action == "start":

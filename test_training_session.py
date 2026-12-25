@@ -26,6 +26,18 @@ class TrainingSessionTests(unittest.TestCase):
     def write_state(self):
         session._atomic(self.folder / "state.json", datasets.serialize(self.state))
 
+    def test_profile_names_and_recovery(self):
+        with self.assertRaisesRegex(ValueError, "prepare --dataset plans-v1"):
+            datasets.validate("plans-v1")
+        for name, profile in (("plans-v1", "reason-v1"), ("reason-v1", "plans-v1")):
+            with self.assertRaisesRegex(ValueError, "matching profile"):
+                datasets.prepare(name, profile)
+        self.assertEqual(datasets.prepare("plans-v1")["profile"], "plans-v1")
+        self.assertEqual(datasets.validate("plans-v1")[1]["profile"], "plans-v1")
+        datasets.directory("datasets", "plans-v1").rename(datasets.directory("datasets", "reason-v1"))
+        with self.assertRaisesRegex(ValueError, "matching profile"):
+            datasets.validate("reason-v1")
+
     def test_frozen_reason_v1_manifest(self):
         _, manifest = datasets.build()
         self.assertEqual(datasets.digest(datasets.serialize(manifest)),

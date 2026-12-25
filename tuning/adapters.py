@@ -48,9 +48,12 @@ def read_weights(path):
         return data
 
 
-def verified_adapter(run, domain, key, revision):
+def verified_adapter(run, domain, key, revision, *, profile=None):
     path = location(run, domain)
     record = read_object(path / "training.json")
+    config = record.get("config", {})
+    if not isinstance(config, dict) or record.get("profile") != profile or config.get("profile") != profile:
+        raise ValueError("Adapter requires a different training profile. Use axiom train evaluate.")
     if (key != BASES[domain] or not revision or record.get("base") != key
             or record.get("domain") != domain or record.get("revision") != revision
             or read_object(path / "adapter_config.json") != recipe(domain)):

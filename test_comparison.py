@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from evals.workflow_cases import Case
-from tuning import adapters, comparison
+from tuning import adapters, comparison, plans
 
 
 class ComparisonTests(unittest.TestCase):
@@ -71,6 +71,47 @@ class ComparisonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.evaluate()
         self.assertEqual(len(self.calls), 2)
+
+    def test_plans_require_matched_tokens_replay_and_compatible_adapter(self):
+        path = self.adapter / "training.json"
+        record = json.loads(path.read_text())
+        record.update(config=dict(profile=plans.PROFILE))
+        path.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "different training profile"):
+            self.evaluate()
+        record.update(profile=plans.PROFILE)
+        path.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "different training profile"):
+            self.evaluate()
+
+        cases = [Case(c.id, "reasoning", f"Item {chr(97+i//26)}{chr(97+i%26)} at 23:59 plus 2", "00:01")
+                 for i, c in enumerate(self.cases)]
+
+        def extract(*args, **kwargs):
+            batch, rows = self.fake_batch(*args, **kwargs)
+            for row in rows:
+                passed = row["status"] == "pass"
+                row.update(plan="clock 23:59 +2" if passed else "invalid",
+                           answer="00:01" if passed else "", prompt_sha256="a" * 64)
+            return batch, rows
+
+        with patch.object(comparison.workflows, "run_batch", extract):
+            result = comparison.evaluate("trial", cases, self.output, profile=plans.PROFILE)
+        self.assertEqual(result["adapter"]["rejected_plans"], 98)
+        original = self.output.read_text()
+        for change in ("prompt_tokens", "prompt_sha256", "plan"):
+            report = json.loads(original)
+            a, b = report["adapter"]["cases"][:2]
+            if change == "prompt_tokens":
+                a[change] += 1
+                b[change] -= 1
+            elif change == "prompt_sha256":
+                a[change] = "b" * 64
+            else:
+                a[change] = "clock 23:59 +2"
+            self.output.write_text(json.dumps(report))
+            with self.assertRaisesRegex(ValueError, "prompts differ|recorded plan"):
+                comparison.compare("trial", cases, self.output, profile=plans.PROFILE)
 
     def test_reject_stale_or_incomplete_evidence(self):
         self.evaluate()

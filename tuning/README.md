@@ -6,6 +6,85 @@ the same offline MLX installation as chat. Only the benchmark loads an
 adapter, and only when you select one. Chat, code, agent, daemon and saved
 model choices stay unchanged.
 
+## Plan extraction
+
+Axiom 2.9.6 adds an opt-in training and evaluation profile for Qwen3.5 4B.
+Use the [same local setup](#axiom-reason) as direct answer training.
+The default dataset remains `reason-v1`. Specify `--dataset plans-v1`
+when starting this experiment.
+
+```sh
+./axiom train prepare --profile plans-v1
+./axiom train validate --dataset plans-v1
+./axiom train start --model axiom-reason --dataset plans-v1 --run plan-trial --steps 128
+./axiom train status --run plan-trial
+./axiom train evaluate --run plan-trial
+./axiom train compare --run plan-trial
+```
+
+Choose a fresh run name. If the snapshot exists, skip preparation and
+validate it. To make another copy, pass `--profile plans-v1 --dataset NAME`
+to prepare. Use that name for validate and start. Resume reads the saved
+profile and checks the original dataset and prompt digest. The direct
+answer benchmark refuses these adapters because it expects a final answer.
+
+A question asking for the time 25 minutes after 23:50 has the training
+target `clock 23:50 +25`. The [local solver](plans.py) returns `00:15`.
+It also handles setup followed by parallel tasks and cleanup, ranking
+distinct scores, and chains of precedence with one possible order.
+The solver checks the supported grammar, numbers, labels and bounds.
+It can still accept a mistaken interpretation, such as the wrong sign.
+No generated code runs. Invalid or truncated plans count as wrong.
+
+The [2,048 training and 64 validation examples](plan_corpus.py) teach the
+plan syntax. Only training rows contribute gradients. The [200 evaluation
+questions](transfer296.py) have final-answer keys and independently
+written wording within the same four task types. They measure transfer
+to new phrasing within these domains. Earlier packets and normalized
+duplicates are excluded. The two arms receive identical tokenized prompts
+and the same solver. Neither receives the family, solution key, calculator
+hints or retries. Comparison replays saved plans and checks prompt hashes
+and lengths per question. Keep the earlier direct answer scores separate
+because both the questions and the inference method changed.
+
+### 2.9.6 pilot results
+
+The 128-update pilot used 256 of the 2,048 training examples with the
+same pinned Qwen3.5 4B revision, MLX versions and rank 8 recipe as the
+2.9.5 pilot. Validation loss for plan tokens fell from 1.0710 to 0.2842.
+The trained system cleared the exploratory 60% target on this packet,
+but failed every precedence question. Keep it experimental.
+
+| Questions | Direct base | Base with solver | Adapter with solver |
+| --- | ---: | ---: | ---: |
+| Clock changes | 16/50 | 7/50 | 50/50 |
+| Parallel jobs | 2/50 | 0/50 | 39/50 |
+| Score ranking | 3/50 | 0/50 | 40/50 |
+| Precedence | 5/50 | 0/50 | 0/50 |
+| **Total** | **26/200** | **7/200** | **129/200** |
+
+The paired plan experiment gained 122 answers and lost none. The solver
+rejected 193 base replies and 69 adapter replies, including 49 of the
+adapter's precedence attempts. The model sometimes copied operands from
+the instructions or omitted relations. Most of the gain came from learning
+to supply usable inputs to the solver. These results do not establish
+a general improvement in the model's unaided reasoning.
+
+As a separate control, the unchanged base answered the same questions
+with ordinary Axiom assistance. Relative to this control, the complete
+plan system gained 108 answers and lost five, all on precedence. The
+control used a separate CLI suite selector added after the paired run.
+The case digest, grading logic, model revision and token cap matched.
+Reproduce it with the following command. The benchmark exits 1 if any
+answer fails. Inspect the summary for errors or skipped questions.
+
+```sh
+./axiom bench --transfer296 --assist --domain-bases --output local/direct296.json
+```
+
+Use these questions for regression checks from now on. Evaluate further
+training on a new independently written packet.
+
 ## Axiom Reason
 
 Use the [chat environment](../SETUP.md) and the verified `qwen35-4b` snapshot.
