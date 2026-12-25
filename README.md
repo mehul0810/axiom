@@ -222,6 +222,15 @@ rest of the session. For example, `/model qwen35-2b` keeps the thread
 open and leaves saved defaults unchanged. With `--use-daemon`, Axiom prints
 a command to resume separately and leaves the shared model running.
 
+Shared-daemon sessions reuse one resident model, but each generation has its
+own messages and cancellation request ID. The daemon serializes admitted
+inference, reports queued requests as busy, and refuses unload until queued
+generation and cleanup finish. A scoped cancellation does not cancel other
+requests; an operator cancellation without an ID targets only the currently
+running generation. Cancellation is cooperative: an in-progress model load or
+backend step may finish, but a cancelled load never enters generation.
+Restart an existing daemon before using the updated lifecycle controls.
+
 Chat streams responses on the GPU by default. CPU inference
 (`--device cpu`) can be much slower. MLX startup may still require Metal.
 The reply limit defaults to 1,024 tokens. Set `--max-tokens` from 1 to 4,096,
