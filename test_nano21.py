@@ -40,6 +40,21 @@ class Nano21Training(unittest.TestCase):
                 self.assertAlmostEqual(train.step_rate(stage,i,steps),
                     pretrain.base.rate(i,total)*peak/pretrain.base.PEAK)
 
+    def test_validation_split_bound_to_fit(self):
+        from evals import nano21_language as diagnostic
+        pin = dict(arms={"revised":{"data":"frozen"}},lessons={"validation":{"earlier":1}})
+        data = {"dev":[["earlier","a","b"]]}
+        with patch.object(prepare,"read",return_value=(data,pin["lessons"])), \
+                patch.object(diagnostic,"digest",return_value="frozen") as digest:
+            self.assertEqual(diagnostic.validation_split(pin),data["dev"])
+            digest.return_value = "different"
+            with self.assertRaises(ValueError):
+                diagnostic.validation_split(pin)
+            digest.return_value = "frozen"
+            data["dev"].clear()
+            with self.assertRaises(ValueError):
+                diagnostic.validation_split(pin)
+
     def test_export_screens_prose_and_prompts(self):
         tok = Tokenizer()
         text = "The project continues."

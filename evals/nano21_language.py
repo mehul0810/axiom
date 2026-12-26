@@ -1,4 +1,5 @@
 """Measure both fixed fits and the installed 2.0 decoder before public grading."""
+from collections import Counter
 import ast
 import json
 from pathlib import Path
@@ -142,14 +143,21 @@ def integrated(mx,dev,tok,probes,planner):
     return results
 
 
+def validation_split(pin):
+    data,meta = prepare.read()
+    if (meta!=pin["lessons"] or digest(prepare.DATA/"manifest.json")!=pin["arms"]["revised"]["data"]
+            or Counter(row[0] for row in data["dev"])!=meta["validation"]):
+        raise ValueError("Different held-out development split")
+    return data["dev"]
+
+
 def main():
     if REPORT.exists():
         raise FileExistsError(REPORT)
-    data,_ = prepare.read()
-    dev = data["dev"]
+    pin = runtime.verify()
+    dev = validation_split(pin)
     probes = development(dev)
     _,text,_ = corpus.load()
-    pin = runtime.verify()
     previous = apple.verify_previous()
     paths = {"installed":(prior.EXPORT/runtime.WEIGHTS,previous["package"]["files"][runtime.WEIGHTS])}
     for arm in train.ARMS:
