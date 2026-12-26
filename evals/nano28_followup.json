@@ -1,0 +1,1555 @@
+{
+  "first": "aab4469d282ba85365cdd11dff254de40f8679c7001a37457be8d0674ac5efd5",
+  "files": {
+    "evals/nano28_followup.py": "20b2de6acd4605dafa78c1c3c3798a353bdb6baaf6ce5d95317b9e284e172737",
+    "evals/nano28_audit.py": "8f450de7ec4d223eca9d279a0dfbf7e711b8dd94eec23238bee4d2b23ce2a0ab",
+    "evals/nano28_recheck.json": "f5f4c36c06764e8890993332bedcfb48a2b4cef85890f5137c60f44d928cc15a",
+    "evals/nano28_results.json": "7d9dd800a102c0b4a7a84591db35b02952007eebc8e9ac3406e022b63f5f4f6e",
+    "evals/nano28_extra.py": "cece13ec98835527c15543e314ba118ff10cbd522bb04802a7ccea665900dd6e",
+    "model/nano28/bounded.json": "b61a7b2dfa5d5944ca3072354774edd97a0d1f5e58d6b9124be4c22febe87826"
+  },
+  "verdicts": "de4bdf1fd973f10af4865cf16cdc60e619a97714d3415345341135acbdca1916",
+  "new_submissions": 2,
+  "distinct": 2,
+  "models": {
+    "axiom-nano-2.8": "bounded",
+    "axiom-nano-2.8-lm": "midpoint"
+  },
+  "rechecked": 58,
+  "original_history": {
+    "history": {
+      "total": 6029,
+      "proposals": 123,
+      "changed": 3,
+      "gains": 2,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": [],
+      "matched": 123
+    },
+    "recent": {
+      "total": 600,
+      "proposals": 4,
+      "changed": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": [],
+      "matched": 4
+    },
+    "last": {
+      "total": 420,
+      "proposals": 30,
+      "changed": 5,
+      "gains": 3,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": [],
+      "matched": 30
+    }
+  },
+  "replay": {
+    "public": {
+      "total": 143,
+      "counts": {
+        "axiom-nano-2.7-reading": 48,
+        "axiom-nano-2.7-lm": 0,
+        "qwen35-4b": 91,
+        "axiom-nano-2.8": 48,
+        "axiom-nano-2.8-lm": 0
+      },
+      "integrated": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs_qwen": {
+        "gains": 9,
+        "losses": 52,
+        "delta_pp": -30.0699,
+        "p": 1.802802378388091e-08,
+        "ci95_pp": [
+          -39.8601,
+          -20.2797
+        ]
+      },
+      "raw_vs_qwen": {
+        "gains": 0,
+        "losses": 91,
+        "delta_pp": -63.6364,
+        "p": 8.077935669463161e-28,
+        "ci95_pp": [
+          -71.3287,
+          -55.9441
+        ]
+      }
+    },
+    "categories": {
+      "humanevalplus": {
+        "total": 18,
+        "counts": {
+          "axiom-nano-2.7-reading": 6,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 13,
+          "axiom-nano-2.8": 6,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 2,
+          "losses": 9,
+          "delta_pp": -38.8889,
+          "p": 0.0654296875,
+          "ci95_pp": [
+            -66.6667,
+            -5.5556
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 13,
+          "delta_pp": -72.2222,
+          "p": 0.000244140625,
+          "ci95_pp": [
+            -88.8889,
+            -50.0
+          ]
+        }
+      },
+      "mbppplus": {
+        "total": 18,
+        "counts": {
+          "axiom-nano-2.7-reading": 7,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 15,
+          "axiom-nano-2.8": 7,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 0,
+          "losses": 8,
+          "delta_pp": -44.4444,
+          "p": 0.0078125,
+          "ci95_pp": [
+            -66.6667,
+            -22.2222
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 15,
+          "delta_pp": -83.3333,
+          "p": 6.103515625e-05,
+          "ci95_pp": [
+            -100.0,
+            -66.6667
+          ]
+        }
+      },
+      "polyglot": {
+        "total": 10,
+        "counts": {
+          "axiom-nano-2.7-reading": 0,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 0,
+          "axiom-nano-2.8": 0,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "repoqa": {
+        "total": 25,
+        "counts": {
+          "axiom-nano-2.7-reading": 22,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 25,
+          "axiom-nano-2.8": 22,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 0,
+          "losses": 3,
+          "delta_pp": -12.0,
+          "p": 0.25,
+          "ci95_pp": [
+            -24.0,
+            0.0
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 25,
+          "delta_pp": -100.0,
+          "p": 5.960464477539063e-08,
+          "ci95_pp": [
+            -100.0,
+            -100.0
+          ]
+        }
+      },
+      "ifeval": {
+        "total": 26,
+        "counts": {
+          "axiom-nano-2.7-reading": 0,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 22,
+          "axiom-nano-2.8": 0,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 0,
+          "losses": 22,
+          "delta_pp": -84.6154,
+          "p": 4.76837158203125e-07,
+          "ci95_pp": [
+            -96.1538,
+            -69.2308
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 22,
+          "delta_pp": -84.6154,
+          "p": 4.76837158203125e-07,
+          "ci95_pp": [
+            -96.1538,
+            -69.2308
+          ]
+        }
+      },
+      "bfcl": {
+        "total": 20,
+        "counts": {
+          "axiom-nano-2.7-reading": 12,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 13,
+          "axiom-nano-2.8": 12,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 6,
+          "losses": 7,
+          "delta_pp": -5.0,
+          "p": 1.0,
+          "ci95_pp": [
+            -40.0,
+            30.0
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 13,
+          "delta_pp": -65.0,
+          "p": 0.000244140625,
+          "ci95_pp": [
+            -85.0,
+            -45.0
+          ]
+        }
+      },
+      "gsm8k": {
+        "total": 26,
+        "counts": {
+          "axiom-nano-2.7-reading": 1,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 3,
+          "axiom-nano-2.8": 1,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 1,
+          "losses": 3,
+          "delta_pp": -7.6923,
+          "p": 0.625,
+          "ci95_pp": [
+            -23.0769,
+            7.6923
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 3,
+          "delta_pp": -11.5385,
+          "p": 0.25,
+          "ci95_pp": [
+            -23.0769,
+            0.0
+          ]
+        }
+      }
+    },
+    "fresh": {
+      "total": 160,
+      "counts": {
+        "axiom-nano-2.7-reading": 38,
+        "axiom-nano-2.7-lm": 14,
+        "qwen35-4b": 122,
+        "axiom-nano-2.8": 44,
+        "axiom-nano-2.8-lm": 15
+      },
+      "pairs": 80,
+      "complete": {
+        "axiom-nano-2.7-reading": 5,
+        "axiom-nano-2.7-lm": 0,
+        "qwen35-4b": 48,
+        "axiom-nano-2.8": 9,
+        "axiom-nano-2.8-lm": 0
+      },
+      "integrated": {
+        "gains": 6,
+        "losses": 0,
+        "delta_pp": 3.75,
+        "lost_ids": [],
+        "unit_gains": 6,
+        "unit_losses": 0,
+        "p": 0.03125,
+        "ci95_pp": [
+          1.25,
+          6.875
+        ],
+        "paired": {
+          "gains": 4,
+          "losses": 0,
+          "delta_pp": 5.0,
+          "lost_ids": [],
+          "p": 0.125,
+          "ci95_pp": [
+            1.25,
+            10.0
+          ]
+        }
+      },
+      "raw": {
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 0.625,
+        "lost_ids": [],
+        "unit_gains": 1,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          1.875
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs_qwen": {
+        "gains": 6,
+        "losses": 84,
+        "delta_pp": -48.75,
+        "unit_gains": 4,
+        "unit_losses": 58,
+        "p": 2.5917592724744587e-13,
+        "ci95_pp": [
+          -58.125,
+          -38.75
+        ],
+        "paired": {
+          "gains": 2,
+          "losses": 41,
+          "delta_pp": -48.75,
+          "p": 2.1532287064474076e-10,
+          "ci95_pp": [
+            -60.0,
+            -36.25
+          ]
+        }
+      },
+      "raw_vs_qwen": {
+        "gains": 0,
+        "losses": 107,
+        "delta_pp": -66.875,
+        "unit_gains": 0,
+        "unit_losses": 69,
+        "p": 3.3881317890172014e-21,
+        "ci95_pp": [
+          -74.375,
+          -58.75
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 48,
+          "delta_pp": -60.0,
+          "p": 7.105427357601002e-15,
+          "ci95_pp": [
+            -70.0,
+            -48.75
+          ]
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.7-reading": 9,
+            "axiom-nano-2.7-lm": 0,
+            "qwen35-4b": 33,
+            "axiom-nano-2.8": 12,
+            "axiom-nano-2.8-lm": 0
+          },
+          "integrated": {
+            "gains": 3,
+            "losses": 0,
+            "delta_pp": 5.0,
+            "lost_ids": [],
+            "p": 0.25,
+            "ci95_pp": [
+              0.0,
+              11.6667
+            ]
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_qwen": {
+            "gains": 3,
+            "losses": 24,
+            "delta_pp": -35.0,
+            "p": 4.9233436584472656e-05,
+            "ci95_pp": [
+              -50.0,
+              -20.0
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 33,
+            "delta_pp": -55.0,
+            "p": 2.3283064365386963e-10,
+            "ci95_pp": [
+              -66.6667,
+              -41.6667
+            ]
+          }
+        },
+        "extraction": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.7-reading": 25,
+            "axiom-nano-2.7-lm": 13,
+            "qwen35-4b": 51,
+            "axiom-nano-2.8": 28,
+            "axiom-nano-2.8-lm": 14
+          },
+          "integrated": {
+            "gains": 3,
+            "losses": 0,
+            "delta_pp": 5.0,
+            "lost_ids": [],
+            "p": 0.25,
+            "ci95_pp": [
+              0.0,
+              11.6667
+            ]
+          },
+          "raw": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 1.6667,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              5.0
+            ]
+          },
+          "vs_qwen": {
+            "gains": 3,
+            "losses": 26,
+            "delta_pp": -38.3333,
+            "p": 1.5236437320709229e-05,
+            "ci95_pp": [
+              -53.3333,
+              -23.3333
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 37,
+            "delta_pp": -61.6667,
+            "p": 1.4551915228366852e-11,
+            "ci95_pp": [
+              -73.3333,
+              -50.0
+            ]
+          }
+        },
+        "language": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.7-reading": 4,
+            "axiom-nano-2.7-lm": 1,
+            "qwen35-4b": 38,
+            "axiom-nano-2.8": 4,
+            "axiom-nano-2.8-lm": 1
+          },
+          "pairs": 20,
+          "complete": {
+            "axiom-nano-2.7-reading": 0,
+            "axiom-nano-2.7-lm": 0,
+            "qwen35-4b": 18,
+            "axiom-nano-2.8": 0,
+            "axiom-nano-2.8-lm": 0
+          },
+          "integrated": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs_qwen": {
+            "gains": 0,
+            "losses": 34,
+            "delta_pp": -85.0,
+            "unit_gains": 0,
+            "unit_losses": 20,
+            "p": 1.9073486328125e-06,
+            "ci95_pp": [
+              -95.0,
+              -75.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 18,
+              "delta_pp": -90.0,
+              "p": 7.62939453125e-06,
+              "ci95_pp": [
+                -100.0,
+                -75.0
+              ]
+            }
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 37,
+            "delta_pp": -92.5,
+            "unit_gains": 0,
+            "unit_losses": 20,
+            "p": 1.9073486328125e-06,
+            "ci95_pp": [
+              -100.0,
+              -85.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 18,
+              "delta_pp": -90.0,
+              "p": 7.62939453125e-06,
+              "ci95_pp": [
+                -100.0,
+                -75.0
+              ]
+            }
+          }
+        }
+      },
+      "mixed": {
+        "total": 120,
+        "counts": {
+          "axiom-nano-2.7-reading": 34,
+          "axiom-nano-2.7-lm": 13,
+          "qwen35-4b": 84,
+          "axiom-nano-2.8": 40,
+          "axiom-nano-2.8-lm": 14
+        },
+        "pairs": 60,
+        "complete": {
+          "axiom-nano-2.7-reading": 5,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 30,
+          "axiom-nano-2.8": 9,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 6,
+          "losses": 0,
+          "delta_pp": 5.0,
+          "lost_ids": [],
+          "unit_gains": 6,
+          "unit_losses": 0,
+          "p": 0.03125,
+          "ci95_pp": [
+            1.6667,
+            9.1667
+          ],
+          "paired": {
+            "gains": 4,
+            "losses": 0,
+            "delta_pp": 6.6667,
+            "lost_ids": [],
+            "p": 0.125,
+            "ci95_pp": [
+              1.6667,
+              13.3333
+            ]
+          }
+        },
+        "raw": {
+          "gains": 1,
+          "losses": 0,
+          "delta_pp": 0.8333,
+          "lost_ids": [],
+          "unit_gains": 1,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            2.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs_qwen": {
+          "gains": 6,
+          "losses": 50,
+          "delta_pp": -36.6667,
+          "unit_gains": 4,
+          "unit_losses": 38,
+          "p": 5.65314621780999e-08,
+          "ci95_pp": [
+            -47.5,
+            -25.8333
+          ],
+          "paired": {
+            "gains": 2,
+            "losses": 23,
+            "delta_pp": -35.0,
+            "p": 1.9431114196777344e-05,
+            "ci95_pp": [
+              -48.3333,
+              -21.6667
+            ]
+          }
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 70,
+          "delta_pp": -58.3333,
+          "unit_gains": 0,
+          "unit_losses": 49,
+          "p": 3.552713678800501e-15,
+          "ci95_pp": [
+            -67.5,
+            -49.1667
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 30,
+            "delta_pp": -50.0,
+            "p": 1.862645149230957e-09,
+            "ci95_pp": [
+              -63.3333,
+              -36.6667
+            ]
+          }
+        }
+      }
+    },
+    "confirm": {
+      "total": 80,
+      "counts": {
+        "axiom-nano-2.7-reading": 19,
+        "axiom-nano-2.7-lm": 6,
+        "qwen35-4b": 66,
+        "axiom-nano-2.8": 28,
+        "axiom-nano-2.8-lm": 7
+      },
+      "pairs": 40,
+      "complete": {
+        "axiom-nano-2.7-reading": 0,
+        "axiom-nano-2.7-lm": 0,
+        "qwen35-4b": 27,
+        "axiom-nano-2.8": 3,
+        "axiom-nano-2.8-lm": 0
+      },
+      "integrated": {
+        "gains": 9,
+        "losses": 0,
+        "delta_pp": 11.25,
+        "lost_ids": [],
+        "unit_gains": 8,
+        "unit_losses": 0,
+        "p": 0.0078125,
+        "ci95_pp": [
+          5.0,
+          18.75
+        ],
+        "paired": {
+          "gains": 3,
+          "losses": 0,
+          "delta_pp": 7.5,
+          "lost_ids": [],
+          "p": 0.25,
+          "ci95_pp": [
+            0.0,
+            17.5
+          ]
+        }
+      },
+      "raw": {
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 1.25,
+        "lost_ids": [],
+        "unit_gains": 1,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          3.75
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs_qwen": {
+        "gains": 3,
+        "losses": 41,
+        "delta_pp": -47.5,
+        "unit_gains": 2,
+        "unit_losses": 28,
+        "p": 8.67992639541626e-07,
+        "ci95_pp": [
+          -61.25,
+          -33.75
+        ],
+        "paired": {
+          "gains": 1,
+          "losses": 25,
+          "delta_pp": -60.0,
+          "p": 8.046627044677734e-07,
+          "ci95_pp": [
+            -75.0,
+            -42.5
+          ]
+        }
+      },
+      "raw_vs_qwen": {
+        "gains": 0,
+        "losses": 59,
+        "delta_pp": -73.75,
+        "unit_gains": 0,
+        "unit_losses": 38,
+        "p": 7.275957614183426e-12,
+        "ci95_pp": [
+          -82.5,
+          -65.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 27,
+          "delta_pp": -67.5,
+          "p": 1.4901161193847656e-08,
+          "ci95_pp": [
+            -82.5,
+            -52.5
+          ]
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.7-reading": 3,
+            "axiom-nano-2.7-lm": 0,
+            "qwen35-4b": 28,
+            "axiom-nano-2.8": 7,
+            "axiom-nano-2.8-lm": 0
+          },
+          "integrated": {
+            "gains": 4,
+            "losses": 0,
+            "delta_pp": 10.0,
+            "lost_ids": [],
+            "p": 0.125,
+            "ci95_pp": [
+              2.5,
+              20.0
+            ]
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_qwen": {
+            "gains": 1,
+            "losses": 22,
+            "delta_pp": -52.5,
+            "p": 5.7220458984375e-06,
+            "ci95_pp": [
+              -70.0,
+              -35.0
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 28,
+            "delta_pp": -70.0,
+            "p": 7.450580596923828e-09,
+            "ci95_pp": [
+              -82.5,
+              -55.0
+            ]
+          }
+        },
+        "extraction": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.7-reading": 16,
+            "axiom-nano-2.7-lm": 6,
+            "qwen35-4b": 38,
+            "axiom-nano-2.8": 21,
+            "axiom-nano-2.8-lm": 7
+          },
+          "integrated": {
+            "gains": 5,
+            "losses": 0,
+            "delta_pp": 12.5,
+            "lost_ids": [],
+            "p": 0.0625,
+            "ci95_pp": [
+              2.5,
+              22.5
+            ]
+          },
+          "raw": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 2.5,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              7.5
+            ]
+          },
+          "vs_qwen": {
+            "gains": 2,
+            "losses": 19,
+            "delta_pp": -42.5,
+            "p": 0.00022125244140625,
+            "ci95_pp": [
+              -60.0,
+              -25.0
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 31,
+            "delta_pp": -77.5,
+            "p": 9.313225746154785e-10,
+            "ci95_pp": [
+              -90.0,
+              -65.0
+            ]
+          }
+        }
+      },
+      "mixed": {
+        "total": 80,
+        "counts": {
+          "axiom-nano-2.7-reading": 19,
+          "axiom-nano-2.7-lm": 6,
+          "qwen35-4b": 66,
+          "axiom-nano-2.8": 28,
+          "axiom-nano-2.8-lm": 7
+        },
+        "pairs": 40,
+        "complete": {
+          "axiom-nano-2.7-reading": 0,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 27,
+          "axiom-nano-2.8": 3,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 9,
+          "losses": 0,
+          "delta_pp": 11.25,
+          "lost_ids": [],
+          "unit_gains": 8,
+          "unit_losses": 0,
+          "p": 0.0078125,
+          "ci95_pp": [
+            5.0,
+            18.75
+          ],
+          "paired": {
+            "gains": 3,
+            "losses": 0,
+            "delta_pp": 7.5,
+            "lost_ids": [],
+            "p": 0.25,
+            "ci95_pp": [
+              0.0,
+              17.5
+            ]
+          }
+        },
+        "raw": {
+          "gains": 1,
+          "losses": 0,
+          "delta_pp": 1.25,
+          "lost_ids": [],
+          "unit_gains": 1,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.75
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs_qwen": {
+          "gains": 3,
+          "losses": 41,
+          "delta_pp": -47.5,
+          "unit_gains": 2,
+          "unit_losses": 28,
+          "p": 8.67992639541626e-07,
+          "ci95_pp": [
+            -61.25,
+            -33.75
+          ],
+          "paired": {
+            "gains": 1,
+            "losses": 25,
+            "delta_pp": -60.0,
+            "p": 8.046627044677734e-07,
+            "ci95_pp": [
+              -75.0,
+              -42.5
+            ]
+          }
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 59,
+          "delta_pp": -73.75,
+          "unit_gains": 0,
+          "unit_losses": 38,
+          "p": 7.275957614183426e-12,
+          "ci95_pp": [
+            -82.5,
+            -65.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 27,
+            "delta_pp": -67.5,
+            "p": 1.4901161193847656e-08,
+            "ci95_pp": [
+              -82.5,
+              -52.5
+            ]
+          }
+        }
+      }
+    }
+  },
+  "independent": {
+    "total": 120,
+    "counts": {
+      "axiom-nano-2.7-reading": 45,
+      "axiom-nano-2.7-lm": 9,
+      "qwen35-4b": 73,
+      "axiom-nano-2.8": 45,
+      "axiom-nano-2.8-lm": 9
+    },
+    "pairs": 60,
+    "complete": {
+      "axiom-nano-2.7-reading": 6,
+      "axiom-nano-2.7-lm": 0,
+      "qwen35-4b": 18,
+      "axiom-nano-2.8": 6,
+      "axiom-nano-2.8-lm": 0
+    },
+    "integrated": {
+      "gains": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "lost_ids": [],
+      "unit_gains": 0,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "raw": {
+      "gains": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "lost_ids": [],
+      "unit_gains": 0,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "vs_qwen": {
+      "gains": 12,
+      "losses": 40,
+      "delta_pp": -23.3333,
+      "unit_gains": 5,
+      "unit_losses": 29,
+      "p": 3.8558151572942734e-05,
+      "ci95_pp": [
+        -32.5,
+        -14.1667
+      ],
+      "paired": {
+        "gains": 4,
+        "losses": 16,
+        "delta_pp": -20.0,
+        "p": 0.01181793212890625,
+        "ci95_pp": [
+          -33.3333,
+          -6.6667
+        ]
+      }
+    },
+    "raw_vs_qwen": {
+      "gains": 2,
+      "losses": 66,
+      "delta_pp": -53.3333,
+      "unit_gains": 2,
+      "unit_losses": 51,
+      "p": 3.1796787425264483e-13,
+      "ci95_pp": [
+        -61.6667,
+        -44.1667
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 18,
+        "delta_pp": -30.0,
+        "p": 7.62939453125e-06,
+        "ci95_pp": [
+          -41.6667,
+          -18.3333
+        ]
+      }
+    },
+    "tasks": {
+      "extraction": {
+        "total": 60,
+        "counts": {
+          "axiom-nano-2.7-reading": 34,
+          "axiom-nano-2.7-lm": 9,
+          "qwen35-4b": 49,
+          "axiom-nano-2.8": 34,
+          "axiom-nano-2.8-lm": 9
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 5,
+          "losses": 20,
+          "delta_pp": -25.0,
+          "p": 0.004077315330505371,
+          "ci95_pp": [
+            -40.0,
+            -10.0
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 2,
+          "losses": 42,
+          "delta_pp": -66.6667,
+          "p": 1.1266365618212149e-10,
+          "ci95_pp": [
+            -80.0,
+            -53.3333
+          ]
+        }
+      },
+      "calculation": {
+        "total": 60,
+        "counts": {
+          "axiom-nano-2.7-reading": 11,
+          "axiom-nano-2.7-lm": 0,
+          "qwen35-4b": 24,
+          "axiom-nano-2.8": 11,
+          "axiom-nano-2.8-lm": 0
+        },
+        "integrated": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs_qwen": {
+          "gains": 7,
+          "losses": 20,
+          "delta_pp": -21.6667,
+          "p": 0.0191572904586792,
+          "ci95_pp": [
+            -38.3333,
+            -5.0
+          ]
+        },
+        "raw_vs_qwen": {
+          "gains": 0,
+          "losses": 24,
+          "delta_pp": -40.0,
+          "p": 1.1920928955078125e-07,
+          "ci95_pp": [
+            -53.3333,
+            -28.3333
+          ]
+        }
+      }
+    }
+  },
+  "history": {
+    "history": {
+      "total": 6029,
+      "proposals": 135,
+      "changed": 36,
+      "gains": 6,
+      "losses": 1,
+      "pending": 0,
+      "lost_ids": [
+        [
+          "extra",
+          "retention-920"
+        ]
+      ],
+      "pending_ids": [],
+      "matched": 135
+    },
+    "recent": {
+      "total": 600,
+      "proposals": 11,
+      "changed": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": [],
+      "matched": 11
+    },
+    "last": {
+      "total": 420,
+      "proposals": 48,
+      "changed": 23,
+      "gains": 6,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": [],
+      "matched": 48
+    }
+  },
+  "raw": {
+    "groups": {
+      "familiar": {
+        "total": 1792,
+        "before": 786,
+        "after": 787,
+        "gains": 1,
+        "losses": 0,
+        "lost_ids": []
+      },
+      "earlier": {
+        "total": 384,
+        "before": 271,
+        "after": 270,
+        "gains": 0,
+        "losses": 1,
+        "lost_ids": [
+          293
+        ]
+      }
+    },
+    "total": 2176,
+    "before": 1057,
+    "after": 1057,
+    "gains": 1,
+    "losses": 1,
+    "prose": {
+      "rows": 20,
+      "targets": 1433,
+      "before": 5.854590533749673,
+      "after": 5.844439190414014
+    }
+  },
+  "decision": {
+    "promote": false,
+    "raw": {
+      "checks": {
+        "public": true,
+        "fresh": true,
+        "confirm": true,
+        "fresh_calculation": false,
+        "confirm_calculation": false,
+        "historical": false,
+        "text": true,
+        "transfer": true,
+        "transfer_calculation": false
+      },
+      "passed": false
+    },
+    "integrated": {
+      "checks": {
+        "public": true,
+        "fresh": true,
+        "confirm": true,
+        "fresh_calculation": true,
+        "confirm_calculation": true,
+        "historical": false,
+        "transfer": true,
+        "transfer_calculation": false
+      },
+      "passed": false
+    }
+  }
+}

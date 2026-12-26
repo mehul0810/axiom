@@ -1,0 +1,190 @@
+{
+  "identity": {
+    "parent": "bd1a9b653892cd34e4a7c47e9f74123fc350b708b463c469b459961b43abf57a",
+    "files": {
+      "model/nano28/train.py": "ba14c85e93a4323831ed38f2b7011ccf9d05a81bebd1847ca320672fdebf41f4",
+      "model/nano28/data.json": "78e1b7eddbe4215bebf2b29dfa2174676a6e3a2a26882176510f68e6d473ef13",
+      "model/nano27/fit.json": "adcdfce8aebcf88a7359cd1552700feac4b0905146b6ff9be6dffbf818855381",
+      "model/nano27/candidate.json": "dd97a109c25b544644eeeda7ed0be2ac714d4679a3c7c1106d34f0c0145dfb58",
+      "model/nano27/train.py": "102b74b3c553df09dbcee886991e62e17d12b9e91e84945a09e9e2e6c3ca1f42",
+      "evals/nano20_language.py": "8c10e5c7390f3143c20837c88fbdd94865180aa4793156b005876be9c475e447",
+      "model/nano15/protection.py": "6e5aac7bf578af83e526d4e262af2d06c67c5d368d319fff50ac76c047286a7c",
+      "model/nano26/train.py": "b1d07b2b15fd5dc63fe65d8e1c197f5e78d156c93d6c4558c988082fe542028e",
+      "model/nano28/prepare.py": "4daabd9204631ec00f721bd8f684d063c19f10f31043f7fe4202c46339ab2de5"
+    },
+    "phases": {
+      "text": {
+        "batch": 12,
+        "seed": 2804,
+        "epochs": 1
+      },
+      "questions": {
+        "batch": 32,
+        "seed": 2805,
+        "epochs": 1
+      }
+    },
+    "rates": {
+      "text": 1.5e-05,
+      "questions": 5e-05
+    },
+    "grid": [
+      0.03125,
+      0.0625,
+      0.125,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "mlx": "0.33.0"
+  },
+  "before": {
+    "exact": 21,
+    "pairs": 0,
+    "guard": 248,
+    "losses": 0,
+    "gains": 0,
+    "by_kind": {
+      "extract": 13,
+      "compute": 0,
+      "language": 8
+    },
+    "loss": 3.452048408898124
+  },
+  "run": {
+    "text": {
+      "rows": 1044,
+      "targets": 44157,
+      "steps": 87,
+      "seconds": 8.802605833043344,
+      "positions": 45201,
+      "padded": 62208
+    },
+    "questions": {
+      "rows": 10480,
+      "targets": 74966,
+      "steps": 328,
+      "seconds": 66.95977412495995,
+      "positions": 607495,
+      "padded": 762880
+    }
+  },
+  "parameters": 65389057,
+  "peak": 5107642694,
+  "full": "5cab9b74424f5c20a7e1efb0e6ca62364c4a81a2068c9dc1a470b12295476c56",
+  "best": {
+    "scale": 0.0625,
+    "dev": {
+      "exact": 23,
+      "pairs": 0,
+      "guard": 251,
+      "losses": 0,
+      "gains": 3,
+      "by_kind": {
+        "extract": 15,
+        "compute": 0,
+        "language": 8
+      },
+      "loss": 3.3109906050410585
+    }
+  },
+  "trials": [
+    {
+      "scale": 0.03125,
+      "dev": {
+        "exact": 21,
+        "pairs": 0,
+        "guard": 249,
+        "losses": 0,
+        "gains": 1,
+        "by_kind": {
+          "extract": 13,
+          "compute": 0,
+          "language": 8
+        },
+        "loss": 3.379891756155195
+      }
+    },
+    {
+      "scale": 0.0625,
+      "dev": {
+        "exact": 23,
+        "pairs": 0,
+        "guard": 251,
+        "losses": 0,
+        "gains": 3,
+        "by_kind": {
+          "extract": 15,
+          "compute": 0,
+          "language": 8
+        },
+        "loss": 3.3109906050410585
+      }
+    },
+    {
+      "scale": 0.125,
+      "dev": {
+        "exact": 21,
+        "pairs": 0,
+        "guard": 255,
+        "losses": 0,
+        "gains": 7,
+        "by_kind": {
+          "extract": 14,
+          "compute": 0,
+          "language": 7
+        },
+        "loss": 3.1816695999925155
+      }
+    },
+    {
+      "scale": 0.25,
+      "dev": {
+        "exact": 32,
+        "pairs": 0,
+        "guard": 259,
+        "losses": 2,
+        "gains": 13,
+        "by_kind": {
+          "extract": 25,
+          "compute": 0,
+          "language": 7
+        },
+        "loss": 2.9631948317924555
+      }
+    },
+    {
+      "scale": 0.5,
+      "dev": {
+        "exact": 52,
+        "pairs": 0,
+        "guard": 264,
+        "losses": 4,
+        "gains": 20,
+        "by_kind": {
+          "extract": 44,
+          "compute": 0,
+          "language": 8
+        },
+        "loss": 2.682030548318459
+      }
+    },
+    {
+      "scale": 1.0,
+      "dev": {
+        "exact": 50,
+        "pairs": 0,
+        "guard": 275,
+        "losses": 12,
+        "gains": 39,
+        "by_kind": {
+          "extract": 43,
+          "compute": 0,
+          "language": 7
+        },
+        "loss": 2.4816229047566436
+      }
+    }
+  ],
+  "weights": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62"
+}

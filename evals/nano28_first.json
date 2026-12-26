@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "tasks": "d75195eb2ebd95215315491e0cc1ce32511bc78fbf452e0b4c1dc50b5f9a2061",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "2f92cf7be0080964989192e185320934590e02b4f9b437827ed0b82bac3da8ae",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "history": "dc52e8621f3b0f973416c19062958402b1a9029a456f40644d30e0155e3cb7ab",
+    "files": {
+      "evals/nano28_collect.py": "39ad31c647a3e2e592670af7aab5db53be2aeeed446b662664867c161dbd081a",
+      "model/nano28/candidate.json": "0710965557cbad0c29503d5190aab4fac09b75a2065f982c037ffd0c695500cd",
+      "evals/nano27_first.json": "76937f44d4fbb1b2ce128c1c8162d1e0d7cbb58017e687fb554faf08c479602e",
+      "evals/nano26_first.json": "ed46bb21d31b8574523e617b6d6ed3c8e5525da6420e5c508d6a67e5d999b814",
+      "evals/nano26_history.py": "5e928a6b6750f4c6c900577638f1f43706dbbe4d64c15507b1372cbe298be85c",
+      "evals/nano22_retention.py": "a5c5e2243a3e01d9e74dd134cbebb5866b45e5365f6e80aa692d37a2314e5156",
+      "evals/nano28_worker.py": "97338231d6d2f1c26e1da5d4ab0ce1843e5f11dcfb05ba65ef00894a4440fb04",
+      "evals/nano28_controls.py": "60c4c208c190e456fd42209e48e02c4b7c0dfdda31d043cb655a27960c261c60",
+      "evals/nano28_fresh.json": "f87e773c33aa1ce727f8c5734516d65c8e176bb8238dee9ea87493bb059250ed",
+      "evals/nano28_confirm.json": "74a7169b30db3b087e892fee12c11eebc87577255edb6bb40a9f5684eacdeee1"
+    }
+  },
+  "runs": {
+    "candidate": "27771b48e428b562c7b685aee427dc4ad5e1edf6dde0ff9ae21a63114e962f79",
+    "history": "d0d27c703ce24ced7a388751597ece30203ac2c4e526a3a209e503c6a7ddb20a",
+    "retention": "050304812b6d2e71168dc117c0976d73d63bcaa5dec813caed681f837d42187a"
+  }
+}

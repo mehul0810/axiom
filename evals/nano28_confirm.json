@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "tasks": "9773f0e7842dd191fe718d06933335527759ab07931609ee0ddb89d3118bb2c4",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "72714fcb5a4ac7e87091e9c20d3c45e07cbd8d2bbec8789ce28a9789a4b411cb",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "files": {
+      "evals/confirm28.py": "7a76247a7c9a0d372bd96d88d5d7eb2a61c315ae5178f0f7593f228adc279978",
+      "test_confirm28.py": "d36d98aa9161637d4aec8a68bb60bf1a8a768529c0e4b6897918a94dd37f3e88",
+      "evals/nano28_controls.py": "60c4c208c190e456fd42209e48e02c4b7c0dfdda31d043cb655a27960c261c60",
+      "model/nano28/PLAN.md": "180d58683ac0f6c9c15efecb181656ed9b7ba79a71cac2814d9b70cd6ee79cf3",
+      "evals/nano28_worker.py": "97338231d6d2f1c26e1da5d4ab0ce1843e5f11dcfb05ba65ef00894a4440fb04",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano27_collect.py": "10efe202b2d8c25d15ba26608cf39bd2ff3ee1adfe7553732c84900fcb3e73e8",
+      "evals/nano27_first.json": "76937f44d4fbb1b2ce128c1c8162d1e0d7cbb58017e687fb554faf08c479602e",
+      "evals/nano27_transfer_first.json": "05834bd4e1a20bfaefc8adf95c8afca9b7d6294d45ee6e4241321dee18af1afe",
+      "evals/nano27_literal.json": "1c7b37beaf840056b7871dd97fa550ee0a135d5b6323dd6b32544fbd2faeb347",
+      "model/nano27/reading.json": "f10d5305f647fc409302f5fcae59ce75769c965ffe361380693c29faf03d1d7f",
+      "model/nano27/data.json": "65063860dfd912fefcb3d66a0236ef052e18a09ad661018a64090982d03909f3",
+      "evals/nano27_controls.py": "7f5b5b29774ac915bbd6978d976f5fcd20891ddb4211e5deb4c2e1aca56e7349",
+      "evals/nano28_fresh.json": "f87e773c33aa1ce727f8c5734516d65c8e176bb8238dee9ea87493bb059250ed"
+    }
+  },
+  "screen": {
+    "earlier": {
+      "count": 51120,
+      "digest": "228ff8aa51ea5d35c3b47a1ae7e0bbeb7a2041a5333216c4858bccdb61c298ef"
+    },
+    "count": 17206,
+    "sha256": "02c35c98dceab8f2dfd0677f25bbed4fa3aa1b24f68b6b517eeae6a532c259ba"
+  },
+  "runs": {
+    "parents": "22fb82f0d3270fc2879c6808e5ea1fbc6abace7092d8a861e3402495e932034b",
+    "qwen35-4b": "bac548b84ba78788aadaeff8f7ec12e042745581f80907c98631e6e4cbd1b6ab"
+  }
+}

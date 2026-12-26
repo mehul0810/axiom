@@ -1,0 +1,45 @@
+{
+  "identity": {
+    "tasks": "d75195eb2ebd95215315491e0cc1ce32511bc78fbf452e0b4c1dc50b5f9a2061",
+    "packet": "dc52e8621f3b0f973416c19062958402b1a9029a456f40644d30e0155e3cb7ab",
+    "transfer": "555999f1e3e885d0ed2bb401cfa77a1e2139d50fe3c19e938cc1b5d786153586",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "30ee62c76ded4b50cf316917bb2cfac688d2d99644bf0a70661705aa64532239",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "files": {
+      "evals/nano28_extra.py": "cece13ec98835527c15543e314ba118ff10cbd522bb04802a7ccea665900dd6e",
+      "evals/nano28_extra_worker.py": "a18a952d273a097248262967a060adcb979504ae2090b9b1587bb7a7573c2468",
+      "model/nano28/bounded.json": "b61a7b2dfa5d5944ca3072354774edd97a0d1f5e58d6b9124be4c22febe87826",
+      "evals/nano28_first.json": "27522929abd3c8b9f2bc5bda77bd67f9a48aabcac0130b5b2ef718bf84b3197b",
+      "evals/nano28_results.json": "7d9dd800a102c0b4a7a84591db35b02952007eebc8e9ac3406e022b63f5f4f6e",
+      "evals/transfer28.py": "38e240c21ef1a26ffcd2d46adf05243d2e7ffac01058ce6a225d8dc1c9ffb497",
+      "test_transfer28.py": "6e7c97b095306b45331dfdfc4019c69060e55dc136e2e35e5ce775adaae561e0"
+    }
+  },
+  "runs": {
+    "transfer": "44a2416068c878c50767b9ed14217ef2d7260188aa70da1f15e67b1efc3099b7",
+    "qwen35-4b": "8aa5079f07aea412f603360f24692b2fbac4d42c10529ca3cfc9b6e1de26ea51",
+    "midpoint": "2b4594dd5365d928c72fcc0468f7dd1f9f28a686fa08103e207661b52295288a",
+    "history": "7fa3dfe3581276eb0d1225128cbebe799e99df5242c5606d6798f9d678513a34",
+    "retention": "bdd975a2e252abb896b5710e057cd8b2d2a73d08e34214738f27c26f621a0f1d"
+  },
+  "screen": {
+    "digest": "61ac2fbe7b2d796ba811604cf5f38c9cdc7d0c29162ec40bfd8223b7d6f081dd",
+    "prior": {
+      "earlier": {
+        "count": 51120,
+        "digest": "228ff8aa51ea5d35c3b47a1ae7e0bbeb7a2041a5333216c4858bccdb61c298ef"
+      },
+      "count": 17046,
+      "sha256": "5bb37ac8da17a7e66fc550d22ff7cd36d2e440f40cd7dc9b26d74b5d35ab6800"
+    }
+  }
+}

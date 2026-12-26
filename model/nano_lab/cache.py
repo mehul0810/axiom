@@ -158,6 +158,15 @@ class NanoCache:
         with self._open() as db:
             row = db.execute("""SELECT entries.sha, payload FROM entries LEFT JOIN blobs USING (sha)
                                 WHERE major=? AND minor=? AND name=?""", (*pair, key)).fetchone()
+            # Retained runs can explicitly reference a complete packed array
+            # from a retired producer. Require the full content digest as well
+            # as its version-qualified key. Never alias arbitrary cache entries.
+            packed = re.fullmatch(r"packed-([0-9a-f]{64})-0", key)
+            if row is None and packed:
+                row = db.execute("""SELECT entries.sha, payload FROM entries
+                                    LEFT JOIN blobs USING (sha)
+                                    WHERE name=? AND entries.sha=? LIMIT 1""",
+                                 (f"dep.{version}.{key}",packed[1])).fetchone()
             if row is None:
                 return None
             digest, data = row

@@ -65,6 +65,22 @@ class NanoCacheTests(unittest.TestCase):
                 self.cache.store("2.1", items)
         self.assertFalse(self.cache.directory.exists())
 
+    def test_only_explicit_complete_packed_dependencies_survive_rotation(self):
+        data = b"one complete array"
+        key = "packed-"+sha256(data).hexdigest()+"-0"
+        other = "packed-"+sha256(b"another").hexdigest()+"-0"
+        items = {key:data,other:b"partial",key[:-1]+"1":data,"index":data}
+        self.cache.store("2.6",items)
+        self.cache.store("2.7",{"current":b"x"})
+        self.cache.store("2.8",{"dep.2.6."+k:v for k,v in items.items()})
+        self.assertEqual(self.cache.info()["versions"],["2.7","2.8"])
+        self.assertEqual(self.cache.get("2.6",key),data)
+        self.assertIsNone(self.cache.get("2.6",other))
+        self.assertIsNone(self.cache.get("2.6",key[:-1]+"1"))
+        self.assertIsNone(self.cache.get("2.6","index"))
+        self.assertIsNone(self.cache.get("2.7",key))
+        self.assertEqual(self.cache.info()["blobs"],3)
+
     def test_reject_corrupt_data_on_read_and_reuse(self):
         self.cache.store("2.4", {"key": b"ok"})
         with closing(sqlite3.connect(self.db)) as db, db:

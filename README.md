@@ -137,6 +137,11 @@ separate reader that can extract a source number or execute a bounded
 calculation. See the [public, independent and retention comparisons](model/nano27/RESULTS.md)
 against guarded Nano 2.6, standalone Nano 2.6 and raw Qwen.
 
+[Nano 2.8](model/nano28/README.md) evaluates full-text continuation,
+numerical training and a separate reader against Nano 2.7 and raw Qwen.
+The [results](model/nano28/RESULTS.md) include public samples, three
+new assessments and retention checks. Keep the installed version unchanged.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

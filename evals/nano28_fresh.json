@@ -1,0 +1,43 @@
+{
+  "identity": {
+    "tasks": "17c0b8335fe3b9b4c0223286a5decd2df80606c1717b13200dcdc3ba5f8eb88f",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "21ea0a72f19d70260b9581bac24a5ce72e72177897c707c9dce06a0731c03140",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "files": {
+      "evals/unseen28.py": "8de3d0b3065b516a18c7c578713a4ecf4af1226ab7090d50670f1890e7037fb1",
+      "test_unseen28.py": "f6969bb1c7ffc9667702d26a20ac67d33be54d89edb49782e0d4757fa7dd99d3",
+      "evals/nano28_controls.py": "60c4c208c190e456fd42209e48e02c4b7c0dfdda31d043cb655a27960c261c60",
+      "model/nano28/PLAN.md": "180d58683ac0f6c9c15efecb181656ed9b7ba79a71cac2814d9b70cd6ee79cf3",
+      "evals/nano28_worker.py": "97338231d6d2f1c26e1da5d4ab0ce1843e5f11dcfb05ba65ef00894a4440fb04",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano27_collect.py": "10efe202b2d8c25d15ba26608cf39bd2ff3ee1adfe7553732c84900fcb3e73e8",
+      "evals/nano27_first.json": "76937f44d4fbb1b2ce128c1c8162d1e0d7cbb58017e687fb554faf08c479602e",
+      "evals/nano27_transfer_first.json": "05834bd4e1a20bfaefc8adf95c8afca9b7d6294d45ee6e4241321dee18af1afe",
+      "evals/nano27_literal.json": "1c7b37beaf840056b7871dd97fa550ee0a135d5b6323dd6b32544fbd2faeb347",
+      "model/nano27/reading.json": "f10d5305f647fc409302f5fcae59ce75769c965ffe361380693c29faf03d1d7f",
+      "model/nano27/data.json": "65063860dfd912fefcb3d66a0236ef052e18a09ad661018a64090982d03909f3",
+      "evals/nano27_controls.py": "7f5b5b29774ac915bbd6978d976f5fcd20891ddb4211e5deb4c2e1aca56e7349"
+    }
+  },
+  "screen": {
+    "earlier": {
+      "count": 51120,
+      "digest": "228ff8aa51ea5d35c3b47a1ae7e0bbeb7a2041a5333216c4858bccdb61c298ef"
+    },
+    "count": 17046,
+    "sha256": "5bb37ac8da17a7e66fc550d22ff7cd36d2e440f40cd7dc9b26d74b5d35ab6800"
+  },
+  "runs": {
+    "parents": "7086660520622d28a1742da0c072dbf8ec999d4d74f5f5422d16e2ff7218387a",
+    "qwen35-4b": "9a315875f428cbdda342c80ec93a3e745e88f21a233b7b889ca84d06df7ea7fd"
+  }
+}

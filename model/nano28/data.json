@@ -1,0 +1,123 @@
+{
+  "identity": {
+    "model/nano28/prepare.py": "4daabd9204631ec00f721bd8f684d063c19f10f31043f7fe4202c46339ab2de5",
+    "model/nano28/review.json": "6b34ab045073ac96ea8fb011209e1c143bdb1328115e5a10a61fe62d92da0b2c",
+    "model/nano27/arithmetic.py": "cbf8616617d48aa00c93b98d01fb0badcc33e9ed2b0d80ad44cca2dfe3f0f0ac",
+    "model/nano27/prepare.py": "1a378b28bb136abefe517d782b3440d2de5481cb848d10a036db2caedda3f2d2",
+    "model/nano27/data.json": "65063860dfd912fefcb3d66a0236ef052e18a09ad661018a64090982d03909f3",
+    "evals/nano28_controls.py": "60c4c208c190e456fd42209e48e02c4b7c0dfdda31d043cb655a27960c261c60",
+    "evals/nano28_fresh.json": "f87e773c33aa1ce727f8c5734516d65c8e176bb8238dee9ea87493bb059250ed",
+    "evals/nano28_confirm.json": "74a7169b30db3b087e892fee12c11eebc87577255edb6bb40a9f5684eacdeee1",
+    "model/nano28/lessons.py": "0c4727863077763906e65f5464af7068a3ab881400a930863e8d033a70274d9a",
+    "test_nano28_lessons.py": "d98e560b7b6021b732f81a76c8995025bcd806cd40d4b00f4d06a0f892e68cc6",
+    "model/nano28/passages.py": "a340ad75d39d2d08cedb570bd36a29a088c51890bdd36877dedabd988aaf30a6",
+    "test_nano28_passages.py": "ac1feed87679dd30e4a832abba4f3eb7cf9dcf8f0b4b130ac1094d4cec8fb385"
+  },
+  "indices": "7d193d946af83b5501054ba38706095559ff757a99f9f9f47287f703bb784491",
+  "payload": "78c98adfae8f92e7a15d4e9d2977c7c217435fca6efaf658d1db0fb7f7c0bf9d",
+  "inventory": {
+    "train": {
+      "rows": 7604,
+      "families": {
+        "extract": 2290,
+        "compute": 2290,
+        "equations": 564,
+        "language": 412,
+        "fact": 2048
+      },
+      "unknown": 0,
+      "tokens": 404498,
+      "targets": 21254
+    },
+    "dev": {
+      "rows": 282,
+      "families": {
+        "extract": 94,
+        "compute": 94,
+        "language": 94
+      },
+      "unknown": 0,
+      "tokens": 20102,
+      "targets": 685
+    },
+    "guard": {
+      "rows": 864,
+      "families": {
+        "writing-request": 62,
+        "writing-reminder": 18,
+        "transform-word": 32,
+        "transform-number": 48,
+        "program-list_2": 14,
+        "program-str_2": 16,
+        "program-int_1": 4,
+        "program-list_1": 6,
+        "program-int_3": 10,
+        "program-int_2": 10,
+        "program-str_1": 6,
+        "program-str_3": 4,
+        "program-list_3": 10,
+        "earlier": 204,
+        "earlier-copy": 196,
+        "extract": 64,
+        "compute": 64,
+        "language": 96
+      },
+      "unknown": 7,
+      "tokens": 59414,
+      "targets": 12386
+    },
+    "replay": {
+      "rows": 2876,
+      "families": {
+        "writing-request": 284,
+        "writing-reminder": 28,
+        "transform-number": 234,
+        "transform-word": 164,
+        "program-int_1": 14,
+        "program-list_2": 104,
+        "program-str_2": 60,
+        "program-str_1": 20,
+        "program-list_3": 56,
+        "program-int_3": 40,
+        "program-list_1": 18,
+        "program-int_2": 72,
+        "program-str_3": 10,
+        "earlier-copy": 935,
+        "earlier": 837
+      },
+      "unknown": 0,
+      "tokens": 202997,
+      "targets": 53712
+    },
+    "causal": {
+      "rows": 1044,
+      "targets": 44157
+    },
+    "test": {
+      "rows": 20,
+      "targets": 1433
+    }
+  },
+  "ranker": 4594,
+  "operations": {
+    "*": 603,
+    "*+": 168,
+    "-": 662,
+    "+": 662,
+    "+//": 190,
+    "*-": 168,
+    "//": 651,
+    "*+//": 48,
+    "-//": 190,
+    "**+": 48,
+    "-+": 187,
+    "-*": 192,
+    "+-": 235,
+    "++": 48,
+    "//+": 165,
+    "*//": 82,
+    "//*": 34,
+    "//-": 117,
+    "+*": 144
+  }
+}

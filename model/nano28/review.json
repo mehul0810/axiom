@@ -1,0 +1,19 @@
+{
+  "numbers": {
+    "approved": true,
+    "source": "0c4727863077763906e65f5464af7068a3ab881400a930863e8d033a70274d9a",
+    "rendered": "e91ee782549e8eaa2f5d80546c99241f7c5f5caaf55bc0df64878d4ed6cd7ead",
+    "families": 64,
+    "examples": 4096,
+    "review": "Independent review of all 64 situations and their contrasts. Clarified rentals and four distractors. Independent arithmetic and source checks."
+  },
+  "language": {
+    "approved": true,
+    "source": "a340ad75d39d2d08cedb570bd36a29a088c51890bdd36877dedabd988aaf30a6",
+    "rendered": "b89d5ad4907438980f2fec1408773d39c3050c7fa1cd3da6124e1d33a348fced",
+    "families": 64,
+    "examples": 512,
+    "review": "Independent review of both conditions in all 64 scenarios. Clarified eight scenarios. Grounded clue and reversal checks."
+  },
+  "scope": "Independent AI review and programmatic checks, without exhaustive human review. No evaluation answers or Qwen data."
+}

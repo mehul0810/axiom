@@ -1,0 +1,924 @@
+{
+  "model": "5cbddbaa4c26673ce373d4a05f07e6caa2403b92734bc41f9354c1a87be940d5",
+  "source": "ba32b5b8804dca1b02c0ded53f1c9f29bafad2c600f9d6b18cf3ee54a86e5106",
+  "first": "aab4469d282ba85365cdd11dff254de40f8679c7001a37457be8d0674ac5efd5",
+  "prior": "a9b56df8d044d1d78baf18fb027d9e1d8f88ed40804edd23c575b2d540932721",
+  "public": {
+    "total": 143,
+    "eligible": 1,
+    "skipped": 0,
+    "changed": 0,
+    "restored": 0,
+    "vs_bounded": {
+      "total": 143,
+      "proposals": 0,
+      "changed": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": []
+    }
+  },
+  "scores": {
+    "fresh": {
+      "total": 160,
+      "counts": {
+        "axiom-nano-2.7-reading": 38,
+        "axiom-nano-2.7-lm": 14,
+        "qwen35-4b": 122,
+        "axiom-nano-2.8": 40,
+        "axiom-nano-2.8-lm": 15
+      },
+      "pairs": 80,
+      "complete": {
+        "axiom-nano-2.7-reading": 5,
+        "axiom-nano-2.7-lm": 0,
+        "qwen35-4b": 48,
+        "axiom-nano-2.8": 6,
+        "axiom-nano-2.8-lm": 0
+      },
+      "integrated": {
+        "gains": 2,
+        "losses": 0,
+        "delta_pp": 1.25,
+        "lost_ids": [],
+        "unit_gains": 2,
+        "unit_losses": 0,
+        "p": 0.5,
+        "ci95_pp": [
+          0.0,
+          3.125
+        ],
+        "paired": {
+          "gains": 1,
+          "losses": 0,
+          "delta_pp": 1.25,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.75
+          ]
+        }
+      },
+      "raw": {
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 0.625,
+        "lost_ids": [],
+        "unit_gains": 1,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          1.875
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs_qwen": {
+        "gains": 5,
+        "losses": 87,
+        "delta_pp": -51.25,
+        "unit_gains": 3,
+        "unit_losses": 60,
+        "p": 9.048317650695026e-15,
+        "ci95_pp": [
+          -60.625,
+          -41.875
+        ],
+        "paired": {
+          "gains": 1,
+          "losses": 43,
+          "delta_pp": -52.5,
+          "p": 5.115907697472721e-12,
+          "ci95_pp": [
+            -63.75,
+            -41.25
+          ]
+        }
+      },
+      "raw_vs_qwen": {
+        "gains": 0,
+        "losses": 107,
+        "delta_pp": -66.875,
+        "unit_gains": 0,
+        "unit_losses": 69,
+        "p": 3.3881317890172014e-21,
+        "ci95_pp": [
+          -74.375,
+          -58.75
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 48,
+          "delta_pp": -60.0,
+          "p": 7.105427357601002e-15,
+          "ci95_pp": [
+            -70.0,
+            -48.75
+          ]
+        }
+      },
+      "coverage": {
+        "total": 160,
+        "eligible": 101,
+        "skipped": 0,
+        "changed": 6,
+        "restored": 8,
+        "vs_bounded": {
+          "total": 160,
+          "proposals": 0,
+          "changed": 8,
+          "gains": 0,
+          "losses": 4,
+          "pending": 0,
+          "lost_ids": [
+            [
+              "independent",
+              "unseen28-mixed-02-a"
+            ],
+            [
+              "independent",
+              "unseen28-mixed-03-b"
+            ],
+            [
+              "independent",
+              "unseen28-mixed-07-a"
+            ],
+            [
+              "independent",
+              "unseen28-mixed-13-b"
+            ]
+          ],
+          "pending_ids": []
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.7-reading": 9,
+            "axiom-nano-2.7-lm": 0,
+            "qwen35-4b": 33,
+            "axiom-nano-2.8": 10,
+            "axiom-nano-2.8-lm": 0
+          },
+          "integrated": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 1.6667,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              5.0
+            ]
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_qwen": {
+            "gains": 2,
+            "losses": 25,
+            "delta_pp": -38.3333,
+            "p": 5.647540092468262e-06,
+            "ci95_pp": [
+              -51.6667,
+              -25.0
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 33,
+            "delta_pp": -55.0,
+            "p": 2.3283064365386963e-10,
+            "ci95_pp": [
+              -66.6667,
+              -41.6667
+            ]
+          }
+        },
+        "extraction": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.7-reading": 25,
+            "axiom-nano-2.7-lm": 13,
+            "qwen35-4b": 51,
+            "axiom-nano-2.8": 26,
+            "axiom-nano-2.8-lm": 14
+          },
+          "integrated": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 1.6667,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              5.0
+            ]
+          },
+          "raw": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 1.6667,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              5.0
+            ]
+          },
+          "vs_qwen": {
+            "gains": 3,
+            "losses": 28,
+            "delta_pp": -41.6667,
+            "p": 4.649162292480469e-06,
+            "ci95_pp": [
+              -56.6667,
+              -26.6667
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 37,
+            "delta_pp": -61.6667,
+            "p": 1.4551915228366852e-11,
+            "ci95_pp": [
+              -73.3333,
+              -50.0
+            ]
+          }
+        },
+        "language": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.7-reading": 4,
+            "axiom-nano-2.7-lm": 1,
+            "qwen35-4b": 38,
+            "axiom-nano-2.8": 4,
+            "axiom-nano-2.8-lm": 1
+          },
+          "pairs": 20,
+          "complete": {
+            "axiom-nano-2.7-reading": 0,
+            "axiom-nano-2.7-lm": 0,
+            "qwen35-4b": 18,
+            "axiom-nano-2.8": 0,
+            "axiom-nano-2.8-lm": 0
+          },
+          "integrated": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs_qwen": {
+            "gains": 0,
+            "losses": 34,
+            "delta_pp": -85.0,
+            "unit_gains": 0,
+            "unit_losses": 20,
+            "p": 1.9073486328125e-06,
+            "ci95_pp": [
+              -95.0,
+              -75.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 18,
+              "delta_pp": -90.0,
+              "p": 7.62939453125e-06,
+              "ci95_pp": [
+                -100.0,
+                -75.0
+              ]
+            }
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 37,
+            "delta_pp": -92.5,
+            "unit_gains": 0,
+            "unit_losses": 20,
+            "p": 1.9073486328125e-06,
+            "ci95_pp": [
+              -100.0,
+              -85.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 18,
+              "delta_pp": -90.0,
+              "p": 7.62939453125e-06,
+              "ci95_pp": [
+                -100.0,
+                -75.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "confirm": {
+      "total": 80,
+      "counts": {
+        "axiom-nano-2.7-reading": 19,
+        "axiom-nano-2.7-lm": 6,
+        "qwen35-4b": 66,
+        "axiom-nano-2.8": 26,
+        "axiom-nano-2.8-lm": 7
+      },
+      "pairs": 40,
+      "complete": {
+        "axiom-nano-2.7-reading": 0,
+        "axiom-nano-2.7-lm": 0,
+        "qwen35-4b": 27,
+        "axiom-nano-2.8": 2,
+        "axiom-nano-2.8-lm": 0
+      },
+      "integrated": {
+        "gains": 7,
+        "losses": 0,
+        "delta_pp": 8.75,
+        "lost_ids": [],
+        "unit_gains": 6,
+        "unit_losses": 0,
+        "p": 0.03125,
+        "ci95_pp": [
+          2.5,
+          16.25
+        ],
+        "paired": {
+          "gains": 2,
+          "losses": 0,
+          "delta_pp": 5.0,
+          "lost_ids": [],
+          "p": 0.5,
+          "ci95_pp": [
+            0.0,
+            12.5
+          ]
+        }
+      },
+      "raw": {
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 1.25,
+        "lost_ids": [],
+        "unit_gains": 1,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          3.75
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs_qwen": {
+        "gains": 3,
+        "losses": 43,
+        "delta_pp": -50.0,
+        "unit_gains": 1,
+        "unit_losses": 29,
+        "p": 5.774199962615967e-08,
+        "ci95_pp": [
+          -62.5,
+          -37.5
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 25,
+          "delta_pp": -62.5,
+          "p": 5.960464477539063e-08,
+          "ci95_pp": [
+            -77.5,
+            -47.5
+          ]
+        }
+      },
+      "raw_vs_qwen": {
+        "gains": 0,
+        "losses": 59,
+        "delta_pp": -73.75,
+        "unit_gains": 0,
+        "unit_losses": 38,
+        "p": 7.275957614183426e-12,
+        "ci95_pp": [
+          -82.5,
+          -65.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 27,
+          "delta_pp": -67.5,
+          "p": 1.4901161193847656e-08,
+          "ci95_pp": [
+            -82.5,
+            -52.5
+          ]
+        }
+      },
+      "coverage": {
+        "total": 80,
+        "eligible": 56,
+        "skipped": 0,
+        "changed": 13,
+        "restored": 3,
+        "vs_bounded": {
+          "total": 80,
+          "proposals": 0,
+          "changed": 3,
+          "gains": 0,
+          "losses": 2,
+          "pending": 0,
+          "lost_ids": [
+            [
+              "independent",
+              "confirm28-29-calculation"
+            ],
+            [
+              "independent",
+              "confirm28-35-extraction"
+            ]
+          ],
+          "pending_ids": []
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.7-reading": 3,
+            "axiom-nano-2.7-lm": 0,
+            "qwen35-4b": 28,
+            "axiom-nano-2.8": 6,
+            "axiom-nano-2.8-lm": 0
+          },
+          "integrated": {
+            "gains": 3,
+            "losses": 0,
+            "delta_pp": 7.5,
+            "lost_ids": [],
+            "p": 0.25,
+            "ci95_pp": [
+              0.0,
+              17.5
+            ]
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_qwen": {
+            "gains": 1,
+            "losses": 23,
+            "delta_pp": -55.0,
+            "p": 2.9802322387695312e-06,
+            "ci95_pp": [
+              -72.5,
+              -37.5
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 28,
+            "delta_pp": -70.0,
+            "p": 7.450580596923828e-09,
+            "ci95_pp": [
+              -82.5,
+              -55.0
+            ]
+          }
+        },
+        "extraction": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.7-reading": 16,
+            "axiom-nano-2.7-lm": 6,
+            "qwen35-4b": 38,
+            "axiom-nano-2.8": 20,
+            "axiom-nano-2.8-lm": 7
+          },
+          "integrated": {
+            "gains": 4,
+            "losses": 0,
+            "delta_pp": 10.0,
+            "lost_ids": [],
+            "p": 0.125,
+            "ci95_pp": [
+              2.5,
+              20.0
+            ]
+          },
+          "raw": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 2.5,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              7.5
+            ]
+          },
+          "vs_qwen": {
+            "gains": 2,
+            "losses": 20,
+            "delta_pp": -45.0,
+            "p": 0.00012111663818359375,
+            "ci95_pp": [
+              -62.5,
+              -27.5
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 31,
+            "delta_pp": -77.5,
+            "p": 9.313225746154785e-10,
+            "ci95_pp": [
+              -90.0,
+              -65.0
+            ]
+          }
+        }
+      }
+    },
+    "transfer": {
+      "total": 120,
+      "counts": {
+        "axiom-nano-2.7-reading": 45,
+        "axiom-nano-2.7-lm": 9,
+        "qwen35-4b": 73,
+        "axiom-nano-2.8": 45,
+        "axiom-nano-2.8-lm": 9
+      },
+      "pairs": 60,
+      "complete": {
+        "axiom-nano-2.7-reading": 6,
+        "axiom-nano-2.7-lm": 0,
+        "qwen35-4b": 18,
+        "axiom-nano-2.8": 6,
+        "axiom-nano-2.8-lm": 0
+      },
+      "integrated": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs_qwen": {
+        "gains": 12,
+        "losses": 40,
+        "delta_pp": -23.3333,
+        "unit_gains": 5,
+        "unit_losses": 29,
+        "p": 3.8558151572942734e-05,
+        "ci95_pp": [
+          -32.5,
+          -14.1667
+        ],
+        "paired": {
+          "gains": 4,
+          "losses": 16,
+          "delta_pp": -20.0,
+          "p": 0.01181793212890625,
+          "ci95_pp": [
+            -33.3333,
+            -6.6667
+          ]
+        }
+      },
+      "raw_vs_qwen": {
+        "gains": 2,
+        "losses": 66,
+        "delta_pp": -53.3333,
+        "unit_gains": 2,
+        "unit_losses": 51,
+        "p": 3.1796787425264483e-13,
+        "ci95_pp": [
+          -61.6667,
+          -44.1667
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 18,
+          "delta_pp": -30.0,
+          "p": 7.62939453125e-06,
+          "ci95_pp": [
+            -41.6667,
+            -18.3333
+          ]
+        }
+      },
+      "coverage": {
+        "total": 120,
+        "eligible": 28,
+        "skipped": 0,
+        "changed": 1,
+        "restored": 2,
+        "vs_bounded": {
+          "total": 120,
+          "proposals": 0,
+          "changed": 2,
+          "gains": 0,
+          "losses": 0,
+          "pending": 0,
+          "lost_ids": [],
+          "pending_ids": []
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.7-reading": 11,
+            "axiom-nano-2.7-lm": 0,
+            "qwen35-4b": 24,
+            "axiom-nano-2.8": 11,
+            "axiom-nano-2.8-lm": 0
+          },
+          "integrated": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_qwen": {
+            "gains": 7,
+            "losses": 20,
+            "delta_pp": -21.6667,
+            "p": 0.0191572904586792,
+            "ci95_pp": [
+              -38.3333,
+              -5.0
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 0,
+            "losses": 24,
+            "delta_pp": -40.0,
+            "p": 1.1920928955078125e-07,
+            "ci95_pp": [
+              -53.3333,
+              -28.3333
+            ]
+          }
+        },
+        "extraction": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.7-reading": 34,
+            "axiom-nano-2.7-lm": 9,
+            "qwen35-4b": 49,
+            "axiom-nano-2.8": 34,
+            "axiom-nano-2.8-lm": 9
+          },
+          "integrated": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_qwen": {
+            "gains": 5,
+            "losses": 20,
+            "delta_pp": -25.0,
+            "p": 0.004077315330505371,
+            "ci95_pp": [
+              -40.0,
+              -10.0
+            ]
+          },
+          "raw_vs_qwen": {
+            "gains": 2,
+            "losses": 42,
+            "delta_pp": -66.6667,
+            "p": 1.1266365618212149e-10,
+            "ci95_pp": [
+              -80.0,
+              -53.3333
+            ]
+          }
+        }
+      }
+    }
+  },
+  "history": {
+    "history": {
+      "total": 6029,
+      "proposals": 135,
+      "changed": 4,
+      "gains": 3,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": []
+    },
+    "recent": {
+      "total": 600,
+      "proposals": 11,
+      "changed": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": []
+    },
+    "last": {
+      "total": 420,
+      "proposals": 48,
+      "changed": 17,
+      "gains": 6,
+      "losses": 0,
+      "pending": 0,
+      "lost_ids": [],
+      "pending_ids": []
+    }
+  },
+  "archive": {
+    "total": 7049,
+    "eligible": 194,
+    "skipped": 3,
+    "changed": 21,
+    "restored": 38,
+    "vs_bounded": {
+      "total": 7049,
+      "proposals": 0,
+      "changed": 38,
+      "gains": 1,
+      "losses": 3,
+      "pending": 0,
+      "lost_ids": [
+        [
+          "unseen",
+          "unseen19-11"
+        ],
+        [
+          "extra",
+          "retention-194"
+        ],
+        [
+          "extra",
+          "retention-1183"
+        ]
+      ],
+      "pending_ids": []
+    }
+  },
+  "retained": true,
+  "promote": false
+}

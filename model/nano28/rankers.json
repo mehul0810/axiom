@@ -1,0 +1,162 @@
+{
+  "identity": {
+    "model/nano28/fit.py": "b2cf4bd897c657a919b119a972ab3f822401dfd9c6468ea402e1bc98f3ae7b26",
+    "model/nano28/numeric.py": "e05ab1fc58d1bb1325c336c8d3d1919543ff7385d69701151fa8315212ab04b6",
+    "model/nano27/fit.py": "a6b9acd61737990433515687f0b26f944fdbb13e376d0e8300e9ac05eef3a47f",
+    "model/nano27/candidate.json": "dd97a109c25b544644eeeda7ed0be2ac714d4679a3c7c1106d34f0c0145dfb58",
+    "local/nano/experiment27/selector.json": "fb216d0ecafaad8fa82fbd8575e1dff10cbd5c6c1c95a8b7a1dbf82f56b1d3d9",
+    "model/nano28/data.json": "78e1b7eddbe4215bebf2b29dfa2174676a6e3a2a26882176510f68e6d473ef13"
+  },
+  "groups": {
+    "intent": 9188,
+    "extract": 4594,
+    "compute": 4594
+  },
+  "params": "ee809e6e79efeddfac9819061228c4de9977508a9f93e58d8e6c2252bd51044a",
+  "best": {
+    "prior": 0.0,
+    "margin": 0.0,
+    "total": 188,
+    "answers": 188,
+    "compute": 53,
+    "exact": 137,
+    "pairs": 48
+  },
+  "trials": [
+    {
+      "prior": 0.0,
+      "margin": 0.0,
+      "total": 188,
+      "answers": 188,
+      "compute": 53,
+      "exact": 137,
+      "pairs": 48
+    },
+    {
+      "prior": 0.0,
+      "margin": 0.1,
+      "total": 188,
+      "answers": 177,
+      "compute": 48,
+      "exact": 130,
+      "pairs": 42
+    },
+    {
+      "prior": 0.0,
+      "margin": 0.25,
+      "total": 188,
+      "answers": 161,
+      "compute": 44,
+      "exact": 122,
+      "pairs": 36
+    },
+    {
+      "prior": 0.0,
+      "margin": 0.5,
+      "total": 188,
+      "answers": 140,
+      "compute": 41,
+      "exact": 113,
+      "pairs": 30
+    },
+    {
+      "prior": 0.0,
+      "margin": 1.0,
+      "total": 188,
+      "answers": 112,
+      "compute": 33,
+      "exact": 101,
+      "pairs": 24
+    },
+    {
+      "prior": 1.0,
+      "margin": 0.0,
+      "total": 188,
+      "answers": 188,
+      "compute": 52,
+      "exact": 128,
+      "pairs": 41
+    },
+    {
+      "prior": 1.0,
+      "margin": 0.1,
+      "total": 188,
+      "answers": 184,
+      "compute": 52,
+      "exact": 127,
+      "pairs": 41
+    },
+    {
+      "prior": 1.0,
+      "margin": 0.25,
+      "total": 188,
+      "answers": 174,
+      "compute": 51,
+      "exact": 123,
+      "pairs": 39
+    },
+    {
+      "prior": 1.0,
+      "margin": 0.5,
+      "total": 188,
+      "answers": 158,
+      "compute": 46,
+      "exact": 116,
+      "pairs": 34
+    },
+    {
+      "prior": 1.0,
+      "margin": 1.0,
+      "total": 188,
+      "answers": 123,
+      "compute": 41,
+      "exact": 106,
+      "pairs": 27
+    },
+    {
+      "prior": 2.0,
+      "margin": 0.0,
+      "total": 188,
+      "answers": 188,
+      "compute": 57,
+      "exact": 131,
+      "pairs": 47
+    },
+    {
+      "prior": 2.0,
+      "margin": 0.1,
+      "total": 188,
+      "answers": 180,
+      "compute": 56,
+      "exact": 126,
+      "pairs": 43
+    },
+    {
+      "prior": 2.0,
+      "margin": 0.25,
+      "total": 188,
+      "answers": 165,
+      "compute": 52,
+      "exact": 119,
+      "pairs": 38
+    },
+    {
+      "prior": 2.0,
+      "margin": 0.5,
+      "total": 188,
+      "answers": 140,
+      "compute": 47,
+      "exact": 103,
+      "pairs": 26
+    },
+    {
+      "prior": 2.0,
+      "margin": 1.0,
+      "total": 188,
+      "answers": 110,
+      "compute": 40,
+      "exact": 85,
+      "pairs": 17
+    }
+  ]
+}
