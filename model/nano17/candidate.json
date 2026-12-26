@@ -1,0 +1,816 @@
+{
+  "context": 2048,
+  "data_sources": {
+    "__init__.py": "2040d97b207a17aeb9f723efbb09f0d977e25f20486595656395fd54020b41d9",
+    "__main__.py": "cdf4b24d5b4a83f70b339de0f2c1b8debb99b6bbd980319ea5efc1f70d5ab160",
+    "events.py": "4df2a371d7671ebe42aead7db2300551e6271fc4b849e0baf1fcdefc5a37edf3",
+    "export.py": "59e73830cbbcc3555b883a8b9305a1ab0870a94815cc682cc2026dea02306efb",
+    "polar.py": "addd162449c3cba6e9b563bf95225ed46db060c173c1da976ac8b235bf2ec09f",
+    "practice.py": "bd8f454ca3fd956f27f6ea801bccf8d982e37dd004d1d3472dc21077057c7134",
+    "prepare.py": "5d508333cf5573e5527ab9073640ed2abfe57e45facb15f8c70ea0eb1427847f",
+    "runtime.py": "394e335c707b901685e0755a98f4b55708466b9ba2a33b3b8cd4f906445a0788",
+    "semantic.py": "71b56b8e26456931b6f1d4bcc3f9cc3d985e45adc3f81eae6d27db5241085df2",
+    "semantics_data.py": "b9f5aba274096a8cd3e4a5c1192cf7e6e48356e7fb8cd0b8da33ebcc08195658",
+    "train.py": "6ed4079ec0879b4b459c86f63dd3c0b6f15ac61abfa65a339255234a09b1681d"
+  },
+  "events": {
+    "epochs": 4,
+    "probe_prompts_per_policy": 228,
+    "replay_prompts_per_policy": 24,
+    "scores": {
+      "adaptive": 684,
+      "coverage": 684,
+      "fixed": 516
+    },
+    "seeds": [
+      {
+        "anchors": "3701dcb869029ff3d607e5e233689a4171d0d50c875325daa018af57fa145612",
+        "dev": 228,
+        "dev_digest": "ed18874220a3d4bec00eb15aceea4a8b350a1013f43c3c7cda68026ebf3afd2a",
+        "distinct_dev_inputs": 226,
+        "initial": {
+          "correct": 24,
+          "defer": 204,
+          "score": 24
+        },
+        "rounds": [
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 96,
+                "defer": 132,
+                "score": 96
+              },
+              "missed": 68,
+              "selected": [
+                18,
+                21,
+                23,
+                13,
+                31,
+                8,
+                33,
+                14,
+                17,
+                34,
+                27,
+                12
+              ],
+              "targeted": 24,
+              "training": "37eb823ddb8c48cac58cb6608336232f07c959fcf506c9e886fd74abb7d516a8"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 96,
+                "defer": 132,
+                "score": 96
+              },
+              "missed": 68,
+              "selected": [
+                34,
+                15,
+                18,
+                25,
+                24,
+                11,
+                9,
+                13,
+                35,
+                4,
+                17,
+                12
+              ],
+              "targeted": 24,
+              "training": "fda78b5641323a361838844423a458347dc21756ae53261b766bc029ffd2532f"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 84,
+                "defer": 144,
+                "score": 84
+              },
+              "missed": 68,
+              "selected": [
+                11,
+                3,
+                12,
+                32,
+                6,
+                16,
+                33,
+                0,
+                28,
+                8,
+                21,
+                24
+              ],
+              "targeted": 20,
+              "training": "3d0508259f4d1d7fb1c117370d74f4b6790d487982848b6afe292472d806043d"
+            },
+            "probe_prompts": 76,
+            "probes": "74dddb1ba6776f9923cfa55f33b0281a7832c7204c1617e2fa5b10718ca6b940"
+          },
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 168,
+                "defer": 60,
+                "score": 168
+              },
+              "missed": 44,
+              "selected": [
+                7,
+                28,
+                11,
+                29,
+                36,
+                15,
+                5,
+                37,
+                9,
+                25,
+                20,
+                10
+              ],
+              "targeted": 24,
+              "training": "afe065bcdaeda44b66fa287cf49273c28ca0899cbb47cebd481779f1859853f6"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 168,
+                "defer": 60,
+                "score": 168
+              },
+              "missed": 44,
+              "selected": [
+                22,
+                20,
+                32,
+                27,
+                36,
+                6,
+                7,
+                31,
+                23,
+                8,
+                14,
+                19
+              ],
+              "targeted": 24,
+              "training": "2927e588a20b7a5909a8a338ecf6d31f933481552f226f553dd0374846fe5d4c"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 144,
+                "defer": 84,
+                "score": 144
+              },
+              "missed": 48,
+              "selected": [
+                25,
+                36,
+                8,
+                0,
+                37,
+                34,
+                23,
+                10,
+                13,
+                15,
+                26,
+                27
+              ],
+              "targeted": 20,
+              "training": "f7bec74ecb2f68c9cf7caceda3d433af4d4d929a7ec1a7810cdc9ada5a80ed9d"
+            },
+            "probe_prompts": 76,
+            "probes": "1e01ccfd300556c5e75b06e488dfb78e09140e2010b2ebb52c743337ca8e36c9"
+          },
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 228,
+                "score": 228
+              },
+              "missed": 20,
+              "selected": [
+                4,
+                19,
+                35,
+                22,
+                32,
+                30,
+                16,
+                6,
+                26,
+                24,
+                13,
+                8
+              ],
+              "targeted": 20,
+              "training": "8e3bb0febdcc886b12fff26c1fe16a979fbef1db9b77da74ca42bd03e15132ee"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 228,
+                "score": 228
+              },
+              "missed": 20,
+              "selected": [
+                28,
+                21,
+                26,
+                29,
+                30,
+                10,
+                33,
+                37,
+                5,
+                16,
+                0,
+                2
+              ],
+              "targeted": 20,
+              "training": "e6bc07f560444a3b1d89a9f09be1978187663ae79396038d6de717e7a340626b"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 168,
+                "defer": 60,
+                "score": 168
+              },
+              "missed": 28,
+              "selected": [
+                22,
+                13,
+                23,
+                37,
+                20,
+                14,
+                36,
+                6,
+                29,
+                32,
+                3,
+                24
+              ],
+              "targeted": 8,
+              "training": "82b89b1b454b0c15a4d276954a64dfdea46bc42d8804ca3bcd3ee5bb705cde5b"
+            },
+            "probe_prompts": 76,
+            "probes": "6bf6c988063c7c8c9a54f62dc53915e12cbcb28706bdeafbd08a03ce15a6306d"
+          }
+        ],
+        "seed": 1707
+      },
+      {
+        "anchors": "6d1476100740b8e561609a093c4cfed16c2d50dfc0a6a891f928345b9f0bada8",
+        "dev": 228,
+        "dev_digest": "ed18874220a3d4bec00eb15aceea4a8b350a1013f43c3c7cda68026ebf3afd2a",
+        "distinct_dev_inputs": 226,
+        "initial": {
+          "correct": 24,
+          "defer": 204,
+          "score": 24
+        },
+        "rounds": [
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 96,
+                "defer": 132,
+                "score": 96
+              },
+              "missed": 68,
+              "selected": [
+                18,
+                24,
+                23,
+                26,
+                4,
+                19,
+                22,
+                13,
+                7,
+                10,
+                17,
+                14
+              ],
+              "targeted": 24,
+              "training": "51d7fd6285208fcc57444ab3e4d206628275deec407029d7e3ae57ac550e6675"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 96,
+                "defer": 132,
+                "score": 96
+              },
+              "missed": 68,
+              "selected": [
+                32,
+                26,
+                6,
+                35,
+                5,
+                4,
+                22,
+                10,
+                20,
+                37,
+                33,
+                14
+              ],
+              "targeted": 24,
+              "training": "f1b038f0c5c2b38104b0410d34f302fe078b8f798580056cbd8b7dc2bd971b45"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 90,
+                "defer": 138,
+                "score": 90
+              },
+              "missed": 68,
+              "selected": [
+                8,
+                11,
+                19,
+                1,
+                24,
+                25,
+                23,
+                13,
+                36,
+                33,
+                37,
+                22
+              ],
+              "targeted": 22,
+              "training": "f9842e4305655adb3b8396c42b03a615f301717668fa167362b182d7de5eae07"
+            },
+            "probe_prompts": 76,
+            "probes": "b6d6f0de88a880271c3289a788a6b0c2270da7b2b1b21c9efd1c5f128ec78f31"
+          },
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 168,
+                "defer": 60,
+                "score": 168
+              },
+              "missed": 44,
+              "selected": [
+                8,
+                31,
+                9,
+                35,
+                28,
+                5,
+                30,
+                37,
+                34,
+                29,
+                21,
+                15
+              ],
+              "targeted": 24,
+              "training": "c1751cbe73f3ab7d06316ece166251d92979776f70355ef243005715ffff4549"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 168,
+                "defer": 60,
+                "score": 168
+              },
+              "missed": 44,
+              "selected": [
+                19,
+                27,
+                9,
+                21,
+                12,
+                17,
+                13,
+                11,
+                24,
+                15,
+                28,
+                16
+              ],
+              "targeted": 24,
+              "training": "b9d4e1b1c357f6a31d33e10a7da9b0d8536b3bbffe304b66d56af47c1a5cdf2f"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 144,
+                "defer": 84,
+                "score": 144
+              },
+              "missed": 46,
+              "selected": [
+                21,
+                18,
+                0,
+                12,
+                5,
+                6,
+                35,
+                9,
+                37,
+                3,
+                4,
+                29
+              ],
+              "targeted": 18,
+              "training": "4a529771fe7f0c6247f9c28d9e9dc6dc60bb1722e0d39aaf5846b4bee1b9fd5f"
+            },
+            "probe_prompts": 76,
+            "probes": "8b518ce38c830f7a30a728d889b228e817ef81e24413cfe2d67c958b9fca421b"
+          },
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 228,
+                "score": 228
+              },
+              "missed": 20,
+              "selected": [
+                20,
+                32,
+                33,
+                12,
+                11,
+                25,
+                36,
+                16,
+                6,
+                27,
+                13,
+                37
+              ],
+              "targeted": 20,
+              "training": "ba8d5bdd4ea0999d96b4cc6f31bc04fc6fbde39b038084ab1bf80456380a2606"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 228,
+                "score": 228
+              },
+              "missed": 20,
+              "selected": [
+                18,
+                25,
+                34,
+                8,
+                30,
+                7,
+                31,
+                23,
+                36,
+                29,
+                1,
+                3
+              ],
+              "targeted": 20,
+              "training": "ce42b95e3460b83b5840fd531ae33af2d6ee3b49fd5d568ec9b8d6a8e4be9791"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 180,
+                "defer": 48,
+                "score": 180
+              },
+              "missed": 28,
+              "selected": [
+                7,
+                12,
+                13,
+                34,
+                5,
+                2,
+                14,
+                17,
+                16,
+                6,
+                21,
+                30
+              ],
+              "targeted": 12,
+              "training": "d0060159cca0e1cd51d16cf0740d4c4ecdd9f49abec700c859724011ed06b116"
+            },
+            "probe_prompts": 76,
+            "probes": "8577e87b777bc20596523b0a8e5b60f0e7fbd61c700d77ed031bf6f22c954c83"
+          }
+        ],
+        "seed": 1711
+      },
+      {
+        "anchors": "c6950184543b2819f716ecacf4aadc240fba2dfbe41f68813564c459bc763e1a",
+        "dev": 228,
+        "dev_digest": "ed18874220a3d4bec00eb15aceea4a8b350a1013f43c3c7cda68026ebf3afd2a",
+        "distinct_dev_inputs": 226,
+        "initial": {
+          "correct": 24,
+          "defer": 204,
+          "score": 24
+        },
+        "rounds": [
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 96,
+                "defer": 132,
+                "score": 96
+              },
+              "missed": 68,
+              "selected": [
+                18,
+                14,
+                37,
+                33,
+                19,
+                28,
+                8,
+                23,
+                36,
+                15,
+                29,
+                21
+              ],
+              "targeted": 24,
+              "training": "45ee976047b21c14f7677e9afce93db28198cdd921e359f5e23f7a28c2c6e465"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 96,
+                "defer": 132,
+                "score": 96
+              },
+              "missed": 68,
+              "selected": [
+                12,
+                9,
+                17,
+                6,
+                34,
+                13,
+                36,
+                29,
+                27,
+                33,
+                35,
+                32
+              ],
+              "targeted": 24,
+              "training": "1a1952b08956893c1647deac89a672cdc6144405a724fbc56a07763bcd1d23e1"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 90,
+                "defer": 138,
+                "score": 90
+              },
+              "missed": 68,
+              "selected": [
+                37,
+                23,
+                14,
+                28,
+                34,
+                9,
+                20,
+                18,
+                2,
+                10,
+                6,
+                11
+              ],
+              "targeted": 22,
+              "training": "8abe323ef447eb3c35dddbbba8dffffefee629ae0414e4899ff6e3e8aa77c86a"
+            },
+            "probe_prompts": 76,
+            "probes": "7bd2a7d8a6daa6275d42ea54714ae2a5075226fbd69495190e0d8e0042e35110"
+          },
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 168,
+                "defer": 60,
+                "score": 168
+              },
+              "missed": 44,
+              "selected": [
+                27,
+                35,
+                31,
+                7,
+                11,
+                25,
+                16,
+                26,
+                34,
+                9,
+                6,
+                5
+              ],
+              "targeted": 24,
+              "training": "81e82137fdbc0bf4bb84b07c83ff1a50b9ecbdfab0fd7487f03cb0d7244c7079"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 168,
+                "defer": 60,
+                "score": 168
+              },
+              "missed": 44,
+              "selected": [
+                26,
+                16,
+                18,
+                8,
+                20,
+                7,
+                24,
+                22,
+                14,
+                37,
+                19,
+                30
+              ],
+              "targeted": 24,
+              "training": "2c1c9bd0893df627c218e692f15a2e770403491c837f7906f4044bbbd44d7c8b"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 138,
+                "defer": 90,
+                "score": 138
+              },
+              "missed": 46,
+              "selected": [
+                16,
+                35,
+                22,
+                5,
+                10,
+                8,
+                37,
+                26,
+                33,
+                24,
+                9,
+                0
+              ],
+              "targeted": 16,
+              "training": "41cc61525709773592c9e9f3c309eb98e370e1a5a48e271059b629f46f80c9f0"
+            },
+            "probe_prompts": 76,
+            "probes": "deeeffb99f44d5b3ef1d3aa5bc4f585c86cd1586035d51bba1b7f7d19af51f97"
+          },
+          {
+            "adaptive": {
+              "dev": {
+                "correct": 228,
+                "score": 228
+              },
+              "missed": 20,
+              "selected": [
+                20,
+                13,
+                12,
+                4,
+                10,
+                32,
+                22,
+                17,
+                30,
+                24,
+                8,
+                23
+              ],
+              "targeted": 20,
+              "training": "d4d52be635a79f33a97543877af3ca00cf7977c2e79e6f449f199202bb479d84"
+            },
+            "coverage": {
+              "dev": {
+                "correct": 228,
+                "score": 228
+              },
+              "missed": 20,
+              "selected": [
+                21,
+                23,
+                25,
+                15,
+                31,
+                5,
+                11,
+                28,
+                4,
+                10,
+                3,
+                0
+              ],
+              "targeted": 20,
+              "training": "7db01c0192c158651929c00df4e09888897b61268a2b562c30ca14b155460488"
+            },
+            "fixed": {
+              "dev": {
+                "correct": 168,
+                "defer": 60,
+                "score": 168
+              },
+              "missed": 30,
+              "selected": [
+                9,
+                26,
+                6,
+                24,
+                18,
+                32,
+                27,
+                21,
+                29,
+                10,
+                17,
+                8
+              ],
+              "targeted": 10,
+              "training": "a52df4391adda7beb56cb219ee4d33d4765bd6ba59c7551047b09bc86f7d8ce0"
+            },
+            "probe_prompts": 76,
+            "probes": "962c23210aa76addb8ab89de3ba3dcaaa4a6f8eea37630c53f4f78515458f6a0"
+          }
+        ],
+        "seed": 1721
+      }
+    ],
+    "selected": "adaptive",
+    "training_prompts_per_policy": 80
+  },
+  "exclusion_packet": "9024ff410e0b34db5072c7b267f47f33f1ab88644ec1670441a89900853a5f0a",
+  "familiar": 1792,
+  "max_tokens": 384,
+  "mlx": "0.33.0",
+  "package": {
+    "code": {
+      "__init__.py": "2040d97b207a17aeb9f723efbb09f0d977e25f20486595656395fd54020b41d9",
+      "__main__.py": "cdf4b24d5b4a83f70b339de0f2c1b8debb99b6bbd980319ea5efc1f70d5ab160",
+      "events.py": "4df2a371d7671ebe42aead7db2300551e6271fc4b849e0baf1fcdefc5a37edf3",
+      "polar.py": "addd162449c3cba6e9b563bf95225ed46db060c173c1da976ac8b235bf2ec09f",
+      "prepare.py": "5d508333cf5573e5527ab9073640ed2abfe57e45facb15f8c70ea0eb1427847f",
+      "runtime.py": "394e335c707b901685e0755a98f4b55708466b9ba2a33b3b8cd4f906445a0788",
+      "semantic.py": "71b56b8e26456931b6f1d4bcc3f9cc3d985e45adc3f81eae6d27db5241085df2"
+    },
+    "files": {
+      "adaptive.json": "a588f578caadfb16f592813cab797f584647943c4d95e2f4ad25f94f133fd272",
+      "adaptive.npy": "ff8e7e0b52121ada275c804d4135c6bb43fcceefd4f4eda59e5f9a0f793682f1",
+      "fields.json": "084abee1c379d89e2d8ce323436fea9def41ae22b1246cbc829dba278dd7bb18",
+      "fixed.json": "c508a010c0e19db8a0b4db52a67623392374ab0a23d2a5f88ec09f57f6af3b63",
+      "fixed.npy": "8891db961013eea37fe34e4577f82d8d14e6e805f6bc1b3ae180f847834386f4",
+      "meta.json": "3bd6629610f477010a49e9c43d2d2ba074251d5250608548f16b678bb7e5bbe0",
+      "model.safetensors": "1590ff4117c32c6b955dabfb3fef5c84931ddb258abe39de9b77098e09513c0a",
+      "relations.json": "eb82a519466e649827da62fc63b6e28bec135f43f0ec0b2eb75bb34ac4d592ab",
+      "rules.json": "8376ed85590b8171162f4da383f9f64b14f0cd432259916e6cb5626f7bf859d4",
+      "semantic.json": "24ff90ec054cd62b230aa7937a51936c3968023d4a28a4d0f33e6002bbc3fd16"
+    },
+    "parent": "dee1be072d6d282e05668354ea452bda8d4dc40b108a5dad7eddfb8829c6c6cc",
+    "weights": "ef55d986d12fffa0366a4b012c67c7ad61b0c8d7935f882071ae12a926194016"
+  },
+  "protected": 4462,
+  "reader": {
+    "counts": {
+      "bpc": 640,
+      "ikrf": 640,
+      "pcn": 640,
+      "pcnl": 640,
+      "pdfr": 640,
+      "pgfp": 640,
+      "pifj": 640,
+      "piipp": 640,
+      "pipp": 640,
+      "pir": 640,
+      "pocn": 640,
+      "ppsc": 640,
+      "prrr": 640
+    },
+    "dev": {
+      "abstained": 1,
+      "correct": 13,
+      "excluded": 0,
+      "total": 14,
+      "wrong": 0
+    },
+    "dev_sha256": "3d9f2c398dc818635e287bcc66cfc66f05e89cd1f2e8aa9fd3bfbe799b8a5133",
+    "features": 1874,
+    "pairs": 4160,
+    "rejected_pairs": 3,
+    "routes": 48,
+    "rows": 8320,
+    "seed": 1719,
+    "sha256": "13a932f96b85d3df1e89ecec50e6a12e64c57e363d1a0104852fbb2f2df9a934",
+    "verbs": 161,
+    "weights_sha256": "24ff90ec054cd62b230aa7937a51936c3968023d4a28a4d0f33e6002bbc3fd16"
+  },
+  "selected": "adaptive",
+  "worker": "79d18ad670c64e92ce982ca760c706d16a399864e0eb3a1e6d1a00cef82a6e2c"
+}
