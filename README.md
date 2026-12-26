@@ -43,6 +43,13 @@ it scored 27 versus 11 for 1.3, with one lost answer. It remains opt-in.
 See the [retention and transfer results](model/nano15/RESULTS.md).
 Check the installed model with `./axiom nano --version 1.5 --check`.
 
+[Axiom Nano 1.6](model/nano16/README.md) adds branching numerical plans,
+relational reasoning and typed output. The fixed and verified adaptive
+training variants each solved 62/240 new questions versus 24 for 1.5.
+Neither improved the broad 400-question set or public sample. Both are
+opt-in experiments. See the [comparison and limitations](model/nano16/RESULTS.md)
+and check the installed package with `./axiom nano --version 1.6 --check`.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

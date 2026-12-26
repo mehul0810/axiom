@@ -147,19 +147,24 @@ def assess():
             else:
                 union = [any(r["passed"] for r in triple) for triple in
                          zip(*(m["cases"] for m in arms[-5:-2]),strict=True)]
-                totals[key].update(total=len(cases),correct=arm["passed"],union=sum(union),
-                    retained=sum(a and b["passed"] for a,b in zip(union,arm["cases"],strict=True)),
+                retained = sum(a and b["passed"] for a,b in zip(union,arm["cases"],strict=True))
+                cohort = "blind15" if name=="blind15" else "earlier"
+                totals[key][cohort+"_union"]+=sum(union)
+                totals[key][cohort+"_retained"]+=retained
+                totals[key].update(total=len(cases),correct=arm["passed"],union=sum(union),retained=retained,
                     **{"lost"+v:diffs["vs"+v]["losses"] for v in ("13","14","15")})
         item["adaptive_vs_fixed"] = nano15.changes(arms[-2]["cases"],arms[-1]["cases"])
     for key,t in totals.items():
         fresh = results["blind16"][key]
-        if t["total"]!=1686 or t["union"]!=225:
+        if (t["total"],t["earlier_union"],t["blind15_union"])!=(1686,188,37):
             raise ValueError("Incomplete history")
         lost = t["lost13"]+t["lost15"]+dev[key]["losses"]+fresh["vs13"]["losses"]
         ok = nano15.eligible(fresh["vs15"],fresh["pairs"],lost)
         t["eligible"] = ok
-        t["scale"] = (ok and t["retained"]==225 and results["blind16"]["counts"][key]>=72
-                      and results["blind14"]["counts"][key]>=120 and results["expanded"]["counts"][key]>=7)
+        t["plan_scale"] = (ok and t["earlier_retained"]==188 and results["blind16"]["counts"][key]>=72
+                           and results["blind14"]["counts"][key]>=120 and results["expanded"]["counts"][key]>=7)
+        # The original runner additionally required the full newer union.
+        t["scale"] = t["plan_scale"] and t["retained"]==225
     return dict(familiar=dev,historical=totals,results=results)
 
 
