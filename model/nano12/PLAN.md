@@ -38,3 +38,12 @@ on the 70 public, 48 original transfer, 480 previous blind and 160 grounding
 cases. Report fresh losses too. Confirm that every tensor from 1.1 survived
 unchanged. A pass supports an opt-in research model only. A failure leaves
 the results experimental. Neither decision authorizes further scaling.
+
+## Development revision before scoring
+
+The first five-pass development run over 36,864 examples lost accuracy
+after the first pass. The final trial uses the same total 2,880 updates,
+three passes of 61,440 examples, more varied wording, higher word masking,
+and a joint distribution over span starts and lengths. Use only the final
+update for the test comparison. Keep the first run for development history.
+The raw control outputs remain ungraded until the candidate is frozen.

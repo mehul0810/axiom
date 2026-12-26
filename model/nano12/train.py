@@ -18,7 +18,7 @@ from model.nano_lab.engine import initialize
 from . import prepare, runtime, spans
 
 BATCH = 64
-EPOCHS = 5
+EPOCHS = 3
 STEPS = sum(prepare.QUOTAS.values())//BATCH
 TOTAL = STEPS*EPOCHS
 STATES = prepare.RUN/"states"
@@ -32,11 +32,14 @@ def signature():
 
 def batches():
     """Balance copy and generation in each batch while limiting wasted padding."""
+    from .pointer import MAX_WORDS
     groups = [[],[]]
     for kind,q,a in prepare.load():
         row = spans.features(q)
         copy = kind in prepare.COPY
         label = spans.target(q,a,row[0]) if copy else (-1,-1)
+        if label[1]-label[0]>=MAX_WORDS:
+            raise ValueError("Span outside supported range")
         groups[int(copy)].append(((range(len(row[0])),row[1],row[2]),label))
     if any(len(g)!=STEPS*BATCH//2 for g in groups):
         raise ValueError("Unbalanced training data")
@@ -53,12 +56,13 @@ def batches():
 def loss(head,words,flags,mask,labels):
     import mlx.core as mx
     import mlx.nn as nn
-    gate,start,end = head(words,flags,mask)
+    from .pointer import MAX_WORDS
+    gate,scores = head(words,flags,mask)
     pos = (labels[:,0]>=0).astype(mx.float32)
     choose = nn.losses.binary_cross_entropy(gate,pos,reduction="none")
     left,right = mx.maximum(labels[:,0],0),mx.maximum(labels[:,1],0)
-    edges = nn.losses.cross_entropy(start,left)+nn.losses.cross_entropy(end,right)
-    return (choose*(2-pos)+pos*edges).mean()
+    span = nn.losses.cross_entropy(scores,left*MAX_WORDS+right-left)
+    return (choose*(2-pos)+pos*span).mean()
 
 
 class Engine:
@@ -87,7 +91,7 @@ class Engine:
         import mlx.core as mx
         words,flags,mask,labels = data
         # Mask lexical IDs independently of spelling features to exercise new names.
-        drop = np.random.default_rng(prepare.SEED+i).random(words.shape)<.12
+        drop = (np.random.default_rng(prepare.SEED+i).random(words.shape)<.42) & (flags[:,:,2]>0)
         ids = np.where(drop,0,words)
         lr = .0015*min((i+1)/80,1.)*(.55+.45*math.cos(math.pi*i/TOTAL))
         value,norm = self.update(*map(mx.array,(ids,flags,mask,labels)),mx.array(lr,mx.float32))

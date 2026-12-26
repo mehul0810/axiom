@@ -41,15 +41,19 @@ def prompt_ids(tok, prompt, limit):
 
 
 def generate(mx, net, tok, tokens, limit):
+    return generate_counted(mx,net,tok,tokens,limit)[:2]
+
+
+def generate_counted(mx, net, tok, tokens, limit):
     answer, cache = [], None
     for _ in range(limit):
         logits, cache = net(mx.array([tokens]), cache, only_last=True)
         token = int(mx.argmax(logits[0, 0]).item())
         if token in (BOS, EOS, USER, ASSISTANT):
-            return tok.decode(answer), True
+            return tok.decode(answer), True, len(answer)+1
         answer.append(token)
         tokens = [token]
-    return tok.decode(answer), False
+    return tok.decode(answer), False, limit
 
 
 def dev_cases(tok):

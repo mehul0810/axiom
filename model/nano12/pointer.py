@@ -8,7 +8,8 @@ from . import spans
 WIDTH = 64
 # Conservative odds for replacing generation with an entire span.
 MIN_COPY = .98
-MIN_BOUNDARY = .45
+MAX_WORDS = 16
+MIN_SPAN = .40
 
 
 class Head(nn.Module):
@@ -20,7 +21,8 @@ class Head(nn.Module):
         self.norms = [nn.LayerNorm(WIDTH) for _ in self.convs]
         self.context = nn.MultiHeadAttention(WIDTH,4)
         self.norm = nn.LayerNorm(WIDTH)
-        self.boundaries = nn.Linear(WIDTH,2)
+        self.lengths = nn.Linear(WIDTH,MAX_WORDS)
+        self.end = nn.Linear(WIDTH,1)
         self.gate = nn.Linear(WIDTH*2,1)
 
     def __call__(self, words, flags, mask):
@@ -36,16 +38,20 @@ class Head(nn.Module):
         mean = (x*valid).sum(axis=1)/valid.sum(axis=1)
         peak = mx.where(valid,x,-1e4).max(axis=1)
         gate = self.gate(mx.concatenate([mean,peak],axis=-1))[:,0]
-        edges = mx.where(valid,self.boundaries(x),-1e4)
-        return gate,edges[:,:,0],edges[:,:,1]
+        # One joint distribution over (start, length) excludes inverted
+        # boundaries and spans extending into right padding.
+        ends = mx.arange(words.shape[1])[:,None]+mx.arange(MAX_WORDS)
+        end_logits = mx.where(mask,self.end(x)[:,:,0],-1e4)
+        end_logits = mx.pad(end_logits,[(0,0),(0,MAX_WORDS-1)],constant_values=-1e4)
+        return gate,(self.lengths(x)+end_logits[:,ends]).flatten(1)
 
 
 def decision(logits):
-    gate,left,right = logits
-    a,b = mx.softmax(left,axis=-1),mx.softmax(right,axis=-1)
-    start,end = a.argmax(axis=-1).astype(mx.int32),b.argmax(axis=-1).astype(mx.int32)
-    copy = ((mx.sigmoid(gate)>=MIN_COPY) & (start<=end)
-            & (mx.minimum(a.max(axis=-1),b.max(axis=-1))>=MIN_BOUNDARY))
+    gate,scores = logits
+    choice = scores.argmax(axis=-1).astype(mx.int32)
+    start = choice//MAX_WORDS
+    end = start+choice%MAX_WORDS
+    copy = (mx.sigmoid(gate)>=MIN_COPY) & (mx.softmax(scores,axis=-1).max(axis=-1)>=MIN_SPAN)
     return mx.stack([mx.where(copy,start,-1),mx.where(copy,end,-1)],axis=-1)
 
 

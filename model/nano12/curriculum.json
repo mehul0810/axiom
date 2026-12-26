@@ -1,28 +1,28 @@
 {
   "counts": {
-    "code": 6144,
-    "execution": 2048,
-    "field": 6144,
-    "format": 2048,
-    "implementation": 2048,
-    "logic": 2048,
-    "math": 2048,
-    "ordering": 1536,
-    "prose": 6144,
-    "quantity": 1536,
-    "schema": 2048,
-    "structured": 1536,
-    "trace": 1536
+    "code": 10240,
+    "execution": 3584,
+    "field": 10240,
+    "format": 3584,
+    "implementation": 3584,
+    "logic": 3584,
+    "math": 3584,
+    "ordering": 2304,
+    "prose": 10240,
+    "quantity": 2304,
+    "schema": 3584,
+    "structured": 2304,
+    "trace": 2304
   },
-  "examples": 36864,
+  "examples": 61440,
   "excluded_prompts": 950,
   "rejected_groups": {
-    "direct_lookup": 397,
-    "duplicate": 11
+    "direct_lookup": 734,
+    "duplicate": 19
   },
   "screen": "102c0043a31081c89cd158773f073b9e76479bd1dd50fe607918ca8b489e42b3",
   "seed": 1201,
-  "sha256": "f4d885d6ae2d097f3566e176384c37c42106259f2fd3b10410c001af397474e8",
+  "sha256": "b6f3f4fde6ddd7228f49791da5ff0c68dac3fe894df4b4f23b4ab4357c5efa7f",
   "sources": {
     "model/nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
     "model/nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
@@ -30,9 +30,10 @@
     "model/nano12/contrast.py": "5f3f5dd4196117ebc4cabf8a5f161a152cf1ef9100b594e4522a492f49d45c35",
     "model/nano12/development.json": "fe8bb4fa6b565736d0a673f7e4a7a7c7000f246eb68d6746eed9f74d5baf08f9",
     "model/nano12/lessons.py": "3019c218677422dfe01c00d3ea050ab4bcc2873218f26896dfc3e543d5f861d8",
-    "model/nano12/prepare.py": "61740d255d703e446038eb375a61535091522005f569d6a5d2ce311cebac74e2",
+    "model/nano12/prepare.py": "6f8316c5de8c36e4055bdedcfbe2ef33aadb15b3c2f0b3768334253a9f01bd53",
     "model/nano12/spans.py": "76f2eeb18377d94679d1003d59b46965a33606ce94074e18a2679e7ba984f41c",
+    "model/nano12/varied.py": "f1e26089950326b26888c1708b928f229b23b8be32587eaa60a09b8d16bbdaab",
     "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab"
   },
-  "turn_tokens": 3026280
+  "turn_tokens": 4726955
 }

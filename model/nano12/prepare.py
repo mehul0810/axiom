@@ -11,7 +11,7 @@ from model.nano.tokenizer import ASSISTANT,EOS,USER,Tokenizer
 from model.nano11 import prepare as previous,train as parent
 from model.nano11.sources import digest,normal
 from model.nano_lab.encoding import encode_pairs
-from . import contrast,lessons,spans
+from . import contrast,lessons,spans,varied
 
 HERE = Path(__file__).parent
 RUN = BASE/"experiment12"
@@ -20,7 +20,7 @@ SEED = 1201
 COPY = ("field","prose","code")
 REHEARSE = ("implementation","execution","math","logic","format","schema")
 HARD = ("structured","quantity","trace","ordering")
-QUOTAS = {**dict.fromkeys(COPY,6144), **dict.fromkeys(REHEARSE,2048), **dict.fromkeys(HARD,1536)}
+QUOTAS = {**dict.fromkeys(COPY,10240), **dict.fromkeys(REHEARSE,3584), **dict.fromkeys(HARD,2304)}
 
 
 def earlier_dev(tok,arrays):
@@ -81,15 +81,17 @@ def collect(screen,heldout,pools):
         rows.extend(group)
         counts.update(k for k,_,_ in group)
 
-    source = lessons.records(SEED)
-    for _ in range(30_000):
-        a,b = next(source)
-        if a[0]!=b[0] or a[0] not in COPY or a[2]==b[2]:
-            raise ValueError("Expected matched pairs with changing answers")
-        if counts[a[0]]<QUOTAS[a[0]]:
-            add((a,b))
-        if all(counts[k]==QUOTAS[k] for k in COPY):
-            break
+    for source,limit in [(lessons.records(SEED),6144),(varied.records(SEED),10240)]:
+        for _ in range(30_000):
+            a,b = next(source)
+            if a[0]!=b[0] or a[0] not in COPY or a[2]==b[2]:
+                raise ValueError("Expected matched pairs with changing answers")
+            if counts[a[0]]<limit:
+                add((a,b))
+            if all(counts[k]==limit for k in COPY):
+                break
+        else:
+            raise ValueError("Incomplete matched contrast set")
     for kind,pool in pools:
         for i,row in enumerate(pool):
             if i>=10_000 or counts[kind]==QUOTAS[kind]:
@@ -107,7 +109,7 @@ def collect(screen,heldout,pools):
 
 
 def sources():
-    files = [HERE/n for n in ("lessons.py","contrast.py","spans.py","prepare.py","development.json")]
+    files = [HERE/n for n in ("lessons.py","varied.py","contrast.py","spans.py","prepare.py","development.json")]
     files.extend([parent.HERE/"experiment.json",ROOT/"model/nano_lab/encoding.py",
                   ROOT/"model/nano/tokenizer.py",ROOT/"model/nano/vocab.json"])
     return {str(p.relative_to(ROOT)):digest(p) for p in files}

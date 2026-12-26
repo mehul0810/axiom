@@ -40,7 +40,7 @@ class SpanTests(unittest.TestCase):
             self.assertEqual(result,(tok.decode(tok.encode(span)[:cap]),cap>n))
         net.span.assert_called_with(prompt)
         net.span.return_value = None
-        with patch.object(nano,"generate",return_value=("old",True)) as original:
+        with patch.object(nano,"generate_counted",return_value=("old",True,2)) as original:
             self.assertEqual(runtime.generate(None,net,tok,ids,4),("old",True))
             original.assert_called_once_with(None,net.language,tok,ids,4)
 
@@ -61,6 +61,9 @@ class SpanTests(unittest.TestCase):
             long = spans.batch(rows+[spans.features("p "*64)])
             other = engine.net(*map(mx.array,long))
             for a,b in zip(result,other):
-                self.assertTrue(mx.allclose(a,b[:2,...,:32] if a.ndim==2 else b[:2],atol=1e-4).item())
-            low = pointer.decision((mx.array([-10.]),mx.array([[5.,0.]]),mx.array([[5.,0.]])))
+                self.assertTrue(mx.allclose(a,b[:2,:a.shape[1]] if a.ndim==2 else b[:2],atol=1e-4).item())
+            low = pointer.decision((mx.array([-10.]),mx.array([[5.,0.]])))
             self.assertEqual(low.tolist(),[[-1,-1]])
+            scores = mx.zeros((1,pointer.MAX_WORDS*3))
+            scores[0,pointer.MAX_WORDS+1] = 20
+            self.assertEqual(pointer.decision((mx.array([10.]),scores)).tolist(),[[1,2]])
