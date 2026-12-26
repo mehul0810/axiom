@@ -15,11 +15,11 @@ from . import induce,lessons,prepare,story
 
 SEED = 1607
 ROUNDS = 3
-POOL = 2048
-CHOOSE = 256
+POOL = 4096
+CHOOSE = 1024
 ANCHORS = 2048
-REPLAY = 256
-DEST = prepare.RUN/"learners"
+REPLAY = 512
+DEST = prepare.RUN/"final"
 
 
 def transitions():
@@ -99,6 +99,23 @@ def priority(weights,pool):
     return missed, np.argsort(-(missed+score),kind="stable")
 
 
+def balanced(fixed,order,pool):
+    """Share a random half. Replace the rest by challenged pairs of equal size."""
+    shared = fixed[:CHOOSE//2]
+    retained = set(shared)
+    def size(i):
+        return len(pool[2*i][1])
+    remaining = Counter(size(i) for i in fixed[len(shared):])
+    selected = shared.copy()
+    for i in order.tolist():
+        if i not in retained and remaining[size(i)]>0:
+            selected.append(i)
+            remaining[size(i)]-=1
+    if len(selected)!=len(fixed) or len(set(selected))!=len(fixed):
+        raise ValueError("Incomplete or duplicate challenge selection")
+    return selected
+
+
 def validate(weights,table):
     stats = Counter()
     for _,q,expected in lessons.dev():
@@ -117,6 +134,7 @@ def run(folder):
     rng = Random(SEED)
     tok = Tokenizer()
     table = transitions()
+    extra,counts = induce.extend(table)
     exclusions,familiar = prepare.screen()
     dev = {prepare.shape(q) for _,q,_ in lessons.dev()}
     seen = set(dev)
@@ -136,13 +154,15 @@ def run(folder):
         record = dict(pool_sha256=fingerprint(rows),pairs=POOL,replay=len(repeat))
         for name,model in arms.items():
             misses,order = priority(model,pool)
-            selected = fixed if name=="fixed" else order[:CHOOSE].tolist()
+            selected = fixed if name=="fixed" else balanced(fixed,order,pool)
             batch = [replay[i] for i in repeat]+[pool[2*i+j] for i in selected for j in range(2)]
             fit(model,batch,SEED+stage+1)
             record[name] = dict(pool_misses=int(misses.sum()),selected_misses=int(misses[selected].sum()),
                                 selected_sha256=fingerprint(selected),updates=3*len(batch),
                                 quantities=sum(len(y) for _,y in batch),dev=validate(model,table))
             (folder/f"{stage}-{name}.json").write_text(json.dumps(dict(pairs=selected,replay=repeat)))
+        if record["fixed"]["quantities"]!=record["adaptive"]["quantities"]:
+            raise ValueError("Unequal quantity budget")
         print("Round",stage+1,record,flush=True)
         report["rounds"].append(record)
     report["selected"] = max(arms,key=lambda name:record[name]["dev"]["score"])
@@ -151,6 +171,8 @@ def run(folder):
     for name,model in arms.items():
         np.save(folder/f"{name}.npy",model,allow_pickle=False)
     rules = induce.fit(exclusions)
+    rules["extra"] = extra
+    report["digit_training"] = dict(examples=counts,added_states=len(extra))
     (folder/"rules.json").write_text(json.dumps(rules,sort_keys=True))
     report["reductions"] = rules["training"]
     if sources()!=source:

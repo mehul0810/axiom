@@ -28,6 +28,10 @@ def features(words):
         labels.extend(f"{k-WINDOW}:{t}" for k,t in enumerate(window))
         labels.extend(f"{'l' if k<WINDOW else 'r'}:{t}" for k,t in enumerate(window))
         labels.extend(f"{a} {b}" for a,b in zip(window,window[1:]))
+        # Distinguish a single transfer from a transfer of several groups.
+        following = masked[i+1:slots[j+1]] if j+1<len(slots) else []
+        cue = " ".join(following[1:]) if 1<len(following)<4 else ""
+        labels.extend([f"{cue} {window[WINDOW-1]} {k}" for k in range(3)])
         yield [bucket(k) for k in labels]
 
 
@@ -37,9 +41,11 @@ def read(weights, x):
     return scores/scores.sum(axis=1,keepdims=True)
 
 
-def decode(table, values, labels):
+def decode(table, values, labels, *, reduce=reduce_cell):
     total = group = None
     for x,action in zip(values,labels,strict=True):
+        if group and action!="*":
+            raise Invalid
         if action=="ignore":
             continue
         if action=="start":
@@ -49,18 +55,16 @@ def decode(table, values, labels):
         elif total is None:
             raise Invalid
         elif group:
-            if action!="*":
-                raise Invalid
             sign,left = group
-            product = reduce_cell(table,"*",left,x)
-            total = reduce_cell(table,sign,total,product)
+            product = reduce(table,"*",left,x)
+            total = reduce(table,sign,total,product)
             group = None
         elif action in ("group+","group-"):
             group = (action[-1],x)
         elif action=="r-":
-            total = reduce_cell(table,"-",x,total)
+            total = reduce(table,"-",x,total)
         else:
-            total = reduce_cell(table,action,total,x)
+            total = reduce(table,action,total,x)
     if total is None or group or labels.count("ignore")>1:
         raise Invalid
     return total
@@ -68,6 +72,11 @@ def decode(table, values, labels):
 
 def predict(weights,text,table):
     if len(text)>1024 or text.count("?")!=1 or re.search(r"[\d][.,]\d|[-+/=*%$]|\b(?:not|never|explain|json|code|equation)\b",text,re.I):
+        return None
+    actors = {w for w in TOKEN.findall(text.split("?")[0]) if w.istitle() and
+              w.casefold() not in {"a","an","the","how","what","when","if","after","then",
+                                   "he","she","they","there","next","each","in","at","it"}}
+    if len(actors)>1:
         return None
     words = TOKEN.findall(text.casefold())
     values = [w for w in words if w.isdecimal()]

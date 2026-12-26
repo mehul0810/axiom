@@ -10,6 +10,13 @@ _FORMULA = re.compile(r"(?<![\w.,$])[(\s]*[0-9][0-9\s()+*/%÷×−-]*")
 _BIND = re.compile(r"(?:(?:var|const|let)\s+)?([a-zA-Z_]\w*)\s*(//|[+*%-])?=\s*(.+)")
 _SHOW = re.compile(r"(?:print|console\.log)\s*\((.+)\)")
 _LIMIT = 64
+# A number is a valid complete answer only within this scalar request grammar.
+_FRAME = frozenset("""a an and answer arithmetic as bare by calculate compute digit digits
+does equal equals evaluate evaluation expression find following for give how in integer
+is it its just left me much no number numeric numerical of only operations order output
+please precedence print python reply report result return rules show simplify single
+solve standard the this to us use using value what work out write yields yield
+without explanation text words final exact with provide notation""".split())
 
 
 class Invalid(ValueError):
@@ -68,6 +75,10 @@ def expression(text, rules, table, slots):
 
 def statements(text, rules, table):
     slots = {}
+    constants = set()
+    js = "console.log" in text
+    if js and "//" in text:
+        raise Invalid
     result = None
     for statement in re.split(r"[;\n]",text):
         part = statement.strip()
@@ -78,6 +89,11 @@ def statements(text, rules, table):
         match = _BIND.fullmatch(part)
         if match:
             name,op,body = match.groups()
+            declaration = part.split()[0] in {"let","var","const"}
+            if name in constants or (declaration and (not js or name in slots or op)):
+                raise Invalid
+            if declaration and part.startswith("const"):
+                constants.add(name)
             value = expression(body,rules,table,slots)
             if op:
                 if name not in slots:
@@ -96,16 +112,18 @@ def statements(text, rules, table):
 def predict_program(text, rules, table):
     if len(text)>1536 or not 2<=len(re.findall(r"\d+",text))<=16:
         return None
-    if re.search(r"[\d][.,]\d|\*\*|\b(?:explain|implement|function|write code|equation|why)\b",text,re.I):
+    if re.search(r"\d[.,]\d|\*\*|\b(?:explain|implement|function|write code|equation|why|json|copy|quote|verbatim|spell|boolean|true|false|modulo|yes|even|odd)\b",text,re.I):
         return None
     try:
         lines = text.strip().splitlines()
-        if "print" in text or "console.log" in text:
+        if re.search(r"(?:print|console\.log)\s*\(",text):
             code = [s.strip() for s in lines if s.strip() and not s.strip().startswith("\x60\x60\x60")]
             if not code:
                 return None
-            if not re.search(r"[=()]|\d",code[0]) and len(code)>1:
-                code.pop(0)
+            for i in (0,-1):
+                if len(code)>1 and not re.search(r"[=()]|\d",code[i]) and re.search(
+                        r"\b(print|printed|output|stdout|result|log|display|value|writes?|trace)\b",code[i],re.I):
+                    code.pop(i)
             return statements("\n".join(code),rules,table)
         # Only admit a single arithmetic span containing all the quantities.
         match = _FORMULA.search(text)
@@ -114,7 +132,10 @@ def predict_program(text, rules, table):
         left,right = text[:match.start()],text[match.end():]
         if re.search(r"[\d=+*/%÷×−-]",left) or re.search(r"[\d+*/%÷×−-]",right):
             return None
-        if re.search(r"[\w)]$",left) and not match[0][0].isspace():
+        if set(re.findall(r"\w+",(left+" "+right).casefold())) - _FRAME:
+            return None
+        if ((re.search(r"[\w)]$",left) and not match[0][0].isspace())
+                or (re.match(r"\w",right) and not match[0][-1].isspace())):
             return None
         tokens = _TOKEN.findall(match[0])
         if not any(t in rules["actions"] for t in tokens) or "/" in tokens:

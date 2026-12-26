@@ -6,7 +6,8 @@ from itertools import product
 from random import Random
 
 from model.nano11.sources import normal
-from model.nano15.problems import _AST
+from model.nano14.batches import targets
+from model.nano15.problems import _AST,_APPLY
 
 SYMBOLS = ("+","-","*","//","%","×","−")
 ALIASES = str.maketrans("×−","*-")
@@ -39,7 +40,6 @@ def training_rows(screen):
             labels = {low:LABELS[type(branch.op)],high:LABELS[type(node.op)]}
             # Check every intermediate independently of the AST using the
             # same decimal label generator used to supervise 1.5's table.
-            from model.nano14.batches import targets
             try:
                 first = targets([x,y],[labels[low]])[0]
                 final = targets([x2,y2],[labels[high]])[0]
@@ -75,3 +75,28 @@ def fit(screen):
                 right={u:{v:winner(splits[u,v]) for v in SYMBOLS} for u in SYMBOLS},
                 training=dict(examples=sum(sum(c.values()) for c in splits.values()),
                               digest=digest.hexdigest()))
+
+
+def extend(table):
+    """Fit missing emissions only. Two training oracles must agree end to end."""
+    counts = Counter()
+    extra = {}
+    for symbol,op in _APPLY.items():
+        if symbol in ("+","-"):
+            continue
+        for x in range(1000):
+            for y in range(0 if symbol=="*" else 1,21):
+                expected = op(x,y)
+                if expected>999:
+                    continue
+                result,labels = targets([x,y],[symbol])
+                if str(expected)!=result:
+                    raise ValueError("Digit and integer teachers disagree")
+                for index,d,c in labels:
+                    if table[index][0]==-1:
+                        extra[str(index)] = [d,c]
+                        table[index] = [d,c]
+                    elif table[index]!=[d,c]:
+                        raise ValueError("Conflicting transition")
+                counts[symbol]+=1
+    return extra,counts

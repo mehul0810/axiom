@@ -1,0 +1,91 @@
+{
+  "counts": {
+    "axiom-nano-1.6": {
+      "execution": {
+        "changed": 0,
+        "losses": 0,
+        "new_actions": 1,
+        "total": 128,
+        "wins": 0
+      },
+      "format": {
+        "total": 128
+      },
+      "implementation": {
+        "total": 128
+      },
+      "logic": {
+        "changed": 4,
+        "losses": 0,
+        "new_actions": 55,
+        "total": 128,
+        "wins": 4
+      },
+      "math": {
+        "changed": 8,
+        "losses": 0,
+        "new_actions": 24,
+        "total": 128,
+        "wins": 8
+      },
+      "original": {
+        "changed": 156,
+        "losses": 0,
+        "new_actions": 306,
+        "total": 1024,
+        "wins": 156
+      },
+      "schema": {
+        "changed": 0,
+        "losses": 0,
+        "new_actions": 23,
+        "total": 128,
+        "wins": 0
+      }
+    },
+    "axiom-nano-1.6-rsi": {
+      "execution": {
+        "changed": 0,
+        "losses": 0,
+        "new_actions": 1,
+        "total": 128,
+        "wins": 0
+      },
+      "format": {
+        "total": 128
+      },
+      "implementation": {
+        "total": 128
+      },
+      "logic": {
+        "changed": 4,
+        "losses": 0,
+        "new_actions": 55,
+        "total": 128,
+        "wins": 4
+      },
+      "math": {
+        "changed": 8,
+        "losses": 0,
+        "new_actions": 24,
+        "total": 128,
+        "wins": 8
+      },
+      "original": {
+        "changed": 156,
+        "losses": 0,
+        "new_actions": 306,
+        "total": 1024,
+        "wins": 156
+      },
+      "schema": {
+        "changed": 0,
+        "losses": 0,
+        "new_actions": 23,
+        "total": 128,
+        "wins": 0
+      }
+    }
+  },
+  "weights": "1c67ca010caf1dcc1f7e71718b0709d4007272f61d86f2dd72ad6fd84b34a77e"
+}

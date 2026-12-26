@@ -20,15 +20,22 @@ def verify(text, labels, answer):
     facts,question = text.rsplit(". ",1)
     if not question.endswith("?") or not any(w in question for w in ("many","total","count")):
         raise ValueError("Missing query")
-    inventory = None
+    inventory = who = item = None
     steps = []
     for event in re.split(r"\. |, then | and then |; ",facts):
         numbers = list(map(int,re.findall(r"\d+",event)))
-        if "shelf" in event:
+        if any(w in event.split() for w in ("shelf","aisle","bin","locker","rack")):
             if len(numbers)!=1:
                 raise ValueError("Invalid distractor")
             steps.append("ignore")
             continue
+        actors = [w for w in event.split() if w in PEOPLE]
+        units = [w for w in event.split() if w in STOCK]
+        if who is None:
+            who, = actors
+            item, = units
+        if actors!=[who] or units!=[item] or not event.startswith(who+" "):
+            raise ValueError("Wrong subject or unit")
         if ("each" in event or "apiece" in event) and len(numbers)==2:
             quantity = sum([numbers[1]]*numbers[0])
         else:
@@ -50,6 +57,9 @@ def verify(text, labels, answer):
             steps.append("*")
         if not 0<=inventory<=999:
             raise ValueError("Impossible inventory")
+    if question not in {f"How many {item} remain?",f"How many {item} does {who} have now?",
+                        f"What is the final count of {item}?",f"What is the new total of {item}?"}:
+        raise ValueError("Question does not request final inventory")
     if steps!=labels or str(inventory)!=answer:
         raise ValueError("Inconsistent inventory or evidence labels")
 
@@ -64,18 +74,22 @@ def pairs(rng, stage):
         labels = ["start"]
         if rng.random()<.5:
             start = f"{who} {initial} {a} {pack}"+rng.choice(
-                (f" of {b} {item} each",f", each containing {b} {item}",f" containing {b} {item} apiece"))
+                (f" of {b} {item} each",f", each containing {b} {item}",f" containing {b} {item} apiece",
+                 f" with {b} {item} in each",f" filled with {b} {item} each"))
             stock = a*b
             labels.append("*")
         else:
             stock = rng.randint(50,180)
             start = f"{who} {initial} {stock} {item}"
         if stage>=2 and rng.random()<.5:
-            start = f"The storage shelf is marked {rng.randint(1,99)}. "+start
+            place = rng.choice(("shelf","aisle","bin","locker","rack"))
+            mark = rng.choice(("is marked","is designated","is labelled","has the number","is numbered"))
+            start = f"The {place} {mark} {rng.randint(1,99)}. "+start
             labels.insert(0,"ignore")
         grouped = stage>=1 and rng.random()<.45
         amount,factor,extra = rng.randint(2,6),rng.randint(2,5),rng.randint(2,10)
-        obj = f"{amount} {pack} of {factor} {item} each" if grouped else f"{amount} {item}"
+        prep = rng.choice(("of","containing","with","holding","carrying"))
+        obj = f"{amount} {pack} {prep} {factor} {item} each" if grouped else f"{amount} {item}"
         delta = amount*factor if grouped else amount
         sign = rng.choice(("+","-"))
         end = rng.choice(IN if sign=="+" else OUT)
@@ -84,12 +98,14 @@ def pairs(rng, stage):
         second = rng.choice((". ",", then ","; "))
         ask = rng.choice((f"How many {item} remain?",f"How many {item} does {who} have now?",
                           f"What is the final count of {item}?",f"What is the new total of {item}?"))
+        single = stage>0 and (len(labels)+int(grouped)>=4 or (len(labels)+int(grouped)>=2 and rng.random()<.35))
         pair = []
         for action,verbs,d in (("+",IN,delta),("-",OUT,-delta)):
             lead = rng.choice(verbs)
-            text = f"{start}{join}{who} {lead} {obj}{second}{final}. {ask}"
-            plan = labels+(["group"+action,"*"] if grouped else [action])+[sign]
-            answer = str(stock+d+(extra if sign=="+" else -extra))
+            tail = "" if single else second+final
+            text = f"{start}{join}{who} {lead} {obj}{tail}. {ask}"
+            plan = labels+(["group"+action,"*"] if grouped else [action])+([] if single else [sign])
+            answer = str(stock+d+(0 if single else extra if sign=="+" else -extra))
             verify(text,plan,answer)
             pair.append((text,plan,answer))
         yield pair
@@ -114,35 +130,10 @@ def encoded(row):
     values = [w for w in words if w.isdecimal()]
     if len(plan)!=len(values) or any(len(x)>3 for x in values):
         raise ValueError("Misaligned labels")
-    cells = {}
-    # Independently supervise the transitions used by this exact plan.
-    # A cell label must be a pure function of its digit, operation and carry.
-    class Table:
-        def __getitem__(self,index):
-            return cells[index]
-    class Record:
-        def __init__(self,op,x,y):
-            self.value,labels = targets([int(x),int(y)],[op])
-            for i,d,c in labels:
-                if cells.setdefault(i,(d,c))!=(d,c):
-                    raise ValueError("Conflicting digits")
-    total = group = None
-    for action,x in zip(plan,values,strict=True):
-        if action=="ignore":
-            continue
-        if action=="start":
-            total = x
-        elif action.startswith("group"):
-            group = (action[-1],x)
-        elif group:
-            sign,left = group
-            total = Record(sign,total,Record("*",left,x).value).value
-            group = None
-        elif action=="r-":
-            total = Record("-",x,total).value
-        else:
-            total = Record(action,total,x).value
-    if total!=answer or story.decode(Table(),values,plan)!=answer:
+
+    def label(_,op,x,y):
+        return targets([int(x),int(y)],[op])[0]
+    if story.decode(None,values,plan,reduce=label)!=answer:
         raise ValueError("Rejected training plan")
     return list(story.features(words)),[story.ACTIONS.index(a) for a in plan]
 

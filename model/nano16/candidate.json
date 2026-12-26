@@ -1,0 +1,215 @@
+{
+  "context": 2048,
+  "data_sources": {
+    "__init__.py": "25f4a7ece94b3d26e1e46e00fac368df0d163a34fa12e8a49ab8f9ec782cadff",
+    "__main__.py": "9c12d6b8e938be36d1f5f60e3fd30bd5847e3a294633114a997333914e69ef9a",
+    "export.py": "f9b830096c37dcc16d75428592481759aecedfd13539082c28b6f995119e0c00",
+    "facts.py": "64a7560271b4870b6a28c4967bcc795874d2b677344d31a23995e13d8b609b39",
+    "field_data.py": "362972dbf15dc0d70bc9ab20294e1ebe41c5f3492fc954503414ae5459b24149",
+    "fields.py": "2dde96ec42a060b842de72ca7989b2daa4c02b50ec68a04f933e1239a8a78bc5",
+    "induce.py": "080c93bd77b7763056b0f9aabc4dd52ee13005fadce464393528a35bfa5523be",
+    "language.py": "c3afc8104fb5f494ba75a8048af5bb4dd8a4db75dacfa3f69fb899b55f85f01f",
+    "language_data.py": "d009c59b4542dff74c2c11d006bd7b928ed2ea2aed83742c7a1f71288e2d7b67",
+    "lessons.py": "d13ea1a6158524349ea07674be4733cbf760477b0f5e987c9eb7fb792e25e6f5",
+    "prepare.py": "f7c7cb618bb89dedc3299ec0238b2fb4c2a71d7bf788a652d8ac46023051679d",
+    "program.py": "020d7aa77d658063b69989f7390d1816bf02937f0f2a371e136251b218cff52a",
+    "relations.py": "7fe68b0affb04c890c1867624285bfb853b9dfce247cd2d153221e927602dea4",
+    "runtime.py": "2e005785c4ef6ac6aaf528fd00da916463176e44ec47a5b5317d2e1c9c1173d4",
+    "story.py": "39b5c0e1994c650776803747a22c26f0d456ed84daf166c98d64cc73467e80d6",
+    "train.py": "2da209f6b8764c1923e0c5b76d5ba81be29a263259cec05ceae2c440be4d5382"
+  },
+  "exclusion_packet": "5440b2f270ddcf9236f2eea32bf157e648d1f144e01f6539827e53a1f7df499d",
+  "fields": {
+    "counts": {
+      "call": 384,
+      "code": 128,
+      "fresh": 1536,
+      "function": 128,
+      "json": 384,
+      "negative": 512,
+      "note": 128,
+      "record": 128,
+      "request": 384,
+      "short": 128,
+      "tool": 384
+    },
+    "seed": 1619,
+    "sha256": "f638c8896111ea8ab068a462828debaa0a55fec8b1f249af6298182eea325b08",
+    "steps": {
+      "mode": 12672,
+      "tokens": 215646
+    }
+  },
+  "max_tokens": 384,
+  "mlx": "0.33.0",
+  "package": {
+    "code": {
+      "__main__.py": "9c12d6b8e938be36d1f5f60e3fd30bd5847e3a294633114a997333914e69ef9a",
+      "fields.py": "2dde96ec42a060b842de72ca7989b2daa4c02b50ec68a04f933e1239a8a78bc5",
+      "program.py": "020d7aa77d658063b69989f7390d1816bf02937f0f2a371e136251b218cff52a",
+      "relations.py": "7fe68b0affb04c890c1867624285bfb853b9dfce247cd2d153221e927602dea4",
+      "runtime.py": "2e005785c4ef6ac6aaf528fd00da916463176e44ec47a5b5317d2e1c9c1173d4",
+      "story.py": "39b5c0e1994c650776803747a22c26f0d456ed84daf166c98d64cc73467e80d6"
+    },
+    "event_params": 327680,
+    "files": {
+      "adaptive.npy": "ff8e7e0b52121ada275c804d4135c6bb43fcceefd4f4eda59e5f9a0f793682f1",
+      "fields.json": "084abee1c379d89e2d8ce323436fea9def41ae22b1246cbc829dba278dd7bb18",
+      "fixed.npy": "8891db961013eea37fe34e4577f82d8d14e6e805f6bc1b3ae180f847834386f4",
+      "meta.json": "3bd6629610f477010a49e9c43d2d2ba074251d5250608548f16b678bb7e5bbe0",
+      "model.safetensors": "1590ff4117c32c6b955dabfb3fef5c84931ddb258abe39de9b77098e09513c0a",
+      "relations.json": "eb82a519466e649827da62fc63b6e28bec135f43f0ec0b2eb75bb34ac4d592ab",
+      "rules.json": "8376ed85590b8171162f4da383f9f64b14f0cd432259916e6cb5626f7bf859d4"
+    },
+    "parent": "1590ff4117c32c6b955dabfb3fef5c84931ddb258abe39de9b77098e09513c0a",
+    "parent_params": 67218351,
+    "weights": "1c67ca010caf1dcc1f7e71718b0709d4007272f61d86f2dd72ad6fd84b34a77e"
+  },
+  "relations": {
+    "rejected": {},
+    "rows": {
+      "order": 4096,
+      "reading": 3072,
+      "state": 3072
+    },
+    "seed": 1609,
+    "sha256": "e88130d1fd9bc0e3568a0aa6307fd60c2635938785c209ecb98154fd559db520"
+  },
+  "selected": "fixed",
+  "training": {
+    "anchor_sha256": "72ef4f68ce00ee3e38563b9a3c025895fa4dba50e5f349b8e5cd976a9814a41d",
+    "anchors": 2048,
+    "digit_training": {
+      "added_states": 30,
+      "examples": {
+        "%": 20000,
+        "*": 4603,
+        "//": 20000
+      }
+    },
+    "excluded": 4254,
+    "familiar": 1792,
+    "files": {
+      "0-adaptive.json": "6f953185b826e7299f8880c4235429815e047f7008be2fbbf1ac8ae11f0f9530",
+      "0-fixed.json": "e9e9ab5ffd61cba9e6bbdeafd118f16b095fcb577a257e8954c6a4807cabeedb",
+      "1-adaptive.json": "cc46f50c0ace5150d48b743fe9054aec737b8c2de48548d13a39149cec84cebb",
+      "1-fixed.json": "4df28de2c650670251df33299ced70d71519e75a57de3e2744928b57625ca4c5",
+      "2-adaptive.json": "4a2a6b5bed8ec7dbf6a3c5a9eb3fb51ecadd038272a36fa7c95c2a00e5d7392d",
+      "2-fixed.json": "f84b5c7799749edb28836c488fd724a60a5729c7de58b880688ff1625682d514",
+      "adaptive.npy": "ff8e7e0b52121ada275c804d4135c6bb43fcceefd4f4eda59e5f9a0f793682f1",
+      "fixed.npy": "8891db961013eea37fe34e4577f82d8d14e6e805f6bc1b3ae180f847834386f4",
+      "rules.json": "8376ed85590b8171162f4da383f9f64b14f0cd432259916e6cb5626f7bf859d4"
+    },
+    "initial": {
+      "defer": 160,
+      "score": 0
+    },
+    "reductions": {
+      "digest": "49649335233441a2b3e7a28f8ceab3a40102f173f802665c729c779e81b8008e",
+      "examples": 784
+    },
+    "rounds": [
+      {
+        "adaptive": {
+          "dev": {
+            "correct": 40,
+            "defer": 102,
+            "score": 4,
+            "wrong": 18
+          },
+          "pool_misses": 2602,
+          "quantities": 8847,
+          "selected_misses": 842,
+          "selected_sha256": "03053938015803833fd19ec840b9395d8a4768df47d58457edf50088c896c61e",
+          "updates": 7680
+        },
+        "fixed": {
+          "dev": {
+            "correct": 40,
+            "defer": 120,
+            "score": 40
+          },
+          "pool_misses": 2602,
+          "quantities": 8847,
+          "selected_misses": 660,
+          "selected_sha256": "a2d86133197ec81434de8b58175c042f6367d2cc2ab56dcd1cfa98f5bc201ac3",
+          "updates": 7680
+        },
+        "pairs": 4096,
+        "pool_sha256": "489a2b2403deca790f4c57c0d887329e880b0260b24d043fe4ddaefc9ddbd1f0",
+        "replay": 512
+      },
+      {
+        "adaptive": {
+          "dev": {
+            "correct": 80,
+            "defer": 80,
+            "score": 80
+          },
+          "pool_misses": 1855,
+          "quantities": 9197,
+          "selected_misses": 741,
+          "selected_sha256": "723933461b5d19596fe0a2c59629f8f0543ac294abd17bc4a26776a8339f2dae",
+          "updates": 7680
+        },
+        "fixed": {
+          "dev": {
+            "correct": 80,
+            "defer": 80,
+            "score": 80
+          },
+          "pool_misses": 1855,
+          "quantities": 9197,
+          "selected_misses": 449,
+          "selected_sha256": "86520b9eb3318bed7a6e32d0add766c2729b4af2a36b9fce5047dd4b89a157bf",
+          "updates": 7680
+        },
+        "pairs": 4096,
+        "pool_sha256": "f9a2e2cb62b51f91b487c3a1e71541992ca82f9ff2c5de456ecfc3a2f076fb50",
+        "replay": 512
+      },
+      {
+        "adaptive": {
+          "dev": {
+            "correct": 80,
+            "defer": 80,
+            "score": 80
+          },
+          "pool_misses": 2018,
+          "quantities": 9968,
+          "selected_misses": 771,
+          "selected_sha256": "cb1d62e28e66e7e1a4abe3a7b6f2406a101431850c7a9093c1317214aa300b72",
+          "updates": 7680
+        },
+        "fixed": {
+          "dev": {
+            "correct": 80,
+            "defer": 80,
+            "score": 80
+          },
+          "pool_misses": 2018,
+          "quantities": 9968,
+          "selected_misses": 510,
+          "selected_sha256": "1bc1242a528f6fd27b13ec02905655f5a41acaeac49cd829a4d4a0d01c962e91",
+          "updates": 7680
+        },
+        "pairs": 4096,
+        "pool_sha256": "a06d09709bf76bebb0ab566ce9ccd8e569b2796ab6ee46f54ca0c7567d815f68",
+        "replay": 512
+      }
+    ],
+    "seed": 1607,
+    "selected": "fixed",
+    "sources": {
+      "induce.py": "080c93bd77b7763056b0f9aabc4dd52ee13005fadce464393528a35bfa5523be",
+      "lessons.py": "d13ea1a6158524349ea07674be4733cbf760477b0f5e987c9eb7fb792e25e6f5",
+      "prepare.py": "f7c7cb618bb89dedc3299ec0238b2fb4c2a71d7bf788a652d8ac46023051679d",
+      "program.py": "020d7aa77d658063b69989f7390d1816bf02937f0f2a371e136251b218cff52a",
+      "story.py": "39b5c0e1994c650776803747a22c26f0d456ed84daf166c98d64cc73467e80d6",
+      "train.py": "2da209f6b8764c1923e0c5b76d5ba81be29a263259cec05ceae2c440be4d5382"
+    },
+    "unique_planner_forms": 26624,
+    "updates_per_arm": 29184
+  },
+  "worker": "7a8a8dd8e37a519d4b4297a7d7b4f97750e70534d670115196e4d64f3056b910"
+}
