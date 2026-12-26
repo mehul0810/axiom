@@ -18,8 +18,12 @@ class EvaluationTests(unittest.TestCase):
         def fake(name, prompts, nano=None):
             self.assertTrue(all(set(p)=={"id","prompt"} for p in prompts))
             seen.append(name)
-            rows = [dict(id=p["id"],answer="",finish_reason="stop") for p in prompts]
-            return dict(model=name,cases=rows,provenance=dict(weights=nano))
+            rows = [dict(id=p["id"],answer="",finish_reason="stop",prompt_tokens=42,
+                         generation_tokens=1) for p in prompts]
+            sha = public_worker.CHECKPOINTS[name][1] if name in public_worker.CHECKPOINTS else nano
+            if name=="qwen35-4b":
+                return dict(model=name,cases=rows,provenance=dict(revision=nano_lab.pinned_snapshot(name)[0]))
+            return dict(model=name,cases=rows,provenance=dict(weights=sha))
 
         weights = dict(zip(public_worker.LAB,("a"*64,"b"*64)))
         kwargs = dict(study=weights,grounding=True,nano11=nano_lab.PARENT_SHA)
@@ -34,6 +38,27 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual([arm["passed"] for arm in report["models"]],[0]*7)
         self.assertNotIn("reused",report)
         self.assertEqual(report["protocol"],"axiom-grounding-v1")
+        for arm in report["models"]:
+            arm["pairs"] = 0
+        counts = nano_lab.check("grounding",cases,report,weights)
+        self.assertEqual(counts,dict.fromkeys(expected,0))
+        with patch.dict(report["models"][2]["provenance"],revision="stale"), self.assertRaises(ValueError):
+            nano_lab.check("grounding",cases,report,weights)
+        last = report["models"][-1]
+        for field, value in (("pairs",1),("passed",1),("provenance",dict(weights="a"*64))):
+            changed = dict(report,models=[*report["models"][:-1],dict(last,**{field:value})])
+            with self.assertRaises(ValueError):
+                nano_lab.check("grounding",cases,changed,weights)
+        for field,value in (("passed",True),("generation_tokens",385),("prompt_sha256","changed")):
+            with patch.dict(last["cases"][0],{field:value}), self.assertRaises(ValueError):
+                nano_lab.check("grounding",cases,report,weights)
+
+    def test_supervised_gate(self):
+        control = dict(passed=20,pairs=9)
+        self.assertTrue(nano_lab.eligible(1.01,control,dict(passed=18,pairs=7)))
+        self.assertFalse(nano_lab.eligible(1,control,control))
+        self.assertFalse(nano_lab.eligible(1.5,control,dict(passed=17,pairs=8)))
+        self.assertFalse(nano_lab.eligible(1.5,control,dict(passed=21,pairs=6)))
 
     def test_complete_pairs(self):
         rows = [dict(id=c["id"],passed=i%2==0) for i,c in enumerate(grounding_cases.cases())]

@@ -23,6 +23,26 @@ def paired(a,b):
     return dict(wins=n,losses=m,improved_categories=len(wins-losses),p=p)
 
 
+def recount(packet, arm, *, regrade):
+    """Verify per-prompt results without re-executing any public code submissions."""
+    scores = dict.fromkeys((c["suite"] for c in packet),0)
+    for case,row in zip(packet,arm["cases"],strict=True):
+        if (row["id"]!=case["id"] or row["suite"]!=case["suite"] or
+                row["prompt_sha256"]!=public.digest(case["prompt"]) or
+                type(row["passed"]) is not bool or
+                row["finish_reason"] not in ("stop","length") or
+                not 0<row["generation_tokens"]<=384 or
+                not 0<row["prompt_tokens"]<=2048-384):
+            raise ValueError("Invalid paired row")
+        if regrade and public_transfer.grade(case,row["answer"])!=row["passed"]:
+            raise ValueError("Grade mismatch")
+        scores[row["suite"]] += row["passed"]
+    count = sum(scores.values())
+    if count!=arm["passed"] or scores!=arm["scores"]:
+        raise ValueError("Count mismatch")
+    return count
+
+
 def assess(reports,sha):
     models = (*public_worker.MODELS,public_worker.NANO,public_worker.NANO11)
     counts = {}
@@ -37,18 +57,7 @@ def assess(reports,sha):
             raise ValueError("Wrong checkpoint")
         counts[suite] = {}
         for arm in report["models"]:
-            for case,row in zip(packet,arm["cases"],strict=True):
-                if (row["id"]!=case["id"] or row["suite"]!=case["suite"] or
-                        row["prompt_sha256"]!=public.digest(case["prompt"]) or
-                        type(row["passed"]) is not bool or
-                        row["prompt_tokens"]+row["generation_tokens"]>2048):
-                    raise ValueError("Invalid paired row")
-                if suite!="expanded" and public_transfer.grade(case,row["answer"])!=row["passed"]:
-                    raise ValueError("Grade mismatch")
-            count = sum(r["passed"] for r in arm["cases"])
-            if count!=arm["passed"]:
-                raise ValueError("Count mismatch")
-            counts[suite][arm["model"]] = count
+            counts[suite][arm["model"]] = recount(packet,arm,regrade=suite!="expanded")
     candidate = public_worker.NANO11
     changes = paired(*(m["cases"] for m in reports[-1]["models"][-2:]))
     passed = (counts["expanded"][candidate]>=7 and
