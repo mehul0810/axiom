@@ -1,0 +1,312 @@
+{
+  "files": {
+    "candidate.json": "4ecbe4829fcbe756f08bc4f4554544258be908f06ef8d9acd0f142cf77a15b37",
+    "nano19.py": "903978ce54ca5a72b7286eaab4e75da2b421b6dc31077cf322af2b93d3d4529f",
+    "nano19_first.json": "212b1271bcbcf9d1b8b0d87717142a6ec1a67d5708ed27874cb9f260555049a1",
+    "nano19_controls.json": "9a23e412e867909b6fb7acb140554fe3c7696c96fc69654baf761e4ec5d535b5",
+    "code-grades.json": "602e6801964b196737986bb9fcc588614f573ea5e073e1098d18362a3fccc7ad",
+    "nano19_sandbox.json": "9a3f297917bd06be2a0431ea2120a18197e7ae39f6739a66520fccf52740b273",
+    "nano18_guard_results.json": "9e25dbe4cd12b70830564b4b8c9750409209e136b8ff98062ce3141bcfa88e07",
+    "nano19_collect.py": "d942b7e25f4db69f0391e5f1ffd492a105616be4c65b531460e4eedf5e98c85a",
+    "unseen19.py": "2b87b320b2d3493393a113d230e4ea79a655ae49583aa43db76583fc2eab70fa",
+    "nano19_controls.py": "6e7b9f990710547d04c98b335e4fd9360e2d65ed5113fdfb6450e16e4693ff17",
+    "nano18.py": "eabf9bf481996f8770db87980bbb3cb0f8edd3999b6397c758ed69d7023b8923"
+  },
+  "unseen": {
+    "total": 48,
+    "counts": {
+      "axiom-nano-1.8-guarded": 8,
+      "axiom-nano-1.9": 10,
+      "qwen35-4b": 31,
+      "axiom-nano-1.8-lm": 1,
+      "axiom-nano-1.9-lm": 7
+    },
+    "suites": {
+      "axiom-nano-1.8-guarded": {
+        "sequence": 0,
+        "reading": 8,
+        "implementation": 0
+      },
+      "axiom-nano-1.9": {
+        "sequence": 2,
+        "reading": 8,
+        "implementation": 0
+      },
+      "qwen35-4b": {
+        "sequence": 8,
+        "reading": 8,
+        "implementation": 15
+      },
+      "axiom-nano-1.8-lm": {
+        "sequence": 0,
+        "reading": 1,
+        "implementation": 0
+      },
+      "axiom-nano-1.9-lm": {
+        "sequence": 1,
+        "reading": 6,
+        "implementation": 0
+      }
+    },
+    "routes": {
+      "sequence": 2,
+      "fallback": 46
+    },
+    "correct_by_route": {
+      "sequence": 2,
+      "fallback": 8
+    },
+    "integrated": {
+      "wins": 2,
+      "losses": 0,
+      "improved_categories": 1
+    },
+    "language": {
+      "wins": 6,
+      "losses": 0,
+      "improved_categories": 2
+    },
+    "pairs": {
+      "axiom-nano-1.8-guarded": 0,
+      "axiom-nano-1.9": 1,
+      "qwen35-4b": 8,
+      "axiom-nano-1.8-lm": 0,
+      "axiom-nano-1.9-lm": 0
+    },
+    "pair_delta": {
+      "wins": 1,
+      "losses": 0,
+      "improved_categories": 1,
+      "p": 1.0
+    },
+    "language_pair_delta": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "holdout": {
+    "total": 57,
+    "counts": {
+      "axiom-nano-1.8-guarded": 17,
+      "axiom-nano-1.9": 17,
+      "qwen35-4b": 40,
+      "axiom-nano-1.8-lm": 1,
+      "axiom-nano-1.9-lm": 0
+    },
+    "suites": {
+      "axiom-nano-1.8-guarded": {
+        "repoqa": 12,
+        "ifeval": 0,
+        "bfcl": 4,
+        "gsm8k": 1
+      },
+      "axiom-nano-1.9": {
+        "repoqa": 12,
+        "ifeval": 0,
+        "bfcl": 4,
+        "gsm8k": 1
+      },
+      "qwen35-4b": {
+        "repoqa": 15,
+        "ifeval": 16,
+        "bfcl": 7,
+        "gsm8k": 2
+      },
+      "axiom-nano-1.8-lm": {
+        "repoqa": 0,
+        "ifeval": 1,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-1.9-lm": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      }
+    },
+    "routes": {
+      "fallback": 55,
+      "language": 2
+    },
+    "correct_by_route": {
+      "fallback": 17,
+      "language": 0
+    },
+    "integrated": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    },
+    "language": {
+      "wins": 0,
+      "losses": 1,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "code": {
+    "total": 16,
+    "counts": {
+      "axiom-nano-1.8-guarded": 2,
+      "axiom-nano-1.9": 2,
+      "qwen35-4b": 13,
+      "axiom-nano-1.8-lm": 0,
+      "axiom-nano-1.9-lm": 0
+    },
+    "suites": {
+      "axiom-nano-1.8-guarded": {
+        "humanevalplus": 1,
+        "mbppplus": 1
+      },
+      "axiom-nano-1.9": {
+        "humanevalplus": 1,
+        "mbppplus": 1
+      },
+      "qwen35-4b": {
+        "humanevalplus": 7,
+        "mbppplus": 6
+      },
+      "axiom-nano-1.8-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      },
+      "axiom-nano-1.9-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      }
+    },
+    "routes": {
+      "fallback": 12,
+      "language": 2,
+      "example": 2
+    },
+    "correct_by_route": {
+      "fallback": 2,
+      "language": 0,
+      "example": 0
+    },
+    "integrated": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    },
+    "language": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "expanded": {
+    "total": 70,
+    "counts": {
+      "axiom-nano-1.8-guarded": 27,
+      "axiom-nano-1.9": 29,
+      "qwen35-4b": 38,
+      "axiom-nano-1.8-lm": 0,
+      "axiom-nano-1.9-lm": 0
+    },
+    "suites": {
+      "axiom-nano-1.8-guarded": {
+        "humanevalplus": 4,
+        "mbppplus": 5,
+        "polyglot": 0,
+        "repoqa": 10,
+        "ifeval": 0,
+        "bfcl": 8,
+        "gsm8k": 0
+      },
+      "axiom-nano-1.9": {
+        "humanevalplus": 5,
+        "mbppplus": 6,
+        "polyglot": 0,
+        "repoqa": 10,
+        "ifeval": 0,
+        "bfcl": 8,
+        "gsm8k": 0
+      },
+      "qwen35-4b": {
+        "humanevalplus": 6,
+        "mbppplus": 9,
+        "polyglot": 0,
+        "repoqa": 10,
+        "ifeval": 6,
+        "bfcl": 6,
+        "gsm8k": 1
+      },
+      "axiom-nano-1.8-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-1.9-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      }
+    },
+    "routes": {
+      "fallback": 57,
+      "example": 2,
+      "language": 11
+    },
+    "correct_by_route": {
+      "fallback": 27,
+      "example": 2,
+      "language": 0
+    },
+    "integrated": {
+      "wins": 2,
+      "losses": 0,
+      "improved_categories": 2,
+      "p": 0.5
+    },
+    "language": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "retention": {
+    "reading": {
+      "total": 24,
+      "rerun": 0,
+      "before": 13,
+      "after": 13,
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0
+    },
+    "history_excluding_expanded": {
+      "total": 2176,
+      "rerun": 3,
+      "before": 304,
+      "after": 305,
+      "wins": 1,
+      "losses": 0,
+      "improved_categories": 1
+    },
+    "familiar": {
+      "total": 1792,
+      "rerun": 0,
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "integrated_losses": 0,
+  "net_transfer_gain": true
+}

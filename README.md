@@ -67,6 +67,14 @@ one, versus 1 on each for 1.7-bridge. The [comparison](model/nano18/RESULTS.md)
 separates the reader gains, the failed first trial and the weak language
 model results. The default stays at 1.0.
 
+[Axiom Nano 1.9](model/nano19/README.md) updates all 65M language-model
+parameters and adds readers for ordered operations and Python code.
+The integrated model gained two Python solutions on the original public
+sample and retained every checked earlier success. The standalone
+generator still regressed on some tasks. See the [matched comparison
+with 1.8-guarded and raw Qwen](model/nano19/RESULTS.md).
+Verify the opt-in installation with `./axiom nano --version 1.9 --check`.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
