@@ -2,12 +2,11 @@
   "counts": {
     "call": 7680,
     "code": 6144,
-    "columns": 7680,
     "execution": 3456,
     "format": 3456,
     "function": 7680,
     "implementation": 3456,
-    "json": 11520,
+    "json": 15360,
     "logic": 3456,
     "math": 3456,
     "note": 12288,
@@ -17,17 +16,17 @@
     "request": 7680,
     "schema": 1152,
     "short": 7680,
-    "tool": 11520,
+    "tool": 15360,
     "trace": 9216
   },
   "examples": 138240,
   "rehearsal_dev": 768,
   "rejected_groups": {
-    "duplicate": 211
+    "duplicate": 205
   },
   "reserved": 1254,
   "seed": 1301,
-  "sha256": "0cb1e3f8ecab4438db7e337c74bc474fa9c0fafc75288c0299d635e601495b0a",
+  "sha256": "7d2ce387b4831a786d5e2383a1387abf5311478d8b831fd37b5f31ca403ef735",
   "sources": {
     "model/nano11/prepare.py": "cb09e2392b9967fea42362b0e6f87f2bd4785162307136aea88029ecde2918f5",
     "model/nano12/contrast.py": "5f3f5dd4196117ebc4cabf8a5f161a152cf1ef9100b594e4522a492f49d45c35",
@@ -38,15 +37,14 @@
     "model/nano12/spans.py": "76f2eeb18377d94679d1003d59b46965a33606ce94074e18a2679e7ba984f41c",
     "model/nano12/varied.py": "f1e26089950326b26888c1708b928f229b23b8be32587eaa60a09b8d16bbdaab",
     "model/nano13/bindings.py": "0cb40d6d1ae9df8c45061e13e7dd789d32a891ab3b87aca54cd8fe8d00c91602",
-    "model/nano13/columns.py": "a893e831421bbf9d06519551fe4349ccebdfcccad411957ca142f0de2735748a",
     "model/nano13/development.json": "b6e697fdee764d8d2ff314a15b154c7d2493e0b2568c0575b6305d23df9dac31",
     "model/nano13/functions.py": "b4ff54893955d9b73b414e915ef849b483e033402aea150eac6bea0138fbf7af",
-    "model/nano13/prepare.py": "f634ff2210a519bc0bbd7870fc78f164e2b565a2dc4de6d53727042c3aa285d8",
+    "model/nano13/prepare.py": "32bd62dcb33299b6392dca1a6aa0cd9b9642ee524b23588ccf18d392dfdbc3cf",
     "model/nano13/requests.py": "f8630e48b1d3a88ecd38bbb12c24577689f1b3ab838c7fbe017d2e5a2cf1d709",
     "model/nano13/short.py": "74cf78edff02e71ca54b5917f714f030991c4a2285e04476cdd52eba10aff074",
     "model/nano13/structured.py": "bb5ca1addcf8d241fe0d057e67f8d0437a26d4ee7297df14e02f0e19b98549ca",
-    "model/nano13/values.py": "c634706ecd787dfb085db9d3d7b24019cda0cf4686340e6d9c484fab4fd2d877",
+    "model/nano13/values.py": "7932cef420e4e88760092264500f27d71a254491b063514da3e16e988408757d",
     "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab"
   },
-  "turn_tokens": 9308216
+  "turn_tokens": 9405097
 }

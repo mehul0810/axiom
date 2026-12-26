@@ -39,9 +39,7 @@ class TypedRequests(unittest.TestCase):
                 self.assertEqual(json.loads(pair[0][2])["name"], json.loads(pair[1][2])["name"])
             self.assertEqual(list(first), list(second))
             self.assertEqual(sum(v.compact(first[k]) != v.compact(second[k]) for k in first), 1)
-        # These examples have an explicit key before each value. Only the
-        # separate tabular lessons use COLUMN for a list of field names.
-        self.assertEqual(roles, set(range(v.ROLES)) - {v.COLUMN})
+        self.assertEqual(roles, set(range(v.ROLES)))
         self.assertEqual(counts, {1, 2, 3, 4, 5})
 
 
