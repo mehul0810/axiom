@@ -1,0 +1,409 @@
+{
+  "identity": {
+    "parent": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+    "mlx": "0.33.0",
+    "seed": 2501,
+    "epochs": 2,
+    "batch": 32,
+    "rates": {
+      "adapter": 0.0007,
+      "full": 5.5e-05
+    },
+    "scales": [
+      0.0625,
+      0.125,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "sources": {
+      "model/nano25/train.py": "378bbce6eb24a57cb8919d7c59950eace313a097bfdbd1aff25382046da4ef75",
+      "model/nano25/network.py": "64e52033a4867d284fb1a93fccc31f424b7d53458b769be29ff52411ed49e7ef",
+      "local/nano/experiment25/data/manifest.json": "a04e4fcecada6bc008ea3f478aa14646c71a450a68c59a45d47570cfd3a8b24c",
+      "model/nano23/candidate.json": "7e51dede32470d4eea2218e957dae30c9c585775aeb9d7d1dbbc1b22014b23fe",
+      "evals/nano20_language.py": "8c10e5c7390f3143c20837c88fbdd94865180aa4793156b005876be9c475e447",
+      "model/nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+      "model/nano15/protection.py": "6e5aac7bf578af83e526d4e262af2d06c67c5d368d319fff50ac76c047286a7c",
+      "model/nano16/language_data.py": "d009c59b4542dff74c2c11d006bd7b928ed2ea2aed83742c7a1f71288e2d7b67",
+      "model/nano18/train.py": "8f2e03fe205db17a54660312b559ca3bb2c68f7b70d9699b81545cc1758d600a",
+      "model/nano19/train.py": "22ba416538fb422a444fa17c6ea7aa8eba6fc52eb44c5f050bc3137eda409105",
+      "model/nano_lab/engine.py": "444617ac466f7f50f4402f61e06f1056f8fb3cbce803a56f1086eabb56ad6f02",
+      "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab"
+    }
+  },
+  "data": {
+    "sources": {
+      "model/nano25/passages.py": "29517c5bdc95fe7456ad754f1784dae6be3f926c33910ba0bea259a61874481c",
+      "model/nano25/development.py": "68517a66a39025c7b458b97c08d95e67c06024e2e0acf9c12abf1fcf97f16a10",
+      "evals/nano25_controls.py": "be63aa412147c07e7379bd5c60c261dd3ffa13a4cad1e9871a1df6f7784161bb",
+      "model/nano24/prepare.py": "7c50bb231ba450dec5e04069fc5ef3eb7de6d2a72c76add5c541a41c52cc9809",
+      "model/nano25/prepare.py": "a0dfd8b215cffb4da2b07c0368930b03cf52ccd571777061f62cdb429efa9f06",
+      "model/nano25/review.json": "537c8409027d6195afcf417e0ff22616f8ac63860a9c10e3ae1319a445568a5f",
+      "evals/nano25_controls.json": "63860aef6f425c87417bfacde32ecc7b73377b8fb5a819b2a0a05ae35684cc12",
+      "local/nano/experiment24/data/manifest.json": "38683890698c972634b3c16be94a568de10fcffdadccbfd152fd503f2f520480",
+      "model/nano25/PLAN.md": "046b7d5890252288a0dde0cb38f9e014a6f0008c67b2b36ba73ea30481493a8d"
+    },
+    "screen": {
+      "protected": 11412,
+      "reading_filtered": 0,
+      "replay_filtered": 324
+    },
+    "sha256": "668262e9c8afcc630bb78d7bf97a39364311c040c2290663e94ece808a65206d",
+    "inventory": {
+      "reading": {
+        "rows": 4032,
+        "families": {
+          "work_email": 672,
+          "household_note": 672,
+          "library_notice": 672,
+          "event_logistics": 672,
+          "classroom_announcement": 672,
+          "repair_ticket": 672
+        },
+        "unknown": 84,
+        "tokens": 320420,
+        "targets": 15997
+      },
+      "replay": {
+        "rows": 2876,
+        "families": {
+          "writing-request": 284,
+          "writing-reminder": 28,
+          "transform-number": 234,
+          "transform-word": 164,
+          "program-int_1": 14,
+          "program-list_2": 104,
+          "program-str_2": 60,
+          "program-str_1": 20,
+          "program-list_3": 56,
+          "program-int_3": 40,
+          "program-list_1": 18,
+          "program-int_2": 72,
+          "program-str_3": 10,
+          "earlier-copy": 935,
+          "earlier": 837
+        },
+        "unknown": 0,
+        "tokens": 202997,
+        "targets": 53712
+      },
+      "dev": {
+        "rows": 60,
+        "families": {
+          "cafe": 16,
+          "playbill": 14,
+          "classified": 16,
+          "review": 14
+        },
+        "unknown": 8,
+        "tokens": 3795,
+        "targets": 221
+      },
+      "guard": {
+        "rows": 640,
+        "families": {
+          "writing-request": 62,
+          "writing-reminder": 18,
+          "transform-word": 32,
+          "transform-number": 48,
+          "program-list_2": 14,
+          "program-str_2": 16,
+          "program-int_1": 4,
+          "program-list_1": 6,
+          "program-int_3": 10,
+          "program-int_2": 10,
+          "program-str_1": 6,
+          "program-str_3": 4,
+          "program-list_3": 10,
+          "earlier": 204,
+          "earlier-copy": 196
+        },
+        "unknown": 0,
+        "tokens": 44987,
+        "targets": 11714
+      }
+    }
+  },
+  "arms": {
+    "adapter": {
+      "count": 350208,
+      "changed": 12,
+      "steps": 432,
+      "targets": 139418,
+      "seconds": 125.60934079199797,
+      "sha256": "03d15cf5ee326df9f74c1a27bc2c581ca19012a9eb9f7ba4580fedd2b1ac8b18"
+    },
+    "full": {
+      "count": 65389057,
+      "changed": 80,
+      "steps": 432,
+      "targets": 139418,
+      "seconds": 186.6100927920197,
+      "sha256": "568c703b9672b36e15d4f3a49efe41d8102fcfb101a15cbcd6620d79fc234093"
+    }
+  },
+  "before": {
+    "guard": 238,
+    "reading": {
+      "exact": {
+        "review": 1,
+        "classified": 2,
+        "cafe": 0,
+        "playbill": 3
+      },
+      "total": {
+        "review": 14,
+        "classified": 16,
+        "cafe": 16,
+        "playbill": 14
+      },
+      "loss": 4.438736030958357,
+      "tokens": 221
+    }
+  },
+  "trials": [
+    {
+      "arm": "adapter",
+      "scale": 0.0625,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 2,
+          "cafe": 0,
+          "playbill": 3
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 4.333748933956095,
+        "tokens": 221
+      },
+      "losses": 1,
+      "gains": 0
+    },
+    {
+      "arm": "adapter",
+      "scale": 0.125,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 3,
+          "cafe": 0,
+          "playbill": 4
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 4.227083439201252,
+        "tokens": 221
+      },
+      "losses": 1,
+      "gains": 1
+    },
+    {
+      "arm": "adapter",
+      "scale": 0.25,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 3,
+          "cafe": 0,
+          "playbill": 4
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 4.012711054599123,
+        "tokens": 221
+      },
+      "losses": 2,
+      "gains": 3
+    },
+    {
+      "arm": "adapter",
+      "scale": 0.5,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 3,
+          "cafe": 0,
+          "playbill": 4
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 3.638681679289805,
+        "tokens": 221
+      },
+      "losses": 4,
+      "gains": 4
+    },
+    {
+      "arm": "adapter",
+      "scale": 1.0,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 2,
+          "cafe": 0,
+          "playbill": 2
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 3.4419444502748515,
+        "tokens": 221
+      },
+      "losses": 6,
+      "gains": 6
+    },
+    {
+      "arm": "full",
+      "scale": 0.0625,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 2,
+          "cafe": 0,
+          "playbill": 3
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 4.3004039229311015,
+        "tokens": 221
+      },
+      "losses": 1,
+      "gains": 1
+    },
+    {
+      "arm": "full",
+      "scale": 0.125,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 2,
+          "cafe": 0,
+          "playbill": 4
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 4.161816834324625,
+        "tokens": 221
+      },
+      "losses": 1,
+      "gains": 1
+    },
+    {
+      "arm": "full",
+      "scale": 0.25,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 1,
+          "cafe": 0,
+          "playbill": 4
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 3.8964055264157946,
+        "tokens": 221
+      },
+      "losses": 1,
+      "gains": 5
+    },
+    {
+      "arm": "full",
+      "scale": 0.5,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 1,
+          "cafe": 0,
+          "playbill": 4
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 3.512647740981158,
+        "tokens": 221
+      },
+      "losses": 2,
+      "gains": 7
+    },
+    {
+      "arm": "full",
+      "scale": 1.0,
+      "reading": {
+        "exact": {
+          "review": 1,
+          "classified": 1,
+          "cafe": 1,
+          "playbill": 5
+        },
+        "total": {
+          "review": 14,
+          "classified": 16,
+          "cafe": 16,
+          "playbill": 14
+        },
+        "loss": 3.4172707121836114,
+        "tokens": 221
+      },
+      "losses": 7,
+      "gains": 11
+    }
+  ],
+  "selected": {
+    "arm": "full",
+    "scale": 1.0,
+    "reading": {
+      "exact": {
+        "review": 1,
+        "classified": 1,
+        "cafe": 1,
+        "playbill": 5
+      },
+      "total": {
+        "review": 14,
+        "classified": 16,
+        "cafe": 16,
+        "playbill": 14
+      },
+      "loss": 3.4172707121836114,
+      "tokens": 221
+    },
+    "losses": 7,
+    "gains": 11
+  },
+  "weights": "568c703b9672b36e15d4f3a49efe41d8102fcfb101a15cbcd6620d79fc234093"
+}

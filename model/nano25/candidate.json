@@ -1,0 +1,12 @@
+{
+  "parent": "6bb957d34edb89601d102eba0747f3fbbf88fcfcb9f1d357d95630e3a7ff1175",
+  "files": {
+    "__main__.py": "9471f4e7a1a1f41e587d85feec71dfa21eb069086a048b993255edf0bb2e4eff",
+    "runtime.py": "d797903e955a710e2eb7d024dde866ee54bef8c34ac5f6cafb28098dfd7d3de3",
+    "reader.py": "b5f8940a55453ffd2e100c60fa412d1e1b5c6462ae579d6ed5e8831b6a856f70",
+    "fits.json": "53c7a4473eeaac673f63fb05f7a2f9705a50e7d3c3bdaeb302f7e2ca0e04598c",
+    "reader_fit.json": "932b2f3df38c94d7c3f630df990410ef85b7e288d0af1e4d3d7b73b03d9403b4"
+  },
+  "weights": "568c703b9672b36e15d4f3a49efe41d8102fcfb101a15cbcd6620d79fc234093",
+  "reader": "2947fd6112c9ec7f675963d76886cbfe28c427f9e322043cf20b69d527ac1386"
+}
