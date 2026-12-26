@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "fresh17-reading-01",
+    "suite": "fresh17-reading",
+    "prompt": "At the depot, track three serves Vale and track five serves West. Track five is closed. Which destination lost its track? Reply with the destination only.",
+    "grade": "exact",
+    "expected": "West"
+  },
+  {
+    "id": "fresh17-reading-02",
+    "suite": "fresh17-reading",
+    "prompt": "At the depot, track three serves Vale and track five serves West. Track three is closed. Which destination lost its track? Reply with the destination only.",
+    "grade": "exact",
+    "expected": "Vale"
+  },
+  {
+    "id": "fresh17-reading-03",
+    "suite": "fresh17-reading",
+    "prompt": "Give only a first name. Liam leads the coast survey. Rosa leads the forest survey. The grant went to the coast team. Who leads the funded survey?",
+    "grade": "exact",
+    "expected": "Liam"
+  },
+  {
+    "id": "fresh17-reading-04",
+    "suite": "fresh17-reading",
+    "prompt": "Give only a first name. Liam leads the coast survey. Rosa leads the forest survey. The grant went to the forest team. Who leads the funded survey?",
+    "grade": "exact",
+    "expected": "Rosa"
+  },
+  {
+    "id": "fresh17-reading-05",
+    "suite": "fresh17-reading",
+    "prompt": "The green drawer holds the steel key, while the desk drawer holds the brass key. Ivo opened the green drawer and took the key inside. What metal is it made of? One lowercase word.",
+    "grade": "exact",
+    "expected": "steel"
+  },
+  {
+    "id": "fresh17-reading-06",
+    "suite": "fresh17-reading",
+    "prompt": "The green drawer holds the steel key, while the desk drawer holds the brass key. Ivo opened the desk drawer and took the key inside. What metal is it made of? One lowercase word.",
+    "grade": "exact",
+    "expected": "brass"
+  },
+  {
+    "id": "fresh17-reading-07",
+    "suite": "fresh17-reading",
+    "prompt": "Which plant did Lee mark? Use one lowercase word. Row A grows ivy and row B grows sage. Lee put a marker beside the plants in row B.",
+    "grade": "exact",
+    "expected": "sage"
+  },
+  {
+    "id": "fresh17-reading-08",
+    "suite": "fresh17-reading",
+    "prompt": "Which plant did Lee mark? Use one lowercase word. Row A grows ivy and row B grows sage. Lee put a marker beside the plants in row A.",
+    "grade": "exact",
+    "expected": "ivy"
+  },
+  {
+    "id": "fresh17-reading-09",
+    "suite": "fresh17-reading",
+    "prompt": "Mira flew to Lima and Otto flew to Dakar. A reporter spoke with Otto after landing. Name just the city the person interviewed flew to.",
+    "grade": "exact",
+    "expected": "Dakar"
+  },
+  {
+    "id": "fresh17-reading-10",
+    "suite": "fresh17-reading",
+    "prompt": "Mira flew to Lima and Otto flew to Dakar. A reporter spoke with Mira after landing. Name just the city the person interviewed flew to.",
+    "grade": "exact",
+    "expected": "Lima"
+  },
+  {
+    "id": "fresh17-reading-11",
+    "suite": "fresh17-reading",
+    "prompt": "Give the color in lowercase. Each gallery uses a flag. Shells has a gold flag and Coins has a blue one. What color flag marks the gallery called Coins?",
+    "grade": "exact",
+    "expected": "blue"
+  },
+  {
+    "id": "fresh17-reading-12",
+    "suite": "fresh17-reading",
+    "prompt": "Give the color in lowercase. Each gallery uses a flag. Shells has a gold flag and Coins has a blue one. What color flag marks the gallery called Shells?",
+    "grade": "exact",
+    "expected": "gold"
+  },
+  {
+    "id": "fresh17-reading-13",
+    "suite": "fresh17-reading",
+    "prompt": "The pottery workshop meets on Tuesday and the dance workshop meets on Friday. Kit signed up for dance. When should Kit attend? Write just the weekday.",
+    "grade": "exact",
+    "expected": "Friday"
+  },
+  {
+    "id": "fresh17-reading-14",
+    "suite": "fresh17-reading",
+    "prompt": "The pottery workshop meets on Tuesday and the dance workshop meets on Friday. Kit signed up for pottery. When should Kit attend? Write just the weekday.",
+    "grade": "exact",
+    "expected": "Tuesday"
+  },
+  {
+    "id": "fresh17-reading-15",
+    "suite": "fresh17-reading",
+    "prompt": "A heron nests in the oak. An osprey nests in the pine. Which bird has a nest in the tree that was photographed? The photographer chose the pine. Respond with the bird name in lowercase.",
+    "grade": "exact",
+    "expected": "osprey"
+  },
+  {
+    "id": "fresh17-reading-16",
+    "suite": "fresh17-reading",
+    "prompt": "A heron nests in the oak. An osprey nests in the pine. Which bird has a nest in the tree that was photographed? The photographer chose the oak. Respond with the bird name in lowercase.",
+    "grade": "exact",
+    "expected": "heron"
+  },
+  {
+    "id": "fresh17-reading-17",
+    "suite": "fresh17-reading",
+    "prompt": "In this building the archive is on floor 9 and the lab is on floor 6. Our visitor needs to go to the archive. Give only the floor number in digits.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "fresh17-reading-18",
+    "suite": "fresh17-reading",
+    "prompt": "In this building the archive is on floor 9 and the lab is on floor 6. Our visitor needs to go to the lab. Give only the floor number in digits.",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "fresh17-reading-19",
+    "suite": "fresh17-reading",
+    "prompt": "Name the pilot, first name only. The aircraft Swift is flown by Amir. Dora flies Comet. Today's supply run is assigned to Swift.",
+    "grade": "exact",
+    "expected": "Amir"
+  },
+  {
+    "id": "fresh17-reading-20",
+    "suite": "fresh17-reading",
+    "prompt": "Name the pilot, first name only. The aircraft Swift is flown by Amir. Dora flies Comet. Today's supply run is assigned to Comet.",
+    "grade": "exact",
+    "expected": "Dora"
+  },
+  {
+    "id": "fresh17-reading-21",
+    "suite": "fresh17-reading",
+    "prompt": "The scarf is linen and the sash is silk. A green tag is pinned to the sash. What fabric bears the tag? Answer in one lowercase word.",
+    "grade": "exact",
+    "expected": "silk"
+  },
+  {
+    "id": "fresh17-reading-22",
+    "suite": "fresh17-reading",
+    "prompt": "The scarf is linen and the sash is silk. A green tag is pinned to the scarf. What fabric bears the tag? Answer in one lowercase word.",
+    "grade": "exact",
+    "expected": "linen"
+  },
+  {
+    "id": "fresh17-reading-23",
+    "suite": "fresh17-reading",
+    "prompt": "Pablo edited the film about storms. Sana edited the film about caves. The jury honored the film about caves. Who edited the winning film? Just the editor's first name.",
+    "grade": "exact",
+    "expected": "Sana"
+  },
+  {
+    "id": "fresh17-reading-24",
+    "suite": "fresh17-reading",
+    "prompt": "Pablo edited the film about storms. Sana edited the film about caves. The jury honored the film about storms. Who edited the winning film? Just the editor's first name.",
+    "grade": "exact",
+    "expected": "Pablo"
+  },
+  {
+    "id": "fresh17-reading-25",
+    "suite": "fresh17-reading",
+    "prompt": "Give just the pier name. The ferry for Pine Island uses North pier. The ferry for Gull Island uses South pier. Which pier should a passenger for Pine Island use?",
+    "grade": "exact",
+    "expected": "North"
+  },
+  {
+    "id": "fresh17-reading-26",
+    "suite": "fresh17-reading",
+    "prompt": "Give just the pier name. The ferry for Pine Island uses North pier. The ferry for Gull Island uses South pier. Which pier should a passenger for Gull Island use?",
+    "grade": "exact",
+    "expected": "South"
+  },
+  {
+    "id": "fresh17-reading-27",
+    "suite": "fresh17-reading",
+    "prompt": "Anya builds chairs from cedar and tables from maple. The cafe ordered only chairs from Anya. Which wood will she use for that order? Use one lowercase word.",
+    "grade": "exact",
+    "expected": "cedar"
+  },
+  {
+    "id": "fresh17-reading-28",
+    "suite": "fresh17-reading",
+    "prompt": "Anya builds chairs from cedar and tables from maple. The cafe ordered only tables from Anya. Which wood will she use for that order? Use one lowercase word.",
+    "grade": "exact",
+    "expected": "maple"
+  },
+  {
+    "id": "fresh17-reading-29",
+    "suite": "fresh17-reading",
+    "prompt": "The tulip show runs in April. The rose show runs in June. What month is printed on a ticket for the rose show? Reply with just the month name.",
+    "grade": "exact",
+    "expected": "June"
+  },
+  {
+    "id": "fresh17-reading-30",
+    "suite": "fresh17-reading",
+    "prompt": "The tulip show runs in April. The rose show runs in June. What month is printed on a ticket for the tulip show? Reply with just the month name.",
+    "grade": "exact",
+    "expected": "April"
+  },
+  {
+    "id": "fresh17-reading-31",
+    "suite": "fresh17-reading",
+    "prompt": "One first name only. The marathon starts at the bridge and the sprint starts at the fountain. Inez will enter the marathon. Neil will enter the sprint. Who starts at the fountain?",
+    "grade": "exact",
+    "expected": "Neil"
+  },
+  {
+    "id": "fresh17-reading-32",
+    "suite": "fresh17-reading",
+    "prompt": "One first name only. The marathon starts at the bridge and the sprint starts at the fountain. Inez will enter the marathon. Neil will enter the sprint. Who starts at the bridge?",
+    "grade": "exact",
+    "expected": "Inez"
+  },
+  {
+    "id": "fresh17-reading-33",
+    "suite": "fresh17-reading",
+    "prompt": "Number only, in digits. A parcel for Elm goes by van 2. A parcel for Hill goes by van 4. The red parcel is addressed to Hill. Which van takes it?",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "fresh17-reading-34",
+    "suite": "fresh17-reading",
+    "prompt": "Number only, in digits. A parcel for Elm goes by van 2. A parcel for Hill goes by van 4. The red parcel is addressed to Elm. Which van takes it?",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "fresh17-reading-35",
+    "suite": "fresh17-reading",
+    "prompt": "Nia's stall sells pear jam. Jin's stall sells plum jam. A visitor bought jam at Jin's stall. Which fruit is in that jam? Return the fruit alone in lowercase.",
+    "grade": "exact",
+    "expected": "plum"
+  },
+  {
+    "id": "fresh17-reading-36",
+    "suite": "fresh17-reading",
+    "prompt": "Nia's stall sells pear jam. Jin's stall sells plum jam. A visitor bought jam at Nia's stall. Which fruit is in that jam? Return the fruit alone in lowercase.",
+    "grade": "exact",
+    "expected": "pear"
+  },
+  {
+    "id": "fresh17-reading-37",
+    "suite": "fresh17-reading",
+    "prompt": "The village with the mill is Flint. The village with the dam is Moss. Surveyors are staying in the village with the mill. Where are they staying? Give just the village name.",
+    "grade": "exact",
+    "expected": "Flint"
+  },
+  {
+    "id": "fresh17-reading-38",
+    "suite": "fresh17-reading",
+    "prompt": "The village with the mill is Flint. The village with the dam is Moss. Surveyors are staying in the village with the dam. Where are they staying? Give just the village name.",
+    "grade": "exact",
+    "expected": "Moss"
+  },
+  {
+    "id": "fresh17-reading-39",
+    "suite": "fresh17-reading",
+    "prompt": "Answer with the instrument alone in lowercase. Yuri plays flute on the recording and Eden plays violin. The solo is played by Yuri. What instrument do we hear in the solo?",
+    "grade": "exact",
+    "expected": "flute"
+  },
+  {
+    "id": "fresh17-reading-40",
+    "suite": "fresh17-reading",
+    "prompt": "Answer with the instrument alone in lowercase. Yuri plays flute on the recording and Eden plays violin. The solo is played by Eden. What instrument do we hear in the solo?",
+    "grade": "exact",
+    "expected": "violin"
+  },
+  {
+    "id": "fresh17-state-01",
+    "suite": "fresh17-state",
+    "prompt": "Jules has a compass. Jules hands it to Theo, who then passes it to Pia. Who holds the compass at the end? Give only a first name.",
+    "grade": "exact",
+    "expected": "Pia"
+  },
+  {
+    "id": "fresh17-state-02",
+    "suite": "fresh17-state",
+    "prompt": "Jules has a compass. Jules hands it to Theo, who then keeps it. Who holds the compass at the end? Give only a first name.",
+    "grade": "exact",
+    "expected": "Theo"
+  },
+  {
+    "id": "fresh17-state-03",
+    "suite": "fresh17-state",
+    "prompt": "Write only the final location in lowercase. The crate starts in the hall. A porter moves it to the yard and then into the hall. Where is the crate now?",
+    "grade": "exact",
+    "expected": "hall"
+  },
+  {
+    "id": "fresh17-state-04",
+    "suite": "fresh17-state",
+    "prompt": "Write only the final location in lowercase. The crate starts in the hall. A porter moves it to the yard and then into the loft. Where is the crate now?",
+    "grade": "exact",
+    "expected": "loft"
+  },
+  {
+    "id": "fresh17-state-05",
+    "suite": "fresh17-state",
+    "prompt": "A lamp is off. Rae turns it on, then turns it off. Is it on or off now? Reply only on or off.",
+    "grade": "exact",
+    "expected": "off"
+  },
+  {
+    "id": "fresh17-state-06",
+    "suite": "fresh17-state",
+    "prompt": "A lamp is off. Rae turns it on, then leaves it alone. Is it on or off now? Reply only on or off.",
+    "grade": "exact",
+    "expected": "on"
+  },
+  {
+    "id": "fresh17-state-07",
+    "suite": "fresh17-state",
+    "prompt": "Mei owns the blue bike and Oscar owns the red bike. They trade bikes twice. Who owns the blue bike now? Name only.",
+    "grade": "exact",
+    "expected": "Mei"
+  },
+  {
+    "id": "fresh17-state-08",
+    "suite": "fresh17-state",
+    "prompt": "Mei owns the blue bike and Oscar owns the red bike. They trade bikes once. Who owns the blue bike now? Name only.",
+    "grade": "exact",
+    "expected": "Oscar"
+  },
+  {
+    "id": "fresh17-state-09",
+    "suite": "fresh17-state",
+    "prompt": "Where is the notebook at closing time? Answer in one lowercase word. At noon it was on the shelf. At three Leo put the notebook and a pen on the desk. At closing he moved only the pen to the shelf.",
+    "grade": "exact",
+    "expected": "desk"
+  },
+  {
+    "id": "fresh17-state-10",
+    "suite": "fresh17-state",
+    "prompt": "Where is the notebook at closing time? Answer in one lowercase word. At noon it was on the shelf. At three Leo put the notebook and a pen on the desk. At closing he moved only the notebook to the shelf.",
+    "grade": "exact",
+    "expected": "shelf"
+  },
+  {
+    "id": "fresh17-state-11",
+    "suite": "fresh17-state",
+    "prompt": "At sunrise the gate was closed. A guard opened it at noon. At dusk the guard closed it. Reply with only open or closed for its state at dusk.",
+    "grade": "exact",
+    "expected": "closed"
+  },
+  {
+    "id": "fresh17-state-12",
+    "suite": "fresh17-state",
+    "prompt": "At sunrise the gate was closed. A guard opened it at noon. At dusk the guard left it open. Reply with only open or closed for its state at dusk.",
+    "grade": "exact",
+    "expected": "open"
+  },
+  {
+    "id": "fresh17-state-13",
+    "suite": "fresh17-state",
+    "prompt": "Return only a first name. Omar gives a ring to Tia and a coin to Max. Tia gives Max a wave. Who ends up with the ring?",
+    "grade": "exact",
+    "expected": "Tia"
+  },
+  {
+    "id": "fresh17-state-14",
+    "suite": "fresh17-state",
+    "prompt": "Return only a first name. Omar gives a ring to Tia and a coin to Max. Tia gives the ring back to Omar. Who ends up with the ring?",
+    "grade": "exact",
+    "expected": "Omar"
+  },
+  {
+    "id": "fresh17-state-15",
+    "suite": "fresh17-state",
+    "prompt": "The sign starts red and turns green when the shop opens. At noon the owner changes the sign from green to red. What color is the sign now? Lowercase color only.",
+    "grade": "exact",
+    "expected": "red"
+  },
+  {
+    "id": "fresh17-state-16",
+    "suite": "fresh17-state",
+    "prompt": "The sign starts red and turns green when the shop opens. At noon the owner changes the awning from green to red. What color is the sign now? Lowercase color only.",
+    "grade": "exact",
+    "expected": "green"
+  },
+  {
+    "id": "fresh17-state-17",
+    "suite": "fresh17-state",
+    "prompt": "Lin is captain. Jo takes over from Lin. Later Jo stays as captain. Who is the final captain? Reply with the name alone.",
+    "grade": "exact",
+    "expected": "Jo"
+  },
+  {
+    "id": "fresh17-state-18",
+    "suite": "fresh17-state",
+    "prompt": "Lin is captain. Jo takes over from Lin. Later Lin takes the role back. Who is the final captain? Reply with the name alone.",
+    "grade": "exact",
+    "expected": "Lin"
+  },
+  {
+    "id": "fresh17-state-19",
+    "suite": "fresh17-state",
+    "prompt": "A rover faces north. It makes a quarter turn to its left. Which way does it face? Give just the lowercase direction.",
+    "grade": "exact",
+    "expected": "west"
+  },
+  {
+    "id": "fresh17-state-20",
+    "suite": "fresh17-state",
+    "prompt": "A rover faces north. It makes a quarter turn to its right. Which way does it face? Give just the lowercase direction.",
+    "grade": "exact",
+    "expected": "east"
+  },
+  {
+    "id": "fresh17-state-21",
+    "suite": "fresh17-state",
+    "prompt": "One lowercase word, wet or dry. Both towels were wet. We dried only the plain towel. What is the state of the plain towel now?",
+    "grade": "exact",
+    "expected": "dry"
+  },
+  {
+    "id": "fresh17-state-22",
+    "suite": "fresh17-state",
+    "prompt": "One lowercase word, wet or dry. Both towels were wet. We dried only the striped towel. What is the state of the plain towel now?",
+    "grade": "exact",
+    "expected": "wet"
+  },
+  {
+    "id": "fresh17-state-23",
+    "suite": "fresh17-state",
+    "prompt": "Ivan lends a camera to Asha. At lunch Asha hands it back to Ivan. Who physically has the camera after lunch? Just a first name.",
+    "grade": "exact",
+    "expected": "Ivan"
+  },
+  {
+    "id": "fresh17-state-24",
+    "suite": "fresh17-state",
+    "prompt": "Ivan lends a camera to Asha. At lunch Asha still has the camera. Who physically has the camera after lunch? Just a first name.",
+    "grade": "exact",
+    "expected": "Asha"
+  },
+  {
+    "id": "fresh17-state-25",
+    "suite": "fresh17-state",
+    "prompt": "The lift leaves floor 5 for floor 2. It arrives, waits, then returns to its starting floor. Which floor is it on now? Output just the digit.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "fresh17-state-26",
+    "suite": "fresh17-state",
+    "prompt": "The lift leaves floor 5 for floor 2. It arrives, waits, then stays there. Which floor is it on now? Output just the digit.",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "fresh17-state-27",
+    "suite": "fresh17-state",
+    "prompt": "A safe is locked. Eva unlocks it to file some papers, shuts the door, then leaves it unlocked. Give the final state as locked or unlocked only.",
+    "grade": "exact",
+    "expected": "unlocked"
+  },
+  {
+    "id": "fresh17-state-28",
+    "suite": "fresh17-state",
+    "prompt": "A safe is locked. Eva unlocks it to file some papers, shuts the door, then locks it again. Give the final state as locked or unlocked only.",
+    "grade": "exact",
+    "expected": "locked"
+  },
+  {
+    "id": "fresh17-state-29",
+    "suite": "fresh17-state",
+    "prompt": "Give the person's name only. Uma hands her badge to Noel. Noel returns a different badge to Uma. Who holds the badge that Uma handed over?",
+    "grade": "exact",
+    "expected": "Noel"
+  },
+  {
+    "id": "fresh17-state-30",
+    "suite": "fresh17-state",
+    "prompt": "Give the person's name only. Uma hands her badge to Noel. Noel returns that same badge to Uma. Who holds the badge that Uma handed over?",
+    "grade": "exact",
+    "expected": "Uma"
+  },
+  {
+    "id": "fresh17-state-31",
+    "suite": "fresh17-state",
+    "prompt": "The mower was in the barn and the rake was in the shed. Pat moved the mower into the shed, then took the rake to the barn. Where is the mower? Reply with just the lowercase place.",
+    "grade": "exact",
+    "expected": "shed"
+  },
+  {
+    "id": "fresh17-state-32",
+    "suite": "fresh17-state",
+    "prompt": "The mower was in the barn and the rake was in the shed. Pat moved the mower into the shed, then took the mower to the barn. Where is the mower? Reply with just the lowercase place.",
+    "grade": "exact",
+    "expected": "barn"
+  },
+  {
+    "id": "fresh17-state-33",
+    "suite": "fresh17-state",
+    "prompt": "A fan has two settings, low and high. It begins on low. Pressing the button changes to the other setting. I press it twice. Give only its final setting in lowercase.",
+    "grade": "exact",
+    "expected": "low"
+  },
+  {
+    "id": "fresh17-state-34",
+    "suite": "fresh17-state",
+    "prompt": "A fan has two settings, low and high. It begins on low. Pressing the button changes to the other setting. I press it once. Give only its final setting in lowercase.",
+    "grade": "exact",
+    "expected": "high"
+  },
+  {
+    "id": "fresh17-state-35",
+    "suite": "fresh17-state",
+    "prompt": "Luz gave the disk to Kai. Kai gave a book to Sol. Who has the disk now? Use the first name only. Before answering, account for the last exchange in which Kai gave the disk back to Luz.",
+    "grade": "exact",
+    "expected": "Luz"
+  },
+  {
+    "id": "fresh17-state-36",
+    "suite": "fresh17-state",
+    "prompt": "Luz gave the disk to Kai. Kai gave a book to Sol. Who has the disk now? Use the first name only. Before answering, account for the last exchange in which Kai kept the disk.",
+    "grade": "exact",
+    "expected": "Kai"
+  },
+  {
+    "id": "fresh17-state-37",
+    "suite": "fresh17-state",
+    "prompt": "The bowl starts empty. Sam fills it to the brim and then pours everything out. Is it full or empty at the end? Answer with only full or empty.",
+    "grade": "exact",
+    "expected": "empty"
+  },
+  {
+    "id": "fresh17-state-38",
+    "suite": "fresh17-state",
+    "prompt": "The bowl starts empty. Sam fills it to the brim and then leaves it untouched. Is it full or empty at the end? Answer with only full or empty.",
+    "grade": "exact",
+    "expected": "full"
+  },
+  {
+    "id": "fresh17-state-39",
+    "suite": "fresh17-state",
+    "prompt": "Only a first name, please. Gus owns a boat. Gus sells it to May, who later rents it to Gus. Who owns the boat at the end?",
+    "grade": "exact",
+    "expected": "May"
+  },
+  {
+    "id": "fresh17-state-40",
+    "suite": "fresh17-state",
+    "prompt": "Only a first name, please. Gus owns a boat. Gus sells it to May, who later sells it back to Gus. Who owns the boat at the end?",
+    "grade": "exact",
+    "expected": "Gus"
+  },
+  {
+    "id": "fresh17-stories-01",
+    "suite": "fresh17-stories",
+    "prompt": "A vendor had 10 buns. She baked 6 more and sold 4. How many buns does she have left? Give only the number in digits.",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "fresh17-stories-02",
+    "suite": "fresh17-stories",
+    "prompt": "A vendor had 10 buns. She baked 2 more and sold 4. How many buns does she have left? Give only the number in digits.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "fresh17-stories-03",
+    "suite": "fresh17-stories",
+    "prompt": "Digits only. There were 17 markers in a cup. A teacher took 11 out and put 3 new ones in. How many markers are in the cup now?",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "fresh17-stories-04",
+    "suite": "fresh17-stories",
+    "prompt": "Digits only. There were 17 markers in a cup. A teacher took 6 out and put 3 new ones in. How many markers are in the cup now?",
+    "grade": "exact",
+    "expected": "14"
+  },
+  {
+    "id": "fresh17-stories-05",
+    "suite": "fresh17-stories",
+    "prompt": "A shop stocked 13 mugs. Then 5 arrived, but 2 broke. How many unbroken mugs remain? Use digits only.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "fresh17-stories-06",
+    "suite": "fresh17-stories",
+    "prompt": "A shop stocked 13 mugs. Then 5 arrived, but 8 broke. How many unbroken mugs remain? Use digits only.",
+    "grade": "exact",
+    "expected": "10"
+  },
+  {
+    "id": "fresh17-stories-07",
+    "suite": "fresh17-stories",
+    "prompt": "How many stickers does Al have in the end? Answer only in digits. Al started with 7 stickers, gave away 5 and got 3 from a friend.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "fresh17-stories-08",
+    "suite": "fresh17-stories",
+    "prompt": "How many stickers does Al have in the end? Answer only in digits. Al started with 9 stickers, gave away 5 and got 3 from a friend.",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "fresh17-stories-09",
+    "suite": "fresh17-stories",
+    "prompt": "A hatchery had 18 chicks. It received 9 more. A farmer collected 4 chicks from the hatchery. How many stayed there? Number alone in digits.",
+    "grade": "exact",
+    "expected": "23"
+  },
+  {
+    "id": "fresh17-stories-10",
+    "suite": "fresh17-stories",
+    "prompt": "A hatchery had 18 chicks. It received 9 more. A farmer collected 14 chicks from the hatchery. How many stayed there? Number alone in digits.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "fresh17-stories-11",
+    "suite": "fresh17-stories",
+    "prompt": "In the morning a rack held 12 coats. Owners picked up 6 coats before 5 more coats were hung there. Write just the final coat count in digits.",
+    "grade": "exact",
+    "expected": "11"
+  },
+  {
+    "id": "fresh17-stories-12",
+    "suite": "fresh17-stories",
+    "prompt": "In the morning a rack held 12 coats. Owners picked up 6 coats before 2 more coats were hung there. Write just the final coat count in digits.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "fresh17-stories-13",
+    "suite": "fresh17-stories",
+    "prompt": "Our tray held 14 cups. We cleared 5 and added 4. Then we added 4 more. How many are on the tray? Reply with digits alone.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "fresh17-stories-14",
+    "suite": "fresh17-stories",
+    "prompt": "Our tray held 14 cups. We cleared 5 and added 4. Then we removed 4 more. How many are on the tray? Reply with digits alone.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "fresh17-stories-15",
+    "suite": "fresh17-stories",
+    "prompt": "Return one number in digits. A box contained 9 shells. Maya removed 4 shells and later added 1 shell. How many shells ended up in the box?",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "fresh17-stories-16",
+    "suite": "fresh17-stories",
+    "prompt": "Return one number in digits. A box contained 9 shells. Maya removed 4 shells and later added 7 shells. How many shells ended up in the box?",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "fresh17-stories-17",
+    "suite": "fresh17-stories",
+    "prompt": "A library has 25 atlases on a shelf. Seven are borrowed and three returned to that shelf. How many atlases are there now? Only digits.",
+    "grade": "exact",
+    "expected": "21"
+  },
+  {
+    "id": "fresh17-stories-18",
+    "suite": "fresh17-stories",
+    "prompt": "A library has 25 atlases on a shelf. Seven are borrowed and one returned to that shelf. How many atlases are there now? Only digits.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "fresh17-stories-19",
+    "suite": "fresh17-stories",
+    "prompt": "A florist began with 13 lilies. A delivery brought another 4 and a customer bought 9. How many lilies remain? Answer with just the number in digits.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "fresh17-stories-20",
+    "suite": "fresh17-stories",
+    "prompt": "A florist began with 8 lilies. A delivery brought another 4 and a customer bought 9. How many lilies remain? Answer with just the number in digits.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "fresh17-stories-21",
+    "suite": "fresh17-stories",
+    "prompt": "The storage bin started with 20 bolts. I used 8 and put in 3 fresh bolts. What's the new count? Digits only.",
+    "grade": "exact",
+    "expected": "15"
+  },
+  {
+    "id": "fresh17-stories-22",
+    "suite": "fresh17-stories",
+    "prompt": "The storage bin started with 20 bolts. I used 1 and put in 3 fresh bolts. What's the new count? Digits only.",
+    "grade": "exact",
+    "expected": "22"
+  },
+  {
+    "id": "fresh17-stories-23",
+    "suite": "fresh17-stories",
+    "prompt": "Give just the number in digits. There were sixteen cans in the pantry. Four more went in and eight went out. How many cans remain?",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "fresh17-stories-24",
+    "suite": "fresh17-stories",
+    "prompt": "Give just the number in digits. There were sixteen cans in the pantry. Four more went in and fourteen went out. How many cans remain?",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "fresh17-stories-25",
+    "suite": "fresh17-stories",
+    "prompt": "A club had 30 balls. It lost 7 at practice but got 4 new ones. How many balls does the club have now? Respond only in digits.",
+    "grade": "exact",
+    "expected": "27"
+  },
+  {
+    "id": "fresh17-stories-26",
+    "suite": "fresh17-stories",
+    "prompt": "A club had 20 balls. It lost 7 at practice but got 4 new ones. How many balls does the club have now? Respond only in digits.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "fresh17-stories-27",
+    "suite": "fresh17-stories",
+    "prompt": "We had 6 tents, bought 9 more, then gave 5 away. How many tents do we still have? Digits only, please.",
+    "grade": "exact",
+    "expected": "10"
+  },
+  {
+    "id": "fresh17-stories-28",
+    "suite": "fresh17-stories",
+    "prompt": "We had 6 tents, bought 9 more, then gave 8 away. How many tents do we still have? Digits only, please.",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "fresh17-stories-29",
+    "suite": "fresh17-stories",
+    "prompt": "Count the apples left in the basket. It began with 10. We put in 2 apples, ate 4 from it and finally added 3. Write only digits.",
+    "grade": "exact",
+    "expected": "11"
+  },
+  {
+    "id": "fresh17-stories-30",
+    "suite": "fresh17-stories",
+    "prompt": "Count the apples left in the basket. It began with 10. We put in 2 apples, ate 4 from it and finally took out 3. Write only digits.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "fresh17-stories-31",
+    "suite": "fresh17-stories",
+    "prompt": "A studio owned 21 brushes. The artist discarded 6 and bought 3 replacements. Give the number of brushes the studio now owns, in digits only.",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "fresh17-stories-32",
+    "suite": "fresh17-stories",
+    "prompt": "A studio owned 21 brushes. The artist discarded 6 and bought 10 replacements. Give the number of brushes the studio now owns, in digits only.",
+    "grade": "exact",
+    "expected": "25"
+  },
+  {
+    "id": "fresh17-stories-33",
+    "suite": "fresh17-stories",
+    "prompt": "Write only the final count in digits. From 11 full jars we sold 9, then filled 2 more jars. How many full jars do we have?",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "fresh17-stories-34",
+    "suite": "fresh17-stories",
+    "prompt": "Write only the final count in digits. From 16 full jars we sold 9, then filled 2 more jars. How many full jars do we have?",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "fresh17-stories-35",
+    "suite": "fresh17-stories",
+    "prompt": "At first a store had 15 hats. A shipment brought 8, then customers bought 9. How many hats are left in stock? Number in digits only.",
+    "grade": "exact",
+    "expected": "14"
+  },
+  {
+    "id": "fresh17-stories-36",
+    "suite": "fresh17-stories",
+    "prompt": "At first a store had 15 hats. A shipment brought 8, then customers bought 3. How many hats are left in stock? Number in digits only.",
+    "grade": "exact",
+    "expected": "20"
+  },
+  {
+    "id": "fresh17-stories-37",
+    "suite": "fresh17-stories",
+    "prompt": "An office had 22 folders. Staff used up 12 and a courier brought 3 more. How many unused folders are left? Just digits.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "fresh17-stories-38",
+    "suite": "fresh17-stories",
+    "prompt": "An office had 22 folders. Staff used up 12 and a courier brought 6 more. How many unused folders are left? Just digits.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "fresh17-stories-39",
+    "suite": "fresh17-stories",
+    "prompt": "Of 10 tokens, I spent 6. Someone gave me 5 more and then I spent 1. How many tokens are left? Answer in digits only.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "fresh17-stories-40",
+    "suite": "fresh17-stories",
+    "prompt": "Of 10 tokens, I spent 6. Someone gave me 5 more and then I spent 7. How many tokens are left? Answer in digits only.",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "fresh17-semantic-01",
+    "suite": "fresh17-semantic",
+    "prompt": "Nina is taller than Arun. Cole is shorter than Arun. Who is shortest among them? Give only the first name.",
+    "grade": "exact",
+    "expected": "Cole"
+  },
+  {
+    "id": "fresh17-semantic-02",
+    "suite": "fresh17-semantic",
+    "prompt": "Nina is taller than Arun. Cole is shorter than Arun. Who is tallest among them? Give only the first name.",
+    "grade": "exact",
+    "expected": "Nina"
+  },
+  {
+    "id": "fresh17-semantic-03",
+    "suite": "fresh17-semantic",
+    "prompt": "Answer only yes or no. All the tickets in this pack are blue. Must a ticket drawn from this pack be blue?",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-04",
+    "suite": "fresh17-semantic",
+    "prompt": "Answer only yes or no. All the tickets in this pack are blue. Must a ticket drawn from this pack be yellow instead of blue?",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-05",
+    "suite": "fresh17-semantic",
+    "prompt": "Iron is heavier than tin. Copper is lighter than tin. Which of these three samples is lightest? Write only the lowercase metal name.",
+    "grade": "exact",
+    "expected": "copper"
+  },
+  {
+    "id": "fresh17-semantic-06",
+    "suite": "fresh17-semantic",
+    "prompt": "Iron is heavier than tin. Copper is lighter than tin. Which of these three samples is heaviest? Write only the lowercase metal name.",
+    "grade": "exact",
+    "expected": "iron"
+  },
+  {
+    "id": "fresh17-semantic-07",
+    "suite": "fresh17-semantic",
+    "prompt": "No member of the choir arrived late. Ada is in the choir. Is the statement \"Ada arrived late\" true? Reply only yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-08",
+    "suite": "fresh17-semantic",
+    "prompt": "No member of the choir arrived late. Ada is in the choir. Is the statement \"Ada did not arrive late\" true? Reply only yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-09",
+    "suite": "fresh17-semantic",
+    "prompt": "In the race, Vera finished before Bo. Ravi finished after Bo. Name only the person who finished last out of these three.",
+    "grade": "exact",
+    "expected": "Ravi"
+  },
+  {
+    "id": "fresh17-semantic-10",
+    "suite": "fresh17-semantic",
+    "prompt": "In the race, Vera finished before Bo. Ravi finished after Bo. Name only the person who finished first out of these three.",
+    "grade": "exact",
+    "expected": "Vera"
+  },
+  {
+    "id": "fresh17-semantic-11",
+    "suite": "fresh17-semantic",
+    "prompt": "Only members can borrow a boat. Jules borrowed a boat. Must Jules be a member? Give only yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-12",
+    "suite": "fresh17-semantic",
+    "prompt": "Only members can borrow a boat. Jules looked at a boat. Must Jules be a member? Give only yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-13",
+    "suite": "fresh17-semantic",
+    "prompt": "A flag must be either blue or white, never both. It is not blue. What color must it be? Reply with just the lowercase color.",
+    "grade": "exact",
+    "expected": "white"
+  },
+  {
+    "id": "fresh17-semantic-14",
+    "suite": "fresh17-semantic",
+    "prompt": "A flag must be either blue or white, never both. It is not white. What color must it be? Reply with just the lowercase color.",
+    "grade": "exact",
+    "expected": "blue"
+  },
+  {
+    "id": "fresh17-semantic-15",
+    "suite": "fresh17-semantic",
+    "prompt": "Every canoe on the lake carries a lamp. The Swift is a raft on the lake. Does this guarantee that the Swift carries a lamp? Answer only yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-16",
+    "suite": "fresh17-semantic",
+    "prompt": "Every canoe on the lake carries a lamp. The Swift is a canoe on the lake. Does this guarantee that the Swift carries a lamp? Answer only yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-17",
+    "suite": "fresh17-semantic",
+    "prompt": "Ash Street is longer than Elm Street, and Elm Street is longer than Pear Street. Which street is shortest by distance? Omit the word Street and give just the name.",
+    "grade": "exact",
+    "expected": "Pear"
+  },
+  {
+    "id": "fresh17-semantic-18",
+    "suite": "fresh17-semantic",
+    "prompt": "Ash Street is longer than Elm Street, and Elm Street is longer than Pear Street. Which street is longest by distance? Omit the word Street and give just the name.",
+    "grade": "exact",
+    "expected": "Ash"
+  },
+  {
+    "id": "fresh17-semantic-19",
+    "suite": "fresh17-semantic",
+    "prompt": "Reply with just yes or no. No red boxes contain toys. This box is red. Can it contain a toy without breaking the rule?",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-20",
+    "suite": "fresh17-semantic",
+    "prompt": "Reply with just yes or no. No red boxes contain toys. This box is red. Can it contain a book that is not a toy without breaking the rule?",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-21",
+    "suite": "fresh17-semantic",
+    "prompt": "Mara was born before Tess. Zoe was born after Tess. Who is the oldest of the three? First name only.",
+    "grade": "exact",
+    "expected": "Mara"
+  },
+  {
+    "id": "fresh17-semantic-22",
+    "suite": "fresh17-semantic",
+    "prompt": "Mara was born before Tess. Zoe was born after Tess. Who is the youngest of the three? First name only.",
+    "grade": "exact",
+    "expected": "Zoe"
+  },
+  {
+    "id": "fresh17-semantic-23",
+    "suite": "fresh17-semantic",
+    "prompt": "A job requires both a permit and a badge. Mo has a badge and has a permit. Does Mo meet both requirements? Only yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-24",
+    "suite": "fresh17-semantic",
+    "prompt": "A job requires both a permit and a badge. Mo has a badge and lacks a permit. Does Mo meet both requirements? Only yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-25",
+    "suite": "fresh17-semantic",
+    "prompt": "Give a lowercase direction only. The lake is north of the mill. The farm is south of the mill. Is the farm south or north of the lake?",
+    "grade": "exact",
+    "expected": "south"
+  },
+  {
+    "id": "fresh17-semantic-26",
+    "suite": "fresh17-semantic",
+    "prompt": "Give a lowercase direction only. The lake is north of the mill. The farm is south of the mill. Is the lake south or north of the farm?",
+    "grade": "exact",
+    "expected": "north"
+  },
+  {
+    "id": "fresh17-semantic-27",
+    "suite": "fresh17-semantic",
+    "prompt": "At least one jar is empty. There are ten jars. Must every jar be empty? Respond only yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-28",
+    "suite": "fresh17-semantic",
+    "prompt": "At least one jar is empty. There is just one jar. Must every jar be empty? Respond only yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-29",
+    "suite": "fresh17-semantic",
+    "prompt": "The oak casts a longer shadow than the birch. The pine casts a shorter shadow than the birch. Which tree casts the longest shadow? Return just the tree name in lowercase.",
+    "grade": "exact",
+    "expected": "oak"
+  },
+  {
+    "id": "fresh17-semantic-30",
+    "suite": "fresh17-semantic",
+    "prompt": "The oak casts a longer shadow than the birch. The pine casts a shorter shadow than the birch. Which tree casts the shortest shadow? Return just the tree name in lowercase.",
+    "grade": "exact",
+    "expected": "pine"
+  },
+  {
+    "id": "fresh17-semantic-31",
+    "suite": "fresh17-semantic",
+    "prompt": "If the beacon flashes, the bell rings. The beacon does not flash. Is the bell guaranteed to ring? Write only yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-32",
+    "suite": "fresh17-semantic",
+    "prompt": "If the beacon flashes, the bell rings. The beacon flashes. Is the bell guaranteed to ring? Write only yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-33",
+    "suite": "fresh17-semantic",
+    "prompt": "Reply with one first name. The order in line is Wes, Finn, Cora, from front to back. Who is immediately behind Finn?",
+    "grade": "exact",
+    "expected": "Cora"
+  },
+  {
+    "id": "fresh17-semantic-34",
+    "suite": "fresh17-semantic",
+    "prompt": "Reply with one first name. The order in line is Wes, Finn, Cora, from front to back. Who is immediately ahead of Finn?",
+    "grade": "exact",
+    "expected": "Wes"
+  },
+  {
+    "id": "fresh17-semantic-35",
+    "suite": "fresh17-semantic",
+    "prompt": "All glass beads are fragile. This bead is not fragile. Does the information prove that it is not made of glass? Use only yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-36",
+    "suite": "fresh17-semantic",
+    "prompt": "All glass beads are fragile. This bead is fragile. Does the information prove that it is not made of glass? Use only yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "fresh17-semantic-37",
+    "suite": "fresh17-semantic",
+    "prompt": "Exactly one of the cat and the dog is asleep. The dog is awake. Which animal is asleep? Give the lowercase animal name alone.",
+    "grade": "exact",
+    "expected": "cat"
+  },
+  {
+    "id": "fresh17-semantic-38",
+    "suite": "fresh17-semantic",
+    "prompt": "Exactly one of the cat and the dog is asleep. The dog is asleep. Which animal is asleep? Give the lowercase animal name alone.",
+    "grade": "exact",
+    "expected": "dog"
+  },
+  {
+    "id": "fresh17-semantic-39",
+    "suite": "fresh17-semantic",
+    "prompt": "Respond only yes or no. None of the keys in the tin open the gate. A key opens the gate. Does that mean it cannot be in the tin?",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "fresh17-semantic-40",
+    "suite": "fresh17-semantic",
+    "prompt": "Respond only yes or no. None of the keys in the tin open the gate. A key opens the gate. Does that mean it must be in the tin?",
+    "grade": "exact",
+    "expected": "no"
+  }
+]

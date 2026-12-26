@@ -11,12 +11,13 @@ MODELS = (*base.MODELS,*WORKERS)
 DIRECTORY = public.CACHE/"controls17"
 
 
-def collect():
-    cases = blind17.cases()
+def collect(cases=None,directory=DIRECTORY):
+    if cases is None:
+        cases = blind17.cases()
     packet = base.protocol(cases)
-    DIRECTORY.mkdir(mode=0o700,exist_ok=True)
+    directory.mkdir(mode=0o700,exist_ok=True)
     for name in MODELS:
-        path = DIRECTORY/f"{name}.json"
+        path = directory/f"{name}.json"
         if not path.exists():
             print("Collecting",name,flush=True)
             arm = (infer(WORKERS[name],cases) if name in WORKERS

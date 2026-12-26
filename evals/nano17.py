@@ -26,14 +26,17 @@ def controls_for(name,cases):
         report = json.loads(public_worker.verified(nano16.output(name),pins[name]))
         nano16.check(name,cases,report,nano16_worker.checked())
         return report["models"][:-1]
-    pins = json.loads(PINS.read_text())
+    return load_controls(cases,json.loads(PINS.read_text()),controls.DIRECTORY)
+
+
+def load_controls(cases,pins,directory):
     if set(pins)!=set(controls.MODELS):
         raise ValueError("Incomplete controls")
     weights = {k:v[1] for k,v in public_worker.CHECKPOINTS.items()}
     weights.update(base.WEIGHTS)
     models = []
     for key in controls.MODELS:
-        path = controls.DIRECTORY/f"{key}.json"
+        path = directory/f"{key}.json"
         saved = json.loads(public_worker.verified(path,pins[key]))
         arm = saved["run"]
         info = arm["provenance"]
