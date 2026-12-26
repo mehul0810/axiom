@@ -8,7 +8,7 @@ import numpy as np
 
 from model.nano import __main__ as nano
 from model.nano12 import spans, runtime as previous
-from model.nano13 import __main__ as cli, bindings, prepare, structured, train, values as v
+from model.nano13 import __main__ as cli, bindings, columns, prepare, structured, train, values as v
 
 
 class Outputs(unittest.TestCase):
@@ -21,6 +21,29 @@ class Outputs(unittest.TestCase):
                 prepare.checked(row)
                 with self.assertRaises(ValueError):
                     prepare.checked([*row[:2],"{}",row[3]])
+
+    def test_column_layouts(self):
+        from itertools import islice
+        for a,b in islice(columns.records(8),100):
+            for row in (a,b):
+                prepare.checked(row)
+                self.assertIn(v.COLUMN,[role for role,_ in row[3]])
+                self.assertNotIn(v.KEY,[role for role,_ in row[3]])
+            x,y = (json.loads(row[2]) for row in (a,b))
+            x,y = x.get("arguments",x),y.get("arguments",y)
+            self.assertEqual(x.keys(),y.keys())
+            self.assertEqual(sum(x[k]!=y[k] for k in x),1)
+        self.assertEqual(self.decode("Ada 03 name pin",v.TEXT,v.TEXT,v.COLUMN,v.COLUMN),
+                         '{"name":"Ada","pin":"03"}')
+        self.assertEqual(self.decode("name pin Ada 03",v.COLUMN,v.COLUMN,v.TEXT,v.TEXT),
+                         '{"name":"Ada","pin":"03"}')
+        self.assertEqual(self.decode("name pin Ada",v.COLUMN,v.COLUMN,v.TEXT),"")
+        self.assertEqual(self.decode("name pin Ada 03",v.KEY,v.COLUMN,v.TEXT,v.TEXT),"")
+
+    def test_rehearse_unsupported_structures(self):
+        self.assertTrue(prepare.needs_generation(("schema","q",'{"a":[1]}')))
+        self.assertTrue(prepare.needs_generation(("schema","q","fn(x=1)")))
+        self.assertFalse(prepare.needs_generation(("schema","q",'{"a":1}')))
 
     def decode(self,text,*tags):
         pieces = list(spans.WORD.finditer(text))
@@ -57,7 +80,7 @@ class Outputs(unittest.TestCase):
 
     def test_schedule(self):
         self.assertEqual(train.STEPS,1440)
-        self.assertEqual(train.TOTAL,4320)
+        self.assertEqual(train.TOTAL,1440)
         for group in (prepare.COPY,prepare.TYPED,prepare.DEFER):
             self.assertEqual(sum(group.values()),train.STEPS*32)
 

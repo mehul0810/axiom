@@ -12,21 +12,21 @@ from model.nano11.prepare import Screen, exclusions
 from model.nano11.sources import digest,normal
 from model.nano12 import contrast, prepare as earlier, spans, varied
 from model.nano_lab.encoding import encode_pairs
-from . import bindings, functions, requests, short, structured, values
+from . import bindings, columns, functions, requests, short, structured, values
 
 HERE = Path(__file__).parent
 RUN = BASE/"experiment13"
 DATA = RUN/"data"
 SEED = 1301
 COPY = {"record":12288, "note":12288, "code":6144, "short":7680, "function":7680}
-TYPED = {"json":15360, "tool":15360, "request":7680, "call":7680}
+TYPED = {"json":11520, "tool":11520, "request":7680, "call":7680, "columns":7680}
 DEFER = {"math":3456,"logic":3456,"execution":3456,"implementation":3456,"format":3456,
          "schema":1152,"trace":9216,"ordering":9216,"quantity":9216}
 QUOTAS = {**COPY,**TYPED,**DEFER}
 
 
 def sources():
-    files = [HERE/f for f in ("bindings.py","functions.py","requests.py","short.py","structured.py",
+    files = [HERE/f for f in ("bindings.py","columns.py","functions.py","requests.py","short.py","structured.py",
                               "values.py","prepare.py","development.json")]
     files += [earlier.HERE/f for f in ("curriculum.json","spans.py","contrast.py","varied.py",
                                      "lessons.py","prepare.py","development.json")]
@@ -98,6 +98,7 @@ def assemble(screen,heldout=()):
                        (short.records(SEED),("short",)),
                        (functions.records(SEED),("function",)),
                        (requests.records(SEED),("request","call")),
+                       (columns.records(SEED),("columns",)),
                        (structured.records(SEED),("tool","json"))):
         for a,b in islice(pool,60_000):
             if a[0] not in kinds:

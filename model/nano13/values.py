@@ -2,8 +2,8 @@
 import json
 import re
 
-SKIP,KEY,TEXT,NUMBER,TRUE,FALSE,NULL,TOOL = range(8)
-ROLES = 8
+SKIP,KEY,TEXT,NUMBER,TRUE,FALSE,NULL,TOOL,COLUMN = range(9)
+ROLES = 9
 WIDTH = 16
 NUMERAL = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?")
 
@@ -13,9 +13,9 @@ def compact(value):
 
 
 def decode(prompt,pieces,tags):
-    """A key followed by a typed span forms a field. No repair of invalid outputs."""
-    fields = {}
-    tool = key = None
+    """Predict alternating fields or a separate ordered list of column labels."""
+    keys,items = [],[]
+    tool = layout = None
     end = 0
     for i,(role,offset) in enumerate(tags):
         if role==SKIP:
@@ -28,12 +28,15 @@ def decode(prompt,pieces,tags):
             if tool is not None:
                 return ""
             tool = value
-        elif role==KEY:
-            if key is not None or value in fields:
+        elif role in (KEY,COLUMN):
+            if layout not in (None,role) or value in keys:
                 return ""
-            key = value
+            if role==KEY and len(keys)!=len(items):
+                return ""
+            layout = role
+            keys.append(value)
         else:
-            if key is None:
+            if layout==KEY and len(keys)!=len(items)+1:
                 return ""
             if role==NUMBER:
                 if len(value)>64 or not NUMERAL.fullmatch(value):
@@ -45,11 +48,10 @@ def decode(prompt,pieces,tags):
                 value = compact(value)
             else:
                 return ""
-            fields[key] = value
-            key = None
-    if not fields or key is not None:
+            items.append(value)
+    if not keys or len(keys)!=len(items):
         return ""
-    body = "{"+",".join(compact(k)+":"+v for k,v in fields.items())+"}"
+    body = "{"+",".join(compact(k)+":"+v for k,v in zip(keys,items,strict=True))+"}"
     if tool is None:
         return body
     return '{"name":'+compact(tool)+',"arguments":'+body+"}"

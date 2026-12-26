@@ -17,7 +17,7 @@ from model.nano12 import spans
 from . import prepare,runtime,values
 
 BATCH = 96
-EPOCHS = 3
+EPOCHS = 1
 STEPS = sum(prepare.QUOTAS.values())//BATCH
 TOTAL = STEPS*EPOCHS
 STATES = prepare.RUN/"states"
@@ -117,7 +117,8 @@ class Engine:
         # Make word dropout reproducible after restoring an epoch boundary.
         draw = np.random.default_rng(prepare.SEED+i).random(words.shape)
         drop = (draw<.25) & (flags[:,:,2]>0)
-        lr = .0015*min((i+1)/100,1.)*(.55+.45*math.cos(math.pi*i/TOTAL))
+        # Keep the original three-epoch learning rates through the first pass.
+        lr = .0015*min((i+1)/100,1.)*(.55+.45*math.cos(math.pi*i/(3*STEPS)))
         data = (np.where(drop,0,words),flags,mask,labels,tags)
         value,norm = self.update(*map(mx.array,data),mx.array(lr,mx.float32))
         mx.eval(value,norm,self.net.parameters(),self.opt.state)
