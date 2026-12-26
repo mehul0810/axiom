@@ -31,6 +31,12 @@ Run `./axiom nano --version 1.3 --check` to verify the local checkpoint.
 The [comparison](model/nano13/RESULTS.md) covers 160 new cases and 886
 earlier cases. The model remains experimental.
 
+[Axiom Nano 1.4](model/nano14/README.md) adds a small transformer adapter
+and supervised arithmetic, reading and structured output tasks. On 400
+new questions it scored 62 versus 48 for 1.3. It lost five earlier
+successes and three on the new set. It missed the [acceptance criteria](model/nano14/RESULTS.md)
+and stays opt-in. Verify the local export with `./axiom nano --version 1.4 --check`.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
