@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "procedure": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "ca46d2dda3964eb7e36f92ee7aaca5909882649bea8e967baac106ef50ed9496",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tasks": "db0c0848ceab932b1030d06e89f6e7cff9d2acbdd5321eeb4bc1e7fabf918c10",
+    "files": {
+      "nano24_parent.py": "033e799ea0a4df66bf9cc3a06713bc2954a823836cd132f42c9cec800ee4a3b7",
+      "nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "unseen22.py": "3b71a01e15b7b2f4c0cd5a2113585d88e2e596d8edea5e8c62b269ed0a826fb5",
+      "unseen24.py": "d7ce86b7b81aab7ecca47578834c8f762a4326916f6863910ab61dfb55a82f49",
+      "unseen19.py": "2b87b320b2d3493393a113d230e4ea79a655ae49583aa43db76583fc2eab70fa",
+      "nano24_controls.py": "cb9b251914d7e52f5986bd120eec32ecca373eb12826b047bd305a5beda8dcec",
+      "candidate.json": "7e51dede32470d4eea2218e957dae30c9c585775aeb9d7d1dbbc1b22014b23fe",
+      "PLAN.md": "f891eef4554345d863a38cde6c417289eda5d07c681b8b0ad2bafa8a0f8b2126"
+    }
+  },
+  "runs": {
+    "parents": "453a94290bd14072b8ef47fec969d6e95984818dd31391787760747baa912999",
+    "qwen35-4b": "5477189d4065746919be2b8bd3cbe046c398cb2241d9ea049843344a09ac1fbe"
+  }
+}
