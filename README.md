@@ -20,6 +20,11 @@ explicitly with `./axiom nano --version 1.1`. See its
 The [Nano supervised training study](model/nano_lab/README.md) compares
 two ways of training on verified answers and measures transfer to new tasks.
 
+[Axiom Nano 1.2](model/nano12/README.md) adds a learned copy mechanism
+to the frozen 1.1 decoder. The [research results](model/nano12/RESULTS.md)
+cover 128 new tasks and 758 earlier cases. Run the local experiment
+explicitly with `./axiom nano --version 1.2` and a prompt.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
