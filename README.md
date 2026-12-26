@@ -103,6 +103,12 @@ set from 21 to 118 of 120. Public and independent scores stayed flat.
 The local experiment can preview that decoder with the unchanged 2.1
 generator. The new generator lost earlier successes and remains uninstalled.
 
+The [Nano 2.3 preview](model/nano23/README.md) trains a small router and
+four specialists with the retained generator frozen. It fixed four known
+failures and lost no measured prior successes. It matched 2.2 on the 143
+public samples and solved none of the 40 independent tasks. See the
+[comparison with 2.2 and raw Qwen](model/nano23/RESULTS.md).
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
