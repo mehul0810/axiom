@@ -1,0 +1,337 @@
+{
+  "first": "3586a7986aec21893c9b3ae2ff985754d473683a04bfe4ce26df9de42c98d450",
+  "verdicts": "ed65a1625ec788dff4ab0ff5701a2d25ed39fc68dcde8d71015ecdf15041e8e0",
+  "sandbox": 46,
+  "retention": {
+    "adapter": {
+      "groups": {
+        "familiar": {
+          "total": 1792,
+          "before": 787,
+          "after": 795,
+          "gains": 24,
+          "losses": 16,
+          "lost_ids": [
+            0,
+            12,
+            282,
+            301,
+            319,
+            356,
+            420,
+            599,
+            659,
+            958,
+            1107,
+            1139,
+            1172,
+            1175,
+            1269,
+            1633
+          ]
+        },
+        "earlier": {
+          "total": 384,
+          "before": 271,
+          "after": 274,
+          "gains": 6,
+          "losses": 3,
+          "lost_ids": [
+            139,
+            277,
+            285
+          ]
+        }
+      },
+      "total": 2176,
+      "before": 1058,
+      "after": 1069,
+      "gains": 30,
+      "losses": 19
+    },
+    "full": {
+      "groups": {
+        "familiar": {
+          "total": 1792,
+          "before": 787,
+          "after": 787,
+          "gains": 46,
+          "losses": 46,
+          "lost_ids": [
+            0,
+            50,
+            64,
+            117,
+            192,
+            255,
+            262,
+            282,
+            319,
+            444,
+            505,
+            630,
+            659,
+            662,
+            664,
+            673,
+            699,
+            729,
+            752,
+            917,
+            958,
+            988,
+            1034,
+            1045,
+            1067,
+            1077,
+            1083,
+            1094,
+            1095,
+            1101,
+            1119,
+            1139,
+            1149,
+            1180,
+            1223,
+            1260,
+            1294,
+            1380,
+            1382,
+            1393,
+            1417,
+            1421,
+            1423,
+            1513,
+            1592,
+            1593
+          ]
+        },
+        "earlier": {
+          "total": 384,
+          "before": 271,
+          "after": 270,
+          "gains": 7,
+          "losses": 8,
+          "lost_ids": [
+            16,
+            103,
+            156,
+            277,
+            293,
+            310,
+            325,
+            367
+          ]
+        }
+      },
+      "total": 2176,
+      "before": 1058,
+      "after": 1057,
+      "gains": 53,
+      "losses": 54
+    },
+    "selected": {
+      "groups": {
+        "familiar": {
+          "total": 1792,
+          "before": 787,
+          "after": 787,
+          "gains": 46,
+          "losses": 46,
+          "lost_ids": [
+            0,
+            50,
+            64,
+            117,
+            192,
+            255,
+            262,
+            282,
+            319,
+            444,
+            505,
+            630,
+            659,
+            662,
+            664,
+            673,
+            699,
+            729,
+            752,
+            917,
+            958,
+            988,
+            1034,
+            1045,
+            1067,
+            1077,
+            1083,
+            1094,
+            1095,
+            1101,
+            1119,
+            1139,
+            1149,
+            1180,
+            1223,
+            1260,
+            1294,
+            1380,
+            1382,
+            1393,
+            1417,
+            1421,
+            1423,
+            1513,
+            1592,
+            1593
+          ]
+        },
+        "earlier": {
+          "total": 384,
+          "before": 271,
+          "after": 270,
+          "gains": 7,
+          "losses": 8,
+          "lost_ids": [
+            16,
+            103,
+            156,
+            277,
+            293,
+            310,
+            325,
+            367
+          ]
+        }
+      },
+      "total": 2176,
+      "before": 1058,
+      "after": 1057,
+      "gains": 53,
+      "losses": 54
+    }
+  },
+  "holdout": {
+    "total": 57,
+    "counts": {
+      "axiom-nano-2.3-lm": 0,
+      "axiom-nano-2.4-lm": 0,
+      "axiom-nano-2.5-lm": 0
+    },
+    "suites": {
+      "axiom-nano-2.3-lm": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-2.4-lm": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-2.5-lm": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      }
+    },
+    "vs_parent": {
+      "lost_ids": [],
+      "gains": 0,
+      "losses": 0
+    },
+    "vs_24": {
+      "lost_ids": [],
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "code": {
+    "total": 16,
+    "counts": {
+      "axiom-nano-2.3-lm": 0,
+      "axiom-nano-2.4-lm": 0,
+      "axiom-nano-2.5-lm": 0
+    },
+    "suites": {
+      "axiom-nano-2.3-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      },
+      "axiom-nano-2.4-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      },
+      "axiom-nano-2.5-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      }
+    },
+    "vs_parent": {
+      "lost_ids": [],
+      "gains": 0,
+      "losses": 0
+    },
+    "vs_24": {
+      "lost_ids": [],
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "expanded": {
+    "total": 70,
+    "counts": {
+      "axiom-nano-2.3-lm": 0,
+      "axiom-nano-2.4-lm": 1,
+      "axiom-nano-2.5-lm": 1
+    },
+    "suites": {
+      "axiom-nano-2.3-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-2.4-lm": {
+        "humanevalplus": 1,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-2.5-lm": {
+        "humanevalplus": 1,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      }
+    },
+    "vs_parent": {
+      "lost_ids": [],
+      "gains": 1,
+      "losses": 0
+    },
+    "vs_24": {
+      "lost_ids": [],
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "public": {
+    "axiom-nano-2.3-lm": 0,
+    "axiom-nano-2.4-lm": 1,
+    "axiom-nano-2.5-lm": 1
+  }
+}
