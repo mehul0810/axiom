@@ -36,3 +36,12 @@ decoders. This is a research experiment on main. There is no 2.2 release.
    versus installed raw 2.1. A positive pilot would still require a second
    independent run and evaluation before promotion. No automatic model
    selection, changes to default behavior or increase to the 2.1 budget.
+
+## Pre-fit adjustment
+
+The extended screen also protects the full 2.1 development split.
+It admits only 625 previous instruction pairs with 39,396 prediction
+targets, primarily because shared wording collides with held-out passages.
+Reduce instruction targets to 32,768 for both arms. Keep 73,728 for
+Python and 49,152 for identical practice, totaling 155,648 per arm.
+Do not repeat pairs or relax overlap checks to fill a quota.

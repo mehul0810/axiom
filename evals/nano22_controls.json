@@ -1,0 +1,16 @@
+{
+  "protocol": {
+    "context": 2048,
+    "max_tokens": 384,
+    "device": "gpu",
+    "decoding": "greedy",
+    "packet_sha256": "552bf36cd0c586be8649aa704b50ed44eee33372e2943ddcc3ed049bb81dee18",
+    "worker": {
+      "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+      "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+    }
+  },
+  "source": "3b71a01e15b7b2f4c0cd5a2113585d88e2e596d8edea5e8c62b269ed0a826fb5",
+  "nano21.json": "54278203a154aebc2adca1b493036ee91a42fea316fbf575fddae1961d2b88d0",
+  "qwen.json": "71c4a81067fa37bf6fe9bac269326c9167c3ffa8a08644723a3f5b5b2d5ef5fe"
+}
