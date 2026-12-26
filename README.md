@@ -83,6 +83,14 @@ skills. Keep 1.9 as the reference. See the [public comparison with
 1.9 and raw Qwen](model/nano20/RESULTS.md). Verify the opt-in installation
 with `./axiom nano --version 2.0 --check`.
 
+[Axiom Nano 2.1](model/nano21/README.md) is an opt-in Apple Silicon
+experiment. Its integrated path solved two additional earlier Python
+tasks with no lost successes across 4,243 prior checks. It matched 2.0
+on all public samples and solved 1 of 40 new tasks. The standalone
+generator lost earlier skills. See the [public comparison with 2.0
+and raw Qwen, retention and M1 Max timings](model/nano21/RESULTS.md).
+Verify locally with `./axiom nano --version 2.1 --check`.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
