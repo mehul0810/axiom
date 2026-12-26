@@ -1,0 +1,274 @@
+{
+  "total": 5829,
+  "rerouted": 89,
+  "gains": 23,
+  "losses": 0,
+  "pending": 0,
+  "groups": {
+    "dev-instruction": {
+      "total": 120,
+      "counts": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0
+      },
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0
+      }
+    },
+    "dev-program": {
+      "total": 120,
+      "counts": {
+        "axiom-nano-2.3": 118,
+        "axiom-nano-2.4-preserved": 118
+      },
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 59,
+        "axiom-nano-2.4-preserved": 59
+      }
+    },
+    "blind": {
+      "total": 40,
+      "counts": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 1,
+        "qwen35-4b": 21
+      },
+      "rerouted": 2,
+      "gains": 1,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "qwen35-4b": 7
+      }
+    },
+    "pilot": {
+      "total": 40,
+      "counts": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "qwen35-4b": 29
+      },
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "qwen35-4b": 11
+      }
+    },
+    "new": {
+      "total": 40,
+      "counts": {
+        "axiom-nano-2.3": 1,
+        "axiom-nano-2.4-preserved": 1,
+        "qwen35-4b": 27
+      },
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "qwen35-4b": 11
+      }
+    },
+    "fresh": {
+      "total": 60,
+      "counts": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 3,
+        "qwen35-4b": 37
+      },
+      "rerouted": 5,
+      "gains": 3,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "qwen35-4b": 12
+      }
+    },
+    "unseen": {
+      "total": 48,
+      "counts": {
+        "axiom-nano-2.3": 12,
+        "axiom-nano-2.4-preserved": 12,
+        "qwen35-4b": 31
+      },
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 1,
+        "axiom-nano-2.4-preserved": 1,
+        "qwen35-4b": 8
+      }
+    },
+    "holdout": {
+      "total": 57,
+      "counts": {
+        "axiom-nano-2.3": 17,
+        "axiom-nano-2.4-preserved": 17,
+        "qwen35-4b": 40
+      },
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "code": {
+      "total": 16,
+      "counts": {
+        "axiom-nano-2.3": 2,
+        "axiom-nano-2.4-preserved": 2,
+        "qwen35-4b": 13
+      },
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "expanded": {
+      "total": 70,
+      "counts": {
+        "axiom-nano-2.3": 29,
+        "axiom-nano-2.4-preserved": 29,
+        "qwen35-4b": 38
+      },
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "independent": {
+      "total": 40,
+      "counts": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "qwen35-4b": 26
+      },
+      "rerouted": 2,
+      "gains": 0,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "qwen35-4b": 8
+      }
+    },
+    "broad": {
+      "total": 40,
+      "counts": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 1,
+        "qwen35-4b": 23
+      },
+      "rerouted": 2,
+      "gains": 1,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "qwen35-4b": 9
+      }
+    },
+    "reading": {
+      "total": 40,
+      "counts": {
+        "axiom-nano-2.3": 9,
+        "axiom-nano-2.4-preserved": 9,
+        "qwen35-4b": 39
+      },
+      "rerouted": 3,
+      "gains": 0,
+      "losses": 0,
+      "complete": {
+        "axiom-nano-2.3": 2,
+        "axiom-nano-2.4-preserved": 2,
+        "qwen35-4b": 19
+      }
+    },
+    "retention": {
+      "total": 3992,
+      "rerouted": 75,
+      "gains": 18,
+      "losses": 0,
+      "pending": 0
+    },
+    "rephrased": {
+      "total": 58,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    },
+    "previous_dev": {
+      "total": 768,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    },
+    "pilot_dev": {
+      "total": 240,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    },
+    "daily": {
+      "total": 12,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    },
+    "scope": {
+      "total": 28,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    }
+  },
+  "public": {
+    "axiom-nano-2.3": 48,
+    "axiom-nano-2.4-preserved": 48,
+    "qwen35-4b": 91
+  },
+  "first": "d89d6537489dffe2136bacc66919a1d0a9b16ec407a93b42cb3d47e721a024be",
+  "ratings": null,
+  "verdicts": "25bad1fb1ccb47189ad3836a545f29c2a220e1d5873631bc14cfc52c0c07c88f",
+  "confirmation": {
+    "total": 40,
+    "counts": {
+      "axiom-nano-2.3": 13,
+      "axiom-nano-2.4-preserved": 13,
+      "qwen35-4b": 34
+    },
+    "rerouted": 2,
+    "gains": 0,
+    "losses": 0,
+    "complete": {
+      "axiom-nano-2.3": 5,
+      "axiom-nano-2.4-preserved": 5,
+      "qwen35-4b": 15
+    },
+    "vs_parent": {
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "criteria": {
+    "preserved": true,
+    "tasks": false,
+    "pairs": false
+  },
+  "eligible_for_confirmation": false
+}
