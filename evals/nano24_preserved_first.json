@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "packet": "44268ecaa3e63c5ee0d22ca795f941f9c0685ed35576563738d6a42d2429a4fb",
+    "files": {
+      "evals/nano24_confirm_controls.py": "2415917b1730b130bcc7cf8703873fd307a46bfa917e436c3a23485a13642065",
+      "evals/nano24_replay.py": "e97fea4bf7b0ef18cf7d9c20b21a17741c12108d5c9cb32a8a10c70ed7fb1a18",
+      "model/nano24/preserved.py": "f27b59e99e8762382a8619db6a86745163858cf8fd8cfff4650abf273247775a",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano24_grades.py": "4aff6360f7c6038fd4603da735ace5ab417c6d953641a20f287306af248889eb",
+      "evals/nano24_collect.py": "177574d69798f2b9d10e99356c00f70f15dcc416adbeb62792cc0822666378e9",
+      "evals/nano24_retention.py": "25fcddd2be839de386fec6c39dfa85abfb52398365394fe1b360c1b93fd10e93",
+      "evals/nano23_retention.py": "60c342221cf3aba1baa51fb437d5b63a140082bc6422de6c6f2df4247e5d6b1e",
+      "evals/nano24_controls.py": "cb9b251914d7e52f5986bd120eec32ecca373eb12826b047bd305a5beda8dcec",
+      "evals/nano23_grades.py": "832902640132b92625e4c13f4c74b60ff6e60996468005c459e102dbc20ee021",
+      "evals/unseen22.py": "3b71a01e15b7b2f4c0cd5a2113585d88e2e596d8edea5e8c62b269ed0a826fb5",
+      "evals/nano24_preserved.py": "c6f55ccc0da2f85a300c775de5de7bdafcf9a1dcc6136459f9044d14bca07be8",
+      "evals/nano24_confirm_controls.json": "58a8d2ba6932bf79061c9f1c5623bf1ddf941fc71b61a574fb1eda986a8b53b5",
+      "model/nano24/preserved.json": "6bb957d34edb89601d102eba0747f3fbbf88fcfcb9f1d357d95630e3a7ff1175",
+      "evals/nano24_controls.json": "83c4f9706546f1ae5a98d2f53b4c22afc900591a743e43d7119a006614088da7",
+      "evals/nano24_first.json": "9f9ae79b2015384f762793c673c33471800ac9106017b7a403bfbc0242ba6086",
+      "evals/nano24_results.json": "c210fd6940814a3cf0f12c56674395c2ca1d6c84b6d2ca1909ff118a19e88123",
+      "evals/nano24_sandbox.json": "cf231ed540aae23bef2e9561b13dabc5baa19b37a8fabcb2acc4d201b9d9a6a2",
+      "evals/nano24_retention_first.json": "2e6ea1b0b2771d4d9e66f2291f867ded191ecade087e69592f145d1da1ed7563",
+      "evals/nano24_retention.json": "4db3ab4a50b4073042f3542698940eac16c5bb2d59bc1ca9d493853f39a7af4b",
+      "evals/nano23_results.json": "715e10ce412df80a26e62b7a4bbbaba41bd64c2f7649a2ae6cd45b2901513b65"
+    }
+  },
+  "first": "e6dd1df3aa0063f43a3626143f2c140fad2ffde9a8bb57e72d77cf21245e014e",
+  "pending": 0
+}
