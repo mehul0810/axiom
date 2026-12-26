@@ -22,6 +22,14 @@ class Outputs(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     prepare.checked([*row[:2],"{}",row[3]])
 
+    def test_inline_call_uses_visible_fields(self):
+        row = structured.render("Encode @ as JSON.","send_note",True,
+                                dict(code="006",flag=False,count=2),", ","=",'"',[],("(",")"))
+        self.assertEqual(row[1],'Encode send_note(code="006", flag=false, count=2) as JSON.')
+        self.assertEqual(json.loads(row[2]),dict(name="send_note",arguments=dict(
+            code="006",flag=False,count=2)))
+        prepare.checked(row)
+
     def decode(self,text,*tags):
         pieces = list(spans.WORD.finditer(text))
         return v.decode(text,pieces,[t if isinstance(t,tuple) else (t,0) for t in tags])

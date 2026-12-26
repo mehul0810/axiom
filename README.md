@@ -25,6 +25,12 @@ to the frozen 1.1 decoder. The [research results](model/nano12/RESULTS.md)
 cover 128 new tasks and 758 earlier cases. Run the local experiment
 explicitly with `./axiom nano --version 1.2` and a prompt.
 
+[Axiom Nano 1.3](model/nano13/README.md) keeps all 1.2 weights frozen and
+adds a learned output layer for selecting text and formatting typed fields.
+Run `./axiom nano --version 1.3 --check` to verify the local checkpoint.
+The [comparison](model/nano13/RESULTS.md) covers 160 new cases and 886
+earlier cases. The model remains experimental.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

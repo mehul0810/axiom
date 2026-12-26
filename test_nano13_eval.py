@@ -6,13 +6,27 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parent/"src"))
 from evals import nano13 as bench
+from evals import nano13_retention as familiar
 
 
 class Selection(unittest.TestCase):
+    def test_only_new_actions_need_familiar_replay(self):
+        net = Mock()
+        net.parent.span.side_effect = ["old",None,None,None]
+        net.span.side_effect = [None,"bad","ok"]
+        planner = Mock()
+        planner.return_value.check.return_value.max_tokens = 384
+        rows = [("sample",q,"ok") for q in ("copy","defer","lost","won")]
+        with patch.object(familiar,"generate",side_effect=[("ok",True),("bad",True),
+                                                          ("ok",False),("ok",True)]) as run:
+            result = familiar.inspect(None,net,familiar.nano.Tokenizer(),rows,planner)
+        self.assertEqual(run.call_count,4)
+        self.assertEqual(result["sample"],dict(total=4,new_actions=2,changed=2,wins=1,losses=1))
+
     def test_pair_statistics_and_thresholds(self):
         def matched(wins,losses):
             old,new = [],[]
