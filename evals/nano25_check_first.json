@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "procedure": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "0cf3406b0ed9a61a6b610b7dd113494d11d96d50534ed69634b7495d0f00b489",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tasks": "44ff4ca32ceb1c96fd7bbaa411a8babd88ce698c035e2e21aaa10ca07bb9f439",
+    "files": {
+      "evals/nano25_check_worker.py": "81bfc29b147f954af84cb427348205a45751a6916afb722964fdb2ab0b2b03c5",
+      "evals/nano25_confirmation.py": "4d3b19e263b31bb6d0bdc3882314ae587302acda54114ae3aa971dee33fb795e",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano25_controls.py": "be63aa412147c07e7379bd5c60c261dd3ffa13a4cad1e9871a1df6f7784161bb",
+      "model/nano25/extract.py": "953550f0a0f81bf33a7ebc35ae9d8dca0577aca8d40c99dabc75b8260544c434",
+      "evals/nano24_grades.py": "4aff6360f7c6038fd4603da735ace5ab417c6d953641a20f287306af248889eb",
+      "evals/unseen22.py": "3b71a01e15b7b2f4c0cd5a2113585d88e2e596d8edea5e8c62b269ed0a826fb5",
+      "evals/nano25_check.py": "1862055923f8945fd19df5463c25914b4b4bc000734660d1d0abf09133cd1d2f",
+      "model/nano25/candidate.json": "db9c1448992f2e647b5f46c34b5b97f2933841cdd97c49b796a4bd5c0cfaaf86",
+      "model/nano25/READER_CHECK.md": "ed7044d25dd8acbdf5a63d23e264beec2f4dbfde96a5103af72a5d1809b57874",
+      "evals/nano25_first.json": "accfe7eee5c2f84f21474ae2f78b8814fd6fed317ea62852ad0bab69b2ab11fa",
+      "evals/nano25_controls.json": "63860aef6f425c87417bfacde32ecc7b73377b8fb5a819b2a0a05ae35684cc12"
+    }
+  },
+  "runs": {
+    "models": "a4a4b83df8204c5763c53e57636483c372028f6cea6750eb42b48a2d8ad7a6b8",
+    "qwen35-4b": "77ca9f6eb6d53906e6495a61f6d6a281c0f1371e44c595a4a16d96f39dc2c49d"
+  }
+}
