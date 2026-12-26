@@ -1,0 +1,174 @@
+{
+  "package": {
+    "code": {
+      "runtime.py": "9dc714912ba21eb2fd4c7d82e9bd9a690f75e9ab43efd724e646fe24016f327c",
+      "__main__.py": "508b92301c0003c5d55d0ad77e48a10f7c778cb9775ef70eb13c852cc5e3dbc2",
+      "__init__.py": "7689598c3312ec45d000242bd27081b74582eacd6b2ea4560b34547ebd933579",
+      "calls.py": "d5958555aa7ebbd11e93c6fa9a01d5b1796d56c9a4a77848db32a44829aadc0b",
+      "programs.py": "e6408fecd1d9870245a24a8348cbe794e81574b2f21c609ebac9776117a12772",
+      "lookup.py": "e0a2ef9e283948cef91bffa04594f4e32580485b58cf22ff135920f9ff20dddc"
+    },
+    "files": {
+      "adaptive.json": "a588f578caadfb16f592813cab797f584647943c4d95e2f4ad25f94f133fd272",
+      "adaptive.npy": "ff8e7e0b52121ada275c804d4135c6bb43fcceefd4f4eda59e5f9a0f793682f1",
+      "fields.json": "084abee1c379d89e2d8ce323436fea9def41ae22b1246cbc829dba278dd7bb18",
+      "fixed.json": "c508a010c0e19db8a0b4db52a67623392374ab0a23d2a5f88ec09f57f6af3b63",
+      "fixed.npy": "8891db961013eea37fe34e4577f82d8d14e6e805f6bc1b3ae180f847834386f4",
+      "meta.json": "3bd6629610f477010a49e9c43d2d2ba074251d5250608548f16b678bb7e5bbe0",
+      "model.safetensors": "1590ff4117c32c6b955dabfb3fef5c84931ddb258abe39de9b77098e09513c0a",
+      "relations.json": "eb82a519466e649827da62fc63b6e28bec135f43f0ec0b2eb75bb34ac4d592ab",
+      "rules.json": "8376ed85590b8171162f4da383f9f64b14f0cd432259916e6cb5626f7bf859d4",
+      "semantic.json": "24ff90ec054cd62b230aa7937a51936c3968023d4a28a4d0f33e6002bbc3fd16",
+      "span.safetensors": "9e0972b09e526644ef6717b129fda2f52b72cc3f37f8184b4f82f691ed78e08c",
+      "1.8/tail.safetensors": "9044b4d4e3d76dd4dbd1017123db0d65ec30a75a9622ba8c0fa878036f0e4ff1",
+      "1.8/calls.json": "ffd36d54911de48f9f0a44eb475424a97e4c4c61efbac1d092f9c5891cd854f8",
+      "1.8/programs.json": "1fab0b7db6842c88e0c6c412be0c792da30d56330bc03ba451fe792ce370c47e",
+      "1.8/lookup.json": "8f3dc4eddd0de09db3c0bd52fe857ca7761bf642e73e6ba22f5beeca87ee0a55"
+    },
+    "parent": "46684235e45c5152c0a02e7c6f45b8eae68369c359abe02a43dc0929437e4506",
+    "weights": "7ec5a3e55f454e72e8db4958d187b88301904f27d32979a49a01be9e16c1d380"
+  },
+  "training": {
+    "data": {
+      "dev": {
+        "calls": 48,
+        "instruction": 48,
+        "lookup": 48,
+        "programs": 48
+      },
+      "dev_sha256": "13032328857f77c0ece06c4eaec20d1af128560f495e9dcb31692b23ae4cd19e",
+      "files": {
+        "calls.json": "ffd36d54911de48f9f0a44eb475424a97e4c4c61efbac1d092f9c5891cd854f8",
+        "lookup.json": "8f3dc4eddd0de09db3c0bd52fe857ca7761bf642e73e6ba22f5beeca87ee0a55",
+        "programs.json": "1fab0b7db6842c88e0c6c412be0c792da30d56330bc03ba451fe792ce370c47e"
+      },
+      "groups": {
+        "calls": 2560,
+        "instruction": 1024,
+        "lookup": 1024,
+        "programs": 2862,
+        "replay": 768
+      },
+      "protected": 4695,
+      "sha256": "b3a2969065f892b8197929debc51cd067a42697e4dea923bda8e4364620f2932",
+      "sources": {
+        "calls": {
+          "candidates": 55018,
+          "dev": 256,
+          "dev_exact": 252,
+          "dev_operations": 6,
+          "features": 3409,
+          "rejected": {
+            "duplicate": 10,
+            "repeated_value": 123
+          },
+          "sha256": "ffd36d54911de48f9f0a44eb475424a97e4c4c61efbac1d092f9c5891cd854f8",
+          "train": 2560,
+          "verified": 2816
+        },
+        "lookup": {
+          "correct": 78,
+          "dev": 96,
+          "rows": 1024,
+          "sha256": "420b864572b959cb6bab170d3dc85217eb44d9ccff0bbb135790eb9dd12c8b70"
+        },
+        "programs": {
+          "accuracy": 0.5345911949685535,
+          "behavior_checks": 478,
+          "classes": 159,
+          "coverage": 0.8867924528301887,
+          "dev": 318,
+          "dev_answered": 282,
+          "dev_correct": 170,
+          "excluded": 0,
+          "train": 2862
+        }
+      },
+      "targets": 159056,
+      "tokens": 621510
+    },
+    "mlx": "0.33.0",
+    "parent": "7d4753bc4fc4f6843e8011abe90adf059107ab508f8494137016014e324f4925",
+    "sources": {
+      "call_data.py": "1be4175ba7d18d466828e65cb239c94189f6953f475584e801d14057b54d82d1",
+      "calls.py": "d5958555aa7ebbd11e93c6fa9a01d5b1796d56c9a4a77848db32a44829aadc0b",
+      "lookup.py": "e0a2ef9e283948cef91bffa04594f4e32580485b58cf22ff135920f9ff20dddc",
+      "lookup_data.py": "6a7e50e73d61bd73435715c57150918f863a9719780525a031fe9985711f2acd",
+      "prepare.py": "87ef4d0e2daf7083681af43d798edf52a4003eb61e3d5d507226e046b4c1d836",
+      "program_data.py": "eda637d31cc2da1f1b1587a005f7c40b6d5e4956ec99be590b5c354755fd316e",
+      "programs.py": "e6408fecd1d9870245a24a8348cbe794e81574b2f21c609ebac9776117a12772",
+      "train.py": "8f2e03fe205db17a54660312b559ca3bb2c68f7b70d9699b81545cc1758d600a"
+    },
+    "training": {
+      "epochs": [
+        {
+          "dev": {
+            "exact": {
+              "calls": 0,
+              "instruction": 3,
+              "lookup": 11,
+              "programs": 0
+            },
+            "loss": 2.3606251545868586,
+            "tokens": 3206,
+            "total": {
+              "calls": 48,
+              "instruction": 48,
+              "lookup": 48,
+              "programs": 48
+            }
+          },
+          "epoch": 1,
+          "mean_loss": 1.6108162716754433,
+          "sha256": "9044b4d4e3d76dd4dbd1017123db0d65ec30a75a9622ba8c0fa878036f0e4ff1"
+        },
+        {
+          "dev": {
+            "exact": {
+              "calls": 0,
+              "instruction": 6,
+              "lookup": 11,
+              "programs": 0
+            },
+            "loss": 2.4360104499574162,
+            "tokens": 3206,
+            "total": {
+              "calls": 48,
+              "instruction": 48,
+              "lookup": 48,
+              "programs": 48
+            }
+          },
+          "epoch": 2,
+          "mean_loss": 0.7261852574579925,
+          "sha256": "34e4d080a1ece772a58c58ab5499c908d7237f67e8f5b639924d12b2c02aac4c"
+        }
+      ],
+      "initial": {
+        "exact": {
+          "calls": 0,
+          "instruction": 0,
+          "lookup": 0,
+          "programs": 0
+        },
+        "loss": 7.54508476233527,
+        "tokens": 3206,
+        "total": {
+          "calls": 48,
+          "instruction": 48,
+          "lookup": 48,
+          "programs": 48
+        }
+      },
+      "parameters": 9096320,
+      "peak_rate": 0.00016,
+      "selected": 1,
+      "tensors": 13,
+      "updates": 1030
+    }
+  },
+  "worker": "7d523e2d2afe204af17e570ef44e3e25b0653d78f5fc40bd3b81be7450a038cc",
+  "mlx": "0.33.0",
+  "context": 2048,
+  "max_tokens": 384
+}

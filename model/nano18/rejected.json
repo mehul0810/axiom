@@ -1,0 +1,139 @@
+{
+  "data": {
+    "dev": {
+      "calls": 48,
+      "instruction": 48,
+      "lookup": 48,
+      "programs": 48
+    },
+    "dev_sha256": "aa32bf1fc69773c35c1c9491d6a4e64f96e912cf9b0017f05a63af70d4ae26e4",
+    "files": {
+      "calls.json": "ffd36d54911de48f9f0a44eb475424a97e4c4c61efbac1d092f9c5891cd854f8",
+      "lookup.json": "bb2a619cd5bb33ee6d23d7f09a2b6e5b44b64cdd03256dd583bd8006f87e1633",
+      "programs.json": "1fab0b7db6842c88e0c6c412be0c792da30d56330bc03ba451fe792ce370c47e"
+    },
+    "groups": {
+      "calls": 2560,
+      "instruction": 1024,
+      "lookup": 1024,
+      "programs": 2862,
+      "replay": 768
+    },
+    "protected": 4695,
+    "sha256": "1fead7febe10c9c085c37a539d2f8dd531cab70de2c0d404854ce6dc66484834",
+    "sources": {
+      "calls": {
+        "candidates": 55018,
+        "dev": 256,
+        "dev_exact": 252,
+        "dev_operations": 6,
+        "features": 3409,
+        "rejected": {
+          "duplicate": 10,
+          "repeated_value": 123
+        },
+        "sha256": "ffd36d54911de48f9f0a44eb475424a97e4c4c61efbac1d092f9c5891cd854f8",
+        "train": 2560,
+        "verified": 2816
+      },
+      "lookup": {
+        "correct": 72,
+        "dev": 96,
+        "rows": 1024,
+        "sha256": "420b864572b959cb6bab170d3dc85217eb44d9ccff0bbb135790eb9dd12c8b70"
+      },
+      "programs": {
+        "accuracy": 0.5345911949685535,
+        "behavior_checks": 478,
+        "classes": 159,
+        "coverage": 0.8867924528301887,
+        "dev": 318,
+        "dev_answered": 282,
+        "dev_correct": 170,
+        "excluded": 0,
+        "train": 2862
+      }
+    },
+    "targets": 159071,
+    "tokens": 621510
+  },
+  "mlx": "0.33.0",
+  "parent": "7d4753bc4fc4f6843e8011abe90adf059107ab508f8494137016014e324f4925",
+  "sources": {
+    "call_data.py": "1be4175ba7d18d466828e65cb239c94189f6953f475584e801d14057b54d82d1",
+    "calls.py": "d5958555aa7ebbd11e93c6fa9a01d5b1796d56c9a4a77848db32a44829aadc0b",
+    "lookup.py": "2e86ba3ea799bd43b042b35d7d3158a211698ecb8be6b26d3269350b66c884d9",
+    "lookup_data.py": "6a7e50e73d61bd73435715c57150918f863a9719780525a031fe9985711f2acd",
+    "prepare.py": "62a6eefd533479da51de035e38b5c6884e83c05b117c4d150706d56751a352c2",
+    "program_data.py": "eda637d31cc2da1f1b1587a005f7c40b6d5e4956ec99be590b5c354755fd316e",
+    "programs.py": "568544e8316fc9eb778b51074fa35cf5355416ff64b38d33a3779e9f6b308e57",
+    "train.py": "62d4846f6f03155c4196e836e3f4a14037cb6c19c474544dc964d136e34bc7e6"
+  },
+  "training": {
+    "epochs": [
+      {
+        "dev": {
+          "exact": {
+            "calls": 0,
+            "instruction": 6,
+            "lookup": 11,
+            "programs": 0
+          },
+          "loss": 2.3101666665270564,
+          "tokens": 3206,
+          "total": {
+            "calls": 48,
+            "instruction": 48,
+            "lookup": 48,
+            "programs": 48
+          }
+        },
+        "epoch": 1,
+        "mean_loss": 1.5846576385127689,
+        "sha256": "4b49822a46a7a14e33ad6d3e96c39fe28590bdc66ae686fabdc4db8ac63e79ff"
+      },
+      {
+        "dev": {
+          "exact": {
+            "calls": 0,
+            "instruction": 10,
+            "lookup": 10,
+            "programs": 0
+          },
+          "loss": 2.393736836319779,
+          "tokens": 3206,
+          "total": {
+            "calls": 48,
+            "instruction": 48,
+            "lookup": 48,
+            "programs": 48
+          }
+        },
+        "epoch": 2,
+        "mean_loss": 0.7072023759333833,
+        "sha256": "30ee46e351fa2760fdb2aa0f44c32d02fd262f300f24c1a2c1cb728b27841ce1"
+      }
+    ],
+    "initial": {
+      "exact": {
+        "calls": 0,
+        "instruction": 0,
+        "lookup": 0,
+        "programs": 0
+      },
+      "loss": 7.533576265693231,
+      "tokens": 3206,
+      "total": {
+        "calls": 48,
+        "instruction": 48,
+        "lookup": 48,
+        "programs": 48
+      }
+    },
+    "parameters": 9096320,
+    "peak_rate": 0.00016,
+    "selected": 1,
+    "tensors": 13,
+    "updates": 1030
+  }
+}
