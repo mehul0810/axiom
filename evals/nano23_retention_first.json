@@ -1,0 +1,21 @@
+{
+  "identity": {
+    "packet": "2aeac74859e0eaad2e82675485d5a8684c0d615765c50b13edc59c562ec86dda",
+    "files": {
+      "model/nano23/runtime.py": "d999405901a001b89e687e7606a19948fb00c45fb117dfd77618bc0970101573",
+      "model/nano21/runtime.py": "cc3d844a3791e9ccf1dda28551bdb8d62f114e4c6bbcc66e62b8ddda4e2f8a87",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano21_language.py": "8028fedfca5225aa2ad5f5f48daa86298e07f6bbce77c84b2a024cb2e1f3ebc4",
+      "evals/nano22.py": "b2c02c489ab28955da175d3ce040cdf636f02513c0315628221813c90b68f0e8",
+      "evals/nano13_retention.py": "34e61038b28e041ea8a23fe4d8c61fd6208225214f412de0ac83084642f60568",
+      "evals/nano22b_prior.py": "9bdb2db66bca488e0ec7074aeafe5f809bba64843d4f1ee8db530b14e8459598",
+      "evals/public_transfer.py": "4d7ec2f92d3677337c6c2a632c238b9649d2c8abcdd2628a26bff95be46794cf",
+      "evals/nano23_retention.py": "60c342221cf3aba1baa51fb437d5b63a140082bc6422de6c6f2df4247e5d6b1e",
+      "evals/nano22b_preserved.json": "52e9ae93e01686ceb22ecc1ae00d593900f5cdc120e023e1ddcb5c1a558a3fd8",
+      "model/nano21/candidate.json": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b",
+      "model/nano22/balanced_fits.json": "5dcc5a76f2159fe7452e0660484905581d27f58d2f680fd4ba3ca52fb84ced4b",
+      "model/nano23/candidate.json": "7e51dede32470d4eea2218e957dae30c9c585775aeb9d7d1dbbc1b22014b23fe"
+    }
+  },
+  "first": "7b89e7781faaccb22b6d0ac5c61ce5ce26af2ad63b48f201a8220f7b74c0948c"
+}

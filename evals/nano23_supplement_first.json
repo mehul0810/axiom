@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "packet": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "8e29fd7983964ca09ebdb5720b7428dcb18b46437ca3c9b5dc9cff1dd6e07f12",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tests": "cae0406c27401a35dec809a6de9da67e32268de9f33f78b166c9234a68bb9473",
+    "sources": {
+      "evals/nano12_controls.py": "bdbb24b78877a31861dfc425218d3185314f1946de0cffaf04abaece2e101fd8",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano23_collect.py": "13b479671c8037e6bf41b58bd95980e11235129482ef2082eba87cf419346370",
+      "evals/nano23_worker.py": "afa99e218773c19a6947b98fd8931698924be56ed718c86fb6e4b2b1c76d7d0d",
+      "evals/nano23_controls.py": "d89dda02448a40d92b55e2925ae62688888fd888ca1c7455179188720e4dfcee",
+      "evals/nano23_parent.py": "41dc271e586b9baeaf989ce7444d33c1f3207fa0951158de5697d530d13cfe9b",
+      "evals/nano23_everyday.py": "1b427348d11ad3edd0b89e005a64b01b7ebcd79a5d0b047ef92f4681ea65a3c4",
+      "evals/public.py": "aa21b32610298a19670ee7d71eabbaef1781b756eb4ec774ea0b36beedfb37e6",
+      "model/nano23/runtime.py": "d999405901a001b89e687e7606a19948fb00c45fb117dfd77618bc0970101573",
+      "evals/nano23_supplement.py": "c8b35a74a29670b7e38d66e47a57adf73bf6d449b1b5664837adda741902e777",
+      "model/nano23/candidate.json": "7e51dede32470d4eea2218e957dae30c9c585775aeb9d7d1dbbc1b22014b23fe",
+      "model/nano22/balanced_fits.json": "5dcc5a76f2159fe7452e0660484905581d27f58d2f680fd4ba3ca52fb84ced4b",
+      "model/nano21/candidate.json": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b"
+    }
+  },
+  "responses": {
+    "axiom-nano-2.2": "ea2b67d6511b5a5e457ce2bf815286c47807459c8a9d349854576b13ec09a054",
+    "axiom-nano-2.3": "5b4b3c6363db5b9c65dd08880ed86906be05951ef7e24dd21b473b4aa187e8db",
+    "qwen35-4b": "a1ed4d176deb1805c0eb9b67dd57cce53d44dfb1342a9ea3bbe3090cc865c058"
+  },
+  "permutations": "cfe75c5fd0cff51e32e95f9d191cd77f76776d04ec2e89d81fe181a7973a9157",
+  "anonymous": "6fa403e95cc1d764376626ca1ae30526e29175bacec12c2855c0ad569a156d00"
+}
