@@ -1,0 +1,1321 @@
+[
+  {
+    "id": "blind13-001",
+    "suite": "blind13-copy",
+    "prompt": "Please copy just the batch from this receipt.\nshop | Alder Paper\nbatch | RB-034\nclerk | Juno\nstatus | paid",
+    "grade": "exact",
+    "expected": "RB-034"
+  },
+  {
+    "id": "blind13-002",
+    "suite": "blind13-copy",
+    "prompt": "Please copy just the clerk from this receipt.\nshop | Alder Paper\nbatch | RB-034\nclerk | Juno\nstatus | paid",
+    "grade": "exact",
+    "expected": "Juno"
+  },
+  {
+    "id": "blind13-003",
+    "suite": "blind13-copy",
+    "prompt": "Return the text between the square brackets, keeping punctuation and case. Leave out the brackets.\n\nProof 8: [Fold here!] (side B)\nInitials: CT",
+    "grade": "exact",
+    "expected": "Fold here!"
+  },
+  {
+    "id": "blind13-004",
+    "suite": "blind13-copy",
+    "prompt": "Return the text between the square brackets, keeping punctuation and case. Leave out the brackets.\n\nProof 8: [Fold twice!] (side B)\nInitials: CT",
+    "grade": "exact",
+    "expected": "Fold twice!"
+  },
+  {
+    "id": "blind13-005",
+    "suite": "blind13-copy",
+    "prompt": "Read this shift board. Give only the door code for Gale, including any leading zero.\n\n| Room | Door code | Desk |\n| --- | --- | --- |\n| Fern | 0721 | 19 |\n| Gale | 7012 | 26 |\n| Bay | 4270 | 31 |",
+    "grade": "exact",
+    "expected": "7012"
+  },
+  {
+    "id": "blind13-006",
+    "suite": "blind13-copy",
+    "prompt": "Read this shift board. Give only the door code for Fern, including any leading zero.\n\n| Room | Door code | Desk |\n| --- | --- | --- |\n| Fern | 0721 | 19 |\n| Gale | 7012 | 26 |\n| Bay | 4270 | 31 |",
+    "grade": "exact",
+    "expected": "0721"
+  },
+  {
+    "id": "blind13-007",
+    "suite": "blind13-copy",
+    "prompt": "Here is a label from the archives.\n\n  series: Ridge walks\n  shelf: 2B\n  binder: Spring_06\n  box: B-87\n\nTranscribe the value beside binder exactly. No field name.",
+    "grade": "exact",
+    "expected": "Spring_06"
+  },
+  {
+    "id": "blind13-008",
+    "suite": "blind13-copy",
+    "prompt": "Here is a label from the archives.\n\n  series: Ridge walks\n  shelf: 2B\n  binder: Spring_09\n  box: B-87\n\nTranscribe the value beside binder exactly. No field name.",
+    "grade": "exact",
+    "expected": "Spring_09"
+  },
+  {
+    "id": "blind13-009",
+    "suite": "blind13-copy",
+    "prompt": "Print line 3 verbatim without its number.\n1. Turn the dial.\n2. Wait for green.\n3. Lift the lid.\n4. Reset.",
+    "grade": "exact",
+    "expected": "Lift the lid."
+  },
+  {
+    "id": "blind13-010",
+    "suite": "blind13-copy",
+    "prompt": "Print line 1 verbatim without its number.\n1. Turn the dial.\n2. Wait for green.\n3. Lift the lid.\n4. Reset.",
+    "grade": "exact",
+    "expected": "Turn the dial."
+  },
+  {
+    "id": "blind13-011",
+    "suite": "blind13-copy",
+    "prompt": "I need the surname only, as shown in the record. No quotes.\n<visitor><given>Rene</given><surname>LeBlanc</surname><pass>G13</pass></visitor>",
+    "grade": "exact",
+    "expected": "LeBlanc"
+  },
+  {
+    "id": "blind13-012",
+    "suite": "blind13-copy",
+    "prompt": "I need the surname only, as shown in the record. No quotes.\n<visitor><given>Rene</given><surname>LeBrun</surname><pass>G13</pass></visitor>",
+    "grade": "exact",
+    "expected": "LeBrun"
+  },
+  {
+    "id": "blind13-013",
+    "suite": "blind13-copy",
+    "prompt": "Copy the left caption exactly, without its quotation marks.\nLeft: \"Rain at dawn\"   Center: \"Wind at noon\"   Right: \"Mist at dusk\"",
+    "grade": "exact",
+    "expected": "Rain at dawn"
+  },
+  {
+    "id": "blind13-014",
+    "suite": "blind13-copy",
+    "prompt": "Copy the right caption exactly, without its quotation marks.\nLeft: \"Rain at dawn\"   Center: \"Wind at noon\"   Right: \"Mist at dusk\"",
+    "grade": "exact",
+    "expected": "Mist at dusk"
+  },
+  {
+    "id": "blind13-015",
+    "suite": "blind13-copy",
+    "prompt": "Menu path: Library > Audio > Mix 04 > Takes\nWhat is the folder immediately before Takes? Reply with its exact name alone.",
+    "grade": "exact",
+    "expected": "Mix 04"
+  },
+  {
+    "id": "blind13-016",
+    "suite": "blind13-copy",
+    "prompt": "Menu path: Library > Audio > Mix 40 > Takes\nWhat is the folder immediately before Takes? Reply with its exact name alone.",
+    "grade": "exact",
+    "expected": "Mix 40"
+  },
+  {
+    "id": "blind13-017",
+    "suite": "blind13-copy",
+    "prompt": "Send back the value of the To header on its own.\n\nFrom: deskside\nTo: print-room\nSubject: Plan C\nRevision: 12",
+    "grade": "exact",
+    "expected": "print-room"
+  },
+  {
+    "id": "blind13-018",
+    "suite": "blind13-copy",
+    "prompt": "Send back the value of the From header on its own.\n\nFrom: deskside\nTo: print-room\nSubject: Plan C\nRevision: 12",
+    "grade": "exact",
+    "expected": "deskside"
+  },
+  {
+    "id": "blind13-019",
+    "suite": "blind13-copy",
+    "prompt": "On the line below, keep only the instruction marked by two asterisks on each side. Omit the asterisks.\n\nCheck cots / **Lock bay 5** / close gate",
+    "grade": "exact",
+    "expected": "Lock bay 5"
+  },
+  {
+    "id": "blind13-020",
+    "suite": "blind13-copy",
+    "prompt": "On the line below, keep only the instruction marked by two asterisks on each side. Omit the asterisks.\n\nCheck cots / **Lock bay 6** / close gate",
+    "grade": "exact",
+    "expected": "Lock bay 6"
+  },
+  {
+    "id": "blind13-021",
+    "suite": "blind13-prose",
+    "prompt": "At the station, the display still showed Platform 3. A porter waved our group away from there and directed us to Platform 8. The train on Platform 6 was going elsewhere. Which platform did the porter tell us to use? Write the number only.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind13-022",
+    "suite": "blind13-prose",
+    "prompt": "At the station, the display still showed Platform 3. A porter waved our group away from there and directed us to Platform 2. The train on Platform 6 was going elsewhere. Which platform did the porter tell us to use? Write the number only.",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind13-023",
+    "suite": "blind13-prose",
+    "prompt": "Iris lent a compass to Miro and a torch to Pavel. Both returned their items to Zoya after the hike. Who borrowed the torch? Give just the first name.",
+    "grade": "exact",
+    "expected": "Pavel"
+  },
+  {
+    "id": "blind13-024",
+    "suite": "blind13-prose",
+    "prompt": "Iris lent a compass to Miro and a torch to Pavel. Both returned their items to Zoya after the hike. Who borrowed the compass? Give just the first name.",
+    "grade": "exact",
+    "expected": "Miro"
+  },
+  {
+    "id": "blind13-025",
+    "suite": "blind13-prose",
+    "prompt": "The poster says that the recital starts at 7:45 pm, but the revised program lists 7:20 pm as the start. Doors open at 6:15 pm. Copy only the start time from the revised program, including am or pm.",
+    "grade": "exact",
+    "expected": "7:20 pm"
+  },
+  {
+    "id": "blind13-026",
+    "suite": "blind13-prose",
+    "prompt": "The poster says that the recital starts at 7:45 pm, but the revised program lists 8:00 pm as the start. Doors open at 6:15 pm. Copy only the start time from the revised program, including am or pm.",
+    "grade": "exact",
+    "expected": "8:00 pm"
+  },
+  {
+    "id": "blind13-027",
+    "suite": "blind13-prose",
+    "prompt": "Cedar won the first heat by a whisker. In the second heat, Spruce took first place ahead of Maple. Pine took the final. Return only the winner's name from the first heat.",
+    "grade": "exact",
+    "expected": "Cedar"
+  },
+  {
+    "id": "blind13-028",
+    "suite": "blind13-prose",
+    "prompt": "Cedar won the first heat by a whisker. In the second heat, Spruce took first place ahead of Maple. Pine took the final. Return only the winner's name from the second heat.",
+    "grade": "exact",
+    "expected": "Spruce"
+  },
+  {
+    "id": "blind13-029",
+    "suite": "blind13-prose",
+    "prompt": "The supplier's quote is filed under Q-5L, the purchase order under P-7C and the invoice under I-2T. Which reference belongs to the invoice? Just the reference, please.",
+    "grade": "exact",
+    "expected": "I-2T"
+  },
+  {
+    "id": "blind13-030",
+    "suite": "blind13-prose",
+    "prompt": "The supplier's quote is filed under Q-5L, the purchase order under P-7C and the invoice under I-2T. Which reference belongs to the quote? Just the reference, please.",
+    "grade": "exact",
+    "expected": "Q-5L"
+  },
+  {
+    "id": "blind13-031",
+    "suite": "blind13-prose",
+    "prompt": "Behind the counter we found a silver flask and a teal scarf. The visitor asked about a purple umbrella, which was still missing. Give the color of the scarf in one word exactly as written.",
+    "grade": "exact",
+    "expected": "teal"
+  },
+  {
+    "id": "blind13-032",
+    "suite": "blind13-prose",
+    "prompt": "Behind the counter we found a silver flask and a red scarf. The visitor asked about a purple umbrella, which was still missing. Give the color of the scarf in one word exactly as written.",
+    "grade": "exact",
+    "expected": "red"
+  },
+  {
+    "id": "blind13-033",
+    "suite": "blind13-prose",
+    "prompt": "The first story, 'Paper Birds', opens in Lima. The other story, 'Silent Bells', begins in Quito. Both end in Cusco. Where does 'Silent Bells' begin? Reply with the city alone.",
+    "grade": "exact",
+    "expected": "Quito"
+  },
+  {
+    "id": "blind13-034",
+    "suite": "blind13-prose",
+    "prompt": "The first story, 'Paper Birds', opens in Lima. The other story, 'Silent Bells', begins in Quito. Both end in Cusco. Where does 'Paper Birds' begin? Reply with the city alone.",
+    "grade": "exact",
+    "expected": "Lima"
+  },
+  {
+    "id": "blind13-035",
+    "suite": "blind13-prose",
+    "prompt": "Which ferry carried the bicycles? Answer with the vessel's name only. The Juniper carried our luggage, while the Orchid took the bikes. We sailed on the Willow a day later.",
+    "grade": "exact",
+    "expected": "Orchid"
+  },
+  {
+    "id": "blind13-036",
+    "suite": "blind13-prose",
+    "prompt": "Which ferry carried the bicycles? Answer with the vessel's name only. The Juniper carried our luggage, while the Thistle took the bikes. We sailed on the Willow a day later.",
+    "grade": "exact",
+    "expected": "Thistle"
+  },
+  {
+    "id": "blind13-037",
+    "suite": "blind13-prose",
+    "prompt": "Marta recorded 53 visitors on Monday. On Tuesday, a school group brought attendance to 87. By Wednesday the count was down to 41. How many visitors came on Tuesday? Copy only the digits.",
+    "grade": "exact",
+    "expected": "87"
+  },
+  {
+    "id": "blind13-038",
+    "suite": "blind13-prose",
+    "prompt": "Marta recorded 53 visitors on Monday. On Tuesday, a school group brought attendance to 87. By Wednesday the count was down to 41. How many visitors came on Wednesday? Copy only the digits.",
+    "grade": "exact",
+    "expected": "41"
+  },
+  {
+    "id": "blind13-039",
+    "suite": "blind13-prose",
+    "prompt": "There are three jars on the ledge. The one marked Salt holds rice, the one marked Tea holds beans, and the one marked Flour holds oats. What is actually in the jar labeled Tea? Answer with the single word used in the note.",
+    "grade": "exact",
+    "expected": "beans"
+  },
+  {
+    "id": "blind13-040",
+    "suite": "blind13-prose",
+    "prompt": "There are three jars on the ledge. The one marked Salt holds rice, the one marked Tea holds lentils, and the one marked Flour holds oats. What is actually in the jar labeled Tea? Answer with the single word used in the note.",
+    "grade": "exact",
+    "expected": "lentils"
+  },
+  {
+    "id": "blind13-041",
+    "suite": "blind13-function",
+    "prompt": "Which Python function returns the number of items purchased? Reply with the function name alone.\n\ndef subtotal(lines):\n    return sum(price * quantity for price, quantity in lines)\n\ndef pieces(lines):\n    return sum(quantity for _, quantity in lines)",
+    "grade": "exact",
+    "expected": "pieces"
+  },
+  {
+    "id": "blind13-042",
+    "suite": "blind13-function",
+    "prompt": "Which Python function returns the cost of all the items together? Reply with the function name alone.\n\ndef subtotal(lines):\n    return sum(price * quantity for price, quantity in lines)\n\ndef pieces(lines):\n    return sum(quantity for _, quantity in lines)",
+    "grade": "exact",
+    "expected": "subtotal"
+  },
+  {
+    "id": "blind13-043",
+    "suite": "blind13-function",
+    "prompt": "Copy only the name of the exported JavaScript function in this module.\n\nconst clean = s => s.trim().toLowerCase();\n\nexport function uniqueTags(tags) {\n  const cleaned = tags.map(clean).filter(Boolean);\n  return [...new Set(cleaned)];\n}",
+    "grade": "exact",
+    "expected": "uniqueTags"
+  },
+  {
+    "id": "blind13-044",
+    "suite": "blind13-function",
+    "prompt": "Copy only the name of the exported JavaScript function in this module.\n\nconst clean = s => s.trim().toLowerCase();\n\nexport function normalizeLabels(tags) {\n  const cleaned = tags.map(clean).filter(Boolean);\n  return [...new Set(cleaned)];\n}",
+    "grade": "exact",
+    "expected": "normalizeLabels"
+  },
+  {
+    "id": "blind13-045",
+    "suite": "blind13-function",
+    "prompt": "Give the name of the PHP function that directly calls short_title. Omit parentheses and explanation.\n\n<?php\nfunction short_title(string $text): string {\n    return trim(explode('|', $text, 2)[0]);\n}\n\nfunction title_key(string $text): string {\n    return strtolower(short_title($text));\n}",
+    "grade": "exact",
+    "expected": "title_key"
+  },
+  {
+    "id": "blind13-046",
+    "suite": "blind13-function",
+    "prompt": "Give the name of the PHP function that directly calls explode. Omit parentheses and explanation.\n\n<?php\nfunction short_title(string $text): string {\n    return trim(explode('|', $text, 2)[0]);\n}\n\nfunction title_key(string $text): string {\n    return strtolower(short_title($text));\n}",
+    "grade": "exact",
+    "expected": "short_title"
+  },
+  {
+    "id": "blind13-047",
+    "suite": "blind13-function",
+    "prompt": "This importer has a helper inside its main function. What is the name of the outer function? Reply with its identifier only.\n\ndef load_rows(stream):\n    def parse_line(line):\n        return [part.strip() for part in line.split(';')]\n    return [parse_line(row) for row in stream if row.strip()]",
+    "grade": "exact",
+    "expected": "load_rows"
+  },
+  {
+    "id": "blind13-048",
+    "suite": "blind13-function",
+    "prompt": "This importer has a helper inside its main function. What is the name of the nested function? Reply with its identifier only.\n\ndef load_rows(stream):\n    def parse_line(line):\n        return [part.strip() for part in line.split(';')]\n    return [parse_line(row) for row in stream if row.strip()]",
+    "grade": "exact",
+    "expected": "parse_line"
+  },
+  {
+    "id": "blind13-049",
+    "suite": "blind13-function",
+    "prompt": "I need the method name only, exactly as declared in this PHP class.\n\n<?php\nfinal class Receipt {\n    public function totalCents(array $items): int {\n        return array_sum(array_column($items, 'cents'));\n    }\n}",
+    "grade": "exact",
+    "expected": "totalCents"
+  },
+  {
+    "id": "blind13-050",
+    "suite": "blind13-function",
+    "prompt": "I need the method name only, exactly as declared in this PHP class.\n\n<?php\nfinal class Receipt {\n    public function sumCharges(array $items): int {\n        return array_sum(array_column($items, 'cents'));\n    }\n}",
+    "grade": "exact",
+    "expected": "sumCharges"
+  },
+  {
+    "id": "blind13-051",
+    "suite": "blind13-function",
+    "prompt": "Look at the comparison operators in these JavaScript functions. Which function selects orders at or below the limit? Answer only with its name.\n\nfunction backlog(orders, limit) {\n  return orders.filter(order => order.days > limit);\n}\n\nfunction current(orders, limit) {\n  return orders.filter(order => order.days <= limit);\n}",
+    "grade": "exact",
+    "expected": "current"
+  },
+  {
+    "id": "blind13-052",
+    "suite": "blind13-function",
+    "prompt": "Look at the comparison operators in these JavaScript functions. Which function selects orders above the limit? Answer only with its name.\n\nfunction backlog(orders, limit) {\n  return orders.filter(order => order.days > limit);\n}\n\nfunction current(orders, limit) {\n  return orders.filter(order => order.days <= limit);\n}",
+    "grade": "exact",
+    "expected": "backlog"
+  },
+  {
+    "id": "blind13-053",
+    "suite": "blind13-function",
+    "prompt": "From the Python below, return just the name defined by the def statement, without brackets or parameters.\n\nfrom pathlib import Path\n\ndef list_files(folder: Path) -> list[str]:\n    return sorted(p.name for p in folder.iterdir() if p.is_file())",
+    "grade": "exact",
+    "expected": "list_files"
+  },
+  {
+    "id": "blind13-054",
+    "suite": "blind13-function",
+    "prompt": "From the Python below, return just the name defined by the def statement, without brackets or parameters.\n\nfrom pathlib import Path\n\ndef file_names(folder: Path) -> list[str]:\n    return sorted(p.name for p in folder.iterdir() if p.is_file())",
+    "grade": "exact",
+    "expected": "file_names"
+  },
+  {
+    "id": "blind13-055",
+    "suite": "blind13-function",
+    "prompt": "Which PHP function uses array_column to transform the array? Just the function name.\n\n<?php\nfunction by_id(array $rows): array {\n    return array_column($rows, null, 'id');\n}\n\nfunction as_list(array $rows): array {\n    return array_values($rows);\n}",
+    "grade": "exact",
+    "expected": "by_id"
+  },
+  {
+    "id": "blind13-056",
+    "suite": "blind13-function",
+    "prompt": "Which PHP function uses array_values to transform the array? Just the function name.\n\n<?php\nfunction by_id(array $rows): array {\n    return array_column($rows, null, 'id');\n}\n\nfunction as_list(array $rows): array {\n    return array_values($rows);\n}",
+    "grade": "exact",
+    "expected": "as_list"
+  },
+  {
+    "id": "blind13-057",
+    "suite": "blind13-function",
+    "prompt": "Name the async function declared in this JavaScript snippet. Return only the identifier.\n\nfunction active(user) {\n  return !user.disabled;\n}\n\nasync function getRoster(store) {\n  const users = await store.readAll();\n  return users.filter(active);\n}",
+    "grade": "exact",
+    "expected": "getRoster"
+  },
+  {
+    "id": "blind13-058",
+    "suite": "blind13-function",
+    "prompt": "Name the async function declared in this JavaScript snippet. Return only the identifier.\n\nfunction active(user) {\n  return !user.disabled;\n}\n\nasync function listMembers(store) {\n  const users = await store.readAll();\n  return users.filter(active);\n}",
+    "grade": "exact",
+    "expected": "listMembers"
+  },
+  {
+    "id": "blind13-059",
+    "suite": "blind13-function",
+    "prompt": "Two methods are defined here. Send back the name of the method that removes a message, with no class prefix.\n\nclass Mailbox:\n    def put(self, message):\n        self.pending.append(message)\n\n    def take(self):\n        return self.pending.pop(0)",
+    "grade": "exact",
+    "expected": "take"
+  },
+  {
+    "id": "blind13-060",
+    "suite": "blind13-function",
+    "prompt": "Two methods are defined here. Send back the name of the method that adds a message, with no class prefix.\n\nclass Mailbox:\n    def put(self, message):\n        self.pending.append(message)\n\n    def take(self):\n        return self.pending.pop(0)",
+    "grade": "exact",
+    "expected": "put"
+  },
+  {
+    "id": "blind13-061",
+    "suite": "blind13-json",
+    "prompt": "The concert register lists Lian with 3 adult tickets and one child ticket. Ignore the child ticket. Extract only name (string) and adults (integer) as one JSON object. No prose.",
+    "grade": "json",
+    "expected": {
+      "name": "Lian",
+      "adults": 3
+    }
+  },
+  {
+    "id": "blind13-062",
+    "suite": "blind13-json",
+    "prompt": "The concert register lists Lian with 5 adult tickets and one child ticket. Ignore the child ticket. Extract only name (string) and adults (integer) as one JSON object. No prose.",
+    "grade": "json",
+    "expected": {
+      "name": "Lian",
+      "adults": 5
+    }
+  },
+  {
+    "id": "blind13-063",
+    "suite": "blind13-json",
+    "prompt": "Two lockers are shown on a staff screen.\nA: code 009, locked\nB: code 090, unlocked\nFor locker B, output JSON with only code as a string and locked as a boolean. Preserve every digit.",
+    "grade": "json",
+    "expected": {
+      "code": "090",
+      "locked": false
+    }
+  },
+  {
+    "id": "blind13-064",
+    "suite": "blind13-json",
+    "prompt": "Two lockers are shown on a staff screen.\nA: code 009, locked\nB: code 090, unlocked\nFor locker A, output JSON with only code as a string and locked as a boolean. Preserve every digit.",
+    "grade": "json",
+    "expected": {
+      "code": "009",
+      "locked": true
+    }
+  },
+  {
+    "id": "blind13-065",
+    "suite": "blind13-json",
+    "prompt": "The last crate was packed by Edda. Its assigned courier is unassigned. Give just a JSON object with fields packer and courier. Use strings for personal names and JSON null for any unassigned role.",
+    "grade": "json",
+    "expected": {
+      "packer": "Edda",
+      "courier": null
+    }
+  },
+  {
+    "id": "blind13-066",
+    "suite": "blind13-json",
+    "prompt": "The last crate was packed by Edda. Its assigned courier is Leon. Give just a JSON object with fields packer and courier. Use strings for personal names and JSON null for any unassigned role.",
+    "grade": "json",
+    "expected": {
+      "packer": "Edda",
+      "courier": "Leon"
+    }
+  },
+  {
+    "id": "blind13-067",
+    "suite": "blind13-json",
+    "prompt": "Read the tasting card and respond with a JSON object containing only notes, an array of strings in the order listed. Omit the score.\n\nBatch 18. Notes: plum, lime, mint. Score: 8/10.",
+    "grade": "json",
+    "expected": {
+      "notes": [
+        "plum",
+        "lime",
+        "mint"
+      ]
+    }
+  },
+  {
+    "id": "blind13-068",
+    "suite": "blind13-json",
+    "prompt": "Read the tasting card and respond with a JSON object containing only notes, an array of strings in the order listed. Omit the score.\n\nBatch 18. Notes: plum, pear, mint. Score: 8/10.",
+    "grade": "json",
+    "expected": {
+      "notes": [
+        "plum",
+        "pear",
+        "mint"
+      ]
+    }
+  },
+  {
+    "id": "blind13-069",
+    "suite": "blind13-json",
+    "prompt": "Return the night shift entry as JSON with just two fields, low and high, both integers. No units or commentary.\n\nDay shift: low 14, high 29\nNight shift: low -2, high 11",
+    "grade": "json",
+    "expected": {
+      "low": -2,
+      "high": 11
+    }
+  },
+  {
+    "id": "blind13-070",
+    "suite": "blind13-json",
+    "prompt": "Return the day shift entry as JSON with just two fields, low and high, both integers. No units or commentary.\n\nDay shift: low 14, high 29\nNight shift: low -2, high 11",
+    "grade": "json",
+    "expected": {
+      "low": 14,
+      "high": 29
+    }
+  },
+  {
+    "id": "blind13-071",
+    "suite": "blind13-json",
+    "prompt": "Convert this account summary to a JSON object only. Use the keys user (string) and trial (boolean).\n\nUser: amari_8\nTrial account: yes\nPlan: solo",
+    "grade": "json",
+    "expected": {
+      "user": "amari_8",
+      "trial": true
+    }
+  },
+  {
+    "id": "blind13-072",
+    "suite": "blind13-json",
+    "prompt": "Convert this account summary to a JSON object only. Use the keys user (string) and trial (boolean).\n\nUser: amari_8\nTrial account: no\nPlan: solo",
+    "grade": "json",
+    "expected": {
+      "user": "amari_8",
+      "trial": false
+    }
+  },
+  {
+    "id": "blind13-073",
+    "suite": "blind13-json",
+    "prompt": "A seat slip reads 'Car 4, row 12, seat C'. Make a single JSON object with car (integer) and place (object containing row as an integer and seat as a string). Include no other fields or text.",
+    "grade": "json",
+    "expected": {
+      "car": 4,
+      "place": {
+        "row": 12,
+        "seat": "C"
+      }
+    }
+  },
+  {
+    "id": "blind13-074",
+    "suite": "blind13-json",
+    "prompt": "A seat slip reads 'Car 4, row 12, seat D'. Make a single JSON object with car (integer) and place (object containing row as an integer and seat as a string). Include no other fields or text.",
+    "grade": "json",
+    "expected": {
+      "car": 4,
+      "place": {
+        "row": 12,
+        "seat": "D"
+      }
+    }
+  },
+  {
+    "id": "blind13-075",
+    "suite": "blind13-json",
+    "prompt": "Read this sales log. For the first sale, give only a JSON object mapping sku to the product code as a string and price to the numeric price.\n\nFirst sale: T8 at 6.25\nSecond sale: S4 at 8.75",
+    "grade": "json",
+    "expected": {
+      "sku": "T8",
+      "price": 6.25
+    }
+  },
+  {
+    "id": "blind13-076",
+    "suite": "blind13-json",
+    "prompt": "Read this sales log. For the second sale, give only a JSON object mapping sku to the product code as a string and price to the numeric price.\n\nFirst sale: T8 at 6.25\nSecond sale: S4 at 8.75",
+    "grade": "json",
+    "expected": {
+      "sku": "S4",
+      "price": 8.75
+    }
+  },
+  {
+    "id": "blind13-077",
+    "suite": "blind13-json",
+    "prompt": "A proofreader left this note: 'Heading approved. There are zero errors in the body.' Return just JSON with keys heading_ok (boolean) and errors (integer).",
+    "grade": "json",
+    "expected": {
+      "heading_ok": true,
+      "errors": 0
+    }
+  },
+  {
+    "id": "blind13-078",
+    "suite": "blind13-json",
+    "prompt": "A proofreader left this note: 'Heading approved. There are two errors in the body.' Return just JSON with keys heading_ok (boolean) and errors (integer).",
+    "grade": "json",
+    "expected": {
+      "heading_ok": true,
+      "errors": 2
+    }
+  },
+  {
+    "id": "blind13-079",
+    "suite": "blind13-json",
+    "prompt": "Volunteer sheet\nUshers: Bo, Nita\nGuides: Tao, Nell, Sal\n\nGive only a JSON object with one field, names. Its value must be an array of the guides' names in signup order as written here.",
+    "grade": "json",
+    "expected": {
+      "names": [
+        "Tao",
+        "Nell",
+        "Sal"
+      ]
+    }
+  },
+  {
+    "id": "blind13-080",
+    "suite": "blind13-json",
+    "prompt": "Volunteer sheet\nUshers: Bo, Nita\nGuides: Tao, Nell, Sal\n\nGive only a JSON object with one field, names. Its value must be an array of the ushers' names in signup order as written here.",
+    "grade": "json",
+    "expected": {
+      "names": [
+        "Bo",
+        "Nita"
+      ]
+    }
+  },
+  {
+    "id": "blind13-081",
+    "suite": "blind13-tools",
+    "prompt": "Draft a JSON request only. The tool is find_books, with arguments author (string) and limit (integer). Put its name under tool and the inputs under args. Find up to 4 books by Mina Patel.",
+    "grade": "json",
+    "expected": {
+      "tool": "find_books",
+      "args": {
+        "author": "Mina Patel",
+        "limit": 4
+      }
+    }
+  },
+  {
+    "id": "blind13-082",
+    "suite": "blind13-tools",
+    "prompt": "Draft a JSON request only. The tool is find_books, with arguments author (string) and limit (integer). Put its name under tool and the inputs under args. Find up to 9 books by Mina Patel.",
+    "grade": "json",
+    "expected": {
+      "tool": "find_books",
+      "args": {
+        "author": "Mina Patel",
+        "limit": 9
+      }
+    }
+  },
+  {
+    "id": "blind13-083",
+    "suite": "blind13-tools",
+    "prompt": "Which request would show the opening times for hall K? The available tools are hall_map for the floor plan and hall_hours for the opening times. Both accept hall as a string. Respond only in the form {\"tool\":\"...\",\"args\":{\"hall\":\"...\"}}.",
+    "grade": "json",
+    "expected": {
+      "tool": "hall_hours",
+      "args": {
+        "hall": "K"
+      }
+    }
+  },
+  {
+    "id": "blind13-084",
+    "suite": "blind13-tools",
+    "prompt": "Which request would show the floor plan for hall K? The available tools are hall_map for the floor plan and hall_hours for the opening times. Both accept hall as a string. Respond only in the form {\"tool\":\"...\",\"args\":{\"hall\":\"...\"}}.",
+    "grade": "json",
+    "expected": {
+      "tool": "hall_map",
+      "args": {
+        "hall": "K"
+      }
+    }
+  },
+  {
+    "id": "blind13-085",
+    "suite": "blind13-tools",
+    "prompt": "I want a preview of a poster, with the border. Use the mock tool preview with a boolean border argument and the string id from this file card: F-15. Write only JSON with fields name (tool name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "name": "preview",
+      "arguments": {
+        "id": "F-15",
+        "border": true
+      }
+    }
+  },
+  {
+    "id": "blind13-086",
+    "suite": "blind13-tools",
+    "prompt": "I want a preview of a poster, without the border. Use the mock tool preview with a boolean border argument and the string id from this file card: F-15. Write only JSON with fields name (tool name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "name": "preview",
+      "arguments": {
+        "id": "F-15",
+        "border": false
+      }
+    }
+  },
+  {
+    "id": "blind13-087",
+    "suite": "blind13-tools",
+    "prompt": "Return one JSON object and no other text. Use tool for the function name and args for the parameters. The function is routes(origin, destination), both strings. Plan a train trip from York to Bath. The ticket counter is in Leeds.",
+    "grade": "json",
+    "expected": {
+      "tool": "routes",
+      "args": {
+        "origin": "York",
+        "destination": "Bath"
+      }
+    }
+  },
+  {
+    "id": "blind13-088",
+    "suite": "blind13-tools",
+    "prompt": "Return one JSON object and no other text. Use tool for the function name and args for the parameters. The function is routes(origin, destination), both strings. Plan a train trip from York to Hull. The ticket counter is in Leeds.",
+    "grade": "json",
+    "expected": {
+      "tool": "routes",
+      "args": {
+        "origin": "York",
+        "destination": "Hull"
+      }
+    }
+  },
+  {
+    "id": "blind13-089",
+    "suite": "blind13-tools",
+    "prompt": "Choose between two read-only lookups. find_item takes a string key called sku. find_parcel takes a string key called tracking. Prepare the lookup for item number 6042. Return only JSON with tool and args, using just the appropriate argument.",
+    "grade": "json",
+    "expected": {
+      "tool": "find_item",
+      "args": {
+        "sku": "6042"
+      }
+    }
+  },
+  {
+    "id": "blind13-090",
+    "suite": "blind13-tools",
+    "prompt": "Choose between two read-only lookups. find_item takes a string key called sku. find_parcel takes a string key called tracking. Prepare the lookup for parcel number 6042. Return only JSON with tool and args, using just the appropriate argument.",
+    "grade": "json",
+    "expected": {
+      "tool": "find_parcel",
+      "args": {
+        "tracking": "6042"
+      }
+    }
+  },
+  {
+    "id": "blind13-091",
+    "suite": "blind13-tools",
+    "prompt": "Use the mock tool convert. It takes amount as an integer, then source and target as lowercase unit strings. Format the proposed call as JSON only, with name and arguments. Convert 12 cm to mm.",
+    "grade": "json",
+    "expected": {
+      "name": "convert",
+      "arguments": {
+        "amount": 12,
+        "source": "cm",
+        "target": "mm"
+      }
+    }
+  },
+  {
+    "id": "blind13-092",
+    "suite": "blind13-tools",
+    "prompt": "Use the mock tool convert. It takes amount as an integer, then source and target as lowercase unit strings. Format the proposed call as JSON only, with name and arguments. Convert 12 m to mm.",
+    "grade": "json",
+    "expected": {
+      "name": "convert",
+      "arguments": {
+        "amount": 12,
+        "source": "m",
+        "target": "mm"
+      }
+    }
+  },
+  {
+    "id": "blind13-093",
+    "suite": "blind13-tools",
+    "prompt": "Give me a draft search request, no execution. Return only a JSON object with tool set to search_notes and args holding query (string) and tags (array of strings). Look up 'garden' using the tags home and summer, in that order.",
+    "grade": "json",
+    "expected": {
+      "tool": "search_notes",
+      "args": {
+        "query": "garden",
+        "tags": [
+          "home",
+          "summer"
+        ]
+      }
+    }
+  },
+  {
+    "id": "blind13-094",
+    "suite": "blind13-tools",
+    "prompt": "Give me a draft search request, no execution. Return only a JSON object with tool set to search_notes and args holding query (string) and tags (array of strings). Look up 'garden' using the tags home and winter, in that order.",
+    "grade": "json",
+    "expected": {
+      "tool": "search_notes",
+      "args": {
+        "query": "garden",
+        "tags": [
+          "home",
+          "winter"
+        ]
+      }
+    }
+  },
+  {
+    "id": "blind13-095",
+    "suite": "blind13-tools",
+    "prompt": "Select the requested page of the catalog. The overview is on page 2 and the parts list is on page 7. I need the parts list. Write just a JSON request for read_page with an integer page parameter, shaped as {\"tool\":\"...\",\"args\":{...}}.",
+    "grade": "json",
+    "expected": {
+      "tool": "read_page",
+      "args": {
+        "page": 7
+      }
+    }
+  },
+  {
+    "id": "blind13-096",
+    "suite": "blind13-tools",
+    "prompt": "Select the requested page of the catalog. The overview is on page 2 and the parts list is on page 7. I need the overview. Write just a JSON request for read_page with an integer page parameter, shaped as {\"tool\":\"...\",\"args\":{...}}.",
+    "grade": "json",
+    "expected": {
+      "tool": "read_page",
+      "args": {
+        "page": 2
+      }
+    }
+  },
+  {
+    "id": "blind13-097",
+    "suite": "blind13-tools",
+    "prompt": "Compose a JSON call for stock_at. Use only the fields tool and args. Put the branch name under branch and the item number under item as an integer inside args.\n\nCheck item 318 at the East branch. Item 319 has already been checked.",
+    "grade": "json",
+    "expected": {
+      "tool": "stock_at",
+      "args": {
+        "branch": "East",
+        "item": 318
+      }
+    }
+  },
+  {
+    "id": "blind13-098",
+    "suite": "blind13-tools",
+    "prompt": "Compose a JSON call for stock_at. Use only the fields tool and args. Put the branch name under branch and the item number under item as an integer inside args.\n\nCheck item 318 at the West branch. Item 319 has already been checked.",
+    "grade": "json",
+    "expected": {
+      "tool": "stock_at",
+      "args": {
+        "branch": "West",
+        "item": 318
+      }
+    }
+  },
+  {
+    "id": "blind13-099",
+    "suite": "blind13-tools",
+    "prompt": "For this simulated request, use the format {\"name\":\"...\",\"arguments\":{...}} with no extra text. The sketch tool draw_box takes integer width and height. I want a rectangle 23 pixels wide and 18 pixels tall.",
+    "grade": "json",
+    "expected": {
+      "name": "draw_box",
+      "arguments": {
+        "width": 23,
+        "height": 18
+      }
+    }
+  },
+  {
+    "id": "blind13-100",
+    "suite": "blind13-tools",
+    "prompt": "For this simulated request, use the format {\"name\":\"...\",\"arguments\":{...}} with no extra text. The sketch tool draw_box takes integer width and height. I want a rectangle 23 pixels wide and 31 pixels tall.",
+    "grade": "json",
+    "expected": {
+      "name": "draw_box",
+      "arguments": {
+        "width": 23,
+        "height": 31
+      }
+    }
+  },
+  {
+    "id": "blind13-101",
+    "suite": "blind13-math",
+    "prompt": "Nora packed 6 pencils in each of 4 boxes. She gave away 7 pencils from those boxes. How many pencils remain in the boxes altogether? Give just the number.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind13-102",
+    "suite": "blind13-math",
+    "prompt": "Nora packed 6 pencils in each of 4 boxes. She gave away 5 pencils from those boxes. How many pencils remain in the boxes altogether? Give just the number.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "blind13-103",
+    "suite": "blind13-math",
+    "prompt": "A tram leaves the depot with 18 passengers. At the first stop, 6 get off and 3 get on. At the next stop, 9 more get on and nobody leaves. How many passengers are now aboard? Only digits.",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind13-104",
+    "suite": "blind13-math",
+    "prompt": "A tram leaves the depot with 18 passengers. At the first stop, 6 get off and 3 get on. At the next stop, 2 more get on and nobody leaves. How many passengers are now aboard? Only digits.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind13-105",
+    "suite": "blind13-math",
+    "prompt": "A spool holds 23 meters of ribbon. Each bow needs 3 meters. How many complete bows can I make if I only use this spool? Reply with an integer and nothing else.",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind13-106",
+    "suite": "blind13-math",
+    "prompt": "A spool holds 26 meters of ribbon. Each bow needs 3 meters. How many complete bows can I make if I only use this spool? Reply with an integer and nothing else.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind13-107",
+    "suite": "blind13-math",
+    "prompt": "Eight runners share 32 oranges equally. Each runner eats two of their oranges. How many oranges does each runner have left? Write only the numeral.",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind13-108",
+    "suite": "blind13-math",
+    "prompt": "Eight runners share 32 oranges equally. Each runner eats one of their oranges. How many oranges does each runner have left? Write only the numeral.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind13-109",
+    "suite": "blind13-math",
+    "prompt": "The library has 11 red chairs and 16 blue chairs on the ground floor. Upstairs there are 8 more red chairs. How many blue chairs are there in the whole library? These are all the chairs. Answer with digits only.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "blind13-110",
+    "suite": "blind13-math",
+    "prompt": "The library has 11 red chairs and 16 blue chairs on the ground floor. Upstairs there are 8 more red chairs. How many red chairs are there in the whole library? These are all the chairs. Answer with digits only.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "blind13-111",
+    "suite": "blind13-math",
+    "prompt": "We have 28 guests, and each table seats at most 6 people. What is the smallest number of tables that can seat everyone? Return the number alone.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind13-112",
+    "suite": "blind13-math",
+    "prompt": "We have 28 guests, and each table seats at most 4 people. What is the smallest number of tables that can seat everyone? Return the number alone.",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind13-113",
+    "suite": "blind13-math",
+    "prompt": "A postcard costs 4 coins. After buying 8 postcards and one stamp for 3 coins, how many coins are left from 40? Give only the integer answer.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind13-114",
+    "suite": "blind13-math",
+    "prompt": "A postcard costs 4 coins. After buying 6 postcards and one stamp for 3 coins, how many coins are left from 40? Give only the integer answer.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind13-115",
+    "suite": "blind13-math",
+    "prompt": "An orchard has 5 rows of trees with 9 trees per row. Of these, 21 trees are apple trees. The others are pear trees. Count the pear trees. Reply only with digits.",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind13-116",
+    "suite": "blind13-math",
+    "prompt": "An orchard has 5 rows of trees with 9 trees per row. Of these, 12 trees are apple trees. The others are pear trees. Count the pear trees. Reply only with digits.",
+    "grade": "exact",
+    "expected": "33"
+  },
+  {
+    "id": "blind13-117",
+    "suite": "blind13-math",
+    "prompt": "The first rehearsal lasts 35 minutes and the second lasts 45 minutes. There is a 15-minute break in between. How many minutes pass from the start of the first to the end of the second? Just the number.",
+    "grade": "exact",
+    "expected": "95"
+  },
+  {
+    "id": "blind13-118",
+    "suite": "blind13-math",
+    "prompt": "The first rehearsal lasts 35 minutes and the second lasts 45 minutes. There is a 10-minute break in between. How many minutes pass from the start of the first to the end of the second? Just the number.",
+    "grade": "exact",
+    "expected": "90"
+  },
+  {
+    "id": "blind13-119",
+    "suite": "blind13-math",
+    "prompt": "At a fair, 17 people voted for a slide, 23 for a maze and 9 for a swing. How many more votes did the maze get than the swing? Respond with one integer.",
+    "grade": "exact",
+    "expected": "14"
+  },
+  {
+    "id": "blind13-120",
+    "suite": "blind13-math",
+    "prompt": "At a fair, 17 people voted for a slide, 23 for a maze and 9 for a swing. How many more votes did the maze get than the slide? Respond with one integer.",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind13-121",
+    "suite": "blind13-reason",
+    "prompt": "Arlo finished after Bess but before Cal. No one tied. Of those three runners, who finished first? Give one name only.",
+    "grade": "exact",
+    "expected": "Bess"
+  },
+  {
+    "id": "blind13-122",
+    "suite": "blind13-reason",
+    "prompt": "Arlo finished after Bess but before Cal. No one tied. Of those three runners, who finished last? Give one name only.",
+    "grade": "exact",
+    "expected": "Cal"
+  },
+  {
+    "id": "blind13-123",
+    "suite": "blind13-reason",
+    "prompt": "Exactly three keys hang in a row: brass, steel and copper. The steel key is in the middle. The brass key is on the right end. Where is the copper key? Reply with just left or right.",
+    "grade": "exact",
+    "expected": "left"
+  },
+  {
+    "id": "blind13-124",
+    "suite": "blind13-reason",
+    "prompt": "Exactly three keys hang in a row: brass, steel and copper. The steel key is in the middle. The brass key is on the left end. Where is the copper key? Reply with just left or right.",
+    "grade": "exact",
+    "expected": "right"
+  },
+  {
+    "id": "blind13-125",
+    "suite": "blind13-reason",
+    "prompt": "Ravi, June and Otto each chose a different snack from fig, nut and toast. June chose toast. Otto chose the nut. What did Ravi choose? Answer with the food only.",
+    "grade": "exact",
+    "expected": "fig"
+  },
+  {
+    "id": "blind13-126",
+    "suite": "blind13-reason",
+    "prompt": "Ravi, June and Otto each chose a different snack from fig, nut and toast. June chose toast. Otto chose the fig. What did Ravi choose? Answer with the food only.",
+    "grade": "exact",
+    "expected": "nut"
+  },
+  {
+    "id": "blind13-127",
+    "suite": "blind13-reason",
+    "prompt": "A parade starts facing north, turns right once, then turns right once. Each turn is 90 degrees. Which way is it facing now? Reply with a single lowercase compass direction.",
+    "grade": "exact",
+    "expected": "south"
+  },
+  {
+    "id": "blind13-128",
+    "suite": "blind13-reason",
+    "prompt": "A parade starts facing north, turns right once, then turns left once. Each turn is 90 degrees. Which way is it facing now? Reply with a single lowercase compass direction.",
+    "grade": "exact",
+    "expected": "north"
+  },
+  {
+    "id": "blind13-129",
+    "suite": "blind13-reason",
+    "prompt": "An event takes place on a Thursday. The room must be inspected exactly two days after the event. On which day is the inspection? Give just the full weekday name.",
+    "grade": "exact",
+    "expected": "Saturday"
+  },
+  {
+    "id": "blind13-130",
+    "suite": "blind13-reason",
+    "prompt": "An event takes place on a Thursday. The room must be inspected exactly two days before the event. On which day is the inspection? Give just the full weekday name.",
+    "grade": "exact",
+    "expected": "Tuesday"
+  },
+  {
+    "id": "blind13-131",
+    "suite": "blind13-reason",
+    "prompt": "A jar is heavier than a cup. A bowl is lighter than the cup. A pan is heavier than the jar. Which of these four is the lightest? Write just the lowercase noun.",
+    "grade": "exact",
+    "expected": "bowl"
+  },
+  {
+    "id": "blind13-132",
+    "suite": "blind13-reason",
+    "prompt": "A jar is heavier than a cup. A bowl is lighter than the cup. A pan is heavier than the jar. Which of these four is the heaviest? Write just the lowercase noun.",
+    "grade": "exact",
+    "expected": "pan"
+  },
+  {
+    "id": "blind13-133",
+    "suite": "blind13-reason",
+    "prompt": "Every green card in this game is worth a bonus. No yellow card earns one. The player's card is green. Does that card earn a bonus? Return exactly yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind13-134",
+    "suite": "blind13-reason",
+    "prompt": "Every green card in this game is worth a bonus. No yellow card earns one. The player's card is yellow. Does that card earn a bonus? Return exactly yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind13-135",
+    "suite": "blind13-reason",
+    "prompt": "The queue from front to back is Faye, Don, Uma, Ken. Don and Ken trade places. Who is now second from the front? Give just a name.",
+    "grade": "exact",
+    "expected": "Ken"
+  },
+  {
+    "id": "blind13-136",
+    "suite": "blind13-reason",
+    "prompt": "The queue from front to back is Faye, Don, Uma, Ken. Don and Ken trade places. Who is now fourth from the front? Give just a name.",
+    "grade": "exact",
+    "expected": "Don"
+  },
+  {
+    "id": "blind13-137",
+    "suite": "blind13-reason",
+    "prompt": "The duty roster repeats in this order forever: Ada, Roy, Lin. Today Roy is on duty. Who will be on duty two days from today? Respond with the name alone.",
+    "grade": "exact",
+    "expected": "Ada"
+  },
+  {
+    "id": "blind13-138",
+    "suite": "blind13-reason",
+    "prompt": "The duty roster repeats in this order forever: Ada, Roy, Lin. Today Roy is on duty. Who will be on duty four days from today? Respond with the name alone.",
+    "grade": "exact",
+    "expected": "Lin"
+  },
+  {
+    "id": "blind13-139",
+    "suite": "blind13-reason",
+    "prompt": "A box contains only round or square tiles. Every round tile is blue and every square tile is white. I draw a white tile. What shape is it? Answer with one lowercase word.",
+    "grade": "exact",
+    "expected": "square"
+  },
+  {
+    "id": "blind13-140",
+    "suite": "blind13-reason",
+    "prompt": "A box contains only round or square tiles. Every round tile is blue and every square tile is white. I draw a blue tile. What shape is it? Answer with one lowercase word.",
+    "grade": "exact",
+    "expected": "round"
+  },
+  {
+    "id": "blind13-141",
+    "suite": "blind13-output",
+    "prompt": "What does this Python program print? Give only the output, without quotes.\n\nlabels = ['ink', 'wax', 'oil', 'sand']\nprint(labels[2])",
+    "grade": "exact",
+    "expected": "oil"
+  },
+  {
+    "id": "blind13-142",
+    "suite": "blind13-output",
+    "prompt": "What does this Python program print? Give only the output, without quotes.\n\nlabels = ['ink', 'wax', 'oil', 'sand']\nprint(labels[-1])",
+    "grade": "exact",
+    "expected": "sand"
+  },
+  {
+    "id": "blind13-143",
+    "suite": "blind13-output",
+    "prompt": "Read this JavaScript snippet and return only the number logged.\n\nlet total = 1;\nfor (const n of [2, 5, 8]) {\n  if (n > 3) total += n;\n}\nconsole.log(total);",
+    "grade": "exact",
+    "expected": "14"
+  },
+  {
+    "id": "blind13-144",
+    "suite": "blind13-output",
+    "prompt": "Read this JavaScript snippet and return only the number logged.\n\nlet total = 1;\nfor (const n of [2, 5, 8]) {\n  if (n > 6) total += n;\n}\nconsole.log(total);",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind13-145",
+    "suite": "blind13-output",
+    "prompt": "Give just the text emitted by this PHP snippet.\n\n<?php\n$parts = ['oak', 'ash', 'elm'];\narray_shift($parts);\necho implode('/', $parts);",
+    "grade": "exact",
+    "expected": "ash/elm"
+  },
+  {
+    "id": "blind13-146",
+    "suite": "blind13-output",
+    "prompt": "Give just the text emitted by this PHP snippet.\n\n<?php\n$parts = ['oak', 'ash', 'elm'];\narray_shift($parts);\necho implode('+', $parts);",
+    "grade": "exact",
+    "expected": "ash+elm"
+  },
+  {
+    "id": "blind13-147",
+    "suite": "blind13-output",
+    "prompt": "Predict the single line printed by Python. Do not add code fences.\n\nword = 'planet'\nprint(word[1:5])",
+    "grade": "exact",
+    "expected": "lane"
+  },
+  {
+    "id": "blind13-148",
+    "suite": "blind13-output",
+    "prompt": "Predict the single line printed by Python. Do not add code fences.\n\nword = 'planet'\nprint(word[3:5])",
+    "grade": "exact",
+    "expected": "ne"
+  },
+  {
+    "id": "blind13-149",
+    "suite": "blind13-output",
+    "prompt": "What number is printed to the JavaScript console? Respond with the digits alone.\n\nconst cart = [3, 7, 9];\nconst last = cart.pop();\ncart.push(4);\nconsole.log(cart[2] + last);",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind13-150",
+    "suite": "blind13-output",
+    "prompt": "What number is printed to the JavaScript console? Respond with the digits alone.\n\nconst cart = [3, 7, 9];\nconst last = cart.pop();\ncart.push(1);\nconsole.log(cart[2] + last);",
+    "grade": "exact",
+    "expected": "10"
+  },
+  {
+    "id": "blind13-151",
+    "suite": "blind13-output",
+    "prompt": "Return only the exact output of the PHP code below.\n\n<?php\nfunction label(int $seats): string {\n    return $seats >= 6 ? 'large' : 'small';\n}\necho label(6);",
+    "grade": "exact",
+    "expected": "large"
+  },
+  {
+    "id": "blind13-152",
+    "suite": "blind13-output",
+    "prompt": "Return only the exact output of the PHP code below.\n\n<?php\nfunction label(int $seats): string {\n    return $seats >= 6 ? 'large' : 'small';\n}\necho label(5);",
+    "grade": "exact",
+    "expected": "small"
+  },
+  {
+    "id": "blind13-153",
+    "suite": "blind13-output",
+    "prompt": "Which integer does Python print? Return just that integer.\n\ncount = 0\nfor i in range(1, 5):\n    count += i\nprint(count)",
+    "grade": "exact",
+    "expected": "10"
+  },
+  {
+    "id": "blind13-154",
+    "suite": "blind13-output",
+    "prompt": "Which integer does Python print? Return just that integer.\n\ncount = 0\nfor i in range(1, 4):\n    count += i\nprint(count)",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind13-155",
+    "suite": "blind13-output",
+    "prompt": "In JavaScript, what does this log? Reply only with the resulting string, no quotation marks.\n\nconst names = ['Moe', 'Kai', 'Sue'];\nconst chosen = names.slice(1, 3);\nconsole.log(chosen.join('-'));",
+    "grade": "exact",
+    "expected": "Kai-Sue"
+  },
+  {
+    "id": "blind13-156",
+    "suite": "blind13-output",
+    "prompt": "In JavaScript, what does this log? Reply only with the resulting string, no quotation marks.\n\nconst names = ['Moe', 'Kai', 'Sue'];\nconst chosen = names.slice(2, 3);\nconsole.log(chosen.join('-'));",
+    "grade": "exact",
+    "expected": "Sue"
+  },
+  {
+    "id": "blind13-157",
+    "suite": "blind13-output",
+    "prompt": "Write only what this PHP program outputs.\n\n<?php\n$prices = ['tea' => 4, 'bread' => 7, 'jam' => 5];\n$product = 'jam';\necho 2 * $prices[$product];",
+    "grade": "exact",
+    "expected": "10"
+  },
+  {
+    "id": "blind13-158",
+    "suite": "blind13-output",
+    "prompt": "Write only what this PHP program outputs.\n\n<?php\n$prices = ['tea' => 4, 'bread' => 7, 'jam' => 5];\n$product = 'bread';\necho 2 * $prices[$product];",
+    "grade": "exact",
+    "expected": "14"
+  },
+  {
+    "id": "blind13-159",
+    "suite": "blind13-output",
+    "prompt": "What is the final printed value? Answer with just the number. This is Python.\n\nstock = {'pen': 8, 'pad': 3}\nstock['pen'] -= 2\nprint(stock.get('pen', 0))",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind13-160",
+    "suite": "blind13-output",
+    "prompt": "What is the final printed value? Answer with just the number. This is Python.\n\nstock = {'pen': 8, 'pad': 3}\nstock['pen'] -= 2\nprint(stock.get('clip', 0))",
+    "grade": "exact",
+    "expected": "0"
+  }
+]
