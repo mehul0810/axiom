@@ -1,0 +1,97 @@
+{
+  "jane-austen_pride-and-prejudice": {
+    "revision": "91ffbebc833e7e4d06730afbb81a6024dc92e7cc",
+    "paragraphs": 1998,
+    "sha256": "24da661d15c1cc20d0626c94100a8cc9e025cca7b6f85fed6ff47ed936481bd1"
+  },
+  "charles-dickens_great-expectations": {
+    "revision": "deff5fe62fd63779be728da541874268a0ba6458",
+    "paragraphs": 3828,
+    "sha256": "4e9191bfd5a8eef330647c2af67d6c7a6927e275b96ddc2f9d0ab13a54f1ffbd"
+  },
+  "mary-shelley_frankenstein": {
+    "revision": "ada1de28360d7392f761c68af9fea2bc9bb4f3a5",
+    "paragraphs": 598,
+    "sha256": "96243d1ec8f57be11212fc00570f9d720fea4b4e3e399081065b636ef3cdb538"
+  },
+  "charlotte-bronte_jane-eyre": {
+    "revision": "6a2cb554ef80e6fd0882dcecab4fc06ce2298526",
+    "paragraphs": 3949,
+    "sha256": "f43850def070ec701945a65898d6a14dccc6e6d0546cc7d3236a2ac84a505aa7"
+  },
+  "louisa-may-alcott_little-women": {
+    "revision": "279cdbb9a6885afd1b1321d8c1b687d6448199cf",
+    "paragraphs": 3646,
+    "sha256": "7fd47f4a342d11befac85e5da574bb5d3ae25dcabf2721e77fdb3541136bdb9c"
+  },
+  "george-eliot_silas-marner": {
+    "revision": "15982d3197e8a06ab7f938be59529ec424e5742f",
+    "paragraphs": 811,
+    "sha256": "d1c2be9ea250396195367ec3f50b1a906becee41f4b474e1dea6b0ceb2eaf1ea"
+  },
+  "elizabeth-gaskell_north-and-south": {
+    "revision": "4d91d2441d622d658277657e9f7ddde07597eace",
+    "paragraphs": 3035,
+    "sha256": "5a36a0afb2cb16b12a5fabf7a3ddcd1c5e890fbd7457ecd488df0d765afb136b"
+  },
+  "wilkie-collins_the-moonstone": {
+    "revision": "f5d95ead09e1be3bbfdbd1de783dc5058846732a",
+    "paragraphs": 3036,
+    "sha256": "6ecd2646b9add373b07415318627630fe9145338186e68334d68d478c23d8de7"
+  },
+  "anthony-trollope_the-warden": {
+    "revision": "c0b132dc125b62c31f71fcda0af1f3476850e04e",
+    "paragraphs": 994,
+    "sha256": "83aa46bb4f8d8fa8b8d88d4954601e7c79849457224a4c98ee1c0fcff234e6d3"
+  },
+  "anne-bronte_agnes-grey": {
+    "revision": "b331185979bd45b86bac666479d4259696b91e30",
+    "paragraphs": 979,
+    "sha256": "273ae8dd985042ebd61027bf3e7964cca0153eb0b256b8bfc589f8ab76f9addb"
+  },
+  "charles-darwin_the-voyage-of-the-beagle": {
+    "revision": "c475474cf0a2820b0a1de19b7256e8221b0406fe",
+    "paragraphs": 505,
+    "sha256": "43f9457e06f430da816f7ec6f9e9aba8f90e1d3ceb8c44caa6f6b71501032207"
+  },
+  "henry-david-thoreau_walden": {
+    "revision": "73623f64b08fbb42c5c5fee2a057f3e5e8b69dfa",
+    "paragraphs": 447,
+    "sha256": "05418fd5a286d185fa5e28e7290ba90fb9e8572c09b57d285d6012983d9a8d48"
+  },
+  "benjamin-franklin_the-autobiography-of-benjamin-franklin": {
+    "revision": "3c45b63bf58a3aeba58f9ab23add1f25f96b7238",
+    "paragraphs": 283,
+    "sha256": "b3aaa1eea3424b22082c1883ed2ca2545627b64a7e129f5cb887ea2a5a0f5326"
+  },
+  "robert-louis-stevenson_treasure-island": {
+    "revision": "5fcd77dc7a3814c11d258ad2364b9303c387b687",
+    "paragraphs": 1357,
+    "sha256": "92ecd2309d5eb6ed3941e0fe22e9280014d2c0710c8273c9f160ccbdc4c5b556"
+  },
+  "george-macdonald_the-princess-and-the-goblin": {
+    "revision": "e6063570d209c530c4d4c0d81ff7c693a5831129",
+    "paragraphs": 1191,
+    "sha256": "f9f5f91be6ded03435d321a55bffa7c08bf5cabd7864d47fab89ad7901d30346"
+  },
+  "arthur-conan-doyle_the-adventures-of-sherlock-holmes": {
+    "revision": "c01033faf1a518ce2d24cc1bfa0f7b96c6a370a4",
+    "paragraphs": 2450,
+    "sha256": "e915b85e38f7c9be156c4094067421606a81387a7cc06169c52bf1d79cfe7d93"
+  },
+  "l-m-montgomery_anne-of-green-gables": {
+    "revision": "ad1a2d7555fe1399a6ed380f7c3b4b8847b55cfc",
+    "paragraphs": 1771,
+    "sha256": "186e417552182bd2897bbe9fd37eb500f34dd1779072d19475b3f7cff87a6db7"
+  },
+  "jerome-k-jerome_three-men-in-a-boat": {
+    "revision": "e43c2d7a9e47234e9ff03685a8ae79e9f05afee0",
+    "paragraphs": 1333,
+    "sha256": "90865bd34357556b08cc035ac36f5241a026bbd41a4d56a12d38a7074574f640"
+  },
+  "oscar-wilde_the-picture-of-dorian-gray": {
+    "revision": "fddca514b83fea1926433e29546e1f814f7d1068",
+    "paragraphs": 1482,
+    "sha256": "d0314a8e1ebdf9d65e633f88fb998e83e66664334ddcac255a931ebe3ca33ffb"
+  }
+}

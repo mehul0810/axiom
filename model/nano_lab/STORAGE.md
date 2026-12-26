@@ -2,7 +2,7 @@
 
 Use [the research review](STRATEGY.md) for the decision and experiment design.
 Keep the latest two versions of the derived cache together. The current pair
-is **2.7 and 2.8**. Earlier files required by an active consumer are dependencies.
+is **2.8 and 2.9**. Earlier files required by an active consumer are dependencies.
 An experiment directory's age alone never establishes that a file is unused.
 
 ## Reproduce the audits
@@ -37,14 +37,15 @@ original paths required by the loader and never replace them with links.
 
 ### Current cache
 
-The [2.8 freeze](../nano28/freeze.py) indexes the verified 2.7 parent
-and selected 2.8 generator by reference. The midpoint uses both files in
-memory. The [2.6 pilot](../nano26/pilot.py) arrays still supply historical
-training checks. The transaction retiring the 2.6 index registers both as
-dependencies of 2.8, sharing their existing content. Only single-block
+The [2.9 freeze](../nano29/freeze.py) indexes the original 2.8 generator
+and the answer and prose residual layers by reference. The [2.8 freeze](../nano28/freeze.py)
+retains the 2.7 parent needed by its midpoint comparison. The
+[2.6 pilot](../nano26/pilot.py) arrays still supply historical
+training checks. Both live versions register the arrays as dependencies,
+sharing their existing content. Only single-block
 keys with a verified full SHA-256 and an explicit producer version qualify.
 Carry live dependencies forward before retiring their last reference.
-Use `"$PY" -B -m model.nano28.preview --check` for a read-only preview check.
+Use `"$PY" -B -m model.nano29 --check` for a read-only preview check.
 The earlier [storage audit](STRATEGY.md) and its commands above concern
 the 2.4 and 2.5 research files. The two-version policy applies to disposable
 cache entries. It does not authorize deleting original files or evidence.

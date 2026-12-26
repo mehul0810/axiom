@@ -1,0 +1,139 @@
+{
+  "files": {
+    "tokenizer_study.py": "1a09ec697fc17bf9bdf98551636beec15f7e8a197eac0d7e6ed6d29018bd3513",
+    "prepare.py": "6d57fca9d8aad2dfdf2a1d04c28e080342e529d0ec9414837f2ccbe011fad959",
+    "data.json": "2eba6732d8ac5f35737e5dc19308cd7ba3b7b09ca12646c97843acf1a9f5e68f",
+    "tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8"
+  },
+  "arms": {
+    "original": {
+      "requested_content_ids": 16380,
+      "content_ids": 16380,
+      "unfilled_slots": 0,
+      "vocabulary_with_roles": 16384,
+      "tokenizer_sha256": "983886ec43c93d77d5d5a0500aaa15e52c9c9f8e081b9c49bb7561beb5268cfe",
+      "text_dev": {
+        "examples": 520,
+        "exact_round_trips": 520,
+        "bytes": 218082,
+        "tokens": 54502,
+        "bytes_per_token": 4.001357748339511,
+        "whitespace_fields": 40620,
+        "split_fields": 9359,
+        "split_fraction": 0.23040374199901525,
+        "max_tokens": 245,
+        "over_256_with_framing": 0
+      },
+      "code_dev": {
+        "examples": 260,
+        "exact_round_trips": 260,
+        "bytes": 62763,
+        "tokens": 30199,
+        "bytes_per_token": 2.0783138514520347,
+        "whitespace_fields": 8070,
+        "split_fields": 3572,
+        "split_fraction": 0.4426270136307311,
+        "max_tokens": 261,
+        "over_256_with_framing": 1
+      },
+      "numbers_1_to_9999": {
+        "examples": 9999,
+        "exact_round_trips": 9999,
+        "one_per_digit": 9,
+        "tokens": 22760,
+        "tokens_per_number": 2.2762276227622764
+      }
+    },
+    "digits_16k": {
+      "requested_content_ids": 16380,
+      "content_ids": 16380,
+      "unfilled_slots": 0,
+      "vocabulary_with_roles": 16384,
+      "tokenizer_sha256": "edce70b9e33d5f0660c26ff90d8d589a08b4fad8053b82a7e2bb5ee991c32ddc",
+      "text_dev": {
+        "examples": 520,
+        "exact_round_trips": 520,
+        "bytes": 218082,
+        "tokens": 51262,
+        "bytes_per_token": 4.254262416604893,
+        "whitespace_fields": 40620,
+        "split_fields": 7880,
+        "split_fraction": 0.19399310684391924,
+        "max_tokens": 224,
+        "over_256_with_framing": 0
+      },
+      "code_dev": {
+        "examples": 260,
+        "exact_round_trips": 260,
+        "bytes": 62763,
+        "tokens": 19794,
+        "bytes_per_token": 3.1708093361624736,
+        "whitespace_fields": 8070,
+        "split_fields": 3016,
+        "split_fraction": 0.37372986369268896,
+        "max_tokens": 165,
+        "over_256_with_framing": 0
+      },
+      "numbers_1_to_9999": {
+        "examples": 9999,
+        "exact_round_trips": 9999,
+        "one_per_digit": 9999,
+        "tokens": 38889,
+        "tokens_per_number": 3.8892889288928894
+      }
+    },
+    "digits_32k": {
+      "requested_content_ids": 32764,
+      "content_ids": 27949,
+      "unfilled_slots": 4815,
+      "vocabulary_with_roles": 27953,
+      "tokenizer_sha256": "1ca7c18a4dc9e42f1a52ae6cb703a77ee75f56db2f23b0a812c27d2e10428a55",
+      "text_dev": {
+        "examples": 520,
+        "exact_round_trips": 520,
+        "bytes": 218082,
+        "tokens": 49924,
+        "bytes_per_token": 4.368279785273616,
+        "whitespace_fields": 40620,
+        "split_fields": 7158,
+        "split_fraction": 0.17621861152141802,
+        "max_tokens": 216,
+        "over_256_with_framing": 0
+      },
+      "code_dev": {
+        "examples": 260,
+        "exact_round_trips": 260,
+        "bytes": 62763,
+        "tokens": 19757,
+        "bytes_per_token": 3.1767474819051476,
+        "whitespace_fields": 8070,
+        "split_fields": 3011,
+        "split_fraction": 0.3731102850061958,
+        "max_tokens": 164,
+        "over_256_with_framing": 0
+      },
+      "numbers_1_to_9999": {
+        "examples": 9999,
+        "exact_round_trips": 9999,
+        "one_per_digit": 9999,
+        "tokens": 38889,
+        "tokens_per_number": 3.8892889288928894
+      }
+    }
+  },
+  "reserved_ids": [
+    256,
+    257,
+    258,
+    259
+  ],
+  "training_rows_for_new_bpes": {
+    "prose": 3485,
+    "train_code": 1257,
+    "train_language": 5662
+  },
+  "token_counts_exclude_roles": true,
+  "device": "cpu",
+  "tokenizers": "0.23.3"
+}

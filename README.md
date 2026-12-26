@@ -142,6 +142,11 @@ numerical training and a separate reader against Nano 2.7 and raw Qwen.
 The [results](model/nano28/RESULTS.md) include public samples, three
 new assessments and retention checks. Keep the installed version unchanged.
 
+[Nano 2.9](model/nano29/README.md) tests a standalone neural update, two
+arithmetic objectives, tokenizer changes and three model sizes. See the
+[matched comparison](model/nano29/RESULTS.md) with standalone Nano 2.8,
+Pythia 70M, SmolLM2 135M and raw Qwen.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

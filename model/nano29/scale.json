@@ -1,0 +1,135 @@
+{
+  "arms": {
+    "65m": {
+      "params": 65389057,
+      "config": [
+        16384,
+        640,
+        10,
+        5,
+        12,
+        1728
+      ],
+      "config_sha256": "5f0de342c83d0426963170a7dcc48b1088959e8210e248370a9cd586b6b77187",
+      "steps": 71,
+      "before": {
+        "ce": 9.828117662075751,
+        "targets": 4175,
+        "seconds": 0.40915470803156495
+      },
+      "train": {
+        "ce": 7.109124254367365,
+        "targets": 32024,
+        "seconds": 11.81684112502262
+      },
+      "after": {
+        "ce": 6.577168361983613,
+        "targets": 4175,
+        "seconds": 0.38522854197071865
+      },
+      "dev_ce_change": -3.250949300092138,
+      "peak_bytes": 2390243370,
+      "total_seconds": 12.671958459017333,
+      "schedule_sha256": "2ec726947af94b2ae7fede43e8c8f5cdc9f46b3eb1c4e9206fd6618ab5b64778"
+    },
+    "156m": {
+      "params": 156526849,
+      "config": [
+        16384,
+        1024,
+        16,
+        8,
+        12,
+        2752
+      ],
+      "config_sha256": "b282ae3683cc379eceab12d4391ceca3cb8951d0d3022d7d80306b9e4224bbed",
+      "steps": 71,
+      "before": {
+        "ce": 9.838743751206083,
+        "targets": 4175,
+        "seconds": 0.6293831249931827
+      },
+      "train": {
+        "ce": 7.094547630547583,
+        "targets": 32024,
+        "seconds": 20.87725145899458
+      },
+      "after": {
+        "ce": 6.546669772370847,
+        "targets": 4175,
+        "seconds": 0.7510074579622597
+      },
+      "dev_ce_change": -3.2920739788352362,
+      "peak_bytes": 4129480836,
+      "total_seconds": 22.351773709000554,
+      "schedule_sha256": "2ec726947af94b2ae7fede43e8c8f5cdc9f46b3eb1c4e9206fd6618ab5b64778"
+    },
+    "296m": {
+      "params": 295749889,
+      "config": [
+        16384,
+        1024,
+        16,
+        8,
+        24,
+        2752
+      ],
+      "config_sha256": "041f265cfca2f047f01fb97642c1faaad6bacc3c8cc9aa61dfd71a8e14b7fd7b",
+      "steps": 71,
+      "before": {
+        "ce": 9.810567803754065,
+        "targets": 4175,
+        "seconds": 1.2277220420073718
+      },
+      "train": {
+        "ce": 7.169781241913066,
+        "targets": 32024,
+        "seconds": 37.88540062500397
+      },
+      "after": {
+        "ce": 6.652172004562652,
+        "targets": 4175,
+        "seconds": 1.482998957973905
+      },
+      "dev_ce_change": -3.158395799191413,
+      "peak_bytes": 6455454778,
+      "total_seconds": 40.74947612499818,
+      "schedule_sha256": "2ec726947af94b2ae7fede43e8c8f5cdc9f46b3eb1c4e9206fd6618ab5b64778"
+    }
+  },
+  "failed": null,
+  "inputs": {
+    "prose": {
+      "documents": 282,
+      "targets": 32024,
+      "bytes": 129454,
+      "text_sha256": "b9ee155b300941fb16860b0e7d03a4e50b185acf3fff15ce8808b02d702c3f99",
+      "tokens_sha256": "3e1b9726b7307339eee767b98ab0afb7057324923270c01357a4223b47ef39ca"
+    },
+    "text_dev": {
+      "documents": 35,
+      "targets": 4175,
+      "bytes": 16470,
+      "text_sha256": "ba9b6869eb19b626673483cbccd4752cd0c619824cbb2faf0107b4aefd7d7e67",
+      "tokens_sha256": "cab7114c1819cba06316a57dd898cd7efb68dc02bfbc8fae96fbc6d91b3a7a3b"
+    }
+  },
+  "files": {
+    "scale.py": "9ef692cc03ce0f621f59878bb36d5b4c22e96c8ad5faec34138b3d188aa1c604",
+    "prepare.py": "6d57fca9d8aad2dfdf2a1d04c28e080342e529d0ec9414837f2ccbe011fad959",
+    "data.json": "2eba6732d8ac5f35737e5dc19308cd7ba3b7b09ca12646c97843acf1a9f5e68f",
+    "model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+    "tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "engine.py": "d42a1a97ea466fc6ef205dc7ad9a4aba67b6b17c355525754dbcd910c2bd9c2a"
+  },
+  "seed": 1001,
+  "batch": 4,
+  "width": 256,
+  "optimizer": "Nano AdamW",
+  "device": "gpu",
+  "precision": "fp16 with fp32 master parameters",
+  "mlx": "0.33.0",
+  "tokenizers": "0.23.3",
+  "targets_include_eos": true
+}

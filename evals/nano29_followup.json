@@ -1,0 +1,1993 @@
+{
+  "scores": {
+    "public": {
+      "total": 143,
+      "counts": {
+        "axiom-nano-2.8-lm": 0,
+        "axiom-nano-2.9-separate": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 4,
+        "qwen35-4b": 91
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs": {
+        "pythia-70m": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "smollm2-135m": {
+          "gains": 0,
+          "losses": 4,
+          "delta_pp": -2.7972,
+          "p": 0.125,
+          "ci95_pp": [
+            -5.5944,
+            -0.6993
+          ]
+        },
+        "qwen35-4b": {
+          "gains": 0,
+          "losses": 91,
+          "delta_pp": -63.6364,
+          "p": 8.077935669463161e-28,
+          "ci95_pp": [
+            -71.3287,
+            -55.9441
+          ]
+        }
+      }
+    },
+    "categories": {
+      "humanevalplus": {
+        "total": 18,
+        "counts": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 13
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 13,
+            "delta_pp": -72.2222,
+            "p": 0.000244140625,
+            "ci95_pp": [
+              -88.8889,
+              -50.0
+            ]
+          }
+        }
+      },
+      "mbppplus": {
+        "total": 18,
+        "counts": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 1,
+          "qwen35-4b": 15
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 1,
+            "delta_pp": -5.5556,
+            "p": 1.0,
+            "ci95_pp": [
+              -16.6667,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 15,
+            "delta_pp": -83.3333,
+            "p": 6.103515625e-05,
+            "ci95_pp": [
+              -100.0,
+              -66.6667
+            ]
+          }
+        }
+      },
+      "polyglot": {
+        "total": 10,
+        "counts": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 0
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "repoqa": {
+        "total": 25,
+        "counts": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 25
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 25,
+            "delta_pp": -100.0,
+            "p": 5.960464477539063e-08,
+            "ci95_pp": [
+              -100.0,
+              -100.0
+            ]
+          }
+        }
+      },
+      "ifeval": {
+        "total": 26,
+        "counts": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 3,
+          "qwen35-4b": 22
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 3,
+            "delta_pp": -11.5385,
+            "p": 0.25,
+            "ci95_pp": [
+              -23.0769,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 22,
+            "delta_pp": -84.6154,
+            "p": 4.76837158203125e-07,
+            "ci95_pp": [
+              -96.1538,
+              -69.2308
+            ]
+          }
+        }
+      },
+      "bfcl": {
+        "total": 20,
+        "counts": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 13
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 13,
+            "delta_pp": -65.0,
+            "p": 0.000244140625,
+            "ci95_pp": [
+              -85.0,
+              -45.0
+            ]
+          }
+        }
+      },
+      "gsm8k": {
+        "total": 26,
+        "counts": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 3
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 3,
+            "delta_pp": -11.5385,
+            "p": 0.25,
+            "ci95_pp": [
+              -23.0769,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "fresh": {
+      "total": 80,
+      "counts": {
+        "axiom-nano-2.8-lm": 9,
+        "axiom-nano-2.9-separate": 9,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 55
+      },
+      "pairs": 40,
+      "complete": {
+        "axiom-nano-2.8-lm": 0,
+        "axiom-nano-2.9-separate": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 23
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {
+        "pythia-70m": {
+          "gains": 9,
+          "losses": 0,
+          "delta_pp": 11.25,
+          "unit_gains": 9,
+          "unit_losses": 0,
+          "p": 0.00390625,
+          "ci95_pp": [
+            5.0,
+            17.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "smollm2-135m": {
+          "gains": 9,
+          "losses": 0,
+          "delta_pp": 11.25,
+          "unit_gains": 9,
+          "unit_losses": 0,
+          "p": 0.00390625,
+          "ci95_pp": [
+            5.0,
+            17.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "qwen35-4b": {
+          "gains": 3,
+          "losses": 49,
+          "delta_pp": -57.5,
+          "unit_gains": 2,
+          "unit_losses": 29,
+          "p": 4.628673195838928e-07,
+          "ci95_pp": [
+            -71.25,
+            -42.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 23,
+            "delta_pp": -57.5,
+            "p": 2.384185791015625e-07,
+            "ci95_pp": [
+              -72.5,
+              -42.5
+            ]
+          }
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 12,
+          "counts": {
+            "axiom-nano-2.8-lm": 1,
+            "axiom-nano-2.9-separate": 1,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 12
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 1,
+              "losses": 0,
+              "delta_pp": 8.3333,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                25.0
+              ]
+            },
+            "smollm2-135m": {
+              "gains": 1,
+              "losses": 0,
+              "delta_pp": 8.3333,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                25.0
+              ]
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 11,
+              "delta_pp": -91.6667,
+              "p": 0.0009765625,
+              "ci95_pp": [
+                -100.0,
+                -75.0
+              ]
+            }
+          }
+        },
+        "code": {
+          "total": 16,
+          "counts": {
+            "axiom-nano-2.8-lm": 1,
+            "axiom-nano-2.9-separate": 1,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 11
+          },
+          "pairs": 8,
+          "complete": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 5
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 1,
+              "losses": 0,
+              "delta_pp": 6.25,
+              "unit_gains": 1,
+              "unit_losses": 0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                18.75
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "smollm2-135m": {
+              "gains": 1,
+              "losses": 0,
+              "delta_pp": 6.25,
+              "unit_gains": 1,
+              "unit_losses": 0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                18.75
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 10,
+              "delta_pp": -62.5,
+              "unit_gains": 0,
+              "unit_losses": 6,
+              "p": 0.03125,
+              "ci95_pp": [
+                -87.5,
+                -31.25
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 5,
+                "delta_pp": -62.5,
+                "p": 0.0625,
+                "ci95_pp": [
+                  -87.5,
+                  -25.0
+                ]
+              }
+            }
+          }
+        },
+        "extraction": {
+          "total": 12,
+          "counts": {
+            "axiom-nano-2.8-lm": 2,
+            "axiom-nano-2.9-separate": 2,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 11
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 2,
+              "losses": 0,
+              "delta_pp": 16.6667,
+              "p": 0.5,
+              "ci95_pp": [
+                0.0,
+                41.6667
+              ]
+            },
+            "smollm2-135m": {
+              "gains": 2,
+              "losses": 0,
+              "delta_pp": 16.6667,
+              "p": 0.5,
+              "ci95_pp": [
+                0.0,
+                41.6667
+              ]
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 9,
+              "delta_pp": -75.0,
+              "p": 0.00390625,
+              "ci95_pp": [
+                -100.0,
+                -50.0
+              ]
+            }
+          }
+        },
+        "language": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.8-lm": 5,
+            "axiom-nano-2.9-separate": 5,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 21
+          },
+          "pairs": 20,
+          "complete": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 7
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 5,
+              "losses": 0,
+              "delta_pp": 12.5,
+              "unit_gains": 5,
+              "unit_losses": 0,
+              "p": 0.0625,
+              "ci95_pp": [
+                5.0,
+                22.5
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "smollm2-135m": {
+              "gains": 5,
+              "losses": 0,
+              "delta_pp": 12.5,
+              "unit_gains": 5,
+              "unit_losses": 0,
+              "p": 0.0625,
+              "ci95_pp": [
+                5.0,
+                22.5
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "qwen35-4b": {
+              "gains": 3,
+              "losses": 19,
+              "delta_pp": -40.0,
+              "unit_gains": 2,
+              "unit_losses": 12,
+              "p": 0.012939453125,
+              "ci95_pp": [
+                -60.0,
+                -17.5
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 7,
+                "delta_pp": -35.0,
+                "p": 0.015625,
+                "ci95_pp": [
+                  -55.0,
+                  -15.0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "mixed": {
+        "total": 24,
+        "counts": {
+          "axiom-nano-2.8-lm": 3,
+          "axiom-nano-2.9-separate": 3,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 23
+        },
+        "pairs": 12,
+        "complete": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 11
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "unit_gains": 0,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 3,
+            "losses": 0,
+            "delta_pp": 12.5,
+            "unit_gains": 3,
+            "unit_losses": 0,
+            "p": 0.25,
+            "ci95_pp": [
+              0.0,
+              25.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "smollm2-135m": {
+            "gains": 3,
+            "losses": 0,
+            "delta_pp": 12.5,
+            "unit_gains": 3,
+            "unit_losses": 0,
+            "p": 0.25,
+            "ci95_pp": [
+              0.0,
+              25.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 20,
+            "delta_pp": -83.3333,
+            "unit_gains": 0,
+            "unit_losses": 11,
+            "p": 0.0009765625,
+            "ci95_pp": [
+              -100.0,
+              -62.5
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 11,
+              "delta_pp": -91.6667,
+              "p": 0.0009765625,
+              "ci95_pp": [
+                -100.0,
+                -75.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "confirm": {
+      "total": 80,
+      "counts": {
+        "axiom-nano-2.8-lm": 7,
+        "axiom-nano-2.9-separate": 7,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 40
+      },
+      "pairs": 40,
+      "complete": {
+        "axiom-nano-2.8-lm": 0,
+        "axiom-nano-2.9-separate": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 13
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {
+        "pythia-70m": {
+          "gains": 7,
+          "losses": 0,
+          "delta_pp": 8.75,
+          "unit_gains": 7,
+          "unit_losses": 0,
+          "p": 0.015625,
+          "ci95_pp": [
+            3.75,
+            15.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "smollm2-135m": {
+          "gains": 7,
+          "losses": 0,
+          "delta_pp": 8.75,
+          "unit_gains": 7,
+          "unit_losses": 0,
+          "p": 0.015625,
+          "ci95_pp": [
+            3.75,
+            15.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "qwen35-4b": {
+          "gains": 2,
+          "losses": 35,
+          "delta_pp": -41.25,
+          "unit_gains": 1,
+          "unit_losses": 24,
+          "p": 1.5497207641601562e-06,
+          "ci95_pp": [
+            -53.75,
+            -28.75
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 13,
+            "delta_pp": -32.5,
+            "p": 0.000244140625,
+            "ci95_pp": [
+              -47.5,
+              -17.5
+            ]
+          }
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 12,
+          "counts": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 9
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "smollm2-135m": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 9,
+              "delta_pp": -75.0,
+              "p": 0.00390625,
+              "ci95_pp": [
+                -100.0,
+                -50.0
+              ]
+            }
+          }
+        },
+        "code": {
+          "total": 16,
+          "counts": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 11
+          },
+          "pairs": 8,
+          "complete": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 3
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "unit_gains": 0,
+              "unit_losses": 0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "smollm2-135m": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "unit_gains": 0,
+              "unit_losses": 0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 11,
+              "delta_pp": -68.75,
+              "unit_gains": 0,
+              "unit_losses": 8,
+              "p": 0.0078125,
+              "ci95_pp": [
+                -87.5,
+                -56.25
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 3,
+                "delta_pp": -37.5,
+                "p": 0.25,
+                "ci95_pp": [
+                  -75.0,
+                  -12.5
+                ]
+              }
+            }
+          }
+        },
+        "extraction": {
+          "total": 12,
+          "counts": {
+            "axiom-nano-2.8-lm": 4,
+            "axiom-nano-2.9-separate": 4,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 7
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 4,
+              "losses": 0,
+              "delta_pp": 33.3333,
+              "p": 0.125,
+              "ci95_pp": [
+                8.3333,
+                58.3333
+              ]
+            },
+            "smollm2-135m": {
+              "gains": 4,
+              "losses": 0,
+              "delta_pp": 33.3333,
+              "p": 0.125,
+              "ci95_pp": [
+                8.3333,
+                58.3333
+              ]
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 3,
+              "delta_pp": -25.0,
+              "p": 0.25,
+              "ci95_pp": [
+                -50.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "language": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.8-lm": 3,
+            "axiom-nano-2.9-separate": 3,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 13
+          },
+          "pairs": 20,
+          "complete": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 4
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 3,
+              "losses": 0,
+              "delta_pp": 7.5,
+              "unit_gains": 3,
+              "unit_losses": 0,
+              "p": 0.25,
+              "ci95_pp": [
+                0.0,
+                15.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "smollm2-135m": {
+              "gains": 3,
+              "losses": 0,
+              "delta_pp": 7.5,
+              "unit_gains": 3,
+              "unit_losses": 0,
+              "p": 0.25,
+              "ci95_pp": [
+                0.0,
+                15.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "qwen35-4b": {
+              "gains": 2,
+              "losses": 12,
+              "delta_pp": -25.0,
+              "unit_gains": 1,
+              "unit_losses": 7,
+              "p": 0.0703125,
+              "ci95_pp": [
+                -45.0,
+                -7.5
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 4,
+                "delta_pp": -20.0,
+                "p": 0.125,
+                "ci95_pp": [
+                  -40.0,
+                  -5.0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "mixed": {
+        "total": 24,
+        "counts": {
+          "axiom-nano-2.8-lm": 4,
+          "axiom-nano-2.9-separate": 4,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 16
+        },
+        "pairs": 12,
+        "complete": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 6
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "unit_gains": 0,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 4,
+            "losses": 0,
+            "delta_pp": 16.6667,
+            "unit_gains": 4,
+            "unit_losses": 0,
+            "p": 0.125,
+            "ci95_pp": [
+              4.1667,
+              29.1667
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "smollm2-135m": {
+            "gains": 4,
+            "losses": 0,
+            "delta_pp": 16.6667,
+            "unit_gains": 4,
+            "unit_losses": 0,
+            "p": 0.125,
+            "ci95_pp": [
+              4.1667,
+              29.1667
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 12,
+            "delta_pp": -50.0,
+            "unit_gains": 0,
+            "unit_losses": 9,
+            "p": 0.00390625,
+            "ci95_pp": [
+              -70.8333,
+              -29.1667
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 6,
+              "delta_pp": -50.0,
+              "p": 0.03125,
+              "ci95_pp": [
+                -75.0,
+                -25.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "old_fresh": {
+      "total": 160,
+      "counts": {
+        "axiom-nano-2.8-lm": 15,
+        "axiom-nano-2.9-separate": 16
+      },
+      "pairs": 80,
+      "complete": {
+        "axiom-nano-2.8-lm": 0,
+        "axiom-nano-2.9-separate": 0
+      },
+      "raw": {
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 0.625,
+        "lost_ids": [],
+        "unit_gains": 1,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          1.875
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {},
+      "tasks": {
+        "calculation": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        },
+        "extraction": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.8-lm": 14,
+            "axiom-nano-2.9-separate": 15
+          },
+          "raw": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 1.6667,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              5.0
+            ]
+          },
+          "vs": {}
+        },
+        "language": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.8-lm": 1,
+            "axiom-nano-2.9-separate": 1
+          },
+          "pairs": 20,
+          "complete": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {}
+        }
+      },
+      "mixed": {
+        "total": 120,
+        "counts": {
+          "axiom-nano-2.8-lm": 14,
+          "axiom-nano-2.9-separate": 15
+        },
+        "pairs": 60,
+        "complete": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0
+        },
+        "raw": {
+          "gains": 1,
+          "losses": 0,
+          "delta_pp": 0.8333,
+          "lost_ids": [],
+          "unit_gains": 1,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            2.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {}
+      }
+    },
+    "old_confirm": {
+      "total": 80,
+      "counts": {
+        "axiom-nano-2.8-lm": 8,
+        "axiom-nano-2.9-separate": 9
+      },
+      "pairs": 40,
+      "complete": {
+        "axiom-nano-2.8-lm": 0,
+        "axiom-nano-2.9-separate": 0
+      },
+      "raw": {
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 1.25,
+        "lost_ids": [],
+        "unit_gains": 1,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          3.75
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {},
+      "tasks": {
+        "calculation": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        },
+        "extraction": {
+          "total": 40,
+          "counts": {
+            "axiom-nano-2.8-lm": 8,
+            "axiom-nano-2.9-separate": 9
+          },
+          "raw": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 2.5,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              7.5
+            ]
+          },
+          "vs": {}
+        }
+      },
+      "mixed": {
+        "total": 80,
+        "counts": {
+          "axiom-nano-2.8-lm": 8,
+          "axiom-nano-2.9-separate": 9
+        },
+        "pairs": 40,
+        "complete": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0
+        },
+        "raw": {
+          "gains": 1,
+          "losses": 0,
+          "delta_pp": 1.25,
+          "lost_ids": [],
+          "unit_gains": 1,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.75
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {}
+      }
+    },
+    "old_transfer": {
+      "total": 120,
+      "counts": {
+        "axiom-nano-2.8-lm": 9,
+        "axiom-nano-2.9-separate": 11
+      },
+      "pairs": 60,
+      "complete": {
+        "axiom-nano-2.8-lm": 0,
+        "axiom-nano-2.9-separate": 0
+      },
+      "raw": {
+        "gains": 2,
+        "losses": 0,
+        "delta_pp": 1.6667,
+        "lost_ids": [],
+        "unit_gains": 2,
+        "unit_losses": 0,
+        "p": 0.5,
+        "ci95_pp": [
+          0.0,
+          4.1667
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {},
+      "tasks": {
+        "calculation": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.8-lm": 0,
+            "axiom-nano-2.9-separate": 0
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        },
+        "extraction": {
+          "total": 60,
+          "counts": {
+            "axiom-nano-2.8-lm": 9,
+            "axiom-nano-2.9-separate": 11
+          },
+          "raw": {
+            "gains": 2,
+            "losses": 0,
+            "delta_pp": 3.3333,
+            "lost_ids": [],
+            "p": 0.5,
+            "ci95_pp": [
+              0.0,
+              8.3333
+            ]
+          },
+          "vs": {}
+        }
+      },
+      "mixed": {
+        "total": 120,
+        "counts": {
+          "axiom-nano-2.8-lm": 9,
+          "axiom-nano-2.9-separate": 11
+        },
+        "pairs": 60,
+        "complete": {
+          "axiom-nano-2.8-lm": 0,
+          "axiom-nano-2.9-separate": 0
+        },
+        "raw": {
+          "gains": 2,
+          "losses": 0,
+          "delta_pp": 1.6667,
+          "lost_ids": [],
+          "unit_gains": 2,
+          "unit_losses": 0,
+          "p": 0.5,
+          "ci95_pp": [
+            0.0,
+            4.1667
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {}
+      }
+    }
+  },
+  "retention": {
+    "groups": {
+      "familiar": {
+        "total": 1792,
+        "before": 793,
+        "after": 793,
+        "gains": 0,
+        "losses": 0,
+        "lost_ids": []
+      },
+      "earlier": {
+        "total": 384,
+        "before": 270,
+        "after": 270,
+        "gains": 0,
+        "losses": 0,
+        "lost_ids": []
+      }
+    },
+    "prose": {
+      "rows": 331,
+      "targets": 36217,
+      "before": 6.117894220356122,
+      "after": 5.590198860112633
+    },
+    "total": 2176,
+    "before": 1063,
+    "after": 1063,
+    "gains": 0,
+    "losses": 0
+  },
+  "checks": {
+    "public_gain": false,
+    "replicated_gain": false,
+    "no_lost_successes": true,
+    "retention": true,
+    "prose_preserved": true,
+    "no_malformed_edits": true
+  },
+  "edits": {
+    "holdout": {
+      "changed": 3,
+      "malformed": 0
+    },
+    "code": {
+      "changed": 0,
+      "malformed": 0
+    },
+    "expanded": {
+      "changed": 0,
+      "malformed": 0
+    },
+    "fresh": {
+      "changed": 1,
+      "malformed": 0
+    },
+    "confirm": {
+      "changed": 1,
+      "malformed": 0
+    },
+    "old_fresh": {
+      "changed": 7,
+      "malformed": 0
+    },
+    "old_confirm": {
+      "changed": 4,
+      "malformed": 0
+    },
+    "old_transfer": {
+      "changed": 12,
+      "malformed": 0
+    }
+  },
+  "identity": {
+    "files": {
+      "evals/nano29_followup.py": "08893b29631d0ceb9f06c84fa931503aed6375d6c99c6147eb0d7665038a8355",
+      "evals/nano29.py": "757dcf50184d124dc876db800b2ef3c771b8bb52dada06abce5905fcd34581fa",
+      "evals/nano29_repeat.json": "6233b902685dd937200cbafcb980b0014b528207aa97d48bcab84ee40b3474b9",
+      "evals/nano29_results.json": "d2783f85e7d16cba4ed74dadc1bdddb5976fde7276e588ce17ad71f0ecf20ed2",
+      "evals/nano29_first.json": "abf4885dd2aed30af76b3049c03d7c639e6dec331a15827b61481bc8c2567faf",
+      "model/nano29/separate.json": "e667d52b58aa7d344ce3484963042a775c6166be0b7616053616feef44288f88"
+    },
+    "items": "69969c518142f16ab0c095353b8333c8e4cb3fa608f05172f0d724e9f53dd5ba"
+  },
+  "verdicts": "66b74df9591cb9d2e5b4f4ca916611df5daf1f4e7c682abfd482e7daf5639f93",
+  "reused": 230,
+  "graded": 0,
+  "distinct": 0
+}

@@ -1,0 +1,75 @@
+{
+  "identity": {
+    "model/nano29/books.py": "b1660525ca0867aea5cd2900a8b2746eb1bc9d2797c5b5c68333718479cf2ae6",
+    "model/nano29/programs.py": "341d8c18e8d75003b71257826af64a2752785c9e2890667871010f409c650df3",
+    "model/nano_lab/corpus.py": "d3e25851dbd14001207076095e77bb4ae839cfde150eee9676bce121c705c462",
+    "model/nano28/prepare.py": "4daabd9204631ec00f721bd8f684d063c19f10f31043f7fe4202c46339ab2de5",
+    "model/nano_lab/budget.py": "16c77a1220f5c72fded81af8ea020a0ab2025505622658ece74232380dc31f5f",
+    "evals/nano29_controls.py": "2e4b1456e0a0e5faf5b77f698849b78af6a8b4fb86df0f4bbc481593fe3f574f",
+    "model/nano29/prepare.py": "6d57fca9d8aad2dfdf2a1d04c28e080342e529d0ec9414837f2ccbe011fad959",
+    "model/nano29/sources.json": "b60b46a5fc8f78dc8f5d528f7ea9cb5d049a79bd9dbeb9f31ef48784697e769d",
+    "model/nano28/data.json": "78e1b7eddbe4215bebf2b29dfa2174676a6e3a2a26882176510f68e6d473ef13",
+    "evals/nano29_samples.json": "569594267a4854569bd0c6bd3836544d7313379483fc2d3166a9fefa37388076",
+    "test_nano29_programs.py": "2cffe195d4a6a07d00f16ccff4581dc9c4d57be9a7d6b3428240a3dcd9cf30d7",
+    "model/nano29/PLAN.md": "30bdcb16fecfcdec4b461f3e4313a89cb3a47eea259aa45939e2b7d62c2d39f8"
+  },
+  "sha": "485135a3efe8cb729bf67a525a69201a85e1aaa9ae8e1257f9aa7136c213dea2",
+  "audit": {
+    "books": {
+      "george-eliot_silas-marner": 87,
+      "robert-louis-stevenson_treasure-island": 244,
+      "anne-bronte_agnes-grey": 120,
+      "jerome-k-jerome_three-men-in-a-boat": 400,
+      "anthony-trollope_the-warden": 165,
+      "arthur-conan-doyle_the-adventures-of-sherlock-holmes": 116,
+      "benjamin-franklin_the-autobiography-of-benjamin-franklin": 79,
+      "charles-darwin_the-voyage-of-the-beagle": 93,
+      "charles-dickens_great-expectations": 600,
+      "charlotte-bronte_jane-eyre": 412,
+      "elizabeth-gaskell_north-and-south": 236,
+      "george-macdonald_the-princess-and-the-goblin": 132,
+      "henry-david-thoreau_walden": 80,
+      "jane-austen_pride-and-prejudice": 329,
+      "l-m-montgomery_anne-of-green-gables": 261,
+      "louisa-may-alcott_little-women": 220,
+      "mary-shelley_frankenstein": 109,
+      "oscar-wilde_the-picture-of-dorian-gray": 160,
+      "wilkie-collins_the-moonstone": 493
+    },
+    "indices": "31c0ff26fae5d5130677b2244c90bd2365d64c2f9be41ad6b754f5f558d5dbed",
+    "algorithms": {
+      "families": 48,
+      "examples": 1564,
+      "by_kind": {
+        "implement": 48,
+        "repair": 14,
+        "trace": 1502
+      },
+      "reference_checks": 1502,
+      "verified_repairs": 14
+    },
+    "counts": {
+      "guard": 864,
+      "dev": 282,
+      "code_dev": 260,
+      "prose": 3485,
+      "text_dev": 520,
+      "text_test": 331,
+      "train_code": 1257,
+      "train_language": 5662,
+      "replay": 2876,
+      "arithmetic": 9156,
+      "aux": 9156,
+      "drills": 2048
+    },
+    "code": {
+      "trace": 1211,
+      "implement": 39,
+      "repair": 7
+    },
+    "prose": 395421,
+    "text_dev": 55022,
+    "text_test": 36217,
+    "supervised": 111474
+  }
+}

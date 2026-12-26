@@ -1,0 +1,10 @@
+{
+  "sample": "defec679b49e976a9bb221fbc830ff8d8841d397daacbfb32e239ef8faf70d8f",
+  "files": {
+    "axiom-nano-2.8-lm": "e84976424d0d3dfb22b23780eafb9466fbde98b727b02be39e7875d178d5542e",
+    "axiom-nano-2.9-separate": "ea425ecd104266fab4aa27d2cfeb1d68f1829826bd07472e67b70faa6c816ba1",
+    "pythia-70m": "26e04854b6c74fc1d203d4d8637ca27457056b7f62486362a2dc24585b70aa66",
+    "smollm2-135m": "db8248f1015349dda05e0bda536114db3794d5b2b22f61b8bdd25795515faf61",
+    "qwen35-4b": "99c8848cda1488f50e40a4591156d43e41ac7d69c5dbc7322a3e48ca7e2fdb28"
+  }
+}

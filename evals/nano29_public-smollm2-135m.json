@@ -1,0 +1,43 @@
+{
+  "identity": {
+    "tasks": "40940d98e8ea87d0ef0446fe965ca0a94e4565a7078c9619d0af69aecfff5285",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "cf0258f8265e546749ed9b23b016d72f5c466dd384c5a5f73da3f740995bbeda",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "plan": "30bdcb16fecfcdec4b461f3e4313a89cb3a47eea259aa45939e2b7d62c2d39f8",
+    "worker": "d4131523695df92d33a83eed31b98f8891976f9c73ef9905951d3668e81f6a61",
+    "model": {
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "params": 134515008,
+      "source_dtype": "bfloat16",
+      "files": {
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+      },
+      "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "precision": "fp16",
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "format": "plain",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "tokenizers": "0.23.3"
+    },
+    "source": "92038b2667fe8b771e93f5237c8233627c6c665f8131aea9fc950bafa15ee2bd"
+  },
+  "sha": "49852f5bc2da59cb9f4fead74a42527a84bae6cfc01f7bd8cf346de5778b10ea"
+}

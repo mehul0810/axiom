@@ -1,0 +1,46 @@
+{
+  "identity": {
+    "files": {
+      "FOLLOWUP.md": "f69c2cd0e96290a46ce0b9d4d405652d2b7a3e5e1eae28c1cac6d6caa57d4d80",
+      "separate.py": "201da07cb08e1d3de19e9d83091ec752427ee217b73be05f6644733a5def6b68",
+      "candidate.json": "b979cb4e690dea9637f76bc2f0ff705d4039240e319d59ae63a1af2c8af00ce4",
+      "fit.json": "103cefa2a893b7bb6ee8b166238fcc2597874beeb3d11a01c0c74291f4f5e438"
+    },
+    "parent": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62"
+  },
+  "run": {
+    "seed": 2906,
+    "batch": 12,
+    "rate": 0.0005,
+    "steps": 291,
+    "rows": 3485,
+    "targets": 395421,
+    "padded": 455168,
+    "seconds": 15.450719041982666
+  },
+  "development": {
+    "guard": {
+      "before": 251,
+      "after": 252,
+      "lost": 0,
+      "gained": 1
+    },
+    "dev": {
+      "before": 23,
+      "after": 25,
+      "lost": 0,
+      "gained": 2
+    },
+    "code_dev": {
+      "before": 8,
+      "after": 8,
+      "lost": 0,
+      "gained": 0
+    }
+  },
+  "targets": 55022,
+  "before": 6.041954254342297,
+  "after": 5.51337207482064,
+  "parameters": 74484737,
+  "weights": "0736a8c739bd108c4b503b4eee80c0fd01f5771366887f3f5a01cc163124a26f"
+}

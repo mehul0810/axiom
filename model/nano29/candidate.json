@@ -1,0 +1,21 @@
+{
+  "files": {
+    "nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+    "nano/config.json": "5f0de342c83d0426963170a7dcc48b1088959e8210e248370a9cd586b6b77187",
+    "nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+    "nano21/apple.py": "f295b708fb030ef0317e4eff7d0c3d24373b8e038e74774eefdddd934899144d",
+    "nano_lab/extension.py": "d2e5dd95e4895e8ed0f989109f3055c4157f0874a3115d414f015cf312dfd588",
+    "nano29/runtime.py": "229a4550a80f394023e2e7801c13f8f333dc1975e6f2f3a1c0cc3b47e2a4cae3",
+    "nano29/__main__.py": "0c9ff2a537c431c37468bc36e2557385f37283e395eff0fb096c57068be912d0",
+    "nano29/fit.json": "103cefa2a893b7bb6ee8b166238fcc2597874beeb3d11a01c0c74291f4f5e438",
+    "nano29/data.json": "2eba6732d8ac5f35737e5dc19308cd7ba3b7b09ca12646c97843acf1a9f5e68f",
+    "nano29/train.py": "450008f84cf2793e6cf99828b65ebe21b9b0105b7f893e82319b6048a4abd7ae",
+    "nano28/candidate.json": "0710965557cbad0c29503d5190aab4fac09b75a2065f982c037ffd0c695500cd"
+  },
+  "parent": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62",
+  "weights": "fa4317c6e53af1d168c930134a5e88622b5ae96336d63b9b3e91630cd17c206a",
+  "margin": 0.55,
+  "params": 69936897
+}

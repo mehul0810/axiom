@@ -1,0 +1,43 @@
+{
+  "identity": {
+    "tasks": "57d9fe7ead3fa93a8fb2c3c5578054010e6ffb26ecf92e708799d719fab60cbb",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "2cdcc11c09353a844b66970e3a25dee5ab6bc747655ae8c26159aa9f870aec1d",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "plan": "30bdcb16fecfcdec4b461f3e4313a89cb3a47eea259aa45939e2b7d62c2d39f8",
+    "worker": "d4131523695df92d33a83eed31b98f8891976f9c73ef9905951d3668e81f6a61",
+    "model": {
+      "repo": "EleutherAI/pythia-70m",
+      "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+      "params": 70426624,
+      "source_dtype": "float16",
+      "files": {
+        "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+        "model.safetensors": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+        "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+        "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      },
+      "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "precision": "fp16",
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "format": "plain",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "tokenizers": "0.23.3"
+    },
+    "source": "92038b2667fe8b771e93f5237c8233627c6c665f8131aea9fc950bafa15ee2bd"
+  },
+  "sha": "8b883c82db620f4211e3d62b16f5ec19f548298d721e1e0aecc08101a1d591a4"
+}

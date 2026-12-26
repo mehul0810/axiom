@@ -1,0 +1,42 @@
+{
+  "identity": {
+    "tasks": "c84f9e82bc93733626571557d57d0ee1d50a63d4e4079dfee7fc833ad0d0fdd9",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "7e1183b402be8fbe6cc2953ed40c0d845bb1d3253e46ef3bbd981f773531a9ff",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "files": {
+      "evals/nano29_worker.py": "09a1b9bff927889ebf1ea9869371a1f0fe1d4560c203d58d1542abe850bd599f",
+      "evals/nano29_refs.py": "92038b2667fe8b771e93f5237c8233627c6c665f8131aea9fc950bafa15ee2bd",
+      "evals/nano29_controls.py": "2e4b1456e0a0e5faf5b77f698849b78af6a8b4fb86df0f4bbc481593fe3f574f",
+      "evals/nano28_collect.py": "39ad31c647a3e2e592670af7aab5db53be2aeeed446b662664867c161dbd081a",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano22_retention.py": "a5c5e2243a3e01d9e74dd134cbebb5866b45e5365f6e80aa692d37a2314e5156",
+      "evals/public.py": "aa21b32610298a19670ee7d71eabbaef1781b756eb4ec774ea0b36beedfb37e6",
+      "evals/public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+      "evals/nano29_collect.py": "b955119dca93e0d47e7e99118229f530807a91b529f70056813fd66d31095708",
+      "model/nano29/candidate.json": "b979cb4e690dea9637f76bc2f0ff705d4039240e319d59ae63a1af2c8af00ce4",
+      "evals/nano29_samples.json": "569594267a4854569bd0c6bd3836544d7313379483fc2d3166a9fefa37388076",
+      "evals/nano28_first.json": "27522929abd3c8b9f2bc5bda77bd67f9a48aabcac0130b5b2ef718bf84b3197b",
+      "evals/nano28_extra_first.json": "aab4469d282ba85365cdd11dff254de40f8679c7001a37457be8d0674ac5efd5",
+      "model/nano29/data.json": "2eba6732d8ac5f35737e5dc19308cd7ba3b7b09ca12646c97843acf1a9f5e68f",
+      "evals/nano29_axiom-nano-2.8-lm.json": "ce5758729d57b763692f8ffe805797412d3799e227ed53246bd88479ce50d5e7",
+      "evals/nano29_qwen35-4b.json": "b3950a44552660fdf9be39dfd76e3d0985efbdd06ee5436c3e9e727217b38613",
+      "evals/nano29_independent-pythia-70m.json": "1a5662a4f37f15af6737149d1d2f4aa2528e2c7cc299ecbb6474a06d4779ed10",
+      "evals/nano29_independent-smollm2-135m.json": "b5d4af2209107c3e51451c85addf6de2eaa14f31fe4215864e5851afada931f8",
+      "evals/nano29_public-pythia-70m.json": "c33cdaca246c430673ecad3f691fcaac54ff88e562faa43cd6ce60614fe38c79",
+      "evals/nano29_public-smollm2-135m.json": "ebb92abd78bb09b4cc31381636aba44eb864772f248040ca1b5eb57730d3e7bb"
+    }
+  },
+  "runs": {
+    "candidate": "5c8f5901fc3a1e3a26eff91cc41a017cb80259d97e9d3d6a1b9453ce10ddc951",
+    "retention": "12d65cbe01918d6afff98c8984d4590c4a73b18bb42baad112d9b2091607ecd8"
+  }
+}
