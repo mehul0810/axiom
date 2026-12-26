@@ -1,0 +1,145 @@
+{
+  "identity": {
+    "source": {
+      "nano22_collect.py": "4b5cdc0ff31d0f0722ad75cc72f012e3fbcb86b24299008439019011407d7577",
+      "nano22_worker.py": "762187c180b467e89920878a3a3265084673c92267c163b75af985536f872f67",
+      "fits.json": "b99736677c6312957411804f18a2c5140cc57da060954bc21cc9981f2a6902cc",
+      "nano22_controls.json": "dba506dca89007d0bb244bab2190af712b411c4fcbb3b96ef3df73d6b329b34f",
+      "nano21_results.json": "345520a137412804a4eb4c4c8542ecc2ba72b69189ea6f8c8e51975f67032161",
+      "nano21.py": "ba34262d30cec9c67d197f5e8cf71312c7fbeec594b73e243c37bff836d6dab2",
+      "nano21_language.py": "8028fedfca5225aa2ad5f5f48daa86298e07f6bbce77c84b2a024cb2e1f3ebc4",
+      "unseen19.py": "2b87b320b2d3493393a113d230e4ea79a655ae49583aa43db76583fc2eab70fa",
+      "unseen22.py": "3b71a01e15b7b2f4c0cd5a2113585d88e2e596d8edea5e8c62b269ed0a826fb5",
+      "nano22.py": "b2c02c489ab28955da175d3ce040cdf636f02513c0315628221813c90b68f0e8",
+      "public.py": "aa21b32610298a19670ee7d71eabbaef1781b756eb4ec774ea0b36beedfb37e6",
+      "nano19.py": "903978ce54ca5a72b7286eaab4e75da2b421b6dc31077cf322af2b93d3d4529f",
+      "nano18.py": "eabf9bf481996f8770db87980bbb3cb0f8edd3999b6397c758ed69d7023b8923",
+      "nano11_gate.py": "cb3b4c69bf6bff39000f60c1f1ac13698f1964bd12ab74450cde8e20fdbe7491",
+      "unseen20.py": "8ae8f57996e99f1194360ab91c1b9656627d34b68194a282eee17bbf87e8e239",
+      "unseen21.py": "91b31a3affb3bd5ee5d9adc10024ac2106cba92e98bc0190dbe7684afafbcf2d",
+      "holdout18.py": "3c84a2bb06ac71af9b6bfa94a0e74e432c7189629794fd8c5131d1498359aeb0",
+      "holdout18_code.py": "5d9fef50b211711275ea42652ab1c977bdad76d92dd8d3add01e520e3edcbbfc",
+      "public_code.py": "cd58266e7ce48670ae4c59180c87668bc3328ff430e7771c800a060e6b0e55ad",
+      "public_tasks.py": "2c7db77588f95dd8416872c9fd22146db2400f237b98c2a4e297923ee3725bfa",
+      "public_repoqa.py": "d95ae960138bf8997640031e300fec6352a8ae0a2c1b7e3e1dbe9f98c134f3dd",
+      "nano22_retention.py": "a5c5e2243a3e01d9e74dd134cbebb5866b45e5365f6e80aa692d37a2314e5156",
+      "nano22_retention.json": "e72b0272ceccb574d012d67327bbdbcabda0a3fe0f74a13e216e74857f258a8d",
+      "checks.py": "8ab783f2325183ea637143dc646e39c420d745898628ca96a8701f1a683173d5"
+    },
+    "packets": {
+      "dev-instruction": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "77a5fff34cb5596b897843da52e4c56ddde41ac0e95a659e706e0daa726f3706",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      },
+      "dev-program": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "6d3c70aa5c7d0f4c7d336b07dbc0440be763a4b610519c2345b7e769ed5a20e2",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      },
+      "blind": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "552bf36cd0c586be8649aa704b50ed44eee33372e2943ddcc3ed049bb81dee18",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      },
+      "new": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "86334926ddca7d6b63119efdad4588e6a6854d7bf83a9f40b1c6cbedc9c7a130",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      },
+      "fresh": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "54464490694289a24daa567ea3bfc29a92c52883f2df94ae1bd6646ec910f3f5",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      },
+      "unseen": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "e5436c3ddfbc74458994943ea9202468073173c6973e8295580c40914f948599",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      },
+      "holdout": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "933d0b999d0b755ae84694b9e73a77c47a17d54db392f90e783fdfd768c33337",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      },
+      "code": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "b1f06d0228cc934c5f5605959d751238dcd71fdde56207674dd0a9793c6f1bb2",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      },
+      "expanded": {
+        "context": 2048,
+        "max_tokens": 384,
+        "device": "gpu",
+        "decoding": "greedy",
+        "packet_sha256": "142829705629ce9090f39935ec955ddeef8a3f0cfee2a180b7ac9ed4b8cbcfda",
+        "worker": {
+          "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+          "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+        }
+      }
+    },
+    "tests": {
+      "dev-instruction": "0866760958dbe4bf963cc89b85b96da18ddf90baaf2be77cda43aba0683fa0f9",
+      "dev-program": "2d2f0226789f6a193be1ff812d0591e39768a7dff7e3b3aa1820eb182a3615d5",
+      "blind": "88b4d5329005aa367ec686365ea79070227d5d834aac83de701d51134faea94d",
+      "new": "7f1fa4cc51613781d9ff0230396ab0f026cde6c0f3fc2a6845642e3e3b88355d",
+      "fresh": "4b23effe54ee9cfd9db17ecb7ab4df0255c44f75263bf2d7ae659baaa76e6dca",
+      "unseen": "d8570063e72cfdae256d4b8b8d3479e8e5654229d4264291d9715118b1b277e2",
+      "holdout": "383ed0dfcfc2b03dff8a95e4bc9c04d28f68d4e6ef735a23af3ae807da86f78d",
+      "code": "177d6755be23c74ce8b6984fd2cae10be268b2b4b4e6df3b1c8538e64ec8b09b",
+      "expanded": "031e01020b71f6b53ee528973aecea7f45451ce66ac90fd2a29faf4b79c9d425"
+    }
+  },
+  "axiom-nano-2.1-lm": "a8c8bddf0ae23acd420b8af53a253d5c09a47b6e9b34ef208cef5398f3aefd3f",
+  "repeat": "510fd7855b2a56d35a0a7a127c2e105f575b93e01acb565f6aef64979b4b12be",
+  "diverse": "9aebd68d680149aa6483d2afd9d1be665087f9888e7aa1fc06cefe0e2fc5cee9"
+}
