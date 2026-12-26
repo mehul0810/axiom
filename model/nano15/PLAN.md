@@ -26,10 +26,10 @@ its pairs. Independent authorship cannot rule out semantic overlap.
 
 Protect every correct 1.3 answer by ID on the 1,446 earlier tasks, including
 the 400 introduced for 1.4, and check all familiar development turns.
-Require zero losses on both before scoring the new packet. If development
+Require zero losses on both for acceptance. If development
 fails, fix the experiment using development alone. Freeze a single candidate
-before any test scores. If the historical test fails, report the failure
-without further tuning. Keep any unperformed evaluation explicitly open.
+before any test scores. Complete both comparisons even if one fails.
+Report the failure without further tuning.
 
 On 240 new multi-step tasks in 120 matched pairs, require all of the following.
 

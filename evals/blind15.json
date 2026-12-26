@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "blind15-001",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A baker puts 6 rolls on each of 4 trays, then sells 9 rolls. How many rolls remain? Give only the number.",
+    "expected": "15"
+  },
+  {
+    "id": "blind15-002",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A baker puts 6 rolls on each of 4 trays, then sells 7 rolls. How many rolls remain? Give only the number.",
+    "expected": "17"
+  },
+  {
+    "id": "blind15-003",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Jay had 18 stamps. He got 6 more, then split all his stamps equally among 3 albums. How many per album? Number only.",
+    "expected": "8"
+  },
+  {
+    "id": "blind15-004",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Jay had 18 stamps. He got 9 more, then split all his stamps equally among 3 albums. How many per album? Number only.",
+    "expected": "9"
+  },
+  {
+    "id": "blind15-005",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "We paid with a $20 bill for 3 tickets at $4 each. How many dollars did we get back? Reply with just the number.",
+    "expected": "8"
+  },
+  {
+    "id": "blind15-006",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "We paid with a $20 bill for 3 tickets at $5 each. How many dollars did we get back? Reply with just the number.",
+    "expected": "5"
+  },
+  {
+    "id": "blind15-007",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "The bus had 26 riders. At the next stop 8 got off and 4 got on. How many riders are aboard now? Answer in digits only.",
+    "expected": "22"
+  },
+  {
+    "id": "blind15-008",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "The bus had 26 riders. At the next stop 8 got off and 11 got on. How many riders are aboard now? Answer in digits only.",
+    "expected": "29"
+  },
+  {
+    "id": "blind15-009",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "One packet holds 8 seeds. I need 30 seeds and already have 5 loose seeds. What is the fewest whole packets I need to buy? Give just the count.",
+    "expected": "4"
+  },
+  {
+    "id": "blind15-010",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "One packet holds 8 seeds. I need 30 seeds and already have 7 loose seeds. What is the fewest whole packets I need to buy? Give just the count.",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-011",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Three shelves held 9 books each. After we removed 5 books in total, we divided the rest equally between two bins. How many in each bin? Number only.",
+    "expected": "11"
+  },
+  {
+    "id": "blind15-012",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Three shelves held 9 books each. After we removed 9 books in total, we divided the rest equally between two bins. How many in each bin? Number only.",
+    "expected": "9"
+  },
+  {
+    "id": "blind15-013",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Ali ran 4 km on Monday. On Tuesday he ran twice Monday's distance. On Wednesday he ran 3 km less than on Tuesday. How many km did he run altogether? Only the number.",
+    "expected": "17"
+  },
+  {
+    "id": "blind15-014",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Ali ran 4 km on Monday. On Tuesday he ran twice Monday's distance. On Wednesday he ran 1 km less than on Tuesday. How many km did he run altogether? Only the number.",
+    "expected": "19"
+  },
+  {
+    "id": "blind15-015",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A rectangle is 7 cm long. Its width is 2 cm shorter than its length. What is its area in square cm? Give just the integer.",
+    "expected": "35"
+  },
+  {
+    "id": "blind15-016",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A rectangle is 7 cm long. Its width is 4 cm shorter than its length. What is its area in square cm? Give just the integer.",
+    "expected": "21"
+  },
+  {
+    "id": "blind15-017",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "The first film lasts 45 minutes and the second lasts 40 minutes. There is a 10 minute break between them. How many minutes under 2 hours is the whole event? Number only.",
+    "expected": "25"
+  },
+  {
+    "id": "blind15-018",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "The first film lasts 45 minutes and the second lasts 55 minutes. There is a 10 minute break between them. How many minutes under 2 hours is the whole event? Number only.",
+    "expected": "10"
+  },
+  {
+    "id": "blind15-019",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A tank held 50 liters. A pump removed 4 liters a minute for 5 minutes, then we added 6 liters. How many liters are in it now? Digits only.",
+    "expected": "36"
+  },
+  {
+    "id": "blind15-020",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A tank held 50 liters. A pump removed 4 liters a minute for 8 minutes, then we added 6 liters. How many liters are in it now? Digits only.",
+    "expected": "24"
+  },
+  {
+    "id": "blind15-021",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "The team earns 3 points per win and 1 per draw. With 5 wins and 4 draws, how many more points does it need to reach 25? Number only.",
+    "expected": "6"
+  },
+  {
+    "id": "blind15-022",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "The team earns 3 points per win and 1 per draw. With 6 wins and 4 draws, how many more points does it need to reach 25? Number only.",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-023",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A piece of ribbon was 1 meter long. I cut off 3 equal pieces of 12 cm each. How many cm are left? Reply with the number alone.",
+    "expected": "64"
+  },
+  {
+    "id": "blind15-024",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A piece of ribbon was 1 meter long. I cut off 3 equal pieces of 15 cm each. How many cm are left? Reply with the number alone.",
+    "expected": "55"
+  },
+  {
+    "id": "blind15-025",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "An order has 2 red mugs at $5 each and 3 blue mugs at $4 each. What is the total cost in dollars? Give only the number.",
+    "expected": "22"
+  },
+  {
+    "id": "blind15-026",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "An order has 2 red mugs at $5 each and 3 blue mugs at $6 each. What is the total cost in dollars? Give only the number.",
+    "expected": "28"
+  },
+  {
+    "id": "blind15-027",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Yesterday I started a 60-page book and read the first quarter. Today I read the next 12 pages. How many pages are still unread? Just the number.",
+    "expected": "33"
+  },
+  {
+    "id": "blind15-028",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Yesterday I started a 60-page book and read the first quarter. Today I read the next 18 pages. How many pages are still unread? Just the number.",
+    "expected": "27"
+  },
+  {
+    "id": "blind15-029",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A cyclist covers 36 km in 3 hours at a steady speed. How many km will she travel in 2 hours at that speed? Answer with the number alone.",
+    "expected": "24"
+  },
+  {
+    "id": "blind15-030",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A cyclist covers 36 km in 3 hours at a steady speed. How many km will she travel in 5 hours at that speed? Answer with the number alone.",
+    "expected": "60"
+  },
+  {
+    "id": "blind15-031",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "In a box of 40 buttons, 14 are round, 8 are square and the rest are stars. Half the stars are gold. How many gold stars are there? Digits only.",
+    "expected": "9"
+  },
+  {
+    "id": "blind15-032",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "In a box of 40 buttons, 14 are round, 12 are square and the rest are stars. Half the stars are gold. How many gold stars are there? Digits only.",
+    "expected": "7"
+  },
+  {
+    "id": "blind15-033",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "At noon it was 3 degrees below zero. The temperature rose by 9 degrees, then fell by 2. What was the final temperature in degrees? Give only the number.",
+    "expected": "4"
+  },
+  {
+    "id": "blind15-034",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "At noon it was 3 degrees below zero. The temperature rose by 6 degrees, then fell by 2. What was the final temperature in degrees? Give only the number.",
+    "expected": "1"
+  },
+  {
+    "id": "blind15-035",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Ruth is 10 years old. Her brother is 2 years younger. What will their combined age be in 3 years? Answer with just the number.",
+    "expected": "24"
+  },
+  {
+    "id": "blind15-036",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Ruth is 10 years old. Her brother is 4 years younger. What will their combined age be in 3 years? Answer with just the number.",
+    "expected": "22"
+  },
+  {
+    "id": "blind15-037",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A crate weighs 5 kg empty and 29 kg when packed with 8 identical jars. How many kg does each jar weigh? Number only.",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-038",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "A crate weighs 5 kg empty and 29 kg when packed with 12 identical jars. How many kg does each jar weigh? Number only.",
+    "expected": "2"
+  },
+  {
+    "id": "blind15-039",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Each of 5 cabins has 2 bunk beds with 2 sleeping spaces per bed. If 13 spaces are occupied, how many more people can sleep there? Number only.",
+    "expected": "7"
+  },
+  {
+    "id": "blind15-040",
+    "suite": "blind15-stories",
+    "grade": "exact",
+    "prompt": "Each of 5 cabins has 2 bunk beds with 2 sleeping spaces per bed. If 16 spaces are occupied, how many more people can sleep there? Number only.",
+    "expected": "4"
+  },
+  {
+    "id": "blind15-041",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate 6 + 3 * 4. Give only the number.",
+    "expected": "18"
+  },
+  {
+    "id": "blind15-042",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate 6 + 5 * 4. Give only the number.",
+    "expected": "26"
+  },
+  {
+    "id": "blind15-043",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What is (12 - 8) * 3? Answer with the result only.",
+    "expected": "12"
+  },
+  {
+    "id": "blind15-044",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What is (12 - 5) * 3? Answer with the result only.",
+    "expected": "21"
+  },
+  {
+    "id": "blind15-045",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Compute 30 - 16 / 4 + 2. Number only.",
+    "expected": "28"
+  },
+  {
+    "id": "blind15-046",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Compute 30 - 16 / 2 + 2. Number only.",
+    "expected": "24"
+  },
+  {
+    "id": "blind15-047",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Find the value of (7 + 5) / (6 - 2). Return just the number.",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-048",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Find the value of (7 + 5) / (6 - 3). Return just the number.",
+    "expected": "4"
+  },
+  {
+    "id": "blind15-049",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Calculate 4 * 5 - 6 * 2. Only the answer.",
+    "expected": "8"
+  },
+  {
+    "id": "blind15-050",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Calculate 4 * 5 - 3 * 2. Only the answer.",
+    "expected": "14"
+  },
+  {
+    "id": "blind15-051",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What does 2 * (3 + 2 * 4) equal? Give one number.",
+    "expected": "22"
+  },
+  {
+    "id": "blind15-052",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What does 2 * (3 + 4 * 4) equal? Give one number.",
+    "expected": "38"
+  },
+  {
+    "id": "blind15-053",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Work out 24 / 3 * 2 - 1. Reply with the number alone.",
+    "expected": "15"
+  },
+  {
+    "id": "blind15-054",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Work out 24 / 3 * 3 - 1. Reply with the number alone.",
+    "expected": "23"
+  },
+  {
+    "id": "blind15-055",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate 36 / (2 * 3) + 7. Just the number.",
+    "expected": "13"
+  },
+  {
+    "id": "blind15-056",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate 36 / (2 * 6) + 7. Just the number.",
+    "expected": "10"
+  },
+  {
+    "id": "blind15-057",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Compute (8 + 2) * (9 - 6). Print just the result.",
+    "expected": "30"
+  },
+  {
+    "id": "blind15-058",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Compute (8 + 5) * (9 - 6). Print just the result.",
+    "expected": "39"
+  },
+  {
+    "id": "blind15-059",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Give only the value of 20 - (4 + 3 * 2).",
+    "expected": "10"
+  },
+  {
+    "id": "blind15-060",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Give only the value of 20 - (4 + 5 * 2).",
+    "expected": "6"
+  },
+  {
+    "id": "blind15-061",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What is 7 + 2 * (10 - 4) / 3? Reply with one number.",
+    "expected": "11"
+  },
+  {
+    "id": "blind15-062",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What is 7 + 2 * (10 - 7) / 3? Reply with one number.",
+    "expected": "9"
+  },
+  {
+    "id": "blind15-063",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate 5 * 2 + 3 * 4 - 8. Return just the integer.",
+    "expected": "14"
+  },
+  {
+    "id": "blind15-064",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate 5 * 2 + 3 * 7 - 8. Return just the integer.",
+    "expected": "23"
+  },
+  {
+    "id": "blind15-065",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Simplify (9 - (6 - 1)) * 2. Answer with the number only.",
+    "expected": "8"
+  },
+  {
+    "id": "blind15-066",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Simplify (9 - (6 - 4)) * 2. Answer with the number only.",
+    "expected": "14"
+  },
+  {
+    "id": "blind15-067",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Compute (5 * 5 + 3) / 4. Give the result only.",
+    "expected": "7"
+  },
+  {
+    "id": "blind15-068",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Compute (5 * 9 + 3) / 4. Give the result only.",
+    "expected": "12"
+  },
+  {
+    "id": "blind15-069",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "How much is 18 / 3 + 20 / 4? Number only.",
+    "expected": "11"
+  },
+  {
+    "id": "blind15-070",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "How much is 18 / 3 + 20 / 5? Number only.",
+    "expected": "10"
+  },
+  {
+    "id": "blind15-071",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate 3 * (14 - 12 / 2). Give only the result.",
+    "expected": "24"
+  },
+  {
+    "id": "blind15-072",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate 3 * (14 - 12 / 4). Give only the result.",
+    "expected": "33"
+  },
+  {
+    "id": "blind15-073",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What is 4 + (15 - 9) / 2 * 3? Give only a number.",
+    "expected": "13"
+  },
+  {
+    "id": "blind15-074",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What is 4 + (15 - 7) / 2 * 3? Give only a number.",
+    "expected": "16"
+  },
+  {
+    "id": "blind15-075",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Solve 40 - 3 * (2 + 4) + 1. Output the value only.",
+    "expected": "23"
+  },
+  {
+    "id": "blind15-076",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Solve 40 - 3 * (2 + 6) + 1. Output the value only.",
+    "expected": "17"
+  },
+  {
+    "id": "blind15-077",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate (24 / 4 - 3) * (2 + 3). Reply with just the answer.",
+    "expected": "15"
+  },
+  {
+    "id": "blind15-078",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "Evaluate (24 / 4 - 2) * (2 + 3). Reply with just the answer.",
+    "expected": "20"
+  },
+  {
+    "id": "blind15-079",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What is 48 / (10 - 2 * 2) - 1? Write only the number.",
+    "expected": "7"
+  },
+  {
+    "id": "blind15-080",
+    "suite": "blind15-expression",
+    "grade": "exact",
+    "prompt": "What is 48 / (10 - 2 * 3) - 1? Write only the number.",
+    "expected": "11"
+  },
+  {
+    "id": "blind15-081",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What does this Python code print? Output only.\nx = 4\ny = x + 3\nx = y * 2\nprint(x - 1)",
+    "expected": "13"
+  },
+  {
+    "id": "blind15-082",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What does this Python code print? Output only.\nx = 6\ny = x + 3\nx = y * 2\nprint(x - 1)",
+    "expected": "17"
+  },
+  {
+    "id": "blind15-083",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Give only the printed output of this Python loop.\ns = 0\nfor i in range(1, 4):\n    s += i\nprint(s)",
+    "expected": "6"
+  },
+  {
+    "id": "blind15-084",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Give only the printed output of this Python loop.\ns = 0\nfor i in range(1, 6):\n    s += i\nprint(s)",
+    "expected": "15"
+  },
+  {
+    "id": "blind15-085",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Read this Python and reply with exactly what it prints.\nwords = ['sun', 'fog', 'rain']\nwords.reverse()\nprint(words[0][0])",
+    "expected": "r"
+  },
+  {
+    "id": "blind15-086",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Read this Python and reply with exactly what it prints.\nwords = ['sun', 'fog', 'rain']\nwords.reverse()\nprint(words[2][0])",
+    "expected": "s"
+  },
+  {
+    "id": "blind15-087",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Python 3. What is printed? Output only.\na, b = 2, 3\na, b = b, a + b\nprint(a * b)",
+    "expected": "15"
+  },
+  {
+    "id": "blind15-088",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Python 3. What is printed? Output only.\na, b = 2, 4\na, b = b, a + b\nprint(a * b)",
+    "expected": "24"
+  },
+  {
+    "id": "blind15-089",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Predict the output in Python. Return only that output.\nx = 4\nif x % 2 == 0:\n    x += 5\nelse:\n    x -= 1\nprint(x * 2)",
+    "expected": "18"
+  },
+  {
+    "id": "blind15-090",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Predict the output in Python. Return only that output.\nx = 5\nif x % 2 == 0:\n    x += 5\nelse:\n    x -= 1\nprint(x * 2)",
+    "expected": "8"
+  },
+  {
+    "id": "blind15-091",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What does Python print here? Give just the output.\ntext = 'basket'\npart = text[1:5]\nprint(part.upper())",
+    "expected": "ASKE"
+  },
+  {
+    "id": "blind15-092",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What does Python print here? Give just the output.\ntext = 'basket'\npart = text[3:5]\nprint(part.upper())",
+    "expected": "KE"
+  },
+  {
+    "id": "blind15-093",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Return the printed number only. Python code follows.\nn = 11\nwhile n > 4:\n    n -= 3\nprint(n + 1)",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-094",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Return the printed number only. Python code follows.\nn = 12\nwhile n > 4:\n    n -= 3\nprint(n + 1)",
+    "expected": "4"
+  },
+  {
+    "id": "blind15-095",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What is printed by this Python function call? Just its output.\ndef f(n):\n    return n * 2 - 1\nprint(f(f(2)))",
+    "expected": "5"
+  },
+  {
+    "id": "blind15-096",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What is printed by this Python function call? Just its output.\ndef f(n):\n    return n * 2 - 1\nprint(f(f(4)))",
+    "expected": "13"
+  },
+  {
+    "id": "blind15-097",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Give only the output of this Python code.\nnums = [2, 5, 8]\nnums.insert(1, 1)\nnums.pop()\nprint(sum(nums))",
+    "expected": "8"
+  },
+  {
+    "id": "blind15-098",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Give only the output of this Python code.\nnums = [2, 5, 8]\nnums.insert(1, 6)\nnums.pop()\nprint(sum(nums))",
+    "expected": "13"
+  },
+  {
+    "id": "blind15-099",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Python output only, without quotes.\nd = {'a': 'b', 'b': 'c', 'c': 'a'}\nk = 'a'\nprint(d[d[k]])",
+    "expected": "c"
+  },
+  {
+    "id": "blind15-100",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Python output only, without quotes.\nd = {'a': 'b', 'b': 'c', 'c': 'a'}\nk = 'b'\nprint(d[d[k]])",
+    "expected": "a"
+  },
+  {
+    "id": "blind15-101",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What does the following Python print? Return the output alone.\ntotal = 0\nfor n in [2, 3, 4, 5]:\n    if n > 2:\n        total += n\nprint(total)",
+    "expected": "12"
+  },
+  {
+    "id": "blind15-102",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What does the following Python print? Return the output alone.\ntotal = 0\nfor n in [2, 3, 4, 5]:\n    if n > 3:\n        total += n\nprint(total)",
+    "expected": "9"
+  },
+  {
+    "id": "blind15-103",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Predict the printed text in Python. Give only the text.\ns = 'ab' * 2\nprint(s[1:] + 'x')",
+    "expected": "babx"
+  },
+  {
+    "id": "blind15-104",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Predict the printed text in Python. Give only the text.\ns = 'ab' * 3\nprint(s[1:] + 'x')",
+    "expected": "bababx"
+  },
+  {
+    "id": "blind15-105",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Give the exact output of this Python code and nothing else.\nx = 19\nq, r = divmod(x, 4)\nprint(q - r)",
+    "expected": "1"
+  },
+  {
+    "id": "blind15-106",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Give the exact output of this Python code and nothing else.\nx = 19\nq, r = divmod(x, 6)\nprint(q - r)",
+    "expected": "2"
+  },
+  {
+    "id": "blind15-107",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What does Python print? Reply with only its output.\na = [1, 2]\nb = a\nb[0] += 3\nprint(a[0] + a[1])",
+    "expected": "6"
+  },
+  {
+    "id": "blind15-108",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What does Python print? Reply with only its output.\na = [1, 2]\nb = a\nb[0] += 5\nprint(a[0] + a[1])",
+    "expected": "8"
+  },
+  {
+    "id": "blind15-109",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "In Python, what is printed? Give only the output.\nx = [n * n for n in range(5) if n % 2 == 0]\nprint(sum(x))",
+    "expected": "20"
+  },
+  {
+    "id": "blind15-110",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "In Python, what is printed? Give only the output.\nx = [n * n for n in range(5) if n % 2 == 1]\nprint(sum(x))",
+    "expected": "10"
+  },
+  {
+    "id": "blind15-111",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Report only what this Python program prints.\ntext = 'red blue green'\nwords = text.split()\nprint(len(words[0]))",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-112",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Report only what this Python program prints.\ntext = 'red blue green'\nwords = text.split()\nprint(len(words[2]))",
+    "expected": "5"
+  },
+  {
+    "id": "blind15-113",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Return only the Python output.\ncount = 0\nfor i in range(3):\n    for j in range(2):\n        count += 1\nprint(count)",
+    "expected": "6"
+  },
+  {
+    "id": "blind15-114",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Return only the Python output.\ncount = 0\nfor i in range(3):\n    for j in range(4):\n        count += 1\nprint(count)",
+    "expected": "12"
+  },
+  {
+    "id": "blind15-115",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What is the final printed number in this Python code? Answer only.\nnums = [8, 1, 6, 3]\nnums.sort()\nprint(nums[0] + nums[-1])",
+    "expected": "9"
+  },
+  {
+    "id": "blind15-116",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "What is the final printed number in this Python code? Answer only.\nnums = [8, 1, 6, 3]\nnums.sort()\nprint(nums[1] + nums[-1])",
+    "expected": "11"
+  },
+  {
+    "id": "blind15-117",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Show just the output of the following Python.\ns = ''\nfor c in 'map':\n    if c != 'm':\n        s = c + s\nprint(s)",
+    "expected": "pa"
+  },
+  {
+    "id": "blind15-118",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Show just the output of the following Python.\ns = ''\nfor c in 'map':\n    if c != 'a':\n        s = c + s\nprint(s)",
+    "expected": "pm"
+  },
+  {
+    "id": "blind15-119",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Predict exactly what Python prints. Output only.\nn = 2\nfor step in [1, 2, 3]:\n    n = n * 2 - step\nprint(n)",
+    "expected": "5"
+  },
+  {
+    "id": "blind15-120",
+    "suite": "blind15-output",
+    "grade": "exact",
+    "prompt": "Predict exactly what Python prints. Output only.\nn = 3\nfor step in [1, 2, 3]:\n    n = n * 2 - step\nprint(n)",
+    "expected": "13"
+  },
+  {
+    "id": "blind15-121",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "Mia is taller than Jo. Lee is shorter than Jo. Between Lee and Mia, who is taller? Give only the name.",
+    "expected": "Mia"
+  },
+  {
+    "id": "blind15-122",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "Mia is taller than Jo. Lee is shorter than Jo. Between Lee and Mia, who is shorter? Give only the name.",
+    "expected": "Lee"
+  },
+  {
+    "id": "blind15-123",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The van arrived after the bike. The taxi arrived before the bike. The bus came after the van. Which came first, the taxi or the bus? One word only.",
+    "expected": "taxi"
+  },
+  {
+    "id": "blind15-124",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The van arrived after the bike. The taxi arrived before the bike. The bus came after the van. Which came last, the taxi or the bus? One word only.",
+    "expected": "bus"
+  },
+  {
+    "id": "blind15-125",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "In a race, Noor finished ahead of Val but behind Uma. Val beat Kit. Who placed second among these four? Name only.",
+    "expected": "Noor"
+  },
+  {
+    "id": "blind15-126",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "In a race, Noor finished ahead of Val but behind Uma. Val beat Kit. Who placed third among these four? Name only.",
+    "expected": "Val"
+  },
+  {
+    "id": "blind15-127",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "Red costs less than Blue. Green costs more than Blue but less than Gold. How many of these four items cost less than Green? Give only the digit.",
+    "expected": "2"
+  },
+  {
+    "id": "blind15-128",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "Red costs less than Blue. Green costs more than Blue but less than Gold. How many of these four items cost more than Green? Give only the digit.",
+    "expected": "1"
+  },
+  {
+    "id": "blind15-129",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "On a straight west to east road, Elm is east of Ash. Oak is west of Ash. Pine is east of Elm. Which town is second from the west? Just its name.",
+    "expected": "Ash"
+  },
+  {
+    "id": "blind15-130",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "On a straight west to east road, Elm is east of Ash. Oak is west of Ash. Pine is east of Elm. Which town is second from the east? Just its name.",
+    "expected": "Elm"
+  },
+  {
+    "id": "blind15-131",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "Jin is older than Kai, who is older than Sol. Paz is older than Jin. Which person is both younger than Paz and older than Kai? Give only a name.",
+    "expected": "Jin"
+  },
+  {
+    "id": "blind15-132",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "Jin is older than Kai, who is older than Sol. Paz is older than Jin. Which person is both older than Sol and younger than Jin? Give only a name.",
+    "expected": "Kai"
+  },
+  {
+    "id": "blind15-133",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "In the stack, the atlas lies above the novel. The diary lies below the novel. The comic is above the atlas. Starting at the top, which book is third? Give just the book type.",
+    "expected": "novel"
+  },
+  {
+    "id": "blind15-134",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "In the stack, the atlas lies above the novel. The diary lies below the novel. The comic is above the atlas. Starting at the bottom, which book is third? Give just the book type.",
+    "expected": "atlas"
+  },
+  {
+    "id": "blind15-135",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The blue box is heavier than the pink box. The pink box is heavier than the gray box. The black box is lighter than the gray box. Is the blue box heavier than the black box? Answer only yes or no.",
+    "expected": "yes"
+  },
+  {
+    "id": "blind15-136",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The blue box is heavier than the pink box. The pink box is heavier than the gray box. The black box is lighter than the gray box. Is the black box heavier than the blue box? Answer only yes or no.",
+    "expected": "no"
+  },
+  {
+    "id": "blind15-137",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "A meeting follows lunch but precedes practice. A call comes before lunch. List the second event of the four in time order. One word only.",
+    "expected": "lunch"
+  },
+  {
+    "id": "blind15-138",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "A meeting follows lunch but precedes practice. A call comes before lunch. List the third event of the four in time order. One word only.",
+    "expected": "meeting"
+  },
+  {
+    "id": "blind15-139",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "In the queue Ana stands in front of Ben. Cy stands behind Ben. Dan stands in front of Ana. How many of the others stand between Dan and Cy? Number only.",
+    "expected": "2"
+  },
+  {
+    "id": "blind15-140",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "In the queue Ana stands in front of Ben. Cy stands behind Ben. Dan stands in front of Ana. How many of the others stand between Dan and Ben? Number only.",
+    "expected": "1"
+  },
+  {
+    "id": "blind15-141",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The lake is north of the fort. The farm is south of the fort. The mill is north of the lake. In what direction is the mill from the farm? Reply only north or south.",
+    "expected": "north"
+  },
+  {
+    "id": "blind15-142",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The lake is north of the fort. The farm is south of the fort. The mill is north of the lake. In what direction is the farm from the mill? Reply only north or south.",
+    "expected": "south"
+  },
+  {
+    "id": "blind15-143",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "Ivy scored fewer points than Ray but more than Gus. Kim scored more than Ray. The two highest scorers qualify. Did Ray qualify? Reply only yes or no.",
+    "expected": "yes"
+  },
+  {
+    "id": "blind15-144",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "Ivy scored fewer points than Ray but more than Gus. Kim scored more than Ray. The two highest scorers qualify. Did Ivy qualify? Reply only yes or no.",
+    "expected": "no"
+  },
+  {
+    "id": "blind15-145",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The lime is sweeter than the plum. The pear is sweeter than the lime. The fig is sweeter than the pear. Is the fig sweeter than the plum? Reply yes or no only.",
+    "expected": "yes"
+  },
+  {
+    "id": "blind15-146",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The lime is sweeter than the plum. The pear is sweeter than the lime. The fig is sweeter than the pear. Is the plum sweeter than the fig? Reply yes or no only.",
+    "expected": "no"
+  },
+  {
+    "id": "blind15-147",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "A train leaves York before Bath. It leaves Dale after Bath but before Hull. Among these four stops, how many come strictly before Bath? Digits only.",
+    "expected": "1"
+  },
+  {
+    "id": "blind15-148",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "A train leaves York before Bath. It leaves Dale after Bath but before Hull. Among these four stops, how many come strictly after Bath? Digits only.",
+    "expected": "2"
+  },
+  {
+    "id": "blind15-149",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "On the ladder, F is above D. C is below D. B is above F. If the top of these four is position 1, what is the position of D? Give only the number.",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-150",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "On the ladder, F is above D. C is below D. B is above F. If the top of these four is position 1, what is the position of F? Give only the number.",
+    "expected": "2"
+  },
+  {
+    "id": "blind15-151",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The chess club opened before the choir. The choir opened before the gym. The lab opened before the chess club. Which of the lab and the gym opened more recently? Give one noun only.",
+    "expected": "gym"
+  },
+  {
+    "id": "blind15-152",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The chess club opened before the choir. The choir opened before the gym. The lab opened before the chess club. Which of the lab and the gym opened earlier? Give one noun only.",
+    "expected": "lab"
+  },
+  {
+    "id": "blind15-153",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "A drum is louder than a bell. A whistle is quieter than a bell, and a clock is quieter than a whistle. Which is the second loudest of these sounds? One noun only.",
+    "expected": "bell"
+  },
+  {
+    "id": "blind15-154",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "A drum is louder than a bell. A whistle is quieter than a bell, and a clock is quieter than a whistle. Which is the second quietest of these sounds? One noun only.",
+    "expected": "whistle"
+  },
+  {
+    "id": "blind15-155",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "At the auction, lot P sold before lot R. Lot S sold after R. Lot Q sold before P. Of Q and R, which sold earlier? Letter only.",
+    "expected": "Q"
+  },
+  {
+    "id": "blind15-156",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "At the auction, lot P sold before lot R. Lot S sold after R. Lot Q sold before P. Of Q and R, which sold later? Letter only.",
+    "expected": "R"
+  },
+  {
+    "id": "blind15-157",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "In the list, Iris appears after Nia. Tom is before Nia. Gail appears after Iris. Who comes two places after Tom? Answer with the name only.",
+    "expected": "Iris"
+  },
+  {
+    "id": "blind15-158",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "In the list, Iris appears after Nia. Tom is before Nia. Gail appears after Iris. Who comes two places before Gail? Answer with the name only.",
+    "expected": "Nia"
+  },
+  {
+    "id": "blind15-159",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The top floor is above the loft, the cellar is below the lobby, and the lobby is below the loft. Of the two middle levels, which is higher? One word only.",
+    "expected": "loft"
+  },
+  {
+    "id": "blind15-160",
+    "suite": "blind15-order",
+    "grade": "exact",
+    "prompt": "The top floor is above the loft, the cellar is below the lobby, and the lobby is below the loft. Of the two middle levels, which is lower? One word only.",
+    "expected": "lobby"
+  },
+  {
+    "id": "blind15-161",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A pea starts under the cup in position A. Swap the cups at A and B. Then swap those at B and C. The pea moves with its cup. Which position hides it now? Letter only.",
+    "expected": "C"
+  },
+  {
+    "id": "blind15-162",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A pea starts under the cup in position A. Swap the cups at A and B. Then swap those at A and C. The pea moves with its cup. Which position hides it now? Letter only.",
+    "expected": "B"
+  },
+  {
+    "id": "blind15-163",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Nia hands a key to Eli and a coin to Bo. Eli and Bo exchange what they hold. Eli puts his item in the red drawer and Bo puts his in the blue drawer. Which drawer holds the key? Color only.",
+    "expected": "blue"
+  },
+  {
+    "id": "blind15-164",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Nia hands a key to Eli and a coin to Bo. Eli and Bo exchange what they hold. Eli puts his item in the red drawer and Bo puts his in the blue drawer. Which drawer holds the coin? Color only.",
+    "expected": "red"
+  },
+  {
+    "id": "blind15-165",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A lamp starts on. I flip its switch, close the door, then flip the switch twice more. Is the lamp now on or off? One word only.",
+    "expected": "off"
+  },
+  {
+    "id": "blind15-166",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A lamp starts off. I flip its switch, close the door, then flip the switch twice more. Is the lamp now on or off? One word only.",
+    "expected": "on"
+  },
+  {
+    "id": "blind15-167",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Start facing north. Turn right a quarter turn, turn around, then turn left a quarter turn. Which direction are you facing? Give just the compass word.",
+    "expected": "south"
+  },
+  {
+    "id": "blind15-168",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Start facing north. Turn right a quarter turn, turn around, then turn right a quarter turn. Which direction are you facing? Give just the compass word.",
+    "expected": "north"
+  },
+  {
+    "id": "blind15-169",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A queue starts with Ava, Ben, Cam and Dee in that order. Move the first person to the back. Then Cam leaves. Who is now second? Name only.",
+    "expected": "Dee"
+  },
+  {
+    "id": "blind15-170",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A queue starts with Ava, Ben, Cam and Dee in that order. Move the first person to the back. Then Ava leaves. Who is now second? Name only.",
+    "expected": "Cam"
+  },
+  {
+    "id": "blind15-171",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Luz owns the kite, Jan the ball and Pip the sled. Luz and Jan trade toys. Then Jan and Pip trade. What does Pip own now? Give only the toy.",
+    "expected": "kite"
+  },
+  {
+    "id": "blind15-172",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Luz owns the kite, Jan the ball and Pip the sled. Luz and Jan trade toys. Then Jan and Pip trade. What does Jan own now? Give only the toy.",
+    "expected": "sled"
+  },
+  {
+    "id": "blind15-173",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A list starts as A B C D. Reverse the list and remove the first item. Which letter is now second? Letter only.",
+    "expected": "B"
+  },
+  {
+    "id": "blind15-174",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A list starts as A B C D. Reverse the list and remove the last item. Which letter is now second? Letter only.",
+    "expected": "C"
+  },
+  {
+    "id": "blind15-175",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "On a number line a token starts at 4. Move it 3 steps right, then 2 left, then 1 right. Where does it end? Digits only.",
+    "expected": "6"
+  },
+  {
+    "id": "blind15-176",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "On a number line a token starts at 4. Move it 3 steps right, then 5 left, then 1 right. Where does it end? Digits only.",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-177",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Three plates are stacked red, white, blue from bottom to top. Remove the top plate, put a gold plate on top and turn the entire stack upside down. What color is now on the top? Color only.",
+    "expected": "red"
+  },
+  {
+    "id": "blind15-178",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Three plates are stacked red, white, blue from bottom to top. Remove the top plate, put a gold plate on top and turn the entire stack upside down. What color is now on the bottom? Color only.",
+    "expected": "gold"
+  },
+  {
+    "id": "blind15-179",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "The safe dial cycles through 0, 1, 2, 3, 4 and back to 0. From 3, advance 4 clicks and then go back one click. Which digit shows? Digit only.",
+    "expected": "1"
+  },
+  {
+    "id": "blind15-180",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "The safe dial cycles through 0, 1, 2, 3, 4 and back to 0. From 3, advance 5 clicks and then go back one click. Which digit shows? Digit only.",
+    "expected": "2"
+  },
+  {
+    "id": "blind15-181",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A marble rests in a tin inside a bag. Carry the bag to the kitchen. Leave the tin in the kitchen and take the other container to the porch. The marble stays in the tin. Where is the marble? Place name only.",
+    "expected": "kitchen"
+  },
+  {
+    "id": "blind15-182",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A marble rests in a tin inside a bag. Carry the bag to the kitchen. Leave the bag in the kitchen and take the other container to the porch. The marble stays in the tin. Where is the marble? Place name only.",
+    "expected": "porch"
+  },
+  {
+    "id": "blind15-183",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A counter starts at 2. Double it, add 1, then double it again. What does it display? Number only.",
+    "expected": "10"
+  },
+  {
+    "id": "blind15-184",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A counter starts at 2. Double it, add 3, then double it again. What does it display? Number only.",
+    "expected": "14"
+  },
+  {
+    "id": "blind15-185",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "The scoreboard reads Lions 3, Bears 2. Bears score 3 points. Lions then score 1 points. Who leads? Give just the team name.",
+    "expected": "Bears"
+  },
+  {
+    "id": "blind15-186",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "The scoreboard reads Lions 3, Bears 2. Bears score 3 points. Lions then score 3 points. Who leads? Give just the team name.",
+    "expected": "Lions"
+  },
+  {
+    "id": "blind15-187",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "My draft says CAT. Replace the last letter with R, then replace the first letter with B. What word is on the screen? Uppercase word only.",
+    "expected": "BAR"
+  },
+  {
+    "id": "blind15-188",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "My draft says CAT. Replace the last letter with R, then replace the first letter with F. What word is on the screen? Uppercase word only.",
+    "expected": "FAR"
+  },
+  {
+    "id": "blind15-189",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Mon, Tue, Wed, Thu, Fri, Sat, Sun repeat. Today is Fri. Advance 3 days, then step back a day. What day is it? Use only the three-letter form.",
+    "expected": "Sun"
+  },
+  {
+    "id": "blind15-190",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Mon, Tue, Wed, Thu, Fri, Sat, Sun repeat. Today is Fri. Advance 4 days, then step back a day. What day is it? Use only the three-letter form.",
+    "expected": "Mon"
+  },
+  {
+    "id": "blind15-191",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A file is in folder A. Rename A to B. Copy the file from B to C. Rename C to D. Delete the file in B. Which folder still holds the file? Give the letter only.",
+    "expected": "D"
+  },
+  {
+    "id": "blind15-192",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A file is in folder A. Rename A to B. Copy the file from B to C. Rename C to D. Delete the file in D. Which folder still holds the file? Give the letter only.",
+    "expected": "B"
+  },
+  {
+    "id": "blind15-193",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Seats 1 to 4 hold Jen, Sam, Max, Lee in order. Jen and Sam swap seats. Max then swaps with the person in seat 1. Who sits in seat 3 now? Name only.",
+    "expected": "Sam"
+  },
+  {
+    "id": "blind15-194",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "Seats 1 to 4 hold Jen, Sam, Max, Lee in order. Jen and Sam swap seats. Max then swaps with the person in seat 2. Who sits in seat 3 now? Name only.",
+    "expected": "Jen"
+  },
+  {
+    "id": "blind15-195",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "The cart has 3 apples and 2 pears. Add 2 apples and remove 1 pear. Now remove 3 apples. How many pieces of fruit remain? Number only.",
+    "expected": "3"
+  },
+  {
+    "id": "blind15-196",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "The cart has 3 apples and 2 pears. Add 2 apples and remove 1 pear. Now remove 1 apples. How many pieces of fruit remain? Number only.",
+    "expected": "5"
+  },
+  {
+    "id": "blind15-197",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A traffic light repeats green, yellow, red, then green. It starts yellow, changes twice, pauses, then changes once more. What color is it? Color only.",
+    "expected": "yellow"
+  },
+  {
+    "id": "blind15-198",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A traffic light repeats green, yellow, red, then green. It starts yellow, changes twice, pauses, then changes twice more. What color is it? Color only.",
+    "expected": "red"
+  },
+  {
+    "id": "blind15-199",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A robot starts on square A of a circular track A B C D E. It takes 2 steps forward, reverses direction, then takes 3 steps. Which square is it on? Letter only.",
+    "expected": "E"
+  },
+  {
+    "id": "blind15-200",
+    "suite": "blind15-state",
+    "grade": "exact",
+    "prompt": "A robot starts on square A of a circular track A B C D E. It takes 2 steps forward, reverses direction, then takes 4 steps. Which square is it on? Letter only.",
+    "expected": "D"
+  },
+  {
+    "id": "blind15-201",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The train to Hill leaves from platform 2. The train to Lake leaves from platform 5. Platform 5 is indoors and platform 2 is outdoors. Where will I wait for the Hill train? Answer only indoors or outdoors.",
+    "expected": "outdoors"
+  },
+  {
+    "id": "blind15-202",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The train to Hill leaves from platform 2. The train to Lake leaves from platform 5. Platform 5 is indoors and platform 2 is outdoors. Where will I wait for the Lake train? Answer only indoors or outdoors.",
+    "expected": "indoors"
+  },
+  {
+    "id": "blind15-203",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Jules wrote Mist. Ada wrote Drift. The prize went to the author of Mist. Who won? Give just the first name.",
+    "expected": "Jules"
+  },
+  {
+    "id": "blind15-204",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Jules wrote Mist. Ada wrote Drift. The prize went to the author of Drift. Who won? Give just the first name.",
+    "expected": "Ada"
+  },
+  {
+    "id": "blind15-205",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "In the depot log, van A carries parcel 7 and van B carries parcel 3. Parcel 3 goes to Nora and parcel 7 to Leon. Which van carries Nora's parcel? Letter only.",
+    "expected": "B"
+  },
+  {
+    "id": "blind15-206",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "In the depot log, van A carries parcel 7 and van B carries parcel 3. Parcel 3 goes to Nora and parcel 7 to Leon. Which van carries Leon's parcel? Letter only.",
+    "expected": "A"
+  },
+  {
+    "id": "blind15-207",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Sam and Pat each have a pet. Sam owns the cat and Pat owns the dog. The cat is named Ink and the dog is named Dot. Who owns Ink? Name only.",
+    "expected": "Sam"
+  },
+  {
+    "id": "blind15-208",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Sam and Pat each have a pet. Sam owns the cat and Pat owns the dog. The cat is named Ink and the dog is named Dot. Who owns Dot? Name only.",
+    "expected": "Pat"
+  },
+  {
+    "id": "blind15-209",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Rooms 6 and 9 are booked for art and music respectively. The art teacher needs clay. The music teacher needs drums. To which room should the drums go? Number only.",
+    "expected": "9"
+  },
+  {
+    "id": "blind15-210",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Rooms 6 and 9 are booked for art and music respectively. The art teacher needs clay. The music teacher needs drums. To which room should the clay go? Number only.",
+    "expected": "6"
+  },
+  {
+    "id": "blind15-211",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The orange badge grants entry to the lab. The white badge grants entry to the gym. Mira wears orange and Tom wears white. Which place can Mira enter with that badge? One noun only.",
+    "expected": "lab"
+  },
+  {
+    "id": "blind15-212",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The orange badge grants entry to the lab. The white badge grants entry to the gym. Mira wears orange and Tom wears white. Which place can Tom enter with that badge? One noun only.",
+    "expected": "gym"
+  },
+  {
+    "id": "blind15-213",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Omar's sisters are Bea and Flo. Bea's son is Gus. Flo's son is Leo. Gus works as a cook and Leo as a pilot. Which of Omar's sisters is the cook's mother? Give only her name.",
+    "expected": "Bea"
+  },
+  {
+    "id": "blind15-214",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Omar's sisters are Bea and Flo. Bea's son is Gus. Flo's son is Leo. Gus works as a cook and Leo as a pilot. Which of Omar's sisters is the pilot's mother? Give only her name.",
+    "expected": "Flo"
+  },
+  {
+    "id": "blind15-215",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Menu codes A and B stand for rice and soup respectively. A bowl of soup costs $4 and a plate of rice costs $7. What is the dollar price of code A? Give just the number.",
+    "expected": "7"
+  },
+  {
+    "id": "blind15-216",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Menu codes A and B stand for rice and soup respectively. A bowl of soup costs $4 and a plate of rice costs $7. What is the dollar price of code B? Give just the number.",
+    "expected": "4"
+  },
+  {
+    "id": "blind15-217",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The red route stops at Park, then Pier. The blue route stops at Hill, then Zoo. Lin has a red ticket and Jay has a blue ticket. Each ticket matches its route color. Where is the second stop on Lin's route? Stop name only.",
+    "expected": "Pier"
+  },
+  {
+    "id": "blind15-218",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The red route stops at Park, then Pier. The blue route stops at Hill, then Zoo. Lin has a red ticket and Jay has a blue ticket. Each ticket matches its route color. Where is the second stop on Jay's route? Stop name only.",
+    "expected": "Zoo"
+  },
+  {
+    "id": "blind15-219",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "A map uses a star for a well and a circle for a cave. The well is in the east and the cave is in the west. Which symbol is drawn in the west? One word only.",
+    "expected": "circle"
+  },
+  {
+    "id": "blind15-220",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "A map uses a star for a well and a circle for a cave. The well is in the east and the cave is in the west. Which symbol is drawn in the east? One word only.",
+    "expected": "star"
+  },
+  {
+    "id": "blind15-221",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Office roster: Dee works mornings, Raj works evenings. Dispatch has the morning shift and repairs has the evening shift. Which department does Dee work in? Give just the lowercase department name.",
+    "expected": "dispatch"
+  },
+  {
+    "id": "blind15-222",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Office roster: Dee works mornings, Raj works evenings. Dispatch has the morning shift and repairs has the evening shift. Which department does Raj work in? Give just the lowercase department name.",
+    "expected": "repairs"
+  },
+  {
+    "id": "blind15-223",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "In a codebook, oak means 4 and ash means 8. On a second sheet, 4 means open and 8 means wait. Decode ash through both sheets. Reply with just the final word.",
+    "expected": "wait"
+  },
+  {
+    "id": "blind15-224",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "In a codebook, oak means 4 and ash means 8. On a second sheet, 4 means open and 8 means wait. Decode oak through both sheets. Reply with just the final word.",
+    "expected": "open"
+  },
+  {
+    "id": "blind15-225",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The shop stocks two sizes of box. Only the small box fits locker M. Only the large box fits locker N. A scarf is packed in the small box and a hat in the large one. Which locker fits the box containing the hat? Letter only.",
+    "expected": "N"
+  },
+  {
+    "id": "blind15-226",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The shop stocks two sizes of box. Only the small box fits locker M. Only the large box fits locker N. A scarf is packed in the small box and a hat in the large one. Which locker fits the box containing the scarf? Letter only.",
+    "expected": "M"
+  },
+  {
+    "id": "blind15-227",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The Falcons chose Bea as captain. The Owls chose Sid. The Falcons train in Rome and the Owls train in Oslo. In which city does Bea's team train? City only.",
+    "expected": "Rome"
+  },
+  {
+    "id": "blind15-228",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The Falcons chose Bea as captain. The Owls chose Sid. The Falcons train in Rome and the Owls train in Oslo. In which city does Sid's team train? City only.",
+    "expected": "Oslo"
+  },
+  {
+    "id": "blind15-229",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The doctor on call Monday is Ray. On Tuesday it is Jo. Ray uses extension 21 and Jo uses 34. Which extension reaches the doctor on call Monday? Digits only.",
+    "expected": "21"
+  },
+  {
+    "id": "blind15-230",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The doctor on call Monday is Ray. On Tuesday it is Jo. Ray uses extension 21 and Jo uses 34. Which extension reaches the doctor on call Tuesday? Digits only.",
+    "expected": "34"
+  },
+  {
+    "id": "blind15-231",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Kai and Val share a studio. One uses wool and the other uses glass. Kai works with glass. The wool artist makes rugs and the glass artist makes lamps. What does Kai make? Reply only rugs or lamps.",
+    "expected": "lamps"
+  },
+  {
+    "id": "blind15-232",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Kai and Val share a studio. One uses wool and the other uses glass. Kai works with glass. The wool artist makes rugs and the glass artist makes lamps. What does Val make? Reply only rugs or lamps.",
+    "expected": "rugs"
+  },
+  {
+    "id": "blind15-233",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "In the garden, the bed beside the gate grows beans. The bed beside the pond grows mint. Bees visit the mint and ants visit the beans. Which insects visit the crop beside the gate? One plural word only.",
+    "expected": "ants"
+  },
+  {
+    "id": "blind15-234",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "In the garden, the bed beside the gate grows beans. The bed beside the pond grows mint. Bees visit the mint and ants visit the beans. Which insects visit the crop beside the pond? One plural word only.",
+    "expected": "bees"
+  },
+  {
+    "id": "blind15-235",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Flight 8 arrives at gate H and flight 6 at gate L. Gate H is in terminal 1 and gate L is in terminal 3. Which flight arrives in terminal 1? Give only its number.",
+    "expected": "8"
+  },
+  {
+    "id": "blind15-236",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Flight 8 arrives at gate H and flight 6 at gate L. Gate H is in terminal 1 and gate L is in terminal 3. Which flight arrives in terminal 3? Give only its number.",
+    "expected": "6"
+  },
+  {
+    "id": "blind15-237",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The hotel keeps each guest's bike in a rack matching their room number. Eva stays in room 4 and Dan in room 2. Rack 2 is by the stairs. Rack 4 is by the lift. Whose bike is by the lift? First name only.",
+    "expected": "Eva"
+  },
+  {
+    "id": "blind15-238",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "The hotel keeps each guest's bike in a rack matching their room number. Eva stays in room 4 and Dan in room 2. Rack 2 is by the stairs. Rack 4 is by the lift. Whose bike is by the stairs? First name only.",
+    "expected": "Dan"
+  },
+  {
+    "id": "blind15-239",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Tess ordered a box from the coast. Cal ordered one from the hills. The coastal box bears a shell seal and the hill box a leaf seal. The box with the leaf seal arrived first. Whose order came first? Reply with just the name.",
+    "expected": "Cal"
+  },
+  {
+    "id": "blind15-240",
+    "suite": "blind15-reading",
+    "grade": "exact",
+    "prompt": "Tess ordered a box from the coast. Cal ordered one from the hills. The coastal box bears a shell seal and the hill box a leaf seal. The box with the shell seal arrived first. Whose order came first? Reply with just the name.",
+    "expected": "Tess"
+  }
+]
