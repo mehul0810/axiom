@@ -1,0 +1,15 @@
+{
+  "files": {
+    "model.safetensors": "51c158304cc73f21d6b40f708f01a52f53028e5d50d55e84f14a187761f012bf",
+    "boundaries.safetensors": "3bca5b9e35947de66b4f16a67f308d79d87688368510f98cbb23ccdd16a75481"
+  },
+  "code": {
+    "runtime.py": "7f9f7ad317e28c933a81f351e5c5c7827b619b24586f74b37dd2a6f7f3a781ec",
+    "network.py": "99afb41a5f2049f65274ae754385dbc102f65a8b4e508fc534dcf7b29e7a9b45",
+    "__main__.py": "5af3d1384d749a59ddc02c3d4ca054788acef669051406fdff573413f5eb9eb2",
+    "__init__.py": "02d5f4b36f19a6c3690d201f493a35fa79a64e10e39d04021e52fa624da0166f"
+  },
+  "fit": "14853e256372a92d9d90a2e9c519fa24ac4c7b03569c31ba71131cda08818275",
+  "selection": "1605c491689b447fe0ccfa446a2c9101d69c8169ad76d7e1d979459a07637c1e",
+  "parent": "7e51dede32470d4eea2218e957dae30c9c585775aeb9d7d1dbbc1b22014b23fe"
+}

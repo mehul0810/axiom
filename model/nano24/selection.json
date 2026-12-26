@@ -1,0 +1,64 @@
+{
+  "identity": {
+    "source": "6bd610e681521d3e6e47ae316a6fee2c4f189ac9be01105c65ec50b8927c0930",
+    "fit": "14853e256372a92d9d90a2e9c519fa24ac4c7b03569c31ba71131cda08818275",
+    "scales": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "dev": [
+    {
+      "exact": {
+        "stories": 35,
+        "records": 5
+      },
+      "total": {
+        "stories": 416,
+        "records": 250
+      },
+      "loss": 4.475924692146486,
+      "tokens": 2562
+    },
+    {
+      "exact": {
+        "stories": 46,
+        "records": 9
+      },
+      "total": {
+        "stories": 416,
+        "records": 250
+      },
+      "loss": 4.405501515301385,
+      "tokens": 2562
+    },
+    {
+      "exact": {
+        "stories": 44,
+        "records": 7
+      },
+      "total": {
+        "stories": 416,
+        "records": 250
+      },
+      "loss": 4.570806439270925,
+      "tokens": 2562
+    },
+    {
+      "exact": {
+        "stories": 40,
+        "records": 9
+      },
+      "total": {
+        "stories": 416,
+        "records": 250
+      },
+      "loss": 4.8780563140082975,
+      "tokens": 2562
+    }
+  ],
+  "scale": 0.5,
+  "weights": "51c158304cc73f21d6b40f708f01a52f53028e5d50d55e84f14a187761f012bf"
+}
