@@ -1,0 +1,211 @@
+{
+  "arms": {
+    "control": {
+      "arm": "control",
+      "data": "eb8718b1280510fc3c58ff5c5104abd9f6dd3a4074ad87fce82f718b479426c6",
+      "mlx": "0.33.0",
+      "source": {
+        "evals/unseen21.py": "91b31a3affb3bd5ee5d9adc10024ac2106cba92e98bc0190dbe7684afafbcf2d",
+        "model/nano19/candidate.json": "4ecbe4829fcbe756f08bc4f4554544258be908f06ef8d9acd0f142cf77a15b37",
+        "model/nano20/candidate.json": "eb8718b1280510fc3c58ff5c5104abd9f6dd3a4074ad87fce82f718b479426c6",
+        "model/nano20/train.py": "2acef6ad990b062f7e3011df4b13750ca424f3ffe28c552f4a96cca8fa20aad0",
+        "model/nano21/reserve.py": "59143df41c36ac3f0dceb7221ad272ab915faee01c50aa6a1cf394fe8e4291a2",
+        "model/nano21/review_exclusions.json": "c4df7295c9282feba5ebcc2730c435474baaad8af50ae63ba4fdbbc1761efa48",
+        "model/nano21/train.py": "5592191b69e166240e675eb4776448997b24a9eaa8162ad7178076a2295ee010"
+      },
+      "stages": [
+        {
+          "seconds": 127.00416904198937,
+          "sha256": "0427123966049a91807a7901fe5a55c904515016ea805628b7c0dead115abc83",
+          "targets": 1352392,
+          "updates": 692
+        },
+        {
+          "seconds": 271.39636816602433,
+          "sha256": "a88c629292765e7f61081b397208aade141facae0dcb84baedab17fbefb41b99",
+          "targets": 636434,
+          "updates": 1067
+        }
+      ]
+    },
+    "revised": {
+      "arm": "revised",
+      "data": "8cccfcf7575e38a7c98400a7f3ed25aef6f53c2b79c00bf76de5fef681dc4c2b",
+      "mlx": "0.33.0",
+      "source": {
+        "evals/unseen21.py": "91b31a3affb3bd5ee5d9adc10024ac2106cba92e98bc0190dbe7684afafbcf2d",
+        "model/nano19/candidate.json": "4ecbe4829fcbe756f08bc4f4554544258be908f06ef8d9acd0f142cf77a15b37",
+        "model/nano20/candidate.json": "eb8718b1280510fc3c58ff5c5104abd9f6dd3a4074ad87fce82f718b479426c6",
+        "model/nano20/train.py": "2acef6ad990b062f7e3011df4b13750ca424f3ffe28c552f4a96cca8fa20aad0",
+        "model/nano21/reserve.py": "59143df41c36ac3f0dceb7221ad272ab915faee01c50aa6a1cf394fe8e4291a2",
+        "model/nano21/review_exclusions.json": "c4df7295c9282feba5ebcc2730c435474baaad8af50ae63ba4fdbbc1761efa48",
+        "model/nano21/train.py": "5592191b69e166240e675eb4776448997b24a9eaa8162ad7178076a2295ee010"
+      },
+      "stages": [
+        {
+          "seconds": 517.0086839580326,
+          "sha256": "7ec4bd1b07f2c2c6a100df7adadfd4ae01ac797c08d13ddd905c6d25ba85f0fa",
+          "targets": 1352392,
+          "updates": 1983
+        },
+        {
+          "seconds": 266.9900012079743,
+          "sha256": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+          "targets": 636434,
+          "updates": 938
+        }
+      ]
+    }
+  },
+  "lessons": {
+    "checks": [
+      {
+        "checks": 60000,
+        "functions": 6000,
+        "reference": "44a87212a0cec3179202757e2c61c7a7d41696af486bcf5503a400e87d099094"
+      },
+      {
+        "checks": 60000,
+        "functions": 6000,
+        "reference": "45181f16a8ca3f4b6aad2062865784915e24e65e510c591ec926694889cdfa94"
+      },
+      {
+        "checks": 4160,
+        "functions": 416,
+        "reference": "0b263f9d6178ca037328eaf8e57102e59a49ccbe6295171e4297e32cca983ffc"
+      }
+    ],
+    "corpus": {
+      "development.jsonl": "fde331bff79b09b25b81b31db3e625a435f040906542a48c20c5809bebf2d444",
+      "training.jsonl": "6ccb4edf23093c8563205834c5b045161a47452d2dc7d9ea36a96e1e5a445698"
+    },
+    "file": "fc64282dc87ea967210485e09cf4a8dea691f3d3d247ace343a9a9245d9b0845",
+    "prose_pool": {
+      "passages": 7727,
+      "targets": 605880
+    },
+    "reserved": 4866,
+    "sources": {
+      "axiom_tools.py": "79fa493c8a41ac28a52614c1ab3dce3ea53b0bf9f1ca8197576ed08a368b6cc7",
+      "model/nano12/prepare.py": "6f8316c5de8c36e4055bdedcfbe2ef33aadb15b3c2f0b3768334253a9f01bd53",
+      "model/nano20/candidate.json": "eb8718b1280510fc3c58ff5c5104abd9f6dd3a4074ad87fce82f718b479426c6",
+      "model/nano20/code_data.py": "2fd60f2208e1bc53c8ff680ad4ac3e118fe5b1e8108291d03d35658373f3236a",
+      "model/nano20/programs.py": "bec1f1d61805084e49a3ac748a7d928aebe1afcd77f6fc3ffc90c9592cba9704",
+      "model/nano20/verify_code.py": "e2547f53777c5d2c975ca45d0c6f6a871988db1c17358b3f4161a803d5a5f819",
+      "model/nano21/code_data.py": "c8864df3083605d246c074386518743f060c581ca7f78a016d22664a5a8b19d6",
+      "model/nano21/instructions.py": "a7ebc459df4cebbf9e3c4bb817cc19651f07bbd27aae6e01d1b3c2cefd0c992c",
+      "model/nano21/prepare.py": "b2dc222f4af23caa2f8c5a1a213daffd8cdfcdd6559d1ee98bb07c2e5a97b266",
+      "model/nano21/prose.py": "adf2be64162612179cb006de9beac73a856fe9d6c140ab1059cf6918ab41a305",
+      "model/nano21/reserve.py": "59143df41c36ac3f0dceb7221ad272ab915faee01c50aa6a1cf394fe8e4291a2",
+      "nano/engine.py": "d42a1a97ea466fc6ef205dc7ad9a4aba67b6b17c355525754dbcd910c2bd9c2a",
+      "nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+      "nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+      "nano11/lessons.py": "00f980fd119e149c6938e1d3c6528adb33c3529b3fe87d2b495353004e0eca22",
+      "nano11/prepare.py": "cb09e2392b9967fea42362b0e6f87f2bd4785162307136aea88029ecde2918f5",
+      "nano11/sources.py": "f6a97f9f42a2b75fd5034b390122bc7adc653ace335b78574b3ca79b19e324e3",
+      "nano12/prepare.py": "6f8316c5de8c36e4055bdedcfbe2ef33aadb15b3c2f0b3768334253a9f01bd53",
+      "nano13/values.py": "7932cef420e4e88760092264500f27d71a254491b063514da3e16e988408757d",
+      "nano16/language_data.py": "d009c59b4542dff74c2c11d006bd7b928ed2ea2aed83742c7a1f71288e2d7b67",
+      "nano18/call_data.py": "1be4175ba7d18d466828e65cb239c94189f6953f475584e801d14057b54d82d1",
+      "nano18/prepare.py": "87ef4d0e2daf7083681af43d798edf52a4003eb61e3d5d507226e046b4c1d836",
+      "nano18/program_data.py": "eda637d31cc2da1f1b1587a005f7c40b6d5e4956ec99be590b5c354755fd316e",
+      "nano18/programs.py": "e6408fecd1d9870245a24a8348cbe794e81574b2f21c609ebac9776117a12772",
+      "nano18/train.py": "8f2e03fe205db17a54660312b559ca3bb2c68f7b70d9699b81545cc1758d600a",
+      "nano19/code_data.py": "d14a4f416d64c3601e6c389b37c122c2892e6dbff6db0923500ab81f7c599bf7",
+      "nano19/composer.py": "2427e725aa6a45caac7c9836b5ccc8db982ec0abad60e724cd795e864c992dce",
+      "nano19/prepare.py": "cee6783ea7a1d27cec0d80e0de180ef9c0f679b3c1e2e7e8f0e94f2367cd6422",
+      "nano19/sequences.py": "1e837898522930c99f2c562a811ef96455aeedc77a450f173fd09b0f079d1c60",
+      "nano19/sequential_data.py": "7948aed43ff2c184f75a3ef02df8b6bba6d78539a8b383083b4c7f7722a26abf",
+      "nano19/trace.py": "3bea6fcc0c9bc67f68998aa3c68fcb28553b64811c9bbc963af0984cd6f62414",
+      "nano19/trace_data.py": "e638a7892ccf978fbbb6079de50ee4a4299d87867e7fabb4a099e50b07fb4d15",
+      "nano19/train.py": "22ba416538fb422a444fa17c6ea7aa8eba6fc52eb44c5f050bc3137eda409105",
+      "nano20/code_data.py": "2fd60f2208e1bc53c8ff680ad4ac3e118fe5b1e8108291d03d35658373f3236a",
+      "nano20/corpus.py": "c085542ef33740e577f26f94b9d7cc3a9629adb1a8ec26ec991bbf15df36ccf2",
+      "nano20/grounding.py": "52be5c8488ec7ea97b95dc1c2f63787a41967ed080b07b1b74d9f5fe9b578622",
+      "nano20/prepare.py": "5b8f5f5feb143906c103a7a71f943042cb67fb084a3ccc3ecb62fce0839b5bd6",
+      "nano20/pretrain.py": "0f56fd58fa7a5d81d0cbe77a53a2bd63c8381150295eed2b727aca95c4b7c969",
+      "nano20/programs.py": "bec1f1d61805084e49a3ac748a7d928aebe1afcd77f6fc3ffc90c9592cba9704",
+      "nano20/verify_code.py": "e2547f53777c5d2c975ca45d0c6f6a871988db1c17358b3f4161a803d5a5f819",
+      "nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab",
+      "nano_lab/engine.py": "444617ac466f7f50f4402f61e06f1056f8fb3cbce803a56f1086eabb56ad6f02"
+    },
+    "stages": [
+      {
+        "passages": 5196,
+        "targets": {
+          "earlier": 202821,
+          "instruction": 270437,
+          "program": 338054,
+          "prose": 405884,
+          "reasoning": 67578,
+          "tool": 67618
+        },
+        "turns": 41947
+      },
+      {
+        "passages": 2417,
+        "targets": {
+          "earlier": 95442,
+          "instruction": 127225,
+          "program": 158994,
+          "prose": 191214,
+          "reasoning": 31773,
+          "tool": 31786
+        },
+        "turns": 19866
+      }
+    ],
+    "validation": {
+      "earlier": 384,
+      "instruction": 128,
+      "program": 128,
+      "reasoning": 64,
+      "tool": 64
+    }
+  },
+  "weights": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+  "raw": {
+    "nano21/__init__.py": "f363deab6d903c79767353ad87df6b12aa8dee87aff9f08b11fd76fe8c19532e",
+    "nano21/__main__.py": "30365a924d25f5a10749faaa51ff12f0dce7f0cd76c223e8d23575b73a8aa112",
+    "nano21/runtime.py": "cc3d844a3791e9ccf1dda28551bdb8d62f114e4c6bbcc66e62b8ddda4e2f8a87",
+    "nano21/apple.py": "f295b708fb030ef0317e4eff7d0c3d24373b8e038e74774eefdddd934899144d",
+    "nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+    "nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+    "nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "nano/config.json": "5f0de342c83d0426963170a7dcc48b1088959e8210e248370a9cd586b6b77187"
+  },
+  "assessment": {
+    "nano21.py": "ba34262d30cec9c67d197f5e8cf71312c7fbeec594b73e243c37bff836d6dab2",
+    "nano21_collect.py": "4a389676e66d5ccc35f2e8243cbe60fa5cd615a481d165fef6c23c789fbfb195",
+    "nano21_controls.py": "e9b6ae8abc89e74dda1a49d69b2c4281cff84d212791f1260de691650ac00355",
+    "nano21_controls.json": "4b8986d5d0f9090e08adbf3f8e10d51464a438a680e1f64e201a8d2c09d803f5",
+    "nano21_language.py": "8028fedfca5225aa2ad5f5f48daa86298e07f6bbce77c84b2a024cb2e1f3ebc4",
+    "unseen21.py": "91b31a3affb3bd5ee5d9adc10024ac2106cba92e98bc0190dbe7684afafbcf2d",
+    "unseen19.py": "2b87b320b2d3493393a113d230e4ea79a655ae49583aa43db76583fc2eab70fa",
+    "unseen20.py": "8ae8f57996e99f1194360ab91c1b9656627d34b68194a282eee17bbf87e8e239",
+    "nano20_results.json": "3aac41776ce0404bf5970942632f6df8feab294253bcc99c039e366a1629032d",
+    "holdout18_code.py": "5d9fef50b211711275ea42652ab1c977bdad76d92dd8d3add01e520e3edcbbfc",
+    "public.py": "aa21b32610298a19670ee7d71eabbaef1781b756eb4ec774ea0b36beedfb37e6",
+    "nano20.py": "c736f8e6494c83681ed096a7af8ec1874bee1d84cb05e5715932ecf68d79504a"
+  },
+  "integrated": {
+    "nano21/__init__.py": "f363deab6d903c79767353ad87df6b12aa8dee87aff9f08b11fd76fe8c19532e",
+    "nano21/__main__.py": "30365a924d25f5a10749faaa51ff12f0dce7f0cd76c223e8d23575b73a8aa112",
+    "nano21/runtime.py": "cc3d844a3791e9ccf1dda28551bdb8d62f114e4c6bbcc66e62b8ddda4e2f8a87",
+    "nano21/apple.py": "f295b708fb030ef0317e4eff7d0c3d24373b8e038e74774eefdddd934899144d",
+    "nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+    "nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+    "nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "nano/config.json": "5f0de342c83d0426963170a7dcc48b1088959e8210e248370a9cd586b6b77187",
+    "nano21/reading.py": "7703c16f676ed6a832856c4a127818b1ac6335fd41c34f58b899ebd2ebebdc0b",
+    "nano21/coding.py": "1ece869144d7206a1159508d516645da350010cc8d315140d63e697f35353c57",
+    "nano20/candidate.json": "eb8718b1280510fc3c58ff5c5104abd9f6dd3a4074ad87fce82f718b479426c6"
+  },
+  "worker": "f747aba19f2e28ec05f7dc943634b266d2822ea8a5031a36d9918136529f60d9",
+  "control_reproduced": false,
+  "mlx": "0.33.0",
+  "context": 2048,
+  "max_tokens": 384
+}
