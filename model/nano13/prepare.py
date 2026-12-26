@@ -12,22 +12,24 @@ from model.nano11.prepare import Screen, exclusions
 from model.nano11.sources import digest,normal
 from model.nano12 import contrast, prepare as earlier, spans, varied
 from model.nano_lab.encoding import encode_pairs
-from . import bindings, structured, values
+from . import bindings, functions, requests, short, structured, values
 
 HERE = Path(__file__).parent
 RUN = BASE/"experiment13"
 DATA = RUN/"data"
 SEED = 1301
-COPY = {"record":12288, "note":12288, "code":6144}
-TYPED = {"json":15360, "tool":15360}
+COPY = {"record":12288, "note":12288, "code":6144, "short":7680, "function":7680}
+TYPED = {"json":15360, "tool":15360, "request":7680, "call":7680}
 DEFER = {"math":3456,"logic":3456,"execution":3456,"implementation":3456,"format":3456,
-         "trace":4480,"ordering":4480,"quantity":4480}
+         "schema":1152,"trace":9216,"ordering":9216,"quantity":9216}
 QUOTAS = {**COPY,**TYPED,**DEFER}
 
 
 def sources():
-    files = [HERE/f for f in ("bindings.py","structured.py","values.py","prepare.py","development.json")]
-    files += [earlier.HERE/f for f in ("curriculum.json","spans.py","contrast.py","varied.py","lessons.py")]
+    files = [HERE/f for f in ("bindings.py","functions.py","requests.py","short.py","structured.py",
+                              "values.py","prepare.py","development.json")]
+    files += [earlier.HERE/f for f in ("curriculum.json","spans.py","contrast.py","varied.py",
+                                     "lessons.py","prepare.py","development.json")]
     files += [ROOT/"model/nano_lab/encoding.py",ROOT/"model/nano11/prepare.py"]
     return {str(f.relative_to(ROOT)):digest(f) for f in files}
 
@@ -63,8 +65,19 @@ def checked(row):
         raise ValueError("Unknown training category")
 
 
-def assemble(screen):
-    seen,rows,counts,rejected = set(),[],Counter(),Counter()
+def needs_generation(row):
+    # Preserve keyword calls and arrays. Flat JSON instructions teach TYPED elsewhere.
+    if row[0]!="schema":
+        return True
+    try:
+        value = json.loads(row[2])
+    except ValueError:
+        return True
+    return not isinstance(value,dict) or any(isinstance(x,list) for x in value.values())
+
+
+def assemble(screen,heldout=()):
+    seen,rows,counts,rejected = set(heldout),[],Counter(),Counter()
 
     def add(group):
         keys = {normal(q) for _,q,*_ in group}
@@ -82,6 +95,9 @@ def assemble(screen):
 
     for pool,kinds in ((bindings.records(SEED),("record","note")),
                        (varied.records(SEED),("code",)),
+                       (short.records(SEED),("short",)),
+                       (functions.records(SEED),("function",)),
+                       (requests.records(SEED),("request","call")),
                        (structured.records(SEED),("tool","json"))):
         for a,b in islice(pool,60_000):
             if a[0] not in kinds:
@@ -94,10 +110,10 @@ def assemble(screen):
                 break
     # Rehearse verified earlier skills, including small code traces that
     # resemble source lookups. No answer text is used in the generation loss.
-    for pool in (earlier.load(),islice(contrast.records(SEED),40_000)):
+    for pool in (earlier.load(),islice(contrast.records(SEED),60_000)):
         for row in pool:
             k = row[0]
-            if k in DEFER and counts[k]<DEFER[k]:
+            if k in DEFER and counts[k]<DEFER[k] and needs_generation(row):
                 add([row])
             if all(counts[k]==DEFER[k] for k in DEFER):
                 break
@@ -110,8 +126,14 @@ def build():
     if DATA.exists():
         raise FileExistsError(DATA)
     reserved = reserve()
-    rows,rejected = assemble(Screen(reserved))
-    sizes = [len(x)-1 for x in encode_pairs(Tokenizer(),((q,a) for _,q,a,*_ in rows))]
+    from model.nano11 import train as old
+    tok = Tokenizer()
+    arrays = old.checked_data(json.loads((old.HERE/"experiment.json").read_text()))
+    dev = [normal(q) for _,q in earlier.earlier_dev(tok,arrays)]
+    if len(dev)!=768:
+        raise ValueError("Incomplete rehearsal development split")
+    rows,rejected = assemble(Screen(reserved),dev)
+    sizes = [len(x)-1 for x in encode_pairs(tok,((q,a) for _,q,a,*_ in rows))]
     if len(sizes)!=len(rows) or max(sizes)>2048:
         raise ValueError("Round-trip or context mismatch")
     RUN.mkdir(parents=True,exist_ok=True)
@@ -122,7 +144,7 @@ def build():
             for row in rows:
                 f.write(values.compact(row)+"\n")
         spec = dict(sources=sources(),seed=SEED,counts=QUOTAS,sha256=digest(path),
-                    reserved=len(reserved),rejected_groups=rejected,turn_tokens=sum(sizes),
+                    reserved=len(reserved),rehearsal_dev=len(dev),rejected_groups=rejected,turn_tokens=sum(sizes),
                     examples=len(rows))
         (folder/"manifest.json").write_text(json.dumps(spec,indent=2,sort_keys=True)+"\n")
         folder.rename(DATA)

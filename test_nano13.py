@@ -56,8 +56,8 @@ class Outputs(unittest.TestCase):
         model.span.assert_called_with("A label")
 
     def test_schedule(self):
-        self.assertEqual(train.STEPS,960)
-        self.assertEqual(train.TOTAL,2880)
+        self.assertEqual(train.STEPS,1440)
+        self.assertEqual(train.TOTAL,4320)
         for group in (prepare.COPY,prepare.TYPED,prepare.DEFER):
             self.assertEqual(sum(group.values()),train.STEPS*32)
 
