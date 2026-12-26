@@ -1,0 +1,3296 @@
+[
+  {
+    "id": "blind14-001",
+    "suite": "blind14-copy",
+    "prompt": "This parcel was relabeled. Old barcode: 44718-B. Current barcode: 04718-D. Copy only the current barcode.",
+    "grade": "exact",
+    "expected": "04718-D"
+  },
+  {
+    "id": "blind14-002",
+    "suite": "blind14-copy",
+    "prompt": "This parcel was relabeled. Old barcode: 44718-B. Current barcode: 04719-B. Copy only the current barcode.",
+    "grade": "exact",
+    "expected": "04719-B"
+  },
+  {
+    "id": "blind14-003",
+    "suite": "blind14-copy",
+    "prompt": "Repeat the workshop title verbatim, without the surrounding quotes: \"Clay & Kilns: Part II\".",
+    "grade": "exact",
+    "expected": "Clay & Kilns: Part II"
+  },
+  {
+    "id": "blind14-004",
+    "suite": "blind14-copy",
+    "prompt": "Repeat the workshop title verbatim, without the surrounding quotes: \"Clay & Kilns: Part IV\".",
+    "grade": "exact",
+    "expected": "Clay & Kilns: Part IV"
+  },
+  {
+    "id": "blind14-005",
+    "suite": "blind14-copy",
+    "prompt": "Copy the first line of this delivery address exactly, without the line number.\n1. 21 Olive Crescent\n2. Flat 4B, East Wing\n3. Leeds LS1 2AB",
+    "grade": "exact",
+    "expected": "21 Olive Crescent"
+  },
+  {
+    "id": "blind14-006",
+    "suite": "blind14-copy",
+    "prompt": "Copy the second line of this delivery address exactly, without the line number.\n1. 21 Olive Crescent\n2. Flat 4B, East Wing\n3. Leeds LS1 2AB",
+    "grade": "exact",
+    "expected": "Flat 4B, East Wing"
+  },
+  {
+    "id": "blind14-007",
+    "suite": "blind14-copy",
+    "prompt": "HM-17 / Satin finish / pine green / 12 units\nReturn the third field only. Omit divider spaces.",
+    "grade": "exact",
+    "expected": "pine green"
+  },
+  {
+    "id": "blind14-008",
+    "suite": "blind14-copy",
+    "prompt": "HM-17 / Satin finish / midnight blue / 12 units\nReturn the third field only. Omit divider spaces.",
+    "grade": "exact",
+    "expected": "midnight blue"
+  },
+  {
+    "id": "blind14-009",
+    "suite": "blind14-copy",
+    "prompt": "From this build note, return just the file path after 'wrote'.\nread source.csv\nwrote ./out/final_v3.csv\n2 rows skipped",
+    "grade": "exact",
+    "expected": "./out/final_v3.csv"
+  },
+  {
+    "id": "blind14-010",
+    "suite": "blind14-copy",
+    "prompt": "From this build note, return just the file path after 'wrote'.\nread source.csv\nwrote ./out/final-v2.csv\n2 rows skipped",
+    "grade": "exact",
+    "expected": "./out/final-v2.csv"
+  },
+  {
+    "id": "blind14-011",
+    "suite": "blind14-copy",
+    "prompt": "Transcribe just the departure time including AM or PM.\nBus 31A  |  arrival 9:08 AM  |  departure 9:13 AM",
+    "grade": "exact",
+    "expected": "9:13 AM"
+  },
+  {
+    "id": "blind14-012",
+    "suite": "blind14-copy",
+    "prompt": "Transcribe just the arrival time including AM or PM.\nBus 31A  |  arrival 9:08 AM  |  departure 9:13 AM",
+    "grade": "exact",
+    "expected": "9:08 AM"
+  },
+  {
+    "id": "blind14-013",
+    "suite": "blind14-copy",
+    "prompt": "I need the invoice number with its leading zeros, nothing else.\nVendor 35, Invoice 0009375, due May 14",
+    "grade": "exact",
+    "expected": "0009375"
+  },
+  {
+    "id": "blind14-014",
+    "suite": "blind14-copy",
+    "prompt": "I need the invoice number with its leading zeros, nothing else.\nVendor 35, Invoice 0009735, due May 14",
+    "grade": "exact",
+    "expected": "0009735"
+  },
+  {
+    "id": "blind14-015",
+    "suite": "blind14-copy",
+    "prompt": "Read the directory and copy the extension for Mai Sen only.\nMaya Sen (ext. 405)\nMai Sen (ext. 450)",
+    "grade": "exact",
+    "expected": "450"
+  },
+  {
+    "id": "blind14-016",
+    "suite": "blind14-copy",
+    "prompt": "Read the directory and copy the extension for Maya Sen only.\nMaya Sen (ext. 405)\nMai Sen (ext. 450)",
+    "grade": "exact",
+    "expected": "405"
+  },
+  {
+    "id": "blind14-017",
+    "suite": "blind14-copy",
+    "prompt": "Extract the text inside the square brackets verbatim: Room booking [Atrium - Level 2] confirmed.",
+    "grade": "exact",
+    "expected": "Atrium - Level 2"
+  },
+  {
+    "id": "blind14-018",
+    "suite": "blind14-copy",
+    "prompt": "Extract the text inside the square brackets verbatim: Room booking [Atrium - Level 3] confirmed.",
+    "grade": "exact",
+    "expected": "Atrium - Level 3"
+  },
+  {
+    "id": "blind14-019",
+    "suite": "blind14-copy",
+    "prompt": "Write only the value of the locale parameter from this link.\nhttps://shop.example/cart?lang=en&locale=pt_BR&count=2",
+    "grade": "exact",
+    "expected": "pt_BR"
+  },
+  {
+    "id": "blind14-020",
+    "suite": "blind14-copy",
+    "prompt": "Write only the value of the locale parameter from this link.\nhttps://shop.example/cart?lang=en&locale=en_GB&count=2",
+    "grade": "exact",
+    "expected": "en_GB"
+  },
+  {
+    "id": "blind14-021",
+    "suite": "blind14-copy",
+    "prompt": "What is the exact third column header in this CSV? Just the header text.\nbatch_no,listedPrice,paid_price,taxCode",
+    "grade": "exact",
+    "expected": "paid_price"
+  },
+  {
+    "id": "blind14-022",
+    "suite": "blind14-copy",
+    "prompt": "What is the exact second column header in this CSV? Just the header text.\nbatch_no,listedPrice,paid_price,taxCode",
+    "grade": "exact",
+    "expected": "listedPrice"
+  },
+  {
+    "id": "blind14-023",
+    "suite": "blind14-copy",
+    "prompt": "Paste the subject line only, excluding its label.\nFrom: Lab Desk\nSubject: Re: Tray 8 return\nDate: 12 Apr",
+    "grade": "exact",
+    "expected": "Re: Tray 8 return"
+  },
+  {
+    "id": "blind14-024",
+    "suite": "blind14-copy",
+    "prompt": "Paste the subject line only, excluding its label.\nFrom: Lab Desk\nSubject: Re: Tray B return\nDate: 12 Apr",
+    "grade": "exact",
+    "expected": "Re: Tray B return"
+  },
+  {
+    "id": "blind14-025",
+    "suite": "blind14-copy",
+    "prompt": "Copy just the last quote from the menu, without quotation marks.\n\"Soup of the day\" or \"The weekend special\"",
+    "grade": "exact",
+    "expected": "The weekend special"
+  },
+  {
+    "id": "blind14-026",
+    "suite": "blind14-copy",
+    "prompt": "Copy just the first quote from the menu, without quotation marks.\n\"Soup of the day\" or \"The weekend special\"",
+    "grade": "exact",
+    "expected": "Soup of the day"
+  },
+  {
+    "id": "blind14-027",
+    "suite": "blind14-copy",
+    "prompt": "Reproduce the tile dimensions exactly as printed, including units.\nMatte ceramic | 18 x 24 cm | 6 per pack",
+    "grade": "exact",
+    "expected": "18 x 24 cm"
+  },
+  {
+    "id": "blind14-028",
+    "suite": "blind14-copy",
+    "prompt": "Reproduce the tile dimensions exactly as printed, including units.\nMatte ceramic | 24 x 18 cm | 6 per pack",
+    "grade": "exact",
+    "expected": "24 x 18 cm"
+  },
+  {
+    "id": "blind14-029",
+    "suite": "blind14-copy",
+    "prompt": "Print only the domain after the @ in this address: returns+west@post.example",
+    "grade": "exact",
+    "expected": "post.example"
+  },
+  {
+    "id": "blind14-030",
+    "suite": "blind14-copy",
+    "prompt": "Print only the domain after the @ in this address: returns+west@desk.example",
+    "grade": "exact",
+    "expected": "desk.example"
+  },
+  {
+    "id": "blind14-031",
+    "suite": "blind14-copy",
+    "prompt": "Enter only the shelf code for the paperback edition.\nPaperback: R7-14\nHardback: R7-41",
+    "grade": "exact",
+    "expected": "R7-14"
+  },
+  {
+    "id": "blind14-032",
+    "suite": "blind14-copy",
+    "prompt": "Enter only the shelf code for the hardback edition.\nPaperback: R7-14\nHardback: R7-41",
+    "grade": "exact",
+    "expected": "R7-41"
+  },
+  {
+    "id": "blind14-033",
+    "suite": "blind14-copy",
+    "prompt": "In this shell output, copy only the branch name next to the asterisk.\n  main\n* fix/cart-rounding\n  staging",
+    "grade": "exact",
+    "expected": "fix/cart-rounding"
+  },
+  {
+    "id": "blind14-034",
+    "suite": "blind14-copy",
+    "prompt": "In this shell output, copy only the branch name next to the asterisk.\n  main\n* fix/cart-loading\n  staging",
+    "grade": "exact",
+    "expected": "fix/cart-loading"
+  },
+  {
+    "id": "blind14-035",
+    "suite": "blind14-copy",
+    "prompt": "Type the exact wording of button 2, excluding the number.\n1) Save a copy\n2) Save changes\n3) Discard changes",
+    "grade": "exact",
+    "expected": "Save changes"
+  },
+  {
+    "id": "blind14-036",
+    "suite": "blind14-copy",
+    "prompt": "Type the exact wording of button 1, excluding the number.\n1) Save a copy\n2) Save changes\n3) Discard changes",
+    "grade": "exact",
+    "expected": "Save a copy"
+  },
+  {
+    "id": "blind14-037",
+    "suite": "blind14-copy",
+    "prompt": "Copy the full license plate as written after Plate, with the space intact.\nVan 2 | Plate NT04 YKJ | Bay D",
+    "grade": "exact",
+    "expected": "NT04 YKJ"
+  },
+  {
+    "id": "blind14-038",
+    "suite": "blind14-copy",
+    "prompt": "Copy the full license plate as written after Plate, with the space intact.\nVan 2 | Plate NT40 YKJ | Bay D",
+    "grade": "exact",
+    "expected": "NT40 YKJ"
+  },
+  {
+    "id": "blind14-039",
+    "suite": "blind14-copy",
+    "prompt": "Return the version string between the vertical bars without alteration: rendered |v2.0.3-rc.1| on bench 7.",
+    "grade": "exact",
+    "expected": "v2.0.3-rc.1"
+  },
+  {
+    "id": "blind14-040",
+    "suite": "blind14-copy",
+    "prompt": "Return the version string between the vertical bars without alteration: rendered |v2.0.3-rc.4| on bench 7.",
+    "grade": "exact",
+    "expected": "v2.0.3-rc.4"
+  },
+  {
+    "id": "blind14-041",
+    "suite": "blind14-copy",
+    "prompt": "From this calendar entry, paste only the presenter's name.\nOrganizer: Rae Chen\nPresenter: Sam Pike\nChair: Jo Neal",
+    "grade": "exact",
+    "expected": "Sam Pike"
+  },
+  {
+    "id": "blind14-042",
+    "suite": "blind14-copy",
+    "prompt": "From this calendar entry, paste only the chair's name.\nOrganizer: Rae Chen\nPresenter: Sam Pike\nChair: Jo Neal",
+    "grade": "exact",
+    "expected": "Jo Neal"
+  },
+  {
+    "id": "blind14-043",
+    "suite": "blind14-copy",
+    "prompt": "Read the following log and repeat the warning code, including its prefix.\n11:07 INFO online\n11:08 WARN W_0042 missing alias\n11:09 INFO retry",
+    "grade": "exact",
+    "expected": "W_0042"
+  },
+  {
+    "id": "blind14-044",
+    "suite": "blind14-copy",
+    "prompt": "Read the following log and repeat the warning code, including its prefix.\n11:07 INFO online\n11:08 WARN W_0024 missing alias\n11:09 INFO retry",
+    "grade": "exact",
+    "expected": "W_0024"
+  },
+  {
+    "id": "blind14-045",
+    "suite": "blind14-copy",
+    "prompt": "Return only the value of accent as written in the config, preserving case.\ntheme = Chalk\naccent = SeaFoam\nfallback = Slate",
+    "grade": "exact",
+    "expected": "SeaFoam"
+  },
+  {
+    "id": "blind14-046",
+    "suite": "blind14-copy",
+    "prompt": "Return only the value of theme as written in the config, preserving case.\ntheme = Chalk\naccent = SeaFoam\nfallback = Slate",
+    "grade": "exact",
+    "expected": "Chalk"
+  },
+  {
+    "id": "blind14-047",
+    "suite": "blind14-copy",
+    "prompt": "Please transcribe the map coordinates in parentheses, omitting the parentheses themselves. Gate A (52.15, -0.24) is open.",
+    "grade": "exact",
+    "expected": "52.15, -0.24"
+  },
+  {
+    "id": "blind14-048",
+    "suite": "blind14-copy",
+    "prompt": "Please transcribe the map coordinates in parentheses, omitting the parentheses themselves. Gate A (52.51, -0.42) is open.",
+    "grade": "exact",
+    "expected": "52.51, -0.42"
+  },
+  {
+    "id": "blind14-049",
+    "suite": "blind14-copy",
+    "prompt": "What filename follows the last slash? Copy it exactly, including the extension.\narchive/drawings/submissions/pier_07.svg",
+    "grade": "exact",
+    "expected": "pier_07.svg"
+  },
+  {
+    "id": "blind14-050",
+    "suite": "blind14-copy",
+    "prompt": "What filename follows the last slash? Copy it exactly, including the extension.\narchive/drawings/submissions/pier_70.svg",
+    "grade": "exact",
+    "expected": "pier_70.svg"
+  },
+  {
+    "id": "blind14-051",
+    "suite": "blind14-prose",
+    "prompt": "The library was due to reopen on Friday. After the roof inspection it moved the reopening to Monday. On what day will the library reopen? Give only the day.",
+    "grade": "exact",
+    "expected": "Monday"
+  },
+  {
+    "id": "blind14-052",
+    "suite": "blind14-prose",
+    "prompt": "The library was due to reopen on Friday. After the roof inspection it moved the reopening to Saturday. On what day will the library reopen? Give only the day.",
+    "grade": "exact",
+    "expected": "Saturday"
+  },
+  {
+    "id": "blind14-053",
+    "suite": "blind14-prose",
+    "prompt": "Jia washed the linen, Cal folded it, and Uma took it upstairs. Who folded the linen? First name only.",
+    "grade": "exact",
+    "expected": "Cal"
+  },
+  {
+    "id": "blind14-054",
+    "suite": "blind14-prose",
+    "prompt": "Jia washed the linen, Cal folded it, and Uma took it upstairs. Who washed the linen? First name only.",
+    "grade": "exact",
+    "expected": "Jia"
+  },
+  {
+    "id": "blind14-055",
+    "suite": "blind14-prose",
+    "prompt": "The gallery stored paintings in the loft and ceramics in the cellar. After repairs, the paintings were moved to the annex. What was in the annex after that move? Give the plural noun.",
+    "grade": "exact",
+    "expected": "paintings"
+  },
+  {
+    "id": "blind14-056",
+    "suite": "blind14-prose",
+    "prompt": "The gallery stored paintings in the loft and ceramics in the cellar. After repairs, the ceramics were moved to the annex. What was in the annex after that move? Give the plural noun.",
+    "grade": "exact",
+    "expected": "ceramics"
+  },
+  {
+    "id": "blind14-057",
+    "suite": "blind14-prose",
+    "prompt": "Both buses serve Brook Park. Only the 52 stops at Marsh Lane, while only the 35 stops at Field End. Which bus should I take to Field End? Number only.",
+    "grade": "exact",
+    "expected": "35"
+  },
+  {
+    "id": "blind14-058",
+    "suite": "blind14-prose",
+    "prompt": "Both buses serve Brook Park. Only the 52 stops at Marsh Lane, while only the 35 stops at Field End. Which bus should I take to Marsh Lane? Number only.",
+    "grade": "exact",
+    "expected": "52"
+  },
+  {
+    "id": "blind14-059",
+    "suite": "blind14-prose",
+    "prompt": "Rosa's desk used to face north. She turned it to face west for a clearer view. Which direction does it face now? One lowercase word.",
+    "grade": "exact",
+    "expected": "west"
+  },
+  {
+    "id": "blind14-060",
+    "suite": "blind14-prose",
+    "prompt": "Rosa's desk used to face north. She turned it to face east for a clearer view. Which direction does it face now? One lowercase word.",
+    "grade": "exact",
+    "expected": "east"
+  },
+  {
+    "id": "blind14-061",
+    "suite": "blind14-prose",
+    "prompt": "West dock unloads grain and south dock takes coal. The captain's manifest lists only coal. Which dock handles it? Give the direction in lowercase.",
+    "grade": "exact",
+    "expected": "south"
+  },
+  {
+    "id": "blind14-062",
+    "suite": "blind14-prose",
+    "prompt": "West dock unloads grain and south dock takes coal. The captain's manifest lists only grain. Which dock handles it? Give the direction in lowercase.",
+    "grade": "exact",
+    "expected": "west"
+  },
+  {
+    "id": "blind14-063",
+    "suite": "blind14-prose",
+    "prompt": "A repair costs 16 dollars for parts. Labor is a separate 29 dollars, and delivery is free. How many dollars are charged for labor alone? Digits only.",
+    "grade": "exact",
+    "expected": "29"
+  },
+  {
+    "id": "blind14-064",
+    "suite": "blind14-prose",
+    "prompt": "A repair costs 16 dollars for parts. Labor is a separate 29 dollars, and delivery is free. How many dollars are charged for parts alone? Digits only.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "blind14-065",
+    "suite": "blind14-prose",
+    "prompt": "Milo brought a flute, Inez a cello and Anu a drum. Inez left early, taking their instrument along. Which instrument went home early? Give just the lowercase noun.",
+    "grade": "exact",
+    "expected": "cello"
+  },
+  {
+    "id": "blind14-066",
+    "suite": "blind14-prose",
+    "prompt": "Milo brought a flute, Inez a cello and Anu a drum. Anu left early, taking their instrument along. Which instrument went home early? Give just the lowercase noun.",
+    "grade": "exact",
+    "expected": "drum"
+  },
+  {
+    "id": "blind14-067",
+    "suite": "blind14-prose",
+    "prompt": "Staff now meet in Elm except for Tuesday meetings, which stay in Oak. Where will staff meet on Tuesday? Return the room name alone.",
+    "grade": "exact",
+    "expected": "Oak"
+  },
+  {
+    "id": "blind14-068",
+    "suite": "blind14-prose",
+    "prompt": "Staff now meet in Elm except for Tuesday meetings, which stay in Oak. Where will staff meet on Thursday? Return the room name alone.",
+    "grade": "exact",
+    "expected": "Elm"
+  },
+  {
+    "id": "blind14-069",
+    "suite": "blind14-prose",
+    "prompt": "Noah offered to host the picnic, but the group chose Ada as host. Noah will arrange travel. Who is hosting? Name only.",
+    "grade": "exact",
+    "expected": "Ada"
+  },
+  {
+    "id": "blind14-070",
+    "suite": "blind14-prose",
+    "prompt": "Noah offered to host the picnic, but the group chose Eli as host. Noah will arrange travel. Who is hosting? Name only.",
+    "grade": "exact",
+    "expected": "Eli"
+  },
+  {
+    "id": "blind14-071",
+    "suite": "blind14-prose",
+    "prompt": "The rosemary grows on the balcony and the mint on the sill. Lee picked some leaves from the sill for tea. Name the herb in lowercase.",
+    "grade": "exact",
+    "expected": "mint"
+  },
+  {
+    "id": "blind14-072",
+    "suite": "blind14-prose",
+    "prompt": "The rosemary grows on the balcony and the mint on the sill. Lee picked some leaves from the balcony for tea. Name the herb in lowercase.",
+    "grade": "exact",
+    "expected": "rosemary"
+  },
+  {
+    "id": "blind14-073",
+    "suite": "blind14-prose",
+    "prompt": "Both bakeries take orders by phone. Harbor also accepts email, and Ridge also takes orders by text. Which bakery accepts email orders according to the note? Name only.",
+    "grade": "exact",
+    "expected": "Harbor"
+  },
+  {
+    "id": "blind14-074",
+    "suite": "blind14-prose",
+    "prompt": "Both bakeries take orders by phone. Harbor also accepts email, and Ridge also takes orders by text. Which bakery accepts text orders according to the note? Name only.",
+    "grade": "exact",
+    "expected": "Ridge"
+  },
+  {
+    "id": "blind14-075",
+    "suite": "blind14-prose",
+    "prompt": "The play opens in June in Hull. In July the cast visits Bath before heading to Derby in August. In which month is the cast in Derby? Month name only.",
+    "grade": "exact",
+    "expected": "August"
+  },
+  {
+    "id": "blind14-076",
+    "suite": "blind14-prose",
+    "prompt": "The play opens in June in Hull. In July the cast visits Bath before heading to Derby in August. In which month is the cast in Bath? Month name only.",
+    "grade": "exact",
+    "expected": "July"
+  },
+  {
+    "id": "blind14-077",
+    "suite": "blind14-prose",
+    "prompt": "A windstorm damaged the shed, sparing the cabin. A week later a flood damaged the cabin. Which building did the flood damage? Use just the lowercase noun.",
+    "grade": "exact",
+    "expected": "cabin"
+  },
+  {
+    "id": "blind14-078",
+    "suite": "blind14-prose",
+    "prompt": "A windstorm damaged the shed, sparing the cabin. A week later a flood damaged the shed. Which building did the flood damage? Use just the lowercase noun.",
+    "grade": "exact",
+    "expected": "shed"
+  },
+  {
+    "id": "blind14-079",
+    "suite": "blind14-prose",
+    "prompt": "Room 16 was empty until the design team moved in. The sound team now uses room 19, previously occupied by design. Which room does design use now? Digits only.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "blind14-080",
+    "suite": "blind14-prose",
+    "prompt": "Room 16 was empty until the design team moved in. The sound team now uses room 19, previously occupied by design. Which room does sound use now? Digits only.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "blind14-081",
+    "suite": "blind14-prose",
+    "prompt": "Arun returned the tent to Eva on Friday but kept her stove until Sunday. Which item did Arun keep until Sunday? Use a single lowercase noun.",
+    "grade": "exact",
+    "expected": "stove"
+  },
+  {
+    "id": "blind14-082",
+    "suite": "blind14-prose",
+    "prompt": "Arun returned the tent to Eva on Friday but kept her stove until Sunday. Which item did Arun return first? Use a single lowercase noun.",
+    "grade": "exact",
+    "expected": "tent"
+  },
+  {
+    "id": "blind14-083",
+    "suite": "blind14-prose",
+    "prompt": "The charter includes towels for everyone. Lunch is included only on the full-day trip. Is lunch included on the half-day trip? Answer yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind14-084",
+    "suite": "blind14-prose",
+    "prompt": "The charter includes towels for everyone. Lunch is included only on the full-day trip. Is lunch included on the full-day trip? Answer yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind14-085",
+    "suite": "blind14-prose",
+    "prompt": "Zoe ran every morning shift until today. Today Max took her place while she covered the evening shift. Who ran the morning shift today? Just a name.",
+    "grade": "exact",
+    "expected": "Max"
+  },
+  {
+    "id": "blind14-086",
+    "suite": "blind14-prose",
+    "prompt": "Zoe ran every morning shift until today. Today Max took her place while she covered the evening shift. Who ran the morning shift yesterday? Just a name.",
+    "grade": "exact",
+    "expected": "Zoe"
+  },
+  {
+    "id": "blind14-087",
+    "suite": "blind14-prose",
+    "prompt": "The potter used white clay for plates and red clay for cups. Both got a blue glaze. What color was the clay used for the plates? Lowercase color only.",
+    "grade": "exact",
+    "expected": "white"
+  },
+  {
+    "id": "blind14-088",
+    "suite": "blind14-prose",
+    "prompt": "The potter used white clay for plates and red clay for cups. Both got a blue glaze. What color was the clay used for the cups? Lowercase color only.",
+    "grade": "exact",
+    "expected": "red"
+  },
+  {
+    "id": "blind14-089",
+    "suite": "blind14-prose",
+    "prompt": "Our guide says the upper trail goes through a tunnel, while the lower one crosses a stream. Which trail includes a stream? Write upper or lower.",
+    "grade": "exact",
+    "expected": "lower"
+  },
+  {
+    "id": "blind14-090",
+    "suite": "blind14-prose",
+    "prompt": "Our guide says the upper trail goes through a tunnel, while the lower one crosses a stream. Which trail includes a tunnel? Write upper or lower.",
+    "grade": "exact",
+    "expected": "upper"
+  },
+  {
+    "id": "blind14-091",
+    "suite": "blind14-prose",
+    "prompt": "On arrival, Dana checked a suitcase and carried a backpack aboard. At the gate she was asked to hand over the backpack. Which item did staff request at the gate? One lowercase word.",
+    "grade": "exact",
+    "expected": "backpack"
+  },
+  {
+    "id": "blind14-092",
+    "suite": "blind14-prose",
+    "prompt": "On arrival, Dana checked a suitcase and carried a backpack aboard. At the gate she was asked to hand over the ticket. Which item did staff request at the gate? One lowercase word.",
+    "grade": "exact",
+    "expected": "ticket"
+  },
+  {
+    "id": "blind14-093",
+    "suite": "blind14-prose",
+    "prompt": "One spring a pair of owls nested in the oak. The next spring they settled in a pine instead. Which tree did the pair use in the first spring? Give just the lowercase tree name.",
+    "grade": "exact",
+    "expected": "oak"
+  },
+  {
+    "id": "blind14-094",
+    "suite": "blind14-prose",
+    "prompt": "One spring a pair of owls nested in the oak. The next spring they settled in a pine instead. Which tree did the pair use in the second spring? Give just the lowercase tree name.",
+    "grade": "exact",
+    "expected": "pine"
+  },
+  {
+    "id": "blind14-095",
+    "suite": "blind14-prose",
+    "prompt": "On birthdays the cafe gives members a free muffin. On the anniversary of joining, they get a free coffee. What does a member get for their birthday? Just the lowercase item.",
+    "grade": "exact",
+    "expected": "muffin"
+  },
+  {
+    "id": "blind14-096",
+    "suite": "blind14-prose",
+    "prompt": "On birthdays the cafe gives members a free muffin. On the anniversary of joining, they get a free coffee. What does a member get for their joining anniversary? Just the lowercase item.",
+    "grade": "exact",
+    "expected": "coffee"
+  },
+  {
+    "id": "blind14-097",
+    "suite": "blind14-prose",
+    "prompt": "The local trains are gray. Express trains were once green but now wear silver. What color are express trains today? Lowercase word only.",
+    "grade": "exact",
+    "expected": "silver"
+  },
+  {
+    "id": "blind14-098",
+    "suite": "blind14-prose",
+    "prompt": "The local trains are gray. Express trains were once green but now wear silver. What color are local trains today? Lowercase word only.",
+    "grade": "exact",
+    "expected": "gray"
+  },
+  {
+    "id": "blind14-099",
+    "suite": "blind14-prose",
+    "prompt": "Salma backed out of the relay and Dani filled the vacancy. The substitute was named captain just before the start. Who became captain? First name only.",
+    "grade": "exact",
+    "expected": "Dani"
+  },
+  {
+    "id": "blind14-100",
+    "suite": "blind14-prose",
+    "prompt": "Salma backed out of the relay and Dani filled the vacancy. The substitute was named captain just before the start. Who withdrew? First name only.",
+    "grade": "exact",
+    "expected": "Salma"
+  },
+  {
+    "id": "blind14-101",
+    "suite": "blind14-function",
+    "prompt": "Which Python function adds four to its input?\ndef rate(n): return n * 4\ndef total(n): return n + 4\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "total"
+  },
+  {
+    "id": "blind14-102",
+    "suite": "blind14-function",
+    "prompt": "Which Python function quadruples its input?\ndef rate(n): return n * 4\ndef total(n): return n + 4\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "rate"
+  },
+  {
+    "id": "blind14-103",
+    "suite": "blind14-function",
+    "prompt": "Which routine removes whitespace only from the right of the string?\ndef heading(s): return s.rstrip()\ndef caption(s): return s.lstrip()\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "heading"
+  },
+  {
+    "id": "blind14-104",
+    "suite": "blind14-function",
+    "prompt": "Which routine removes whitespace only from the left of the string?\ndef heading(s): return s.rstrip()\ndef caption(s): return s.lstrip()\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "caption"
+  },
+  {
+    "id": "blind14-105",
+    "suite": "blind14-function",
+    "prompt": "For a list with ten readings, which Python function returns the second reading?\ndef sample(xs): return xs[-2]\ndef probe(xs): return xs[1]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "probe"
+  },
+  {
+    "id": "blind14-106",
+    "suite": "blind14-function",
+    "prompt": "For a list with ten readings, which Python function returns the penultimate reading?\ndef sample(xs): return xs[-2]\ndef probe(xs): return xs[1]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "sample"
+  },
+  {
+    "id": "blind14-107",
+    "suite": "blind14-function",
+    "prompt": "Which check returns False for a quantity of 10?\ndef check(x): return x < 10\ndef valid(x): return x <= 10\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "check"
+  },
+  {
+    "id": "blind14-108",
+    "suite": "blind14-function",
+    "prompt": "Which check returns True for a quantity of 10?\ndef check(x): return x < 10\ndef valid(x): return x <= 10\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "valid"
+  },
+  {
+    "id": "blind14-109",
+    "suite": "blind14-function",
+    "prompt": "Which Python function sorts a new copy of the input list?\ndef report(rows): return sorted(rows)\ndef prepare(rows): rows.sort()\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "report"
+  },
+  {
+    "id": "blind14-110",
+    "suite": "blind14-function",
+    "prompt": "Which Python function sorts in place by mutating the input list?\ndef report(rows): return sorted(rows)\ndef prepare(rows): rows.sort()\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "prepare"
+  },
+  {
+    "id": "blind14-111",
+    "suite": "blind14-function",
+    "prompt": "Which function retrieves everything after the first colon in a label containing one or more colons?\ndef get_tag(s): return s.split(':', 1)[0]\ndef get_key(s): return s.split(':', 1)[1]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "get_key"
+  },
+  {
+    "id": "blind14-112",
+    "suite": "blind14-function",
+    "prompt": "Which function retrieves everything before the first colon in a label containing one or more colons?\ndef get_tag(s): return s.split(':', 1)[0]\ndef get_key(s): return s.split(':', 1)[1]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "get_tag"
+  },
+  {
+    "id": "blind14-113",
+    "suite": "blind14-function",
+    "prompt": "Which function adds an item to the end of a nonempty list?\ndef mark(log, item): log.append(item)\ndef note(log, item): log.insert(0, item)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "mark"
+  },
+  {
+    "id": "blind14-114",
+    "suite": "blind14-function",
+    "prompt": "Which function adds an item to the front of a nonempty list?\ndef mark(log, item): log.append(item)\ndef note(log, item): log.insert(0, item)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "note"
+  },
+  {
+    "id": "blind14-115",
+    "suite": "blind14-function",
+    "prompt": "Given a nonnegative whole number of kilometers, which routine gives the number of whole 5 km stages?\ndef estimated(km): return km // 5\ndef measured(km): return km % 5\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "estimated"
+  },
+  {
+    "id": "blind14-116",
+    "suite": "blind14-function",
+    "prompt": "Given a nonnegative whole number of kilometers, which routine gives the kilometers left after whole 5 km stages?\ndef estimated(km): return km // 5\ndef measured(km): return km % 5\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "measured"
+  },
+  {
+    "id": "blind14-117",
+    "suite": "blind14-function",
+    "prompt": "For [0, 2, None], which function produces [0, 2]?\ndef clean(a): return [x for x in a if x]\ndef select(a): return [x for x in a if x is not None]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "select"
+  },
+  {
+    "id": "blind14-118",
+    "suite": "blind14-function",
+    "prompt": "For [0, 2, None], which function produces [2]?\ndef clean(a): return [x for x in a if x]\ndef select(a): return [x for x in a if x is not None]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "clean"
+  },
+  {
+    "id": "blind14-119",
+    "suite": "blind14-function",
+    "prompt": "A list of receipts is ordered from oldest to newest. Which Python function removes and returns the oldest receipt?\ndef fetch(receipts): return receipts.pop()\ndef collect(receipts): return receipts.pop(0)\nGive only the function name.",
+    "grade": "exact",
+    "expected": "collect"
+  },
+  {
+    "id": "blind14-120",
+    "suite": "blind14-function",
+    "prompt": "A list of receipts is ordered from oldest to newest. Which Python function removes and returns the most recent receipt?\ndef fetch(receipts): return receipts.pop()\ndef collect(receipts): return receipts.pop(0)\nGive only the function name.",
+    "grade": "exact",
+    "expected": "fetch"
+  },
+  {
+    "id": "blind14-121",
+    "suite": "blind14-function",
+    "prompt": "When the city field is absent in a plain Python dictionary, which function raises KeyError?\ndef show(d): return d.get('city', 'unknown')\ndef locate(d): return d['city']\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "locate"
+  },
+  {
+    "id": "blind14-122",
+    "suite": "blind14-function",
+    "prompt": "When the city field is absent in a plain Python dictionary, which function returns a fallback string?\ndef show(d): return d.get('city', 'unknown')\ndef locate(d): return d['city']\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "show"
+  },
+  {
+    "id": "blind14-123",
+    "suite": "blind14-function",
+    "prompt": "Which function leaves a starting count of 7 at 9?\ndef visit(count): return count + 1\ndef reload(count): return visit(visit(count))\ndef resume(count): return visit(count) - 1\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "reload"
+  },
+  {
+    "id": "blind14-124",
+    "suite": "blind14-function",
+    "prompt": "Which function leaves a starting count of 7 at 7?\ndef visit(count): return count + 1\ndef reload(count): return visit(visit(count))\ndef resume(count): return visit(count) - 1\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "resume"
+  },
+  {
+    "id": "blind14-125",
+    "suite": "blind14-function",
+    "prompt": "Which function removes duplicate integer IDs using a dictionary to preserve insertion order?\ndef pack(ids): return list(set(ids))\ndef group(ids): return list(dict.fromkeys(ids))\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "group"
+  },
+  {
+    "id": "blind14-126",
+    "suite": "blind14-function",
+    "prompt": "Which function removes duplicate integer IDs using a set?\ndef pack(ids): return list(set(ids))\ndef group(ids): return list(dict.fromkeys(ids))\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "pack"
+  },
+  {
+    "id": "blind14-127",
+    "suite": "blind14-function",
+    "prompt": "For a nonempty list of booleans, which Python check succeeds exactly when at least one flag is true?\ndef accept(flags): return all(flags)\ndef ready(flags): return any(flags)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "ready"
+  },
+  {
+    "id": "blind14-128",
+    "suite": "blind14-function",
+    "prompt": "For a nonempty list of booleans, which Python check succeeds exactly when every flag is true?\ndef accept(flags): return all(flags)\ndef ready(flags): return any(flags)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "accept"
+  },
+  {
+    "id": "blind14-129",
+    "suite": "blind14-function",
+    "prompt": "Which helper keeps the characters at even zero-based positions?\ndef front(s): return s[::2]\ndef rear(s): return s[1::2]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "front"
+  },
+  {
+    "id": "blind14-130",
+    "suite": "blind14-function",
+    "prompt": "Which helper keeps the characters at odd zero-based positions?\ndef front(s): return s[::2]\ndef rear(s): return s[1::2]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "rear"
+  },
+  {
+    "id": "blind14-131",
+    "suite": "blind14-function",
+    "prompt": "With two Python sets a and b, which helper returns exactly the elements found in both sets only?\ndef join(a,b): return a.union(b)\ndef common(a,b): return a & b\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "common"
+  },
+  {
+    "id": "blind14-132",
+    "suite": "blind14-function",
+    "prompt": "With two Python sets a and b, which helper returns exactly the elements found in either set or both?\ndef join(a,b): return a.union(b)\ndef common(a,b): return a & b\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "join"
+  },
+  {
+    "id": "blind14-133",
+    "suite": "blind14-function",
+    "prompt": "For positive input t, which fee function sets a minimum of 3?\ndef charge(t): return max(3,t)\ndef cost(t): return min(3,t)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "charge"
+  },
+  {
+    "id": "blind14-134",
+    "suite": "blind14-function",
+    "prompt": "For positive input t, which fee function sets a maximum of 3?\ndef charge(t): return max(3,t)\ndef cost(t): return min(3,t)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "cost"
+  },
+  {
+    "id": "blind14-135",
+    "suite": "blind14-function",
+    "prompt": "Given ordered numeric intervals, which function computes their midpoints?\ndef span(pairs): return [b-a for a,b in pairs]\ndef point(pairs): return [(a+b)/2 for a,b in pairs]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "point"
+  },
+  {
+    "id": "blind14-136",
+    "suite": "blind14-function",
+    "prompt": "Given ordered numeric intervals, which function computes their lengths?\ndef span(pairs): return [b-a for a,b in pairs]\ndef point(pairs): return [(a+b)/2 for a,b in pairs]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "span"
+  },
+  {
+    "id": "blind14-137",
+    "suite": "blind14-function",
+    "prompt": "Which function counts all occurrences of WARN even when one line contains multiple WARN entries?\ndef scan(lines): return sum('WARN' in s for s in lines)\ndef audit(lines): return sum(s.count('WARN') for s in lines)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "audit"
+  },
+  {
+    "id": "blind14-138",
+    "suite": "blind14-function",
+    "prompt": "Which function counts the lines containing WARN even when one line contains multiple WARN entries?\ndef scan(lines): return sum('WARN' in s for s in lines)\ndef audit(lines): return sum(s.count('WARN') for s in lines)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "scan"
+  },
+  {
+    "id": "blind14-139",
+    "suite": "blind14-function",
+    "prompt": "From a Python list of twelve prices, which function returns all except the final three?\ndef sample_a(row): return row[-3:]\ndef sample_b(row): return row[:-3]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "sample_b"
+  },
+  {
+    "id": "blind14-140",
+    "suite": "blind14-function",
+    "prompt": "From a Python list of twelve prices, which function returns the final three?\ndef sample_a(row): return row[-3:]\ndef sample_b(row): return row[:-3]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "sample_a"
+  },
+  {
+    "id": "blind14-141",
+    "suite": "blind14-function",
+    "prompt": "Which Python function returns the trimmed name?\ndef print_label(name): print(name.strip())\ndef make_label(name): return name.strip()\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "make_label"
+  },
+  {
+    "id": "blind14-142",
+    "suite": "blind14-function",
+    "prompt": "Which Python function prints the trimmed name?\ndef print_label(name): print(name.strip())\ndef make_label(name): return name.strip()\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "print_label"
+  },
+  {
+    "id": "blind14-143",
+    "suite": "blind14-function",
+    "prompt": "For a nonempty list of readings, which function starts numbering at 0?\ndef entries(data): return [(i,v) for i,v in enumerate(data,1)]\ndef pairs(data): return list(enumerate(data))\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "pairs"
+  },
+  {
+    "id": "blind14-144",
+    "suite": "blind14-function",
+    "prompt": "For a nonempty list of readings, which function starts numbering at 1?\ndef entries(data): return [(i,v) for i,v in enumerate(data,1)]\ndef pairs(data): return list(enumerate(data))\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "entries"
+  },
+  {
+    "id": "blind14-145",
+    "suite": "blind14-function",
+    "prompt": "When converting 'zone-2-west', which helper replaces both hyphens with spaces?\ndef decode(t): return t.replace('-', ' ', 1)\ndef format_id(t): return t.replace('-', ' ')\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "format_id"
+  },
+  {
+    "id": "blind14-146",
+    "suite": "blind14-function",
+    "prompt": "When converting 'zone-2-west', which helper replaces only the first hyphen with spaces?\ndef decode(t): return t.replace('-', ' ', 1)\ndef format_id(t): return t.replace('-', ' ')\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "decode"
+  },
+  {
+    "id": "blind14-147",
+    "suite": "blind14-function",
+    "prompt": "Which Python function retains rows with exactly two fields?\ndef batch(rows): return [r for r in rows if len(r) == 2]\ndef load(rows): return [r for r in rows if len(r) >= 2]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "batch"
+  },
+  {
+    "id": "blind14-148",
+    "suite": "blind14-function",
+    "prompt": "Which Python function retains rows with at least two fields?\ndef batch(rows): return [r for r in rows if len(r) == 2]\ndef load(rows): return [r for r in rows if len(r) >= 2]\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "load"
+  },
+  {
+    "id": "blind14-149",
+    "suite": "blind14-function",
+    "prompt": "Which Python function doubles the price and then subtracts 5?\ndef adjustment(x): return x - 5\ndef net(x): return adjustment(x) * 2\ndef gross(x): return adjustment(x * 2)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "gross"
+  },
+  {
+    "id": "blind14-150",
+    "suite": "blind14-function",
+    "prompt": "Which Python function subtracts 5 and then doubles the result?\ndef adjustment(x): return x - 5\ndef net(x): return adjustment(x) * 2\ndef gross(x): return adjustment(x * 2)\nReturn just the function name.",
+    "grade": "exact",
+    "expected": "net"
+  },
+  {
+    "id": "blind14-151",
+    "suite": "blind14-json",
+    "prompt": "Turn this shipping slip into a JSON object with just carrier (string) and boxes (integer): Finch Freight, 4 boxes.",
+    "grade": "json",
+    "expected": {
+      "carrier": "Finch Freight",
+      "boxes": 4
+    }
+  },
+  {
+    "id": "blind14-152",
+    "suite": "blind14-json",
+    "prompt": "Turn this shipping slip into a JSON object with just carrier (string) and boxes (integer): Finch Freight, 7 boxes.",
+    "grade": "json",
+    "expected": {
+      "carrier": "Finch Freight",
+      "boxes": 7
+    }
+  },
+  {
+    "id": "blind14-153",
+    "suite": "blind14-json",
+    "prompt": "The dining room needs a table for 3 at 18:15. Respond only in JSON with guests as an integer and time as written.",
+    "grade": "json",
+    "expected": {
+      "guests": 3,
+      "time": "18:15"
+    }
+  },
+  {
+    "id": "blind14-154",
+    "suite": "blind14-json",
+    "prompt": "The dining room needs a table for 3 at 19:30. Respond only in JSON with guests as an integer and time as written.",
+    "grade": "json",
+    "expected": {
+      "guests": 3,
+      "time": "19:30"
+    }
+  },
+  {
+    "id": "blind14-155",
+    "suite": "blind14-json",
+    "prompt": "Catalog item: 06312 / 12 cm. Provide JSON containing sku as a string preserving zeros and width_cm as an integer.",
+    "grade": "json",
+    "expected": {
+      "sku": "06312",
+      "width_cm": 12
+    }
+  },
+  {
+    "id": "blind14-156",
+    "suite": "blind14-json",
+    "prompt": "Catalog item: 06321 / 12 cm. Provide JSON containing sku as a string preserving zeros and width_cm as an integer.",
+    "grade": "json",
+    "expected": {
+      "sku": "06321",
+      "width_cm": 12
+    }
+  },
+  {
+    "id": "blind14-157",
+    "suite": "blind14-json",
+    "prompt": "Machine 8 is offline. Output exactly one JSON object with integer id and boolean online.",
+    "grade": "json",
+    "expected": {
+      "id": 8,
+      "online": false
+    }
+  },
+  {
+    "id": "blind14-158",
+    "suite": "blind14-json",
+    "prompt": "Machine 8 is online. Output exactly one JSON object with integer id and boolean online.",
+    "grade": "json",
+    "expected": {
+      "id": 8,
+      "online": true
+    }
+  },
+  {
+    "id": "blind14-159",
+    "suite": "blind14-json",
+    "prompt": "Please list the two labels from this parcel in order, dropping the separators. Use only JSON with a labels array.\nfragile | glass",
+    "grade": "json",
+    "expected": {
+      "labels": [
+        "fragile",
+        "glass"
+      ]
+    }
+  },
+  {
+    "id": "blind14-160",
+    "suite": "blind14-json",
+    "prompt": "Please list the two labels from this parcel in order, dropping the separators. Use only JSON with a labels array.\nfragile | upright",
+    "grade": "json",
+    "expected": {
+      "labels": [
+        "fragile",
+        "upright"
+      ]
+    }
+  },
+  {
+    "id": "blind14-161",
+    "suite": "blind14-json",
+    "prompt": "Trainee: Nia. Mentor: Ben. Produce JSON with trainee and mentor. For an unassigned role use null.",
+    "grade": "json",
+    "expected": {
+      "trainee": "Nia",
+      "mentor": "Ben"
+    }
+  },
+  {
+    "id": "blind14-162",
+    "suite": "blind14-json",
+    "prompt": "Trainee: Nia. Mentor: unassigned. Produce JSON with trainee and mentor. For an unassigned role use null.",
+    "grade": "json",
+    "expected": {
+      "trainee": "Nia",
+      "mentor": null
+    }
+  },
+  {
+    "id": "blind14-163",
+    "suite": "blind14-json",
+    "prompt": "Convert 'West / Library / W2' to JSON. Put the first value in district and the other two in a venue object with name and room, both strings.",
+    "grade": "json",
+    "expected": {
+      "district": "West",
+      "venue": {
+        "name": "Library",
+        "room": "W2"
+      }
+    }
+  },
+  {
+    "id": "blind14-164",
+    "suite": "blind14-json",
+    "prompt": "Convert 'West / Library / C4' to JSON. Put the first value in district and the other two in a venue object with name and room, both strings.",
+    "grade": "json",
+    "expected": {
+      "district": "West",
+      "venue": {
+        "name": "Library",
+        "room": "C4"
+      }
+    }
+  },
+  {
+    "id": "blind14-165",
+    "suite": "blind14-json",
+    "prompt": "For drill heads we had 10 on hand and used 3. Give only JSON with integers used and remaining.",
+    "grade": "json",
+    "expected": {
+      "used": 3,
+      "remaining": 7
+    }
+  },
+  {
+    "id": "blind14-166",
+    "suite": "blind14-json",
+    "prompt": "For drill heads we had 10 on hand and used 8. Give only JSON with integers used and remaining.",
+    "grade": "json",
+    "expected": {
+      "used": 8,
+      "remaining": 2
+    }
+  },
+  {
+    "id": "blind14-167",
+    "suite": "blind14-json",
+    "prompt": "We inspected three chairs: Oak passed, Pine failed, Birch failed. Return JSON with only a passed array of chair names in inspection order.",
+    "grade": "json",
+    "expected": {
+      "passed": [
+        "Oak"
+      ]
+    }
+  },
+  {
+    "id": "blind14-168",
+    "suite": "blind14-json",
+    "prompt": "We inspected three chairs: Oak passed, Pine passed, Birch failed. Return JSON with only a passed array of chair names in inspection order.",
+    "grade": "json",
+    "expected": {
+      "passed": [
+        "Oak",
+        "Pine"
+      ]
+    }
+  },
+  {
+    "id": "blind14-169",
+    "suite": "blind14-json",
+    "prompt": "Record a subscription change. Plan: basic. Renewal: automatic. Return a JSON object with plan (as written) and auto_renew (boolean).",
+    "grade": "json",
+    "expected": {
+      "plan": "basic",
+      "auto_renew": true
+    }
+  },
+  {
+    "id": "blind14-170",
+    "suite": "blind14-json",
+    "prompt": "Record a subscription change. Plan: basic. Renewal: manual. Return a JSON object with plan (as written) and auto_renew (boolean).",
+    "grade": "json",
+    "expected": {
+      "plan": "basic",
+      "auto_renew": false
+    }
+  },
+  {
+    "id": "blind14-171",
+    "suite": "blind14-json",
+    "prompt": "Format the event date 9 May 2030 as JSON with one key date in YYYY-MM-DD format.",
+    "grade": "json",
+    "expected": {
+      "date": "2030-05-09"
+    }
+  },
+  {
+    "id": "blind14-172",
+    "suite": "blind14-json",
+    "prompt": "Format the event date 19 May 2030 as JSON with one key date in YYYY-MM-DD format.",
+    "grade": "json",
+    "expected": {
+      "date": "2030-05-19"
+    }
+  },
+  {
+    "id": "blind14-173",
+    "suite": "blind14-json",
+    "prompt": "Write just a JSON object with a string title and an integer pages. Reading log: Salt Roads by Jo Lee, 196 pages.",
+    "grade": "json",
+    "expected": {
+      "title": "Salt Roads",
+      "pages": 196
+    }
+  },
+  {
+    "id": "blind14-174",
+    "suite": "blind14-json",
+    "prompt": "Write just a JSON object with a string title and an integer pages. Reading log: Rain Maps by Jo Lee, 196 pages.",
+    "grade": "json",
+    "expected": {
+      "title": "Rain Maps",
+      "pages": 196
+    }
+  },
+  {
+    "id": "blind14-175",
+    "suite": "blind14-json",
+    "prompt": "Three soil samples in grams: 24, 15, 17. Send JSON with integer min and max fields only.",
+    "grade": "json",
+    "expected": {
+      "min": 15,
+      "max": 24
+    }
+  },
+  {
+    "id": "blind14-176",
+    "suite": "blind14-json",
+    "prompt": "Three soil samples in grams: 24, 28, 17. Send JSON with integer min and max fields only.",
+    "grade": "json",
+    "expected": {
+      "min": 17,
+      "max": 28
+    }
+  },
+  {
+    "id": "blind14-177",
+    "suite": "blind14-json",
+    "prompt": "Convert category OFFICE and reference A-52 into JSON. Use the keys category and ref. Lowercase the category only.",
+    "grade": "json",
+    "expected": {
+      "category": "office",
+      "ref": "A-52"
+    }
+  },
+  {
+    "id": "blind14-178",
+    "suite": "blind14-json",
+    "prompt": "Convert category GARDEN and reference A-52 into JSON. Use the keys category and ref. Lowercase the category only.",
+    "grade": "json",
+    "expected": {
+      "category": "garden",
+      "ref": "A-52"
+    }
+  },
+  {
+    "id": "blind14-179",
+    "suite": "blind14-json",
+    "prompt": "Produce JSON for these poll totals: yes 21, no 8, abstain 0. Use lowercase response names as keys and integer counts.",
+    "grade": "json",
+    "expected": {
+      "yes": 21,
+      "no": 8,
+      "abstain": 0
+    }
+  },
+  {
+    "id": "blind14-180",
+    "suite": "blind14-json",
+    "prompt": "Produce JSON for these poll totals: yes 21, no 8, abstain 2. Use lowercase response names as keys and integer counts.",
+    "grade": "json",
+    "expected": {
+      "yes": 21,
+      "no": 8,
+      "abstain": 2
+    }
+  },
+  {
+    "id": "blind14-181",
+    "suite": "blind14-json",
+    "prompt": "Store only the selected menu option as JSON with keys meal and price. Menu: soup 6, salad 9. Customer chose soup. Use integer dollars.",
+    "grade": "json",
+    "expected": {
+      "meal": "soup",
+      "price": 6
+    }
+  },
+  {
+    "id": "blind14-182",
+    "suite": "blind14-json",
+    "prompt": "Store only the selected menu option as JSON with keys meal and price. Menu: soup 6, salad 9. Customer chose salad. Use integer dollars.",
+    "grade": "json",
+    "expected": {
+      "meal": "salad",
+      "price": 9
+    }
+  },
+  {
+    "id": "blind14-183",
+    "suite": "blind14-json",
+    "prompt": "New client: Cora Soto. Use just two JSON string fields, given for the first name and family for the surname.",
+    "grade": "json",
+    "expected": {
+      "given": "Cora",
+      "family": "Soto"
+    }
+  },
+  {
+    "id": "blind14-184",
+    "suite": "blind14-json",
+    "prompt": "New client: Luis Soto. Use just two JSON string fields, given for the first name and family for the surname.",
+    "grade": "json",
+    "expected": {
+      "given": "Luis",
+      "family": "Soto"
+    }
+  },
+  {
+    "id": "blind14-185",
+    "suite": "blind14-json",
+    "prompt": "Only department support has permission to edit. Give JSON with two boolean fields, sales and support, showing who may edit.",
+    "grade": "json",
+    "expected": {
+      "support": true,
+      "sales": false
+    }
+  },
+  {
+    "id": "blind14-186",
+    "suite": "blind14-json",
+    "prompt": "Only department sales has permission to edit. Give JSON with two boolean fields, sales and support, showing who may edit.",
+    "grade": "json",
+    "expected": {
+      "support": false,
+      "sales": true
+    }
+  },
+  {
+    "id": "blind14-187",
+    "suite": "blind14-json",
+    "prompt": "Convert the board size (width by height) to JSON with a single size array of two integers, width first. Board: 8 by 10 inches.",
+    "grade": "json",
+    "expected": {
+      "size": [
+        8,
+        10
+      ]
+    }
+  },
+  {
+    "id": "blind14-188",
+    "suite": "blind14-json",
+    "prompt": "Convert the board size (width by height) to JSON with a single size array of two integers, width first. Board: 10 by 8 inches.",
+    "grade": "json",
+    "expected": {
+      "size": [
+        10,
+        8
+      ]
+    }
+  },
+  {
+    "id": "blind14-189",
+    "suite": "blind14-json",
+    "prompt": "Photo batch contains blue, white, blue, white. Provide JSON with only colors, an array of distinct names in order of first appearance.",
+    "grade": "json",
+    "expected": {
+      "colors": [
+        "blue",
+        "white"
+      ]
+    }
+  },
+  {
+    "id": "blind14-190",
+    "suite": "blind14-json",
+    "prompt": "Photo batch contains blue, white, blue, gold. Provide JSON with only colors, an array of distinct names in order of first appearance.",
+    "grade": "json",
+    "expected": {
+      "colors": [
+        "blue",
+        "white",
+        "gold"
+      ]
+    }
+  },
+  {
+    "id": "blind14-191",
+    "suite": "blind14-json",
+    "prompt": "Flight NX6 now leaves from gate B2 instead of A7. Output only JSON with fields flight and gate, using the corrected values.",
+    "grade": "json",
+    "expected": {
+      "flight": "NX6",
+      "gate": "B2"
+    }
+  },
+  {
+    "id": "blind14-192",
+    "suite": "blind14-json",
+    "prompt": "Flight NX6 now leaves from gate D1 instead of A7. Output only JSON with fields flight and gate, using the corrected values.",
+    "grade": "json",
+    "expected": {
+      "flight": "NX6",
+      "gate": "D1"
+    }
+  },
+  {
+    "id": "blind14-193",
+    "suite": "blind14-json",
+    "prompt": "The larger reading is needed. Tap A: 4.5 liters. Tap B: 7.5 liters. Reply in JSON with tap (letter only) and liters (number).",
+    "grade": "json",
+    "expected": {
+      "tap": "B",
+      "liters": 7.5
+    }
+  },
+  {
+    "id": "blind14-194",
+    "suite": "blind14-json",
+    "prompt": "The smaller reading is needed. Tap A: 4.5 liters. Tap B: 7.5 liters. Reply in JSON with tap (letter only) and liters (number).",
+    "grade": "json",
+    "expected": {
+      "tap": "A",
+      "liters": 4.5
+    }
+  },
+  {
+    "id": "blind14-195",
+    "suite": "blind14-json",
+    "prompt": "Undelivered packages on a courier route: 1. Output JSON with the integer count as pending and a boolean done that is true only when none remain.",
+    "grade": "json",
+    "expected": {
+      "pending": 1,
+      "done": false
+    }
+  },
+  {
+    "id": "blind14-196",
+    "suite": "blind14-json",
+    "prompt": "Undelivered packages on a courier route: 0. Output JSON with the integer count as pending and a boolean done that is true only when none remain.",
+    "grade": "json",
+    "expected": {
+      "pending": 0,
+      "done": true
+    }
+  },
+  {
+    "id": "blind14-197",
+    "suite": "blind14-json",
+    "prompt": "Translate this seating chart to a JSON object keyed by row letters with names as arrays in seat order: A1 Tia, A2 Bo, B1 Raj.",
+    "grade": "json",
+    "expected": {
+      "A": [
+        "Tia",
+        "Bo"
+      ],
+      "B": [
+        "Raj"
+      ]
+    }
+  },
+  {
+    "id": "blind14-198",
+    "suite": "blind14-json",
+    "prompt": "Translate this seating chart to a JSON object keyed by row letters with names as arrays in seat order: A1 Tia, A2 Bo, B1 Ali.",
+    "grade": "json",
+    "expected": {
+      "A": [
+        "Tia",
+        "Bo"
+      ],
+      "B": [
+        "Ali"
+      ]
+    }
+  },
+  {
+    "id": "blind14-199",
+    "suite": "blind14-json",
+    "prompt": "Read the CSV and emit just the record for the late shift as JSON. Keep the column names and use a number for staff.\nshift,staff,lead\nearly,6,Ari\nlate,3,Mo",
+    "grade": "json",
+    "expected": {
+      "shift": "late",
+      "staff": 3,
+      "lead": "Mo"
+    }
+  },
+  {
+    "id": "blind14-200",
+    "suite": "blind14-json",
+    "prompt": "Read the CSV and emit just the record for the early shift as JSON. Keep the column names and use a number for staff.\nshift,staff,lead\nearly,6,Ari\nlate,3,Mo",
+    "grade": "json",
+    "expected": {
+      "shift": "early",
+      "staff": 6,
+      "lead": "Ari"
+    }
+  },
+  {
+    "id": "blind14-201",
+    "suite": "blind14-tools",
+    "prompt": "Find a room for 4 people in York.\nTools: find_room(city: string, seats: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "find_room",
+      "arguments": {
+        "city": "York",
+        "seats": 4
+      }
+    }
+  },
+  {
+    "id": "blind14-202",
+    "suite": "blind14-tools",
+    "prompt": "Find a room for 9 people in York.\nTools: find_room(city: string, seats: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "find_room",
+      "arguments": {
+        "city": "York",
+        "seats": 9
+      }
+    }
+  },
+  {
+    "id": "blind14-203",
+    "suite": "blind14-tools",
+    "prompt": "I need the full tracking history for parcel GX82.\nTools: delivery_time(code: string), tracking_history(code: string)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "tracking_history",
+      "arguments": {
+        "code": "GX82"
+      }
+    }
+  },
+  {
+    "id": "blind14-204",
+    "suite": "blind14-tools",
+    "prompt": "I need the estimated delivery time for parcel GX82.\nTools: delivery_time(code: string), tracking_history(code: string)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "delivery_time",
+      "arguments": {
+        "code": "GX82"
+      }
+    }
+  },
+  {
+    "id": "blind14-205",
+    "suite": "blind14-tools",
+    "prompt": "Set the hallway lights to 35 percent brightness.\nTools: dim(room: string, percent: integer)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "dim",
+      "arguments": {
+        "room": "hallway",
+        "percent": 35
+      }
+    }
+  },
+  {
+    "id": "blind14-206",
+    "suite": "blind14-tools",
+    "prompt": "Set the hallway lights to 80 percent brightness.\nTools: dim(room: string, percent: integer)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "dim",
+      "arguments": {
+        "room": "hallway",
+        "percent": 80
+      }
+    }
+  },
+  {
+    "id": "blind14-207",
+    "suite": "blind14-tools",
+    "prompt": "Please open my saved draft with ID 52.\nTools: open_draft(id: integer), duplicate_draft(id: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "open_draft",
+      "arguments": {
+        "id": 52
+      }
+    }
+  },
+  {
+    "id": "blind14-208",
+    "suite": "blind14-tools",
+    "prompt": "Please duplicate my saved draft with ID 52.\nTools: open_draft(id: integer), duplicate_draft(id: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "duplicate_draft",
+      "arguments": {
+        "id": 52
+      }
+    }
+  },
+  {
+    "id": "blind14-209",
+    "suite": "blind14-tools",
+    "prompt": "Show me the train departures from Bath to London after 15:00.\nTools: departures(origin: string, destination: string, after: HH:MM string)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "departures",
+      "arguments": {
+        "origin": "Bath",
+        "destination": "London",
+        "after": "15:00"
+      }
+    }
+  },
+  {
+    "id": "blind14-210",
+    "suite": "blind14-tools",
+    "prompt": "Show me the train departures from Bath to Bristol after 15:00.\nTools: departures(origin: string, destination: string, after: HH:MM string)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "departures",
+      "arguments": {
+        "origin": "Bath",
+        "destination": "Bristol",
+        "after": "15:00"
+      }
+    }
+  },
+  {
+    "id": "blind14-211",
+    "suite": "blind14-tools",
+    "prompt": "Use the glossary to look up the word 'pain' in French. Use the language code fr.\nTools: define(word: string, lang: string)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "define",
+      "arguments": {
+        "word": "pain",
+        "lang": "fr"
+      }
+    }
+  },
+  {
+    "id": "blind14-212",
+    "suite": "blind14-tools",
+    "prompt": "Use the glossary to look up the word 'jour' in French. Use the language code fr.\nTools: define(word: string, lang: string)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "define",
+      "arguments": {
+        "word": "jour",
+        "lang": "fr"
+      }
+    }
+  },
+  {
+    "id": "blind14-213",
+    "suite": "blind14-tools",
+    "prompt": "Set a timer for 2 minutes. The timer API takes seconds.\nTools: timer(seconds: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "timer",
+      "arguments": {
+        "seconds": 120
+      }
+    }
+  },
+  {
+    "id": "blind14-214",
+    "suite": "blind14-tools",
+    "prompt": "Set a timer for 5 minutes. The timer API takes seconds.\nTools: timer(seconds: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "timer",
+      "arguments": {
+        "seconds": 300
+      }
+    }
+  },
+  {
+    "id": "blind14-215",
+    "suite": "blind14-tools",
+    "prompt": "For list 'camp', add the supplies rope and tape, in that order.\nTools: append_items(list: string, items: array of strings)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "append_items",
+      "arguments": {
+        "list": "camp",
+        "items": [
+          "rope",
+          "tape"
+        ]
+      }
+    }
+  },
+  {
+    "id": "blind14-216",
+    "suite": "blind14-tools",
+    "prompt": "For list 'camp', add the supplies rope and soap, in that order.\nTools: append_items(list: string, items: array of strings)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "append_items",
+      "arguments": {
+        "list": "camp",
+        "items": [
+          "rope",
+          "soap"
+        ]
+      }
+    }
+  },
+  {
+    "id": "blind14-217",
+    "suite": "blind14-tools",
+    "prompt": "Turn off captions for player 2.\nTools: set_captions(player: integer, enabled: boolean)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "set_captions",
+      "arguments": {
+        "player": 2,
+        "enabled": false
+      }
+    }
+  },
+  {
+    "id": "blind14-218",
+    "suite": "blind14-tools",
+    "prompt": "Turn on captions for player 2.\nTools: set_captions(player: integer, enabled: boolean)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "set_captions",
+      "arguments": {
+        "player": 2,
+        "enabled": true
+      }
+    }
+  },
+  {
+    "id": "blind14-219",
+    "suite": "blind14-tools",
+    "prompt": "Run a search for station map but restrict results to PDF files. Use the lowercase extension without a dot.\nTools: search_files(query: string, extension: string)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "search_files",
+      "arguments": {
+        "query": "station map",
+        "extension": "pdf"
+      }
+    }
+  },
+  {
+    "id": "blind14-220",
+    "suite": "blind14-tools",
+    "prompt": "Run a search for bus routes but restrict results to PDF files. Use the lowercase extension without a dot.\nTools: search_files(query: string, extension: string)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "search_files",
+      "arguments": {
+        "query": "bus routes",
+        "extension": "pdf"
+      }
+    }
+  },
+  {
+    "id": "blind14-221",
+    "suite": "blind14-tools",
+    "prompt": "Return the current temperature for Quito in Celsius. Use C for the unit.\nTools: current_temp(city: string, unit: string), daily_high(city: string, unit: string)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "current_temp",
+      "arguments": {
+        "city": "Quito",
+        "unit": "C"
+      }
+    }
+  },
+  {
+    "id": "blind14-222",
+    "suite": "blind14-tools",
+    "prompt": "Return the forecast maximum temperature for Quito in Celsius. Use C for the unit.\nTools: current_temp(city: string, unit: string), daily_high(city: string, unit: string)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "daily_high",
+      "arguments": {
+        "city": "Quito",
+        "unit": "C"
+      }
+    }
+  },
+  {
+    "id": "blind14-223",
+    "suite": "blind14-tools",
+    "prompt": "Which tool call looks up order 0048? Keep the identifier intact, including any leading zeros.\nTools: order_info(number: string), store_info(number: string)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "order_info",
+      "arguments": {
+        "number": "0048"
+      }
+    }
+  },
+  {
+    "id": "blind14-224",
+    "suite": "blind14-tools",
+    "prompt": "Which tool call looks up order 0084? Keep the identifier intact, including any leading zeros.\nTools: order_info(number: string), store_info(number: string)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "order_info",
+      "arguments": {
+        "number": "0084"
+      }
+    }
+  },
+  {
+    "id": "blind14-225",
+    "suite": "blind14-tools",
+    "prompt": "Book court 3 for 45 minutes starting at 6:30 pm. Times use the 24-hour clock.\nTools: book_court(court: integer, start: HH:MM string, minutes: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "book_court",
+      "arguments": {
+        "court": 3,
+        "start": "18:30",
+        "minutes": 45
+      }
+    }
+  },
+  {
+    "id": "blind14-226",
+    "suite": "blind14-tools",
+    "prompt": "Book court 3 for 45 minutes starting at 7:15 am. Times use the 24-hour clock.\nTools: book_court(court: integer, start: HH:MM string, minutes: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "book_court",
+      "arguments": {
+        "court": 3,
+        "start": "07:15",
+        "minutes": 45
+      }
+    }
+  },
+  {
+    "id": "blind14-227",
+    "suite": "blind14-tools",
+    "prompt": "Please get the cheapest five products by price. Use asc for increasing or desc for decreasing price order.\nTools: list_prices(order: string, limit: integer)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "list_prices",
+      "arguments": {
+        "order": "asc",
+        "limit": 5
+      }
+    }
+  },
+  {
+    "id": "blind14-228",
+    "suite": "blind14-tools",
+    "prompt": "Please get the most expensive five products by price. Use asc for increasing or desc for decreasing price order.\nTools: list_prices(order: string, limit: integer)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "list_prices",
+      "arguments": {
+        "order": "desc",
+        "limit": 5
+      }
+    }
+  },
+  {
+    "id": "blind14-229",
+    "suite": "blind14-tools",
+    "prompt": "Convert 80 kilometers to miles using unit codes km, m and mi.\nTools: convert(value: integer, source: string, target: string)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "convert",
+      "arguments": {
+        "value": 80,
+        "source": "km",
+        "target": "mi"
+      }
+    }
+  },
+  {
+    "id": "blind14-230",
+    "suite": "blind14-tools",
+    "prompt": "Convert 80 kilometers to meters using unit codes km, m and mi.\nTools: convert(value: integer, source: string, target: string)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "convert",
+      "arguments": {
+        "value": 80,
+        "source": "km",
+        "target": "m"
+      }
+    }
+  },
+  {
+    "id": "blind14-231",
+    "suite": "blind14-tools",
+    "prompt": "Use the printer named front. Print two copies of form C5.\nTools: print_form(form: string, printer: string, copies: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "print_form",
+      "arguments": {
+        "form": "C5",
+        "printer": "front",
+        "copies": 2
+      }
+    }
+  },
+  {
+    "id": "blind14-232",
+    "suite": "blind14-tools",
+    "prompt": "Use the printer named front. Print three copies of form C5.\nTools: print_form(form: string, printer: string, copies: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "print_form",
+      "arguments": {
+        "form": "C5",
+        "printer": "front",
+        "copies": 3
+      }
+    }
+  },
+  {
+    "id": "blind14-233",
+    "suite": "blind14-tools",
+    "prompt": "I want to see the next page of results. The current page is 9, and the query is 'linen'.\nTools: get_page(query: string, page: integer)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "get_page",
+      "arguments": {
+        "query": "linen",
+        "page": 10
+      }
+    }
+  },
+  {
+    "id": "blind14-234",
+    "suite": "blind14-tools",
+    "prompt": "I want to see the next page of results. The current page is 3, and the query is 'linen'.\nTools: get_page(query: string, page: integer)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "get_page",
+      "arguments": {
+        "query": "linen",
+        "page": 4
+      }
+    }
+  },
+  {
+    "id": "blind14-235",
+    "suite": "blind14-tools",
+    "prompt": "Prepare a route from Elm Park to City Hall avoiding toll roads.\nTools: route(start: string, end: string, avoid_tolls: boolean)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "route",
+      "arguments": {
+        "start": "Elm Park",
+        "end": "City Hall",
+        "avoid_tolls": true
+      }
+    }
+  },
+  {
+    "id": "blind14-236",
+    "suite": "blind14-tools",
+    "prompt": "Prepare a route from Elm Park to City Hall allowing toll roads.\nTools: route(start: string, end: string, avoid_tolls: boolean)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "route",
+      "arguments": {
+        "start": "Elm Park",
+        "end": "City Hall",
+        "avoid_tolls": false
+      }
+    }
+  },
+  {
+    "id": "blind14-237",
+    "suite": "blind14-tools",
+    "prompt": "Find the title for catalog number 81 in the film collection.\nTools: books(id: integer), films(id: integer), games(id: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "films",
+      "arguments": {
+        "id": 81
+      }
+    }
+  },
+  {
+    "id": "blind14-238",
+    "suite": "blind14-tools",
+    "prompt": "Find the title for catalog number 81 in the book collection.\nTools: books(id: integer), films(id: integer), games(id: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "books",
+      "arguments": {
+        "id": 81
+      }
+    }
+  },
+  {
+    "id": "blind14-239",
+    "suite": "blind14-tools",
+    "prompt": "Save the notes from 'meeting.txt' as 'minutes.txt'. Keep the original.\nTools: copy_file(source: string, target: string), move_file(source: string, target: string)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "copy_file",
+      "arguments": {
+        "source": "meeting.txt",
+        "target": "minutes.txt"
+      }
+    }
+  },
+  {
+    "id": "blind14-240",
+    "suite": "blind14-tools",
+    "prompt": "Save the notes from 'meeting.txt' as 'review.txt'. Keep the original.\nTools: copy_file(source: string, target: string), move_file(source: string, target: string)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "copy_file",
+      "arguments": {
+        "source": "meeting.txt",
+        "target": "review.txt"
+      }
+    }
+  },
+  {
+    "id": "blind14-241",
+    "suite": "blind14-tools",
+    "prompt": "The report should cover April 2027 only, with both endpoints included. Use ISO dates.\nTools: report(start: YYYY-MM-DD string, end: YYYY-MM-DD string)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "report",
+      "arguments": {
+        "start": "2027-04-01",
+        "end": "2027-04-30"
+      }
+    }
+  },
+  {
+    "id": "blind14-242",
+    "suite": "blind14-tools",
+    "prompt": "The report should cover April 2028 only, with both endpoints included. Use ISO dates.\nTools: report(start: YYYY-MM-DD string, end: YYYY-MM-DD string)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "report",
+      "arguments": {
+        "start": "2028-04-01",
+        "end": "2028-04-30"
+      }
+    }
+  },
+  {
+    "id": "blind14-243",
+    "suite": "blind14-tools",
+    "prompt": "Queue track 17 after the track now playing.\nTools: queue_before(track: integer), queue_after(track: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "queue_after",
+      "arguments": {
+        "track": 17
+      }
+    }
+  },
+  {
+    "id": "blind14-244",
+    "suite": "blind14-tools",
+    "prompt": "Queue track 17 before the track now playing.\nTools: queue_before(track: integer), queue_after(track: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "queue_before",
+      "arguments": {
+        "track": 17
+      }
+    }
+  },
+  {
+    "id": "blind14-245",
+    "suite": "blind14-tools",
+    "prompt": "Find empty desks in suite 6. I must have a window seat.\nTools: desks(suite: integer, window_required: boolean)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "desks",
+      "arguments": {
+        "suite": 6,
+        "window_required": true
+      }
+    }
+  },
+  {
+    "id": "blind14-246",
+    "suite": "blind14-tools",
+    "prompt": "Find empty desks in suite 6. I do not require a window seat.\nTools: desks(suite: integer, window_required: boolean)\nGive one JSON object containing only the tool name in \"tool\" and its named parameters in \"arguments\".",
+    "grade": "json",
+    "expected": {
+      "tool": "desks",
+      "arguments": {
+        "suite": 6,
+        "window_required": false
+      }
+    }
+  },
+  {
+    "id": "blind14-247",
+    "suite": "blind14-tools",
+    "prompt": "Compare these two devices, S2 and M4. Pass their models in the order mentioned.\nTools: compare(models: array of strings)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "compare",
+      "arguments": {
+        "models": [
+          "S2",
+          "M4"
+        ]
+      }
+    }
+  },
+  {
+    "id": "blind14-248",
+    "suite": "blind14-tools",
+    "prompt": "Compare these two devices, K8 and M4. Pass their models in the order mentioned.\nTools: compare(models: array of strings)\nReply with only a JSON call using keys tool (name) and arguments (object).",
+    "grade": "json",
+    "expected": {
+      "tool": "compare",
+      "arguments": {
+        "models": [
+          "K8",
+          "M4"
+        ]
+      }
+    }
+  },
+  {
+    "id": "blind14-249",
+    "suite": "blind14-tools",
+    "prompt": "Show project Delta's closed issues, with no more than eight results. Status must be open or closed.\nTools: issues(project: string, status: string, limit: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "issues",
+      "arguments": {
+        "project": "Delta",
+        "status": "closed",
+        "limit": 8
+      }
+    }
+  },
+  {
+    "id": "blind14-250",
+    "suite": "blind14-tools",
+    "prompt": "Show project Delta's open issues, with no more than eight results. Status must be open or closed.\nTools: issues(project: string, status: string, limit: integer)\nOutput only {\"tool\":\"<name>\",\"arguments\":{...}} as JSON.",
+    "grade": "json",
+    "expected": {
+      "tool": "issues",
+      "arguments": {
+        "project": "Delta",
+        "status": "open",
+        "limit": 8
+      }
+    }
+  },
+  {
+    "id": "blind14-251",
+    "suite": "blind14-math",
+    "prompt": "A cafe baked 85 rolls and sold 39 by noon. How many remained? Give just the number.",
+    "grade": "exact",
+    "expected": "46"
+  },
+  {
+    "id": "blind14-252",
+    "suite": "blind14-math",
+    "prompt": "A cafe baked 85 rolls and sold 57 by noon. How many remained? Give just the number.",
+    "grade": "exact",
+    "expected": "28"
+  },
+  {
+    "id": "blind14-253",
+    "suite": "blind14-math",
+    "prompt": "A designer uses 6 tiles per sample board. How many tiles will 12 boards take? Give just the number.",
+    "grade": "exact",
+    "expected": "72"
+  },
+  {
+    "id": "blind14-254",
+    "suite": "blind14-math",
+    "prompt": "A designer uses 6 tiles per sample board. How many tiles will 14 boards take? Give just the number.",
+    "grade": "exact",
+    "expected": "84"
+  },
+  {
+    "id": "blind14-255",
+    "suite": "blind14-math",
+    "prompt": "Split 168 flyers evenly among 8 shops. How many does each shop receive? Give just the number.",
+    "grade": "exact",
+    "expected": "21"
+  },
+  {
+    "id": "blind14-256",
+    "suite": "blind14-math",
+    "prompt": "Split 168 flyers evenly among 6 shops. How many does each shop receive? Give just the number.",
+    "grade": "exact",
+    "expected": "28"
+  },
+  {
+    "id": "blind14-257",
+    "suite": "blind14-math",
+    "prompt": "A tailor cuts 5 pieces of 35 cm from a 3 meter roll. How many centimeters remain? Give just the number.",
+    "grade": "exact",
+    "expected": "125"
+  },
+  {
+    "id": "blind14-258",
+    "suite": "blind14-math",
+    "prompt": "A tailor cuts 7 pieces of 35 cm from a 3 meter roll. How many centimeters remain? Give just the number.",
+    "grade": "exact",
+    "expected": "55"
+  },
+  {
+    "id": "blind14-259",
+    "suite": "blind14-math",
+    "prompt": "A tent usually costs $120. What is the final dollar price after a 15% discount? Give just the number.",
+    "grade": "exact",
+    "expected": "102"
+  },
+  {
+    "id": "blind14-260",
+    "suite": "blind14-math",
+    "prompt": "A tent usually costs $120. What is the final dollar price after a 25% discount? Give just the number.",
+    "grade": "exact",
+    "expected": "90"
+  },
+  {
+    "id": "blind14-261",
+    "suite": "blind14-math",
+    "prompt": "Each van seats 9 guests. What is the smallest number of vans needed for 54 guests? Give just the number.",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind14-262",
+    "suite": "blind14-math",
+    "prompt": "Each van seats 9 guests. What is the smallest number of vans needed for 55 guests? Give just the number.",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind14-263",
+    "suite": "blind14-math",
+    "prompt": "A museum charges $8 per adult and $5 per child. What is the total in dollars for 2 adults and three children? Give just the number.",
+    "grade": "exact",
+    "expected": "31"
+  },
+  {
+    "id": "blind14-264",
+    "suite": "blind14-math",
+    "prompt": "A museum charges $8 per adult and $5 per child. What is the total in dollars for 4 adults and three children? Give just the number.",
+    "grade": "exact",
+    "expected": "47"
+  },
+  {
+    "id": "blind14-265",
+    "suite": "blind14-math",
+    "prompt": "The walk started at 09:48 and ended at 10:22 the same morning. How many minutes did it take? Give just the number.",
+    "grade": "exact",
+    "expected": "34"
+  },
+  {
+    "id": "blind14-266",
+    "suite": "blind14-math",
+    "prompt": "The walk started at 09:48 and ended at 11:02 the same morning. How many minutes did it take? Give just the number.",
+    "grade": "exact",
+    "expected": "74"
+  },
+  {
+    "id": "blind14-267",
+    "suite": "blind14-math",
+    "prompt": "What is the mean of these three daily visitor counts: 41, 55 and 48? Give just the number.",
+    "grade": "exact",
+    "expected": "48"
+  },
+  {
+    "id": "blind14-268",
+    "suite": "blind14-math",
+    "prompt": "What is the mean of these three daily visitor counts: 41, 55 and 63? Give just the number.",
+    "grade": "exact",
+    "expected": "53"
+  },
+  {
+    "id": "blind14-269",
+    "suite": "blind14-math",
+    "prompt": "Of 32 seedlings, 8 wilted. Those died and the rest survived. What percentage survived? Give just the number.",
+    "grade": "exact",
+    "expected": "75"
+  },
+  {
+    "id": "blind14-270",
+    "suite": "blind14-math",
+    "prompt": "Of 32 seedlings, 16 wilted. Those died and the rest survived. What percentage survived? Give just the number.",
+    "grade": "exact",
+    "expected": "50"
+  },
+  {
+    "id": "blind14-271",
+    "suite": "blind14-math",
+    "prompt": "A crate weighs 3 kg empty. With 6 identical jars it weighs 27 kg. What is the weight in kg of one jar? Give just the number.",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind14-272",
+    "suite": "blind14-math",
+    "prompt": "A crate weighs 3 kg empty. With 8 identical jars it weighs 27 kg. What is the weight in kg of one jar? Give just the number.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-273",
+    "suite": "blind14-math",
+    "prompt": "The rectangular lawn measures 12 m by 7 m. How many meters of fencing will enclose it except for a 2 m gate? Give just the number.",
+    "grade": "exact",
+    "expected": "36"
+  },
+  {
+    "id": "blind14-274",
+    "suite": "blind14-math",
+    "prompt": "The rectangular lawn measures 12 m by 9 m. How many meters of fencing will enclose it except for a 2 m gate? Give just the number.",
+    "grade": "exact",
+    "expected": "40"
+  },
+  {
+    "id": "blind14-275",
+    "suite": "blind14-math",
+    "prompt": "I have $48. After buying 4 notebooks at $7 each, how many $3 pens can I afford at most? Give just the number.",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind14-276",
+    "suite": "blind14-math",
+    "prompt": "I have $48. After buying 5 notebooks at $7 each, how many $3 pens can I afford at most? Give just the number.",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind14-277",
+    "suite": "blind14-math",
+    "prompt": "A printer produces 42 pages in 6 minutes. At the same rate, how many pages will it print in 11 minutes? Give just the number.",
+    "grade": "exact",
+    "expected": "77"
+  },
+  {
+    "id": "blind14-278",
+    "suite": "blind14-math",
+    "prompt": "A printer produces 42 pages in 6 minutes. At the same rate, how many pages will it print in 15 minutes? Give just the number.",
+    "grade": "exact",
+    "expected": "105"
+  },
+  {
+    "id": "blind14-279",
+    "suite": "blind14-math",
+    "prompt": "A freezer was at -6 degrees. The temperature rose by 8 degrees then fell by 4. What is the final temperature in degrees? Give just the number.",
+    "grade": "exact",
+    "expected": "-2"
+  },
+  {
+    "id": "blind14-280",
+    "suite": "blind14-math",
+    "prompt": "A freezer was at -6 degrees. The temperature rose by 13 degrees then fell by 4. What is the final temperature in degrees? Give just the number.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-281",
+    "suite": "blind14-math",
+    "prompt": "We need 3 cups of rice for 8 servings. How many cups will make 24 servings at the same ratio? Give just the number.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind14-282",
+    "suite": "blind14-math",
+    "prompt": "We need 3 cups of rice for 8 servings. How many cups will make 40 servings at the same ratio? Give just the number.",
+    "grade": "exact",
+    "expected": "15"
+  },
+  {
+    "id": "blind14-283",
+    "suite": "blind14-math",
+    "prompt": "A 2 liter jug is full. After pouring 4 glasses of 225 ml each, how many milliliters are left? Give just the number.",
+    "grade": "exact",
+    "expected": "1100"
+  },
+  {
+    "id": "blind14-284",
+    "suite": "blind14-math",
+    "prompt": "A 2 liter jug is full. After pouring 6 glasses of 225 ml each, how many milliliters are left? Give just the number.",
+    "grade": "exact",
+    "expected": "650"
+  },
+  {
+    "id": "blind14-285",
+    "suite": "blind14-math",
+    "prompt": "A shop recorded 19, 13, 15, 24 and 18 orders across five days. What was the median daily order count? Give just the number.",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "blind14-286",
+    "suite": "blind14-math",
+    "prompt": "A shop recorded 19, 13, 23, 24 and 18 orders across five days. What was the median daily order count? Give just the number.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "blind14-287",
+    "suite": "blind14-math",
+    "prompt": "A cyclist completed three legs of 14 km each and a final leg of 8 km. How many kilometers did the cyclist cover? Give just the number.",
+    "grade": "exact",
+    "expected": "50"
+  },
+  {
+    "id": "blind14-288",
+    "suite": "blind14-math",
+    "prompt": "A cyclist completed three legs of 14 km each and a final leg of 11 km. How many kilometers did the cyclist cover? Give just the number.",
+    "grade": "exact",
+    "expected": "53"
+  },
+  {
+    "id": "blind14-289",
+    "suite": "blind14-math",
+    "prompt": "A class of 30 has 18 guitar players and 15 singers. If 6 do both, how many do neither? Give just the number.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-290",
+    "suite": "blind14-math",
+    "prompt": "A class of 30 has 18 guitar players and 15 singers. If 9 do both, how many do neither? Give just the number.",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind14-291",
+    "suite": "blind14-math",
+    "prompt": "A bike rental costs $9 up front plus $4 for each hour. The bill was $37. How many hours did the rental last? Give just the number.",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind14-292",
+    "suite": "blind14-math",
+    "prompt": "A bike rental costs $9 up front plus $4 for each hour. The bill was $49. How many hours did the rental last? Give just the number.",
+    "grade": "exact",
+    "expected": "10"
+  },
+  {
+    "id": "blind14-293",
+    "suite": "blind14-math",
+    "prompt": "A farm box has apples and pears in a 3 to 2 ratio. If there are 45 fruits in total, how many are pears? Give just the number.",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "blind14-294",
+    "suite": "blind14-math",
+    "prompt": "A farm box has apples and pears in a 3 to 2 ratio. If there are 65 fruits in total, how many are pears? Give just the number.",
+    "grade": "exact",
+    "expected": "26"
+  },
+  {
+    "id": "blind14-295",
+    "suite": "blind14-math",
+    "prompt": "From a pack of 94 cards, make as many complete sets of 8 cards as possible. How many cards are left over? Give just the number.",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind14-296",
+    "suite": "blind14-math",
+    "prompt": "From a pack of 94 cards, make as many complete sets of 9 cards as possible. How many cards are left over? Give just the number.",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind14-297",
+    "suite": "blind14-math",
+    "prompt": "My savings balance was $250. I deposited $35 twice and then withdrew $65. What is my new balance in dollars? Give just the number.",
+    "grade": "exact",
+    "expected": "255"
+  },
+  {
+    "id": "blind14-298",
+    "suite": "blind14-math",
+    "prompt": "My savings balance was $250. I deposited $35 twice and then withdrew $85. What is my new balance in dollars? Give just the number.",
+    "grade": "exact",
+    "expected": "235"
+  },
+  {
+    "id": "blind14-299",
+    "suite": "blind14-math",
+    "prompt": "A shipment of 15 cartons has 18 cups per carton. Each carton contains 2 broken cups. How many cups in the shipment are intact? Give just the number.",
+    "grade": "exact",
+    "expected": "240"
+  },
+  {
+    "id": "blind14-300",
+    "suite": "blind14-math",
+    "prompt": "A shipment of 15 cartons has 18 cups per carton. Each carton contains 3 broken cups. How many cups in the shipment are intact? Give just the number.",
+    "grade": "exact",
+    "expected": "225"
+  },
+  {
+    "id": "blind14-301",
+    "suite": "blind14-reason",
+    "prompt": "Mira arrived before Sol, who arrived before Kit. Which of the three arrived first? Give the name only.",
+    "grade": "exact",
+    "expected": "Mira"
+  },
+  {
+    "id": "blind14-302",
+    "suite": "blind14-reason",
+    "prompt": "Mira arrived before Sol, who arrived before Kit. Which of the three arrived last? Give the name only.",
+    "grade": "exact",
+    "expected": "Kit"
+  },
+  {
+    "id": "blind14-303",
+    "suite": "blind14-reason",
+    "prompt": "All blue passes allow entry. All other passes require a stamp. Finn has an unstamped red pass. Can Finn enter? Reply yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind14-304",
+    "suite": "blind14-reason",
+    "prompt": "All blue passes allow entry. All other passes require a stamp. Finn has an unstamped blue pass. Can Finn enter? Reply yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind14-305",
+    "suite": "blind14-reason",
+    "prompt": "A cabin faces north. Leaving it facing north, I turn right, walk a block and turn right. Which direction am I facing? One lowercase word.",
+    "grade": "exact",
+    "expected": "south"
+  },
+  {
+    "id": "blind14-306",
+    "suite": "blind14-reason",
+    "prompt": "A cabin faces north. Leaving it facing north, I turn right, walk a block and turn left. Which direction am I facing? One lowercase word.",
+    "grade": "exact",
+    "expected": "north"
+  },
+  {
+    "id": "blind14-307",
+    "suite": "blind14-reason",
+    "prompt": "The branch closes for cleaning two days after each delivery. This week's delivery was on Saturday. On what day of the week is the cleaning closure? Give only the day.",
+    "grade": "exact",
+    "expected": "Monday"
+  },
+  {
+    "id": "blind14-308",
+    "suite": "blind14-reason",
+    "prompt": "The branch closes for cleaning two days after each delivery. This week's delivery was on Friday. On what day of the week is the cleaning closure? Give only the day.",
+    "grade": "exact",
+    "expected": "Sunday"
+  },
+  {
+    "id": "blind14-309",
+    "suite": "blind14-reason",
+    "prompt": "Zara, Pat and Ren each chose a different drink from tea, juice and milk. Ren took milk. Pat took tea. What did Zara take? Lowercase drink only.",
+    "grade": "exact",
+    "expected": "juice"
+  },
+  {
+    "id": "blind14-310",
+    "suite": "blind14-reason",
+    "prompt": "Zara, Pat and Ren each chose a different drink from tea, juice and milk. Ren took milk. Pat took juice. What did Zara take? Lowercase drink only.",
+    "grade": "exact",
+    "expected": "tea"
+  },
+  {
+    "id": "blind14-311",
+    "suite": "blind14-reason",
+    "prompt": "You must scan your card before using the lift, but you can use the stairs without scanning. Bea took the stairs. Was scanning required? Answer yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind14-312",
+    "suite": "blind14-reason",
+    "prompt": "You must scan your card before using the lift, but you can use the stairs without scanning. Bea took the lift. Was scanning required? Answer yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind14-313",
+    "suite": "blind14-reason",
+    "prompt": "A parcel travels from A to B, from B to C, and from C to D. The sorter at B cannot accept incoming parcels. Where must the parcel wait, one station before that sorter? Letter only.",
+    "grade": "exact",
+    "expected": "A"
+  },
+  {
+    "id": "blind14-314",
+    "suite": "blind14-reason",
+    "prompt": "A parcel travels from A to B, from B to C, and from C to D. The sorter at C cannot accept incoming parcels. Where must the parcel wait, one station before that sorter? Letter only.",
+    "grade": "exact",
+    "expected": "B"
+  },
+  {
+    "id": "blind14-315",
+    "suite": "blind14-reason",
+    "prompt": "The studio runs painting classes every other day starting Tuesday. What day of the week is the third session, counting Tuesday as the first? Return the day only.",
+    "grade": "exact",
+    "expected": "Saturday"
+  },
+  {
+    "id": "blind14-316",
+    "suite": "blind14-reason",
+    "prompt": "The studio runs painting classes every other day starting Tuesday. What day of the week is the fourth session, counting Tuesday as the first? Return the day only.",
+    "grade": "exact",
+    "expected": "Monday"
+  },
+  {
+    "id": "blind14-317",
+    "suite": "blind14-reason",
+    "prompt": "Only one person can be on call. Tom is away. Lia is available, as is Max. The last available person alphabetically by first name gets the shift. Who is on call? Name only.",
+    "grade": "exact",
+    "expected": "Max"
+  },
+  {
+    "id": "blind14-318",
+    "suite": "blind14-reason",
+    "prompt": "Only one person can be on call. Tom is away. Lia is available, as is Max. The first available person alphabetically by first name gets the shift. Who is on call? Name only.",
+    "grade": "exact",
+    "expected": "Lia"
+  },
+  {
+    "id": "blind14-319",
+    "suite": "blind14-reason",
+    "prompt": "All orders over $50 ship free. All others pay $4 unless picked up. A customer requests delivery of a $50 order. Is shipping free? Answer yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind14-320",
+    "suite": "blind14-reason",
+    "prompt": "All orders over $50 ship free. All others pay $4 unless picked up. A customer requests delivery of a $51 order. Is shipping free? Answer yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind14-321",
+    "suite": "blind14-reason",
+    "prompt": "Each of three lockers holds a different item: hat, key or book. The key is in locker 2 and the hat is in locker 3. Where is the book? Locker number only.",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind14-322",
+    "suite": "blind14-reason",
+    "prompt": "Each of three lockers holds a different item: hat, key or book. The key is in locker 2 and the hat is in locker 1. Where is the book? Locker number only.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-323",
+    "suite": "blind14-reason",
+    "prompt": "A shuttle repeats the route Park, Pier, Hill, Lake, Park. If I board at Lake, where will I be after two stops? Count only stops after boarding. Place name only.",
+    "grade": "exact",
+    "expected": "Pier"
+  },
+  {
+    "id": "blind14-324",
+    "suite": "blind14-reason",
+    "prompt": "A shuttle repeats the route Park, Pier, Hill, Lake, Park. If I board at Park, where will I be after two stops? Count only stops after boarding. Place name only.",
+    "grade": "exact",
+    "expected": "Hill"
+  },
+  {
+    "id": "blind14-325",
+    "suite": "blind14-reason",
+    "prompt": "Every terrier is a dog. Every dog in the shelter has a tag. Moss is a terrier in the shelter. Must Moss have a tag under these rules? Reply yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind14-326",
+    "suite": "blind14-reason",
+    "prompt": "Every terrier is a dog. Every dog in the shelter has a tag. Moss is a rabbit in the shelter. Must Moss have a tag under these rules? Reply yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind14-327",
+    "suite": "blind14-reason",
+    "prompt": "The red rope is longer than the blue one. The blue rope is longer than the white one. Which rope is shortest among the three? Just the lowercase color.",
+    "grade": "exact",
+    "expected": "white"
+  },
+  {
+    "id": "blind14-328",
+    "suite": "blind14-reason",
+    "prompt": "The red rope is longer than the blue one. The blue rope is longer than the white one. Which rope is longest among the three? Just the lowercase color.",
+    "grade": "exact",
+    "expected": "red"
+  },
+  {
+    "id": "blind14-329",
+    "suite": "blind14-reason",
+    "prompt": "Guests need either a badge or an invitation, and everyone must have ID. Mo has an invitation but no badge. Mo has ID. Can Mo enter? Answer yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind14-330",
+    "suite": "blind14-reason",
+    "prompt": "Guests need either a badge or an invitation, and everyone must have ID. Mo has an invitation but no badge. Mo lacks ID. Can Mo enter? Answer yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind14-331",
+    "suite": "blind14-reason",
+    "prompt": "In the patrol schedule, Ali, Ben and Cory take turns in that order, then repeat. Ali has shift 1. Who has shift 8? Name only.",
+    "grade": "exact",
+    "expected": "Ben"
+  },
+  {
+    "id": "blind14-332",
+    "suite": "blind14-reason",
+    "prompt": "In the patrol schedule, Ali, Ben and Cory take turns in that order, then repeat. Ali has shift 1. Who has shift 10? Name only.",
+    "grade": "exact",
+    "expected": "Ali"
+  },
+  {
+    "id": "blind14-333",
+    "suite": "blind14-reason",
+    "prompt": "A spare bulb is in exactly one of drawers A, B and C. Drawer A is empty. Drawer C contains only paper. Where is the bulb? Letter only.",
+    "grade": "exact",
+    "expected": "B"
+  },
+  {
+    "id": "blind14-334",
+    "suite": "blind14-reason",
+    "prompt": "A spare bulb is in exactly one of drawers A, B and C. Drawer A is empty. Drawer B contains only paper. Where is the bulb? Letter only.",
+    "grade": "exact",
+    "expected": "C"
+  },
+  {
+    "id": "blind14-335",
+    "suite": "blind14-reason",
+    "prompt": "A, B and C stand in that order from left to right. The person in the middle swaps places with the person on the far right. Who is now in the middle? Letter only.",
+    "grade": "exact",
+    "expected": "C"
+  },
+  {
+    "id": "blind14-336",
+    "suite": "blind14-reason",
+    "prompt": "A, B and C stand in that order from left to right. The person in the middle swaps places with the person on the far left. Who is now in the middle? Letter only.",
+    "grade": "exact",
+    "expected": "A"
+  },
+  {
+    "id": "blind14-337",
+    "suite": "blind14-reason",
+    "prompt": "If a sensor is active, its green light is on. The light is on. Does that prove the sensor is inactive? Use only this rule. Answer yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind14-338",
+    "suite": "blind14-reason",
+    "prompt": "If a sensor is active, its green light is on. The light is off. Does that prove the sensor is inactive? Use only this rule. Answer yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind14-339",
+    "suite": "blind14-reason",
+    "prompt": "Ana is Leo's mother. Leo is Mia's father. What is Ana's relationship to Mia? Use one lowercase English kinship noun.",
+    "grade": "exact",
+    "expected": "grandmother"
+  },
+  {
+    "id": "blind14-340",
+    "suite": "blind14-reason",
+    "prompt": "Ana is Leo's mother. Leo is Mia's father. What is Leo's relationship to Mia? Use one lowercase English kinship noun.",
+    "grade": "exact",
+    "expected": "father"
+  },
+  {
+    "id": "blind14-341",
+    "suite": "blind14-reason",
+    "prompt": "There are two doors. One leads to the lobby, the other to the garden. The left door leads to the garden. Where does the right door lead? Lowercase place only.",
+    "grade": "exact",
+    "expected": "lobby"
+  },
+  {
+    "id": "blind14-342",
+    "suite": "blind14-reason",
+    "prompt": "There are two doors. One leads to the lobby, the other to the garden. The left door leads to the lobby. Where does the right door lead? Lowercase place only.",
+    "grade": "exact",
+    "expected": "garden"
+  },
+  {
+    "id": "blind14-343",
+    "suite": "blind14-reason",
+    "prompt": "A refund requires both a receipt and a return within 14 days, inclusive. All qualifying returns are refunded. I have the receipt and returned the coat after 14 days. Do I qualify? Answer yes or no.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind14-344",
+    "suite": "blind14-reason",
+    "prompt": "A refund requires both a receipt and a return within 14 days, inclusive. All qualifying returns are refunded. I have the receipt and returned the coat after 15 days. Do I qualify? Answer yes or no.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind14-345",
+    "suite": "blind14-reason",
+    "prompt": "Sam starts with a closed window. Each tap switches it between open and closed. What is its state after 7 taps? Answer open or closed.",
+    "grade": "exact",
+    "expected": "open"
+  },
+  {
+    "id": "blind14-346",
+    "suite": "blind14-reason",
+    "prompt": "Sam starts with a closed window. Each tap switches it between open and closed. What is its state after 8 taps? Answer open or closed.",
+    "grade": "exact",
+    "expected": "closed"
+  },
+  {
+    "id": "blind14-347",
+    "suite": "blind14-reason",
+    "prompt": "In a race, Bea is just behind Jo, and Cal is just behind Bea. Who is directly ahead of Bea? Give only the name.",
+    "grade": "exact",
+    "expected": "Jo"
+  },
+  {
+    "id": "blind14-348",
+    "suite": "blind14-reason",
+    "prompt": "In a race, Bea is just behind Jo, and Cal is just behind Bea. Who is directly behind Bea? Give only the name.",
+    "grade": "exact",
+    "expected": "Cal"
+  },
+  {
+    "id": "blind14-349",
+    "suite": "blind14-reason",
+    "prompt": "Two connecting trains leave Central at 10:06 and 10:20. Changing trains takes at least five minutes. I arrive at 10:01. What is the earliest connection I can make? Return only HH:MM.",
+    "grade": "exact",
+    "expected": "10:06"
+  },
+  {
+    "id": "blind14-350",
+    "suite": "blind14-reason",
+    "prompt": "Two connecting trains leave Central at 10:06 and 10:20. Changing trains takes at least five minutes. I arrive at 10:02. What is the earliest connection I can make? Return only HH:MM.",
+    "grade": "exact",
+    "expected": "10:20"
+  },
+  {
+    "id": "blind14-351",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\nfees = [3, 6, 9, 12]\nprint(sum(fees[:2]))",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind14-352",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\nfees = [3, 6, 9, 12]\nprint(sum(fees[:3]))",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "blind14-353",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\ntext = 'sea-shell-shop'\nprint(text.split('-')[1])",
+    "grade": "exact",
+    "expected": "shell"
+  },
+  {
+    "id": "blind14-354",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\ntext = 'sea-shell-shop'\nprint(text.split('-')[-1])",
+    "grade": "exact",
+    "expected": "shop"
+  },
+  {
+    "id": "blind14-355",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\nstock = {'pie': 5, 'bun': 3}\nprint(stock.get('pie', 0) + 1)",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind14-356",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\nstock = {'pie': 5, 'bun': 3}\nprint(stock.get('cake', 0) + 1)",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind14-357",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\nn = 0\nfor i in range(1, 6, 2):\n    n += i\nprint(n)",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind14-358",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\nn = 0\nfor i in range(1, 8, 2):\n    n += i\nprint(n)",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "blind14-359",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\nvalue = 'notebook'\nprint(value[1:6])",
+    "grade": "exact",
+    "expected": "otebo"
+  },
+  {
+    "id": "blind14-360",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\nvalue = 'notebook'\nprint(value[3:6])",
+    "grade": "exact",
+    "expected": "ebo"
+  },
+  {
+    "id": "blind14-361",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\ndef label(i):\n    return f'Bin-{i:03d}'\nprint(label(8))",
+    "grade": "exact",
+    "expected": "Bin-008"
+  },
+  {
+    "id": "blind14-362",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\ndef label(i):\n    return f'Bin-{i:03d}'\nprint(label(41))",
+    "grade": "exact",
+    "expected": "Bin-041"
+  },
+  {
+    "id": "blind14-363",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\nseats = ['A', 'B', 'C']\nseats.insert(1, 'X')\nprint(''.join(seats))",
+    "grade": "exact",
+    "expected": "AXBC"
+  },
+  {
+    "id": "blind14-364",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\nseats = ['A', 'B', 'C']\nseats.insert(2, 'X')\nprint(''.join(seats))",
+    "grade": "exact",
+    "expected": "ABXC"
+  },
+  {
+    "id": "blind14-365",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\ncart = [2, 3]\norder = cart[:]\norder.append(7)\nprint(len(cart))",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind14-366",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\ncart = [2, 3]\norder = cart\norder.append(7)\nprint(len(cart))",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-367",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\nscore = 79\nif score >= 80:\n    print('pass')\nelse:\n    print('retry')",
+    "grade": "exact",
+    "expected": "retry"
+  },
+  {
+    "id": "blind14-368",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\nscore = 80\nif score >= 80:\n    print('pass')\nelse:\n    print('retry')",
+    "grade": "exact",
+    "expected": "pass"
+  },
+  {
+    "id": "blind14-369",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\ntags = ['a','b','a','c']\nprint(len(set(tags)))",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-370",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\ntags = ['a','b','a','b']\nprint(len(set(tags)))",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind14-371",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\ntotal = 19\nprint(total // 6, total % 6)",
+    "grade": "exact",
+    "expected": "3 1"
+  },
+  {
+    "id": "blind14-372",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\ntotal = 29\nprint(total // 6, total % 6)",
+    "grade": "exact",
+    "expected": "4 5"
+  },
+  {
+    "id": "blind14-373",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\nname = '  Bus  '\nprint(len(name.strip()))",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-374",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\nname = '  Bus  '\nprint(len(name.lstrip()))",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind14-375",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\nrows = [[1, 5], [2, 8], [4, 9]]\nprint(sum(row[0] for row in rows))",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind14-376",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\nrows = [[1, 5], [2, 8], [4, 9]]\nprint(sum(row[1] for row in rows))",
+    "grade": "exact",
+    "expected": "22"
+  },
+  {
+    "id": "blind14-377",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\ns = 'tomato'\nprint(s.replace('o', 'a', 1))",
+    "grade": "exact",
+    "expected": "tamato"
+  },
+  {
+    "id": "blind14-378",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\ns = 'tomato'\nprint(s.replace('o', 'a', 2))",
+    "grade": "exact",
+    "expected": "tamata"
+  },
+  {
+    "id": "blind14-379",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\nbalance = 25\nwhile balance > 12:\n    balance -= 6\nprint(balance)",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind14-380",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\nbalance = 25\nwhile balance > 13:\n    balance -= 6\nprint(balance)",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind14-381",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\nvotes = [3, 2, 3, 1, 3]\nprint(votes.index(3))",
+    "grade": "exact",
+    "expected": "0"
+  },
+  {
+    "id": "blind14-382",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\nvotes = [3, 2, 3, 1, 3]\nprint(votes.count(3))",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-383",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\ndef adjust(n):\n    return n * 2 - 1\nprint(adjust(adjust(3)))",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind14-384",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\ndef adjust(n):\n    return n * 2 - 1\nprint(adjust(adjust(5)))",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind14-385",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\ncities = ['Rome', 'Oslo', 'Lima']\nprint(sorted(cities, reverse=False)[0])",
+    "grade": "exact",
+    "expected": "Lima"
+  },
+  {
+    "id": "blind14-386",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\ncities = ['Rome', 'Oslo', 'Lima']\nprint(sorted(cities, reverse=True)[0])",
+    "grade": "exact",
+    "expected": "Rome"
+  },
+  {
+    "id": "blind14-387",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\ncount = 0\nfor n in [1, 3, 6, 8]:\n    if n > 3:\n        break\n    count += 1\nprint(count)",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind14-388",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\ncount = 0\nfor n in [1, 3, 6, 8]:\n    if n > 7:\n        break\n    count += 1\nprint(count)",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind14-389",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\nprint('/'.join(['03', '11', '27']))",
+    "grade": "exact",
+    "expected": "03/11/27"
+  },
+  {
+    "id": "blind14-390",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\nprint('-'.join(['03', '11', '27']))",
+    "grade": "exact",
+    "expected": "03-11-27"
+  },
+  {
+    "id": "blind14-391",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\nlevels = [4, 1, 6, 2]\nprint([x*2 for x in levels if x > 2])",
+    "grade": "exact",
+    "expected": "[8, 12]"
+  },
+  {
+    "id": "blind14-392",
+    "suite": "blind14-output",
+    "prompt": "What does this Python 3 snippet print? Give only the output.\nlevels = [4, 1, 6, 2]\nprint([x*2 for x in levels if x > 1])",
+    "grade": "exact",
+    "expected": "[8, 12, 4]"
+  },
+  {
+    "id": "blind14-393",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\nparts = ['bolt', 'cap', 'seal']\nparts.pop(0)\nprint(parts[-1])",
+    "grade": "exact",
+    "expected": "seal"
+  },
+  {
+    "id": "blind14-394",
+    "suite": "blind14-output",
+    "prompt": "Trace this Python code. Return just the printed line.\nparts = ['bolt', 'cap', 'seal']\nparts.pop(2)\nprint(parts[-1])",
+    "grade": "exact",
+    "expected": "cap"
+  },
+  {
+    "id": "blind14-395",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\nlog = 'DONE:4'\nprint(log.startswith('DONE'))",
+    "grade": "exact",
+    "expected": "True"
+  },
+  {
+    "id": "blind14-396",
+    "suite": "blind14-output",
+    "prompt": "Give only the stdout of the following Python 3 code.\nlog = 'DONE:4'\nprint(log.endswith('DONE'))",
+    "grade": "exact",
+    "expected": "False"
+  },
+  {
+    "id": "blind14-397",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\nnames = ['oak', 'cedar', 'fig']\nprint(max(names, key=len))",
+    "grade": "exact",
+    "expected": "cedar"
+  },
+  {
+    "id": "blind14-398",
+    "suite": "blind14-output",
+    "prompt": "What is printed here in Python? Reply with the exact output only.\nnames = ['oak', 'cedar', 'fig']\nprint(min(names, key=len))",
+    "grade": "exact",
+    "expected": "oak"
+  },
+  {
+    "id": "blind14-399",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\nflags = [True, False, True]\nprint(sum(flags) == 2)",
+    "grade": "exact",
+    "expected": "True"
+  },
+  {
+    "id": "blind14-400",
+    "suite": "blind14-output",
+    "prompt": "Read this Python snippet and write its output without commentary.\nflags = [True, False, False]\nprint(sum(flags) == 2)",
+    "grade": "exact",
+    "expected": "False"
+  }
+]
