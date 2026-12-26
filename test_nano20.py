@@ -70,6 +70,17 @@ class TrainingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export.selection(dict(initial=dict(group,loss=score),epochs=epochs,selected=1))
 
+    def test_keep_stability_decision(self):
+        from model.nano20 import stability
+        data = json.loads((runtime.HERE/"stability.json").read_text())
+        self.assertEqual(data["source"],digest(Path(stability.__file__)))
+        self.assertEqual(data["parent"],digest(runtime.prior.PIN))
+        self.assertEqual(data["selected"],stability.select(data["previous"],data["trials"]))
+        self.assertEqual(data["selected"],0)
+        self.assertEqual(data["checkpoint"],json.loads(runtime.PIN.read_text())["package"]["files"][runtime.WEIGHTS])
+        with self.assertRaises(ValueError):
+            stability.select(data["previous"],data["trials"][:-1])
+
     def test_release_pin(self):
         pin = json.loads(runtime.PIN.read_text())
         self.assertEqual(pin["worker"],digest(Path(nano20_worker.__file__)))

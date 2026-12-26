@@ -1,0 +1,365 @@
+{
+  "checkpoint": "d066f7591a350697b4fa7f8265a157ce72d7fc4bd9e6e8f1d1b63007b3aac764",
+  "parent": "4ecbe4829fcbe756f08bc4f4554544258be908f06ef8d9acd0f142cf77a15b37",
+  "previous": {
+    "earlier": {
+      "exact": {
+        "execution": 45,
+        "format": 61,
+        "implementation": 43,
+        "logic": 46,
+        "math": 40,
+        "schema": 64
+      },
+      "loss": 0.08288568589330018,
+      "tokens": 7166,
+      "total": {
+        "execution": 64,
+        "format": 64,
+        "implementation": 64,
+        "logic": 64,
+        "math": 64,
+        "schema": 64
+      }
+    },
+    "instruction": {
+      "exact": {
+        "instruction": 6
+      },
+      "loss": 3.6282815529916994,
+      "tokens": 3074,
+      "total": {
+        "instruction": 256
+      }
+    },
+    "loss": 3.433743335318005,
+    "passage": {
+      "exact": {
+        "passage": 0
+      },
+      "loss": 7.165767841693261,
+      "tokens": 377,
+      "total": {
+        "passage": 128
+      }
+    },
+    "program": {
+      "exact": {
+        "program": 15
+      },
+      "loss": 0.6581554031599194,
+      "tokens": 11757,
+      "total": {
+        "program": 256
+      }
+    },
+    "prose": {
+      "loss": 5.633626192851849,
+      "tokens": 42967
+    }
+  },
+  "selected": 0,
+  "source": "aa6a46040a5f031c86cbab15d89bbac345074d74cf4ea3d840e5e8040b6dbf53",
+  "trials": [
+    {
+      "dev": {
+        "earlier": {
+          "exact": {
+            "execution": 47,
+            "format": 52,
+            "implementation": 43,
+            "logic": 43,
+            "math": 36,
+            "schema": 64
+          },
+          "loss": 0.10006877150310672,
+          "tokens": 7166,
+          "total": {
+            "execution": 64,
+            "format": 64,
+            "implementation": 64,
+            "logic": 64,
+            "math": 64,
+            "schema": 64
+          }
+        },
+        "instruction": {
+          "exact": {
+            "instruction": 44
+          },
+          "loss": 1.8585184180434058,
+          "tokens": 3074,
+          "total": {
+            "instruction": 256
+          }
+        },
+        "loss": 2.3920751857487175,
+        "passage": {
+          "exact": {
+            "passage": 1
+          },
+          "loss": 4.9992349558863145,
+          "tokens": 377,
+          "total": {
+            "passage": 128
+          }
+        },
+        "program": {
+          "exact": {
+            "program": 247
+          },
+          "loss": 0.004200916955632661,
+          "tokens": 11757,
+          "total": {
+            "program": 256
+          }
+        },
+        "prose": {
+          "loss": 4.998352866355127,
+          "tokens": 42967
+        }
+      },
+      "percent": 10
+    },
+    {
+      "dev": {
+        "earlier": {
+          "exact": {
+            "execution": 46,
+            "format": 52,
+            "implementation": 43,
+            "logic": 43,
+            "math": 36,
+            "schema": 64
+          },
+          "loss": 0.09414384174107374,
+          "tokens": 7166,
+          "total": {
+            "execution": 64,
+            "format": 64,
+            "implementation": 64,
+            "logic": 64,
+            "math": 64,
+            "schema": 64
+          }
+        },
+        "instruction": {
+          "exact": {
+            "instruction": 42
+          },
+          "loss": 1.8566325627601836,
+          "tokens": 3074,
+          "total": {
+            "instruction": 256
+          }
+        },
+        "loss": 2.404953687806441,
+        "passage": {
+          "exact": {
+            "passage": 1
+          },
+          "loss": 5.049926191173118,
+          "tokens": 377,
+          "total": {
+            "passage": 128
+          }
+        },
+        "program": {
+          "exact": {
+            "program": 239
+          },
+          "loss": 0.007856670240769026,
+          "tokens": 11757,
+          "total": {
+            "program": 256
+          }
+        },
+        "prose": {
+          "loss": 5.016209173117062,
+          "tokens": 42967
+        }
+      },
+      "percent": 20
+    },
+    {
+      "dev": {
+        "earlier": {
+          "exact": {
+            "execution": 45,
+            "format": 53,
+            "implementation": 43,
+            "logic": 43,
+            "math": 36,
+            "schema": 64
+          },
+          "loss": 0.08978439944435224,
+          "tokens": 7166,
+          "total": {
+            "execution": 64,
+            "format": 64,
+            "implementation": 64,
+            "logic": 64,
+            "math": 64,
+            "schema": 64
+          }
+        },
+        "instruction": {
+          "exact": {
+            "instruction": 41
+          },
+          "loss": 1.8883157952233578,
+          "tokens": 3074,
+          "total": {
+            "instruction": 256
+          }
+        },
+        "loss": 2.4351176477863805,
+        "passage": {
+          "exact": {
+            "passage": 1
+          },
+          "loss": 5.132675211372679,
+          "tokens": 377,
+          "total": {
+            "passage": 128
+          }
+        },
+        "program": {
+          "exact": {
+            "program": 199
+          },
+          "loss": 0.0198035283164527,
+          "tokens": 11757,
+          "total": {
+            "program": 256
+          }
+        },
+        "prose": {
+          "loss": 5.0450093045750615,
+          "tokens": 42967
+        }
+      },
+      "percent": 30
+    },
+    {
+      "dev": {
+        "earlier": {
+          "exact": {
+            "execution": 46,
+            "format": 58,
+            "implementation": 43,
+            "logic": 44,
+            "math": 37,
+            "schema": 64
+          },
+          "loss": 0.08642958267221496,
+          "tokens": 7166,
+          "total": {
+            "execution": 64,
+            "format": 64,
+            "implementation": 64,
+            "logic": 64,
+            "math": 64,
+            "schema": 64
+          }
+        },
+        "instruction": {
+          "exact": {
+            "instruction": 41
+          },
+          "loss": 1.976360924149304,
+          "tokens": 3074,
+          "total": {
+            "instruction": 256
+          }
+        },
+        "loss": 2.4920194662198374,
+        "passage": {
+          "exact": {
+            "passage": 0
+          },
+          "loss": 5.261639339538089,
+          "tokens": 377,
+          "total": {
+            "passage": 128
+          }
+        },
+        "program": {
+          "exact": {
+            "program": 143
+          },
+          "loss": 0.050900233139683115,
+          "tokens": 11757,
+          "total": {
+            "program": 256
+          }
+        },
+        "prose": {
+          "loss": 5.084767251599894,
+          "tokens": 42967
+        }
+      },
+      "percent": 40
+    },
+    {
+      "dev": {
+        "earlier": {
+          "exact": {
+            "execution": 47,
+            "format": 59,
+            "implementation": 43,
+            "logic": 46,
+            "math": 36,
+            "schema": 64
+          },
+          "loss": 0.08434541518881838,
+          "tokens": 7166,
+          "total": {
+            "execution": 64,
+            "format": 64,
+            "implementation": 64,
+            "logic": 64,
+            "math": 64,
+            "schema": 64
+          }
+        },
+        "instruction": {
+          "exact": {
+            "instruction": 40
+          },
+          "loss": 2.138539350878207,
+          "tokens": 3074,
+          "total": {
+            "instruction": 256
+          }
+        },
+        "loss": 2.5840362081670447,
+        "passage": {
+          "exact": {
+            "passage": 0
+          },
+          "loss": 5.449683920458078,
+          "tokens": 377,
+          "total": {
+            "passage": 128
+          }
+        },
+        "program": {
+          "exact": {
+            "program": 83
+          },
+          "loss": 0.11144469503623507,
+          "tokens": 11757,
+          "total": {
+            "program": 256
+          }
+        },
+        "prose": {
+          "loss": 5.136167659273884,
+          "tokens": 42967
+        }
+      },
+      "percent": 50
+    }
+  ]
+}
