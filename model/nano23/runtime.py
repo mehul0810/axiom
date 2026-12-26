@@ -12,7 +12,7 @@ from . import programs, reading, router, transform, writing
 
 HERE = Path(__file__).parent
 PIN = HERE/"candidate.json"
-FIT = nano.BASE/"experiment23"/"fit"
+FIT = nano.BASE/"experiment23"/"guarded"
 SPECIALISTS = dict(program=programs, reading=reading, writing=writing, transform=transform)
 FILES = ("router.safetensors","decoders.json")
 INHERIT = ("inherit",None)

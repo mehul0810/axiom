@@ -27,6 +27,8 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(writing.predict(self.writing,"Ask Amira to share the plans by noon."),
                          "Amira, could you please share the plans by noon?")
         for text in ("Ask Eli to send the notes in two sentences.","Ask Eli to send a\tticket.",
+                     "Ask James to send the report by four and do not mention the report.",
+                     "Write a reminder: Please confirm the event is at noon.",
                      "Ask Eli to send the notes.\x00", "Write a reminder: Join us at the library tomorrow.",
                      "Write a reminder: Please bring a coat today.", "Write a reminder: The tour is on Tuesday. Omit dates."):
             self.assertIsNone(writing.predict(self.writing,text))
@@ -40,6 +42,7 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(transform.predict(self.lists,'Keep only odd numbers then sort descending as JSON: [1,5,4,3]'),
                          "[5,3,1]")
         for text in ('Given [1,2], reverse the list joined with "\x00".','Given [1], return the second item.',
+                     'Given [1, -2], keep positive numbers and keep negative numbers as JSON.',
                      'Sort ascending as JSON: 012, 999','Return only the maximum: [1,true]',
                      'Sort the numbers as JSON: [1,"2"]', 'Return only the range: [1,7]',
                      'Return only the first item: [1,2] then skip a line.', 'Sort ascending as JSON: '+str(list(range(33)))):
@@ -55,6 +58,9 @@ class AdapterTests(unittest.TestCase):
             prepare.admissible(pair[:1]*2,denied,set())
 
     def test_veto(self):
+        self.assertFalse(router.accepts([0.2]*5,"reading"))
+        self.assertFalse(router.accepts([0.84,0.11,0.01,0.03,0.01],"reading"))
+        self.assertFalse(router.accepts([0,0.5,0,0,0.5],"reading"))
         self.assertTrue(router.accepts([0.1,0.85,0.03,0.01,0.01],"reading"))
         self.assertFalse(router.accepts([0.91,0.09,0,0,0],"reading"))
         self.assertFalse(router.accepts([0.25,0.2,0.55,0,0],"reading"))

@@ -24,7 +24,8 @@ _PRESERVE = re.compile(
     r"(?: (?:unchanged|intact|exactly(?: as (?:written|given|provided))?|verbatim))?"
     r"|(?:use|keep it to|write) (?:one|a single) sentence)", re.I)
 _EXTRA = re.compile(r"\b(?:ignore|omit|except|include|exclude|don't|instead|only|also|without|"
-                    r"exactly|avoid|never|replace|no more|subject line|use|make it|translate)\b", re.I)
+                    r"exactly|avoid|never|replace|no more|subject line|use|make it|translate|"
+                    r"do not|must not|mention|leave out|not to|but|please|ignore|don’t)\b", re.I)
 
 
 def slots(text):
@@ -34,7 +35,7 @@ def slots(text):
     hit = _ASK.fullmatch(text)
     if hit:
         action = hit["action"]
-        if (not _EXTRA.search(action) and not re.search(r"[,;]|\b(?:sentences?|words?|lines?|paragraphs?|tone|format)\b", action, re.I)
+        if (not _EXTRA.search(action) and not re.search(r"[,;]|\b(?:and|then|sentences?|words?|lines?|paragraphs?|tone|format)\b", action, re.I)
                 and hit["who"] not in ("My", "The", "A", "Them", "Everyone")):
             return "request", (hit["who"], action)
         return
@@ -53,6 +54,7 @@ def slots(text):
         rest = rest[1:-1].strip()
     if (not 4 <= len(rest) <= 256 or _EXTRA.search(rest) or not rest.isprintable()
             or re.search(r"[;!?]|\.(?:\s|$)", rest.removesuffix("."))
+            or re.match(r"(?:confirm|remember|ensure|tell|join|check|make|ask|say|bring|remind|note|let)\b",rest,re.I)
             or not re.fullmatch(r"[A-Za-z][\w '’-]{0,90} (?:is|are|will|starts|ends|begins|takes place) .+",rest)
             or not re.search(r"\b(?:at|on|from|due|tomorrow|today|by|scheduled)\b",rest,re.I)):
         return

@@ -90,7 +90,8 @@ def split(text):
                 break
     command = " ".join(command.split())
     command = re.sub(r"(?:\. |,? (?:and )?then | and )"+_ONLY+r" (?:only )?(?:the )?(?:result|them|remaining values|results)$","",command)
-    parts = re.split(r",? (?:and )?then |(?<!largest) and |\. (?:next, )?",command)
+    # Require explicit sequencing for compound filters. A bare 'and' can mean union.
+    parts = re.split(r",? (?:and )?then |\. (?:next, )?",command)
     steps = [re.sub(r"^(?:please )?(?:"+_ONLY+r" )?(?:(?:just|only) )?(?:the )?","",p) for p in parts]
     if 1 <= len(steps) <= 4 and all(steps):
         return kind, values, steps, style

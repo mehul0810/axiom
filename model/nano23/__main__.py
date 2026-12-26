@@ -2,7 +2,7 @@
 import argparse
 import sys
 
-from axiom_resources import model_session
+from axiom_resources import Planner, model_session
 from model.nano import __main__ as nano
 from . import runtime
 
@@ -20,10 +20,14 @@ def main():
         return
     tok = nano.Tokenizer()
     ids = nano.prompt_ids(tok,args.prompt,args.max_tokens)
-    with model_session("nano",mode="eco"):
+    planner = Planner("eco")
+    with model_session("nano",planner=planner):
         import mlx.core as mx
         mx.set_default_device(mx.gpu)
-        answer,stop,_,_ = runtime.generate_counted(mx,runtime.load(),tok,ids,args.max_tokens)
+        net = runtime.load()
+        if planner(args.max_tokens).check().max_tokens < args.max_tokens:
+            raise RuntimeError("Insufficient resources for the requested generation budget.")
+        answer,stop,_,_ = runtime.generate_counted(mx,net,tok,ids,args.max_tokens)
         print(answer)
         if not stop:
             print("Generation reached the token limit.",file=sys.stderr)

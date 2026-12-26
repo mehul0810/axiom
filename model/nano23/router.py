@@ -27,7 +27,7 @@ def features(mx, language, batch):
 def accepts(scores, route):
     # A complete parse is mandatory. Let the classifier veto weak or implausible routes.
     score = scores[ROUTES.index(route)]
-    return score >= 0.05 and sum(v>score for v in scores)<=1 and scores[0]<0.90
+    return score > 0.5
 
 
 def eligible(language, net, ids, route):
