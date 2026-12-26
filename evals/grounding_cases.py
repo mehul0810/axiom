@@ -1,10 +1,11 @@
 """Frozen Nano grounding tasks. Each adjacent a/b pair shares one scenario.
 
 The prompts and synthetic records were written independently of the training
-generators. Retrieval embeds 48 complete Python functions from the 23 files
-below (only common indentation removed). Reserve these files in full when
-sampling training sources. The revision identifies the source snapshot, not
-the version under evaluation. No snippet or proposed call is executed.
+generators. Retrieval embeds 48 distinct Python functions from the 23 files
+below. Each excerpt spans the AST function definition, dedented, without
+trailing comments. The UTC timestamp helper appears in two files. Reserve
+these files in full when sampling training sources. The revision identifies
+the source snapshot. No snippet or proposed call is executed.
 """
 from hashlib import sha256
 import json

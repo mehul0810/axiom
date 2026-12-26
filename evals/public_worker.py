@@ -14,7 +14,9 @@ CONTEXT = 2048
 CAP = 384
 NANO = "axiom-nano-1.0"
 NANO11 = "axiom-nano-1.1"
-NANO_VERSIONS = {NANO: "1.0", NANO11: "1.1"}
+LAB = ("nano-dense", "nano-projected")
+NANO_VERSIONS = {NANO: "1.0", NANO11: "1.1", LAB[0]: "grounding/dense/export",
+                 LAB[1]: "grounding/projected/export"}
 NANO10_SHA256 = "5760b146630aa01c2e4ba35714e0accfa8b13d15d69977b26e1954fa9cc2121e"
 MODELS = ("axiom65", "axiom156", "qwen35-4b")
 # From archive/scratch-experiments model/pilot_evaluation and the two

@@ -72,6 +72,7 @@ class GroundingCasesTests(unittest.TestCase):
                     key, value = next(iter(expected.items()))
                     duplicate = json.dumps({key: value})[:-1] + "," + json.dumps(expected)[1:]
                     self.assertFalse(grade(row, duplicate))
-                    if isinstance(value, (bool, int)):
-                        wrong = int(value) if isinstance(value, bool) else float(value)
-                        self.assertFalse(grade(row, json.dumps({**expected, key: wrong})))
+                    for key, value in expected.items():
+                        if isinstance(value, int):
+                            wrong = int(value) if isinstance(value, bool) else float(value)
+                            self.assertFalse(grade(row, json.dumps({**expected, key: wrong})))

@@ -12,7 +12,8 @@ from evals import public_code, public_repoqa, public_tasks, public_transfer, pub
 
 CACHE = public_worker.LOCAL / "public"
 ROLES = {"axiom65": "raw_baseline", "axiom156": "raw_candidate", "qwen35-4b": "external_reference",
-         public_worker.NANO: "nano_candidate", public_worker.NANO11: "nano11_candidate"}
+         public_worker.NANO: "nano_candidate", public_worker.NANO11: "nano11_candidate",
+         public_worker.LAB[0]: "dense_control", public_worker.LAB[1]: "projected_candidate"}
 # Complete four-arm reports captured before Nano 1.1 training. Never load arbitrary
 # model answers or trust a checksum supplied alongside a cached report.
 BASELINES = {
@@ -55,27 +56,39 @@ def infer(model, prompts, nano=None):
     return json.loads(process.stdout)
 
 
-def restore_baselines(report):
-    """Import all four pinned arms together, including their original grades."""
-    filename, sha = BASELINES[report["protocol"]]
+def restore_baselines(report, *, parent=None, pins=None):
+    """Import pinned arms together, including their original grades."""
+    filename, sha = (BASELINES if pins is None else pins)[report["protocol"]]
     saved = json.loads(public_worker.verified(CACHE / filename, sha))
     for field in ("protocol", "context", "max_tokens", "device", "decoding", "packet_sha256"):
         if report[field] != saved[field]:
             raise ValueError(f"Cached comparison differs on {field}")
-    # Only the launcher and model dispatcher changed for the five-arm protocol.
+    # The launcher and dispatcher change when new models are added.
     for name, expected in saved["modules"].items():
         if name not in ("public.py", "public_worker.py") and report["modules"].get(name) != expected:
             raise ValueError(f"Cached comparison differs on {name}")
     original = public_worker.MODELS + (public_worker.NANO,)
+    if parent:
+        original += (public_worker.NANO11,)
     if (tuple(m["model"] for m in saved["models"]) != original
-            or saved["models"][-1]["provenance"]["weights"] != public_worker.NANO10_SHA256):
+            or saved["models"][len(public_worker.MODELS)]["provenance"]["weights"] != public_worker.NANO10_SHA256
+            or (parent and saved["models"][-1]["provenance"]["weights"] != parent)):
         raise ValueError("Unexpected cached baselines")
     report["reused"] = dict(models=list(original), source=filename, sha256=sha, modules=saved["modules"])
     report["models"].extend(saved["models"])
 
 
 def compare(cases, *, nano=None, nano11=None, expanded=False, transfer=False, blind11=False,
-            reuse_nano10=False, check_only=False):
+            reuse_nano10=False, check_only=False, grounding=False, study=None, pins=None):
+    if study is not None:
+        if not nano11 or tuple(study)!=public_worker.LAB or reuse_nano10:
+            raise ValueError("Study requires both arms and Nano 1.1")
+        if len(set([*study.values(),nano11,public_worker.NANO10_SHA256]))!=4:
+            raise ValueError("Expected distinct Nano checkpoints")
+    if grounding and (not study or pins is not None or expanded or transfer or blind11):
+        raise ValueError("Grounding requires seven fresh arms")
+    if pins is not None and not study:
+        raise ValueError("Missing study arms")
     if nano is not None and nano11 is not None:
         raise ValueError("Nano 1.1 comparisons already include the pinned Nano 1.0")
     if reuse_nano10 and (not nano11 or blind11 or not (expanded or transfer)):
@@ -84,13 +97,17 @@ def compare(cases, *, nano=None, nano11=None, expanded=False, transfer=False, bl
         raise ValueError("The blind comparison requires --nano11")
     suites = SUITES
     protocol = "axiom-public-expanded-v1" if expanded else "axiom-public-pilot-v1"
-    if transfer or blind11:
-        if blind11:
+    if grounding or transfer or blind11:
+        if grounding:
+            from evals import grounding_cases as packet_module
+        elif blind11:
             from evals import blind11 as packet_module
         else:
             packet_module = public_transfer
         suites = dict.fromkeys(packet_module.SUITES, packet_module)
         protocol = "axiom-nano-blind11-v1" if blind11 else "axiom-nano-transfer-v1"
+    if grounding:
+        protocol = "axiom-grounding-v1"
     prompts = [dict(id=c["id"], prompt=c["prompt"]) for c in cases]
     report = dict(protocol=protocol, context=public_worker.CONTEXT,
                   max_tokens=public_worker.CAP, device="gpu", decoding="greedy",
@@ -100,9 +117,9 @@ def compare(cases, *, nano=None, nano11=None, expanded=False, transfer=False, bl
                    public_worker.ROOT / "src/axiom/tools/checks.py",
                    *(Path(m.__file__) for m in set(suites.values()))):
         report["modules"][module.name] = hashlib.sha256(module.read_bytes()).hexdigest()
-    if transfer or blind11:
+    if grounding or transfer or blind11:
         report["modules"][packet_module.PACKET.name] = packet_module.SHA256
-    if blind11:
+    if blind11 or grounding:
         report["modules"]["public_transfer.py"] = hashlib.sha256(Path(public_transfer.__file__).read_bytes()).hexdigest()
     weights = {}
     if nano11:
@@ -110,7 +127,11 @@ def compare(cases, *, nano=None, nano11=None, expanded=False, transfer=False, bl
         weights[public_worker.NANO11] = nano11
     elif nano:
         weights[public_worker.NANO] = nano
+    if study:
+        weights.update(study)
     models = public_worker.MODELS + tuple(weights)
+    if pins is not None:
+        restore_baselines(report, parent=nano11, pins=pins)
     if reuse_nano10:
         restore_baselines(report)
         print("Reusing four pinned baselines from", report["reused"]["source"], file=sys.stderr)
