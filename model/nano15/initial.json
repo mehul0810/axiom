@@ -1,0 +1,246 @@
+{
+  "candidate": {
+    "context": 2048,
+    "max_tokens": 384,
+    "params": 67218351,
+    "spec": {
+      "batch": 128,
+      "cache": "85fd5c9d6be383253d6231cb567b715fc91b69eae002a78f449b4735164eb7c3",
+      "curriculum": "2fc665ab89c9252d9b3060eaeb0fcd9f51b2e1650515e1d01dcae7f60092abea",
+      "encoding": {
+        "batches.py": "83e707ac94124e0d6b117bc3dab9cb1a9e485232c143ba9a0195f3a677d59079",
+        "curriculum.json": "2fc665ab89c9252d9b3060eaeb0fcd9f51b2e1650515e1d01dcae7f60092abea",
+        "protection.py": "6e5aac7bf578af83e526d4e262af2d06c67c5d368d319fff50ac76c047286a7c",
+        "protection.sha256": "c067961cf99eda120bcfeaa2552e2cb4a31707cabb568e63d9260934b3d0c2be"
+      },
+      "files": {
+        "nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+        "nano/config.json": "5f0de342c83d0426963170a7dcc48b1088959e8210e248370a9cd586b6b77187",
+        "nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+        "nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+        "nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+        "nano12/pointer.py": "a71d9cf2814c8d2959c79ce8929043fa0082dc73debb3ad00a09060f14871a23",
+        "nano12/runtime.py": "9467ca8568af0ccc4bd680c6c05c9cfa04b2b465e5e40e2174f0a2689701fccd",
+        "nano12/spans.py": "76f2eeb18377d94679d1003d59b46965a33606ce94074e18a2679e7ba984f41c",
+        "nano13/__main__.py": "962df0f1c427db384c3106d257de9ad9b57bbcca28627fbda5d9ff081f896795",
+        "nano13/head.py": "79309fec29d43a49684bae01723b4c71aec2f61c56f59e549761dc03afca800b",
+        "nano13/runtime.py": "8a381db6d450bb223533e24f97df573d3847e2d2ff144d92b56401875c7422d6",
+        "nano13/values.py": "7932cef420e4e88760092264500f27d71a254491b063514da3e16e988408757d",
+        "nano14/__main__.py": "62b274385dfff0bd2a4d2c17112b4c37b357d80efc4eb85831021da08dc082ce",
+        "nano14/digits.py": "f854109bc1c443a9088241e021861e2f37cb4bcaf85fc2015e5b2c1d50cf3b98",
+        "nano14/runtime.py": "0c7855d22868b435709a713a613618ff2ffe45353aa55c26534a0749435f8928",
+        "nano15/__main__.py": "eb518817e24e42a540416548f5a541d7df759719d1c325b362f7ef711fb81109",
+        "nano15/features.py": "8297339967715b6f2719da2175fa47604287791b2f866d2c2f35015cf6481528",
+        "nano15/head.py": "3942eb7e94cf96eb39006c8e4988911ba49216b1283460f8e0b15cc64c10027b",
+        "nano15/runtime.py": "06d3bbce4f5e1406ec0f4b2584c09b65d1f506a88da3a5b16b137f7001fd68c0"
+      },
+      "mlx": "0.33.0",
+      "parent": "d3ac0e566d3a239631986445330796be62dccbdaf5418e7967f2cfb401d4068a",
+      "total": 4126,
+      "trainer": "50148308301391156760317e53d7972d6fbbdadf6bfa0c147dec288413e7c856"
+    },
+    "step": 4126,
+    "weights": "9c4345a8f944bc3b6871a9b42d6c8bb7caa63234961eca7a623a74ab76c5e3d6",
+    "worker": "bd6bad34f4ab9362bc99179e16207f04e537914025921dc4d5e1a26737d50123"
+  },
+  "dev-gains": {
+    "counts": {
+      "code": {
+        "changed": 40,
+        "losses": 0,
+        "new_actions": 40,
+        "total": 40,
+        "wins": 40
+      },
+      "expressions": {
+        "changed": 37,
+        "losses": 0,
+        "new_actions": 37,
+        "total": 40,
+        "wins": 37
+      },
+      "order": {
+        "changed": 7,
+        "losses": 0,
+        "new_actions": 7,
+        "total": 40,
+        "wins": 7
+      },
+      "reading": {
+        "total": 20
+      },
+      "state": {
+        "total": 20
+      },
+      "stories": {
+        "total": 40
+      }
+    },
+    "weights": "9c4345a8f944bc3b6871a9b42d6c8bb7caa63234961eca7a623a74ab76c5e3d6"
+  },
+  "dev-retention": {
+    "counts": {
+      "execution": {
+        "total": 128
+      },
+      "format": {
+        "total": 128
+      },
+      "implementation": {
+        "total": 128
+      },
+      "logic": {
+        "total": 128
+      },
+      "math": {
+        "total": 128
+      },
+      "original": {
+        "total": 1024
+      },
+      "schema": {
+        "total": 128
+      }
+    },
+    "weights": "9c4345a8f944bc3b6871a9b42d6c8bb7caa63234961eca7a623a74ab76c5e3d6"
+  },
+  "diag": {
+    "arithmetic": {
+      "matching": 976710,
+      "states": 3757,
+      "supplied": {
+        "%": {
+          "correct": 1900,
+          "defer": 100
+        },
+        "*": {
+          "correct": 1572,
+          "defer": 100
+        },
+        "+": {
+          "correct": 10000
+        },
+        "-": {
+          "correct": 5050
+        },
+        "//": {
+          "correct": 1900,
+          "defer": 100
+        }
+      },
+      "training_steps": 976710
+    },
+    "decisions": {
+      "code": {
+        "reader0_correct": 40,
+        "reader0_proposed": 40,
+        "reader1_correct": 40,
+        "reader1_proposed": 40,
+        "right": 40,
+        "total": 40
+      },
+      "expressions": {
+        "disagree": 3,
+        "reader0_correct": 37,
+        "reader0_proposed": 37,
+        "reader1_correct": 40,
+        "reader1_proposed": 40,
+        "right": 37,
+        "total": 40
+      },
+      "order": {
+        "both_defer": 9,
+        "disagree": 24,
+        "reader0_correct": 30,
+        "reader0_proposed": 31,
+        "reader1_correct": 7,
+        "reader1_proposed": 12,
+        "right": 7,
+        "total": 40
+      },
+      "reading": {
+        "both_defer": 16,
+        "disagree": 4,
+        "reader0_correct": 0,
+        "reader0_proposed": 4,
+        "total": 20
+      },
+      "state": {
+        "both_defer": 12,
+        "disagree": 1,
+        "parent_action": 7,
+        "parent_correct": 7,
+        "reader0_correct": 1,
+        "reader0_proposed": 1,
+        "reader1_correct": 0,
+        "reader1_proposed": 1,
+        "total": 20
+      },
+      "stories": {
+        "both_defer": 40,
+        "total": 40
+      }
+    },
+    "weights": "9c4345a8f944bc3b6871a9b42d6c8bb7caa63234961eca7a623a74ab76c5e3d6"
+  },
+  "elapsed": 87.89918362500612,
+  "training_tokens": 12225089,
+  "validation": [
+    {
+      "dev": {
+        "acted": 67,
+        "code": 40,
+        "expressions": 20,
+        "order": 0,
+        "reading": 0,
+        "state": 7,
+        "stories": 0,
+        "wrong": 0
+      },
+      "loss": 4.326813644447992,
+      "step": 1032
+    },
+    {
+      "dev": {
+        "acted": 91,
+        "code": 40,
+        "expressions": 40,
+        "order": 4,
+        "reading": 0,
+        "state": 7,
+        "stories": 0,
+        "wrong": 0
+      },
+      "loss": 2.049155177275725,
+      "step": 2063
+    },
+    {
+      "dev": {
+        "acted": 89,
+        "code": 40,
+        "expressions": 40,
+        "order": 2,
+        "reading": 0,
+        "state": 7,
+        "stories": 0,
+        "wrong": 0
+      },
+      "loss": 1.515933674608552,
+      "step": 3095
+    },
+    {
+      "dev": {
+        "acted": 91,
+        "code": 40,
+        "expressions": 37,
+        "order": 7,
+        "reading": 0,
+        "state": 7,
+        "stories": 0,
+        "wrong": 0
+      },
+      "loss": 1.3096793932347015,
+      "step": 4126
+    }
+  ]
+}
