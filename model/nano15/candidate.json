@@ -1,0 +1,44 @@
+{
+  "context": 2048,
+  "max_tokens": 384,
+  "params": 67218351,
+  "spec": {
+    "batch": 128,
+    "cache": "fca5bdd296cb1fe6b87bc8ae34398eb2b5b91043bca76ebf5f4da3e3c56ddd9a",
+    "curriculum": "2ac39d44a6d7c4033904d2e3e34ef354e8aee5c7ab8844340c8d9f55fb7e00d1",
+    "encoding": {
+      "batches.py": "83e707ac94124e0d6b117bc3dab9cb1a9e485232c143ba9a0195f3a677d59079",
+      "curriculum.json": "2ac39d44a6d7c4033904d2e3e34ef354e8aee5c7ab8844340c8d9f55fb7e00d1",
+      "protection.py": "6e5aac7bf578af83e526d4e262af2d06c67c5d368d319fff50ac76c047286a7c",
+      "protection.sha256": "a79c304d5b9d78f051a1e4e8202f7a84a1e45d908577a5f3bac030dac40e5295"
+    },
+    "files": {
+      "nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "nano/config.json": "5f0de342c83d0426963170a7dcc48b1088959e8210e248370a9cd586b6b77187",
+      "nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+      "nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+      "nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+      "nano12/pointer.py": "a71d9cf2814c8d2959c79ce8929043fa0082dc73debb3ad00a09060f14871a23",
+      "nano12/runtime.py": "9467ca8568af0ccc4bd680c6c05c9cfa04b2b465e5e40e2174f0a2689701fccd",
+      "nano12/spans.py": "76f2eeb18377d94679d1003d59b46965a33606ce94074e18a2679e7ba984f41c",
+      "nano13/__main__.py": "962df0f1c427db384c3106d257de9ad9b57bbcca28627fbda5d9ff081f896795",
+      "nano13/head.py": "79309fec29d43a49684bae01723b4c71aec2f61c56f59e549761dc03afca800b",
+      "nano13/runtime.py": "8a381db6d450bb223533e24f97df573d3847e2d2ff144d92b56401875c7422d6",
+      "nano13/values.py": "7932cef420e4e88760092264500f27d71a254491b063514da3e16e988408757d",
+      "nano14/__main__.py": "62b274385dfff0bd2a4d2c17112b4c37b357d80efc4eb85831021da08dc082ce",
+      "nano14/digits.py": "f854109bc1c443a9088241e021861e2f37cb4bcaf85fc2015e5b2c1d50cf3b98",
+      "nano14/runtime.py": "0c7855d22868b435709a713a613618ff2ffe45353aa55c26534a0749435f8928",
+      "nano15/__main__.py": "eb518817e24e42a540416548f5a541d7df759719d1c325b362f7ef711fb81109",
+      "nano15/features.py": "8297339967715b6f2719da2175fa47604287791b2f866d2c2f35015cf6481528",
+      "nano15/head.py": "3942eb7e94cf96eb39006c8e4988911ba49216b1283460f8e0b15cc64c10027b",
+      "nano15/runtime.py": "06d3bbce4f5e1406ec0f4b2584c09b65d1f506a88da3a5b16b137f7001fd68c0"
+    },
+    "mlx": "0.33.0",
+    "parent": "d3ac0e566d3a239631986445330796be62dccbdaf5418e7967f2cfb401d4068a",
+    "total": 4126,
+    "trainer": "50148308301391156760317e53d7972d6fbbdadf6bfa0c147dec288413e7c856"
+  },
+  "step": 4126,
+  "weights": "1590ff4117c32c6b955dabfb3fef5c84931ddb258abe39de9b77098e09513c0a",
+  "worker": "bd6bad34f4ab9362bc99179e16207f04e537914025921dc4d5e1a26737d50123"
+}

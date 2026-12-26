@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "execution": {
+      "total": 128
+    },
+    "format": {
+      "total": 128
+    },
+    "implementation": {
+      "total": 128
+    },
+    "logic": {
+      "total": 128
+    },
+    "math": {
+      "total": 128
+    },
+    "original": {
+      "total": 1024
+    },
+    "schema": {
+      "total": 128
+    }
+  },
+  "weights": "1590ff4117c32c6b955dabfb3fef5c84931ddb258abe39de9b77098e09513c0a"
+}
