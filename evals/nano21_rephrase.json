@@ -1,0 +1,56 @@
+{
+  "source": "780ed751a449df3e3d12d5f2e2faaf165efc9423792e103523c3a77a32cb08fa",
+  "candidate": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b",
+  "packet": "a12156484a4e0d56f322d7d93b8c77418dba865ff4fbce40e08795d413d222a2",
+  "dev": "72aef225612432aa725c3771fec270d01c42ed06d44c835e995d79bbbe62e430",
+  "pairs": 29,
+  "max_tokens": 160,
+  "scores": {
+    "2.0": {
+      "original": 29,
+      "changed": 0,
+      "both": 0
+    },
+    "2.1": {
+      "original": 29,
+      "changed": 21,
+      "both": 21
+    },
+    "2.0-lm": {
+      "original": 28,
+      "changed": 5,
+      "both": 5
+    },
+    "2.1-lm": {
+      "original": 1,
+      "changed": 3,
+      "both": 1
+    },
+    "integrated": {
+      "original": {
+        "gains": 0,
+        "losses": 0
+      },
+      "changed": {
+        "gains": 21,
+        "losses": 0
+      }
+    },
+    "language": {
+      "original": {
+        "gains": 0,
+        "losses": 27
+      },
+      "changed": {
+        "gains": 1,
+        "losses": 3
+      }
+    }
+  },
+  "routes": {
+    "program": 30,
+    "fallback": 14,
+    "header": 14
+  },
+  "output_digest": "43ce849435a0d1116a83cb6b16937b08fed6a0d0830b053df932154cc67e4e38"
+}

@@ -78,6 +78,27 @@ class Nano21EvaluationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             report.collect.validate("new",self.cases,data,{})
 
+    def test_measurements_belong_to_this_candidate(self):
+        from model.nano21 import measure
+        from evals import nano21_rephrase as rephrase
+        pin = json.loads(report.worker.runtime.PIN.read_text())
+        report.validate_sources(pin)
+        speed = json.loads(measure.OUTPUT.read_text())
+        self.assertEqual(speed["sha256"],pin["weights"])
+        self.assertEqual(speed["sources"]["model/nano21/measure.py"],digest(Path(measure.__file__)))
+        self.assertEqual(speed["generation"]["input_sizes"],list(measure.SIZES))
+        for trial in speed["generation"]["results"]:
+            self.assertEqual(len(trial["greedy_ids"]),measure.STEPS)
+            for key in ("full","compact"):
+                self.assertEqual(len(trial["samples"][key]),measure.REPEATS)
+        hashes = speed["loading"]["warmup_hashes"]["scoped"]
+        self.assertEqual(len(hashes["tensors"]),5)
+        self.assertEqual(set(hashes["tensors"].values()),{2})
+        retest = json.loads(rephrase.OUTPUT.read_text())
+        self.assertEqual(retest["pairs"],29)
+        self.assertEqual(retest["source"],digest(Path(rephrase.__file__)))
+        self.assertEqual(retest["candidate"],digest(report.worker.runtime.PIN))
+
     def test_frozen_public_report(self):
         result = json.loads(report.RESULTS.read_text())
         files = result["files"]

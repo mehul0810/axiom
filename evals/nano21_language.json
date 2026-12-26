@@ -1,0 +1,300 @@
+{
+  "weights": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+  "source": "8028fedfca5225aa2ad5f5f48daa86298e07f6bbce77c84b2a024cb2e1f3ebc4",
+  "development": {
+    "installed": {
+      "prose": {
+        "tokens": 42967,
+        "loss": 4.991353525527126
+      },
+      "earlier": {
+        "exact": {
+          "earlier": 281
+        },
+        "total": {
+          "earlier": 384
+        },
+        "loss": 0.10598929970416815,
+        "tokens": 7166
+      },
+      "program": {
+        "exact": {
+          "program": 0
+        },
+        "total": {
+          "program": 128
+        },
+        "loss": 2.062153643517716,
+        "tokens": 8294,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      },
+      "instruction": {
+        "exact": {
+          "instruction": 0
+        },
+        "total": {
+          "instruction": 128
+        },
+        "loss": 6.151267934911226,
+        "tokens": 5414,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      },
+      "tool": {
+        "exact": {
+          "tool": 0
+        },
+        "total": {
+          "tool": 64
+        },
+        "loss": 5.795289961057508,
+        "tokens": 2604,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      },
+      "reasoning": {
+        "exact": {
+          "reasoning": 0
+        },
+        "total": {
+          "reasoning": 64
+        },
+        "loss": 7.43959661926886,
+        "tokens": 1584,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      }
+    },
+    "control": {
+      "prose": {
+        "tokens": 42967,
+        "loss": 4.993242687073347
+      },
+      "earlier": {
+        "exact": {
+          "earlier": 280
+        },
+        "total": {
+          "earlier": 384
+        },
+        "loss": 0.10408928418938021,
+        "tokens": 7166
+      },
+      "program": {
+        "exact": {
+          "program": 0
+        },
+        "total": {
+          "program": 128
+        },
+        "loss": 2.0339117333030656,
+        "tokens": 8294,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      },
+      "instruction": {
+        "exact": {
+          "instruction": 0
+        },
+        "total": {
+          "instruction": 128
+        },
+        "loss": 6.21487982545253,
+        "tokens": 5414,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      },
+      "tool": {
+        "exact": {
+          "tool": 0
+        },
+        "total": {
+          "tool": 64
+        },
+        "loss": 5.766992431265601,
+        "tokens": 2604,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      },
+      "reasoning": {
+        "exact": {
+          "reasoning": 0
+        },
+        "total": {
+          "reasoning": 64
+        },
+        "loss": 7.7100666701191605,
+        "tokens": 1584,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      }
+    },
+    "revised": {
+      "prose": {
+        "tokens": 42967,
+        "loss": 5.117796250323192
+      },
+      "earlier": {
+        "exact": {
+          "earlier": 271
+        },
+        "total": {
+          "earlier": 384
+        },
+        "loss": 0.10483573789274496,
+        "tokens": 7166
+      },
+      "program": {
+        "exact": {
+          "program": 0
+        },
+        "total": {
+          "program": 128
+        },
+        "loss": 1.7510929222649656,
+        "tokens": 8294,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      },
+      "instruction": {
+        "exact": {
+          "instruction": 6
+        },
+        "total": {
+          "instruction": 128
+        },
+        "loss": 1.719326621014384,
+        "tokens": 5414,
+        "first": {
+          "correct": 2,
+          "total": 16,
+          "pairs": 1
+        }
+      },
+      "tool": {
+        "exact": {
+          "tool": 13
+        },
+        "total": {
+          "tool": 64
+        },
+        "loss": 0.32814304803007394,
+        "tokens": 2604,
+        "first": {
+          "correct": 2,
+          "total": 16,
+          "pairs": 1
+        }
+      },
+      "reasoning": {
+        "exact": {
+          "reasoning": 0
+        },
+        "total": {
+          "reasoning": 64
+        },
+        "loss": 0.9270024540448429,
+        "tokens": 1584,
+        "first": {
+          "correct": 0,
+          "total": 16,
+          "pairs": 0
+        }
+      }
+    }
+  },
+  "integrated": {
+    "earlier": {
+      "total": 384,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "program": {
+      "total": 16,
+      "rerouted": 0,
+      "before": 0,
+      "after": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "instruction": {
+      "total": 16,
+      "rerouted": 0,
+      "before": 0,
+      "after": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "tool": {
+      "total": 16,
+      "rerouted": 0,
+      "before": 0,
+      "after": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "reasoning": {
+      "total": 16,
+      "rerouted": 0,
+      "before": 0,
+      "after": 0,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "familiar_total": 1792,
+  "protected_total": 384,
+  "vs_installed": {
+    "before": 810,
+    "after": 787,
+    "gains": 105,
+    "losses": 128
+  },
+  "vs_installed_dev": {
+    "before": 281,
+    "after": 271,
+    "gains": 18,
+    "losses": 28
+  },
+  "vs_control": {
+    "before": 824,
+    "after": 787,
+    "gains": 99,
+    "losses": 136
+  },
+  "vs_control_dev": {
+    "before": 280,
+    "after": 271,
+    "gains": 20,
+    "losses": 29
+  }
+}
