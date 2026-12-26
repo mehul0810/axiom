@@ -1,0 +1,110 @@
+{
+  "files": {
+    "nano24.py": "8f8cb05c38ada7cac85595a0994833440b47d9524fb27c3d5b090a8e0b107700",
+    "fit.json": "14853e256372a92d9d90a2e9c519fa24ac4c7b03569c31ba71131cda08818275",
+    "selection.json": "1605c491689b447fe0ccfa446a2c9101d69c8169ad76d7e1d979459a07637c1e",
+    "candidate.json": "77dc7523ee00ea46291a17648277c83f73e374cc360863dc3c943f57cd8809bc",
+    "nano24_first.json": "9f9ae79b2015384f762793c673c33471800ac9106017b7a403bfbc0242ba6086",
+    "nano24_sandbox.json": "cf231ed540aae23bef2e9561b13dabc5baa19b37a8fabcb2acc4d201b9d9a6a2",
+    "nano24_results.json": "c210fd6940814a3cf0f12c56674395c2ca1d6c84b6d2ca1909ff118a19e88123",
+    "nano24_retention_first.json": "2e6ea1b0b2771d4d9e66f2291f867ded191ecade087e69592f145d1da1ed7563",
+    "nano24_retention.json": "4db3ab4a50b4073042f3542698940eac16c5bb2d59bc1ca9d493853f39a7af4b",
+    "nano24_raw_first.json": "2bc2c186dc51a6dba9216c8787a43853bf45ebab69a9c7eebbed9799878d0dc4",
+    "nano24_raw.json": "50008289f97d960d61ec7e05acfbd54fbeefa263eceffe335d06a306483d43da"
+  },
+  "coverage": {
+    "dev-instruction": {
+      "total": 120,
+      "proposed": 0,
+      "accepted": 0
+    },
+    "dev-program": {
+      "total": 120,
+      "proposed": 0,
+      "accepted": 0
+    },
+    "blind": {
+      "total": 40,
+      "proposed": 1,
+      "accepted": 0
+    },
+    "pilot": {
+      "total": 40,
+      "proposed": 0,
+      "accepted": 0
+    },
+    "new": {
+      "total": 40,
+      "proposed": 0,
+      "accepted": 0
+    },
+    "fresh": {
+      "total": 60,
+      "proposed": 6,
+      "accepted": 0
+    },
+    "unseen": {
+      "total": 48,
+      "proposed": 1,
+      "accepted": 1
+    },
+    "holdout": {
+      "total": 57,
+      "proposed": 0,
+      "accepted": 0
+    },
+    "code": {
+      "total": 16,
+      "proposed": 0,
+      "accepted": 0
+    },
+    "expanded": {
+      "total": 70,
+      "proposed": 0,
+      "accepted": 0
+    },
+    "independent": {
+      "total": 40,
+      "proposed": 2,
+      "accepted": 2
+    },
+    "broad": {
+      "total": 40,
+      "proposed": 2,
+      "accepted": 0,
+      "correct_instruction_proposals": 0
+    },
+    "reading": {
+      "total": 40,
+      "proposed": 2,
+      "accepted": 0,
+      "correct_instruction_proposals": 1
+    }
+  },
+  "public": {
+    "axiom-nano-2.3": 48,
+    "axiom-nano-2.4": 48,
+    "qwen35-4b": 91
+  },
+  "raw_public": {
+    "axiom-nano-2.3-lm": 0,
+    "axiom-nano-2.4-lm": 1
+  },
+  "earlier": {
+    "total": 5749,
+    "gains": 1,
+    "losses": 1
+  },
+  "raw_losses": 85,
+  "criteria": {
+    "raw_retention": false,
+    "integrated_retention": false,
+    "raw_reading": true,
+    "raw_pairs": false,
+    "raw_broad": true,
+    "integrated_reading": false,
+    "integrated_pairs": false,
+    "integrated_broad": true
+  },
+  "eligible_for_confirmation": false
+}
