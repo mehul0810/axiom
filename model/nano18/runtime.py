@@ -1,4 +1,5 @@
 """Decode with a verified specialist or one language path, chosen before generation."""
+import ast
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -39,6 +40,31 @@ def verify(folder=EXPORT):
     return pin
 
 
+def lookup_prompt(text):
+    """Accept the question on either side of a code block.
+
+    Expose operator names for short arithmetic expressions. Only parse syntax,
+    without running or importing user code.
+    """
+    prefix,sep,last = text.rstrip().rpartition("\n")
+    if sep and re.match(r"\s*(?:which|identify|name|what)\b.*\b(?:function|method)\b",last,re.I):
+        text = last+"\n"+prefix
+    match = lookup.DECL.search(text)
+    if not match or not re.search(r"\b(?:add|subtract|multipl|divid|modulo|power)",text[:match.start()],re.I):
+        return text
+    ops = {ast.Add:"add",ast.Sub:"subtract",ast.Mult:"multiply",ast.Div:"divide",
+           ast.FloorDiv:"divide",ast.Pow:"power",ast.Mod:"modulo"}
+    try:
+        tree = ast.parse(text[match.start():])
+    except (SyntaxError,ValueError,RecursionError,OverflowError):
+        return text
+    lines = text[match.start():].splitlines()
+    for node in ast.walk(tree):
+        if isinstance(node,ast.BinOp) and type(node.op) in ops:
+            lines[node.lineno-1]+=" # "+ops[type(node.op)]
+    return text[:match.start()]+"\n".join(lines)
+
+
 class Decoder:
     def __init__(self,parent,language,readers):
         self.parent = parent
@@ -59,19 +85,20 @@ class Decoder:
         # Defer when the earlier reader already selected a declared name.
         # Neither the input source nor any grading metadata enters this decision.
         if lookup.DECL.search(text):
-            guess = lookup.predict(self.readers["lookup"],text)
+            guess = lookup.predict(self.readers["lookup"],lookup_prompt(text))
             if guess:
                 if self.parent.span(text) in lookup.DECL.findall(text):
                     return "parent",None
                 return "lookup",guess
         if (":" in text and "(" in text and CALL.search(text)
                 and not re.search(r"\b(?:do not|don't|never|without|no)\s+(?:\w+\s+){0,3}(?:call|invoke|use)\b",text,re.I)
-                and not re.search(r"\b(?:def|json|implement|implementation|explain|define)\b",text,re.I)
+                and (not lookup.DECL.search(text) or re.search(r"\b(?:call|invocation|invoke)\b",text,re.I))
+                and not re.search(r"\b(?:json|implement|implementation|explain|define)\b",text,re.I)
                 and (not IMPLEMENT.search(text) or re.search(r"\b(?:call|invocation)\b",text,re.I))):
             call = calls.predict(self.readers["calls"],text)
             if call:
                 return "calls",call
-        if (IMPLEMENT.search(text) or re.search(r"\bimplement\s+\w+\s*\(",text,re.I)):
+        if (IMPLEMENT.search(text) or re.search(r"\bimplement\b[^\n]{0,50}\b\w+\s*\(",text,re.I)):
             if programs.request(text) and not self.confident_definition(text):
                 program = programs.predict(self.readers["programs"],text)
                 return ("programs",program) if program else ("language",None)

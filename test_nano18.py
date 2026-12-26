@@ -48,6 +48,16 @@ class TestNano18(unittest.TestCase):
         with patch.object(net,"confident_definition",return_value=True):
             self.assertEqual(net.decide("Implement multiply(a,b) in Python."),("parent",None))
 
+    def test_signature_calls_and_trailing_question(self):
+        parent = Mock()
+        parent.span.return_value = None
+        net = runtime.Decoder(parent,None,{"lookup":[1.]*8,"calls":{"bias":1.}})
+        q = "Given def next_id(start: int): ... write a Python call for 388."
+        self.assertEqual(net.decide(q),("calls","next_id(start=388)"))
+        code = "def alpha(n): return n + 5\ndef beta(n): return n * 5\n"
+        self.assertEqual(net.decide(code+"Which function multiplies by five?"),("lookup","beta"))
+        self.assertEqual(net.decide(code+"Which function adds five?"),("lookup","alpha"))
+
     def test_cap_and_unchanged_path(self):
         tok = nano.Tokenizer()
         net = Mock()
