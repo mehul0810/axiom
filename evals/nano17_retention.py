@@ -9,7 +9,7 @@ from model.nano12.runtime import generate
 from model.nano17 import runtime
 
 
-def main():
+def main(worker=worker,runtime=runtime,*,bridge=False):
     pin = worker.checked()
     planner = Planner("eco")
     tok = nano.Tokenizer()
@@ -18,6 +18,7 @@ def main():
     with model_session("benchmark",planner=planner):
         import mlx.core as mx
         net = runtime.load()
+        reference = net.parent.parent if bridge else net.parent
         for kind,q,expected in familiar.turns(tok):
             ids = nano.prompt_ids(tok,q,cap)
             q = tok.decode(ids[2:-1])
@@ -26,11 +27,13 @@ def main():
                 row = counts[name].setdefault(kind,Counter())
                 row["total"]+=1
                 if net.actions.propose(q,mode) is None:
-                    continue
+                    # A bridge deferral can still use an original 1.7 action.
+                    if not bridge or net.parent.actions.propose(q,mode) is None:
+                        continue
                 if planner(cap).check().max_tokens<cap:
                     raise ValueError("Insufficient budget")
                 if original is None:
-                    original = generate(mx,net.parent,tok,ids,cap)
+                    original = generate(mx,reference,tok,ids,cap)
                 net.mode = mode
                 actual = generate(mx,net,tok,ids,cap)
                 row["new_actions"]+=1

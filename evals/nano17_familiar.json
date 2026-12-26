@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "axiom-nano-1.7-fixed": {
+      "execution": {
+        "total": 128
+      },
+      "format": {
+        "total": 128
+      },
+      "implementation": {
+        "total": 128
+      },
+      "logic": {
+        "total": 128
+      },
+      "math": {
+        "total": 128
+      },
+      "original": {
+        "total": 1024
+      },
+      "schema": {
+        "total": 128
+      }
+    },
+    "axiom-nano-1.7-rsi": {
+      "execution": {
+        "total": 128
+      },
+      "format": {
+        "total": 128
+      },
+      "implementation": {
+        "total": 128
+      },
+      "logic": {
+        "total": 128
+      },
+      "math": {
+        "total": 128
+      },
+      "original": {
+        "changed": 66,
+        "losses": 0,
+        "new_actions": 67,
+        "total": 1024,
+        "wins": 66
+      },
+      "schema": {
+        "total": 128
+      }
+    }
+  },
+  "weights": "ef55d986d12fffa0366a4b012c67c7ad61b0c8d7935f882071ae12a926194016"
+}

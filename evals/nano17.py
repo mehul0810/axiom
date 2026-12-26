@@ -105,8 +105,8 @@ def run(name,pin):
     print(name,counts,digest(path),flush=True)
 
 
-def familiar(record,pin):
-    if record["weights"]!=pin["package"]["weights"] or set(record["counts"])!=set(worker.KEYS):
+def familiar(record,pin,keys=worker.KEYS):
+    if record["weights"]!=pin["package"]["weights"] or set(record["counts"])!=set(keys):
         raise ValueError("Missing familiar policy or wrong weights")
     expected = dict(original=1024,**dict.fromkeys(REHEARSE,128))
     totals = {}

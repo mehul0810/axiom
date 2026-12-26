@@ -8,6 +8,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent/"src"))
+
 from evals import nano17_public as audit, public, public_code
 
 

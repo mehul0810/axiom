@@ -188,6 +188,31 @@ def _compare(old, new):
     return dict(same=same, changed=len(old)-same, wins=change["wins"], losses=change["losses"])
 
 
+def language_identity():
+    """Compare every generator tensor against the pinned 100M-target pilot."""
+    from safetensors import safe_open
+    from model.nano17 import runtime
+    from model.nano_lab.engine import EXPORT, PARENT_SHA
+    from model.nano11.sources import digest
+    original = EXPORT/"model.safetensors"
+    if digest(original)!=PARENT_SHA:
+        raise ValueError("Wrong Nano 1.1 checkpoint")
+    runtime.verify()
+    prefix = "parent.parent.language."
+    params = 0
+    with safe_open(original, framework="numpy") as pilot, safe_open(
+            runtime.EXPORT/"model.safetensors", framework="numpy") as current:
+        keys = {k.removeprefix(prefix) for k in current.keys() if k.startswith(prefix)}
+        if not keys or keys!=set(pilot.keys()):
+            raise ValueError("Different generator structure")
+        for key in keys:
+            a,b = pilot.get_tensor(key),current.get_tensor(prefix+key)
+            if a.dtype!=b.dtype or a.shape!=b.shape or a.tobytes()!=b.tobytes():
+                raise ValueError("Changed generator tensor")
+            params += a.size
+    return dict(parent=PARENT_SHA, matching_tensors=len(keys), parameters=params)
+
+
 def audit(report_path=None, sha256=None):
     """Include a frozen full 1.7 report only when its trusted digest is supplied."""
     from model.nano.tokenizer import Tokenizer
@@ -220,5 +245,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path)
     parser.add_argument("--sha256")
+    parser.add_argument("--weights",action="store_true",help="also verify installed language weights")
     args = parser.parse_args()
-    print(json.dumps(audit(args.report, args.sha256), indent=2))
+    result = audit(args.report, args.sha256)
+    if args.weights:
+        result["language"] = language_identity()
+    print(json.dumps(result, indent=2))

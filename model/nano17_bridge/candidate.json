@@ -1,0 +1,32 @@
+{
+  "added": 764335,
+  "context": 2048,
+  "max_tokens": 384,
+  "mlx": "0.33.0",
+  "package": {
+    "code": {
+      "__init__.py": "432324724afdb10af06f4222d50546768f373310b78aafdffb9e599d7e84d3c4",
+      "__main__.py": "89d20801be2ce95512eaed90eba3e78aac8872418b809ce6eb7c73f8ecc7245e",
+      "path.py": "070f9f20e56afa5757c12ef8a6d42b6b82dc3e434162a6fd9610af105255dd6d",
+      "runtime.py": "c36a6298473c5185fa6c6abe53574b54ac44f0ae35af31073da6d730c49455d0"
+    },
+    "files": {
+      "adaptive.json": "a588f578caadfb16f592813cab797f584647943c4d95e2f4ad25f94f133fd272",
+      "adaptive.npy": "ff8e7e0b52121ada275c804d4135c6bb43fcceefd4f4eda59e5f9a0f793682f1",
+      "fields.json": "084abee1c379d89e2d8ce323436fea9def41ae22b1246cbc829dba278dd7bb18",
+      "fixed.json": "c508a010c0e19db8a0b4db52a67623392374ab0a23d2a5f88ec09f57f6af3b63",
+      "fixed.npy": "8891db961013eea37fe34e4577f82d8d14e6e805f6bc1b3ae180f847834386f4",
+      "meta.json": "3bd6629610f477010a49e9c43d2d2ba074251d5250608548f16b678bb7e5bbe0",
+      "model.safetensors": "1590ff4117c32c6b955dabfb3fef5c84931ddb258abe39de9b77098e09513c0a",
+      "relations.json": "eb82a519466e649827da62fc63b6e28bec135f43f0ec0b2eb75bb34ac4d592ab",
+      "rules.json": "8376ed85590b8171162f4da383f9f64b14f0cd432259916e6cb5626f7bf859d4",
+      "semantic.json": "24ff90ec054cd62b230aa7937a51936c3968023d4a28a4d0f33e6002bbc3fd16",
+      "span.safetensors": "9e0972b09e526644ef6717b129fda2f52b72cc3f37f8184b4f82f691ed78e08c"
+    },
+    "parent": "9cc3b3b046eb62897fdeca7cfe7408867fd74184df1ae9b463952b3d04acff6b",
+    "source": "34afb557789d6846f841c33eedb6ce05831103fbe49b2b36ef1957dc5a272f7a",
+    "weights": "15cf88c6e46bb19590b4ba85d67f0cee838d01cb4b69066ef281ad2b9fd087f1"
+  },
+  "selected": "adaptive",
+  "worker": "307287e272bb9ac664c20be502ef4213d8784f8a0c4e5f51993bb27411370a3b"
+}
