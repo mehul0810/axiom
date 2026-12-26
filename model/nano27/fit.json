@@ -1,0 +1,255 @@
+{
+  "identity": {
+    "parent": "df259ba7badaa1a5d37ef86882aaa86cec2e440299a5714360cab51235787e24",
+    "mlx": "0.33.0",
+    "files": {
+      "model/nano27/train.py": "102b74b3c553df09dbcee886991e62e17d12b9e91e84945a09e9e2e6c3ca1f42",
+      "model/nano27/data.json": "65063860dfd912fefcb3d66a0236ef052e18a09ad661018a64090982d03909f3",
+      "model/nano26/candidate.json": "39d6c07c0889389812291e257be3bcb861f39d385d644ecc3b0750f64ab0f200",
+      "model/nano26/train.py": "b1d07b2b15fd5dc63fe65d8e1c197f5e78d156c93d6c4558c988082fe542028e",
+      "model/nano25/network.py": "64e52033a4867d284fb1a93fccc31f424b7d53458b769be29ff52411ed49e7ef",
+      "model/nano25/train.py": "378bbce6eb24a57cb8919d7c59950eace313a097bfdbd1aff25382046da4ef75",
+      "model/nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+      "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab",
+      "model/nano_lab/engine.py": "444617ac466f7f50f4402f61e06f1056f8fb3cbce803a56f1086eabb56ad6f02",
+      "model/nano_lab/budget.py": "16c77a1220f5c72fded81af8ea020a0ab2025505622658ece74232380dc31f5f",
+      "model/nano16/language_data.py": "d009c59b4542dff74c2c11d006bd7b928ed2ea2aed83742c7a1f71288e2d7b67",
+      "model/nano19/train.py": "22ba416538fb422a444fa17c6ea7aa8eba6fc52eb44c5f050bc3137eda409105",
+      "model/nano18/train.py": "8f2e03fe205db17a54660312b559ca3bb2c68f7b70d9699b81545cc1758d600a",
+      "model/nano20/pretrain.py": "0f56fd58fa7a5d81d0cbe77a53a2bd63c8381150295eed2b727aca95c4b7c969"
+    },
+    "schedule": {
+      "batch": 32,
+      "epochs": 1,
+      "seed": 2701
+    },
+    "peak": 4e-05,
+    "scales": [
+      0.0625,
+      0.125,
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "budget": {
+    "steps": 284,
+    "epochs": 1,
+    "padded_positions": 715776,
+    "groups": {
+      "extract": {
+        "rows": 2304,
+        "positions": 125223,
+        "targets": 4660,
+        "answer_tokens": 2356
+      },
+      "compute": {
+        "rows": 2304,
+        "positions": 131885,
+        "targets": 4710,
+        "answer_tokens": 2406
+      },
+      "explain": {
+        "rows": 384,
+        "positions": 31039,
+        "targets": 10762,
+        "answer_tokens": 10378
+      },
+      "language": {
+        "rows": 1220,
+        "positions": 91478,
+        "targets": 4697,
+        "answer_tokens": 3477
+      },
+      "writing-request": {
+        "rows": 284,
+        "positions": 13240,
+        "targets": 5439,
+        "answer_tokens": 5155
+      },
+      "writing-reminder": {
+        "rows": 28,
+        "positions": 1682,
+        "targets": 637,
+        "answer_tokens": 609
+      },
+      "transform-number": {
+        "rows": 234,
+        "positions": 12561,
+        "targets": 3688,
+        "answer_tokens": 3454
+      },
+      "transform-word": {
+        "rows": 164,
+        "positions": 13904,
+        "targets": 5739,
+        "answer_tokens": 5575
+      },
+      "program-int_1": {
+        "rows": 14,
+        "positions": 882,
+        "targets": 366,
+        "answer_tokens": 352
+      },
+      "program-list_2": {
+        "rows": 104,
+        "positions": 10751,
+        "targets": 5873,
+        "answer_tokens": 5769
+      },
+      "program-str_2": {
+        "rows": 60,
+        "positions": 5314,
+        "targets": 2861,
+        "answer_tokens": 2801
+      },
+      "program-str_1": {
+        "rows": 20,
+        "positions": 1264,
+        "targets": 616,
+        "answer_tokens": 596
+      },
+      "program-list_3": {
+        "rows": 56,
+        "positions": 7066,
+        "targets": 4018,
+        "answer_tokens": 3962
+      },
+      "program-int_3": {
+        "rows": 40,
+        "positions": 3729,
+        "targets": 1796,
+        "answer_tokens": 1756
+      },
+      "program-list_1": {
+        "rows": 18,
+        "positions": 1370,
+        "targets": 676,
+        "answer_tokens": 658
+      },
+      "program-int_2": {
+        "rows": 72,
+        "positions": 5778,
+        "targets": 2648,
+        "answer_tokens": 2576
+      },
+      "program-str_3": {
+        "rows": 10,
+        "positions": 1144,
+        "targets": 625,
+        "answer_tokens": 615
+      },
+      "earlier-copy": {
+        "rows": 935,
+        "positions": 70399,
+        "targets": 4210,
+        "answer_tokens": 3275
+      },
+      "earlier": {
+        "rows": 837,
+        "positions": 53913,
+        "targets": 14520,
+        "answer_tokens": 13683
+      }
+    },
+    "targets": 78541,
+    "positions": 582622
+  },
+  "run": {
+    "full": "9b14304b2067d82682310ce2f0075990598b1041fddfca194ebbd07a835fa799",
+    "seconds": 65.36473766702693,
+    "parameters": 65389057,
+    "peak": 8058045678
+  },
+  "before": {
+    "exact": 5,
+    "pairs": 0,
+    "total": 224,
+    "missing": 0,
+    "loss": 4.3965072858901255,
+    "guard": 239,
+    "gains": 0,
+    "losses": 0
+  },
+  "trials": [
+    {
+      "scale": 0.0625,
+      "dev": {
+        "exact": 9,
+        "pairs": 0,
+        "total": 224,
+        "missing": 0,
+        "loss": 4.2314917132967995,
+        "guard": 239,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    {
+      "scale": 0.125,
+      "dev": {
+        "exact": 9,
+        "pairs": 0,
+        "total": 224,
+        "missing": 0,
+        "loss": 4.079726718720936,
+        "guard": 239,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    {
+      "scale": 0.25,
+      "dev": {
+        "exact": 15,
+        "pairs": 0,
+        "total": 224,
+        "missing": 0,
+        "loss": 3.818727039155506,
+        "guard": 240,
+        "gains": 2,
+        "losses": 1
+      }
+    },
+    {
+      "scale": 0.5,
+      "dev": {
+        "exact": 20,
+        "pairs": 0,
+        "total": 224,
+        "missing": 0,
+        "loss": 3.470293096133641,
+        "guard": 240,
+        "gains": 6,
+        "losses": 5
+      }
+    },
+    {
+      "scale": 1.0,
+      "dev": {
+        "exact": 27,
+        "pairs": 0,
+        "total": 224,
+        "missing": 4,
+        "loss": 3.2090708698545183,
+        "guard": 242,
+        "gains": 9,
+        "losses": 6
+      }
+    }
+  ],
+  "best": {
+    "scale": 0.125,
+    "dev": {
+      "exact": 9,
+      "pairs": 0,
+      "total": 224,
+      "missing": 0,
+      "loss": 4.079726718720936,
+      "guard": 239,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "weights": "bd1a9b653892cd34e4a7c47e9f74123fc350b708b463c469b459961b43abf57a"
+}

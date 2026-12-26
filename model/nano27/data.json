@@ -1,0 +1,101 @@
+{
+  "identity": {
+    "model/nano27/quantities.py": "06cc598c6fbbaa7d5899bffe690a2143a09640c9f0cf697711c7a56350327435",
+    "model/nano27/prose.py": "7647033918f43644d3e5140ebb703b5bed5854a1ac056d2d79e2e060539dd215",
+    "model/nano27/arithmetic.py": "cbf8616617d48aa00c93b98d01fb0badcc33e9ed2b0d80ad44cca2dfe3f0f0ac",
+    "model/nano26/prepare.py": "c1743a5a5da1c2105e0544736e7dd85b9e7959424ebabdc48dbc42604a9301be",
+    "model/nano25/prepare.py": "a0dfd8b215cffb4da2b07c0368930b03cf52ccd571777061f62cdb429efa9f06",
+    "evals/nano27_controls.py": "7f5b5b29774ac915bbd6978d976f5fcd20891ddb4211e5deb4c2e1aca56e7349",
+    "test_nano27_quantities.py": "e7fe456eee1f9ff3f53fa39b024d768e28b6182d174dda457ae6337f7f585407",
+    "test_nano27_prose.py": "e2cc199e818d050d6f94c20b89213d9253e290068755057b4067df7a95fdcd1f",
+    "model/nano27/prepare.py": "1a378b28bb136abefe517d782b3440d2de5481cb848d10a036db2caedda3f2d2",
+    "model/nano27/review.json": "e03f469ddd2d8ae3055472e09ec6f1b27f9755ba7442da68a30856ee57da1030",
+    "model/nano27/PLAN.md": "27b7ffbdeb7dba37f68807b7d52812010e6b0974f7a7b90f6f468b045216d10b",
+    "evals/nano27_controls.json": "7b69e8397eb3506580ed4300bd09675d8c247c9f586ba77d6cb73afe947723e7",
+    "local/nano/experiment26/reading.json": "3db9e238091c153655f1227e69e73a0311cde15f2dd32316a2b4e5abfeb01f50"
+  },
+  "inventory": {
+    "train": {
+      "rows": 6212,
+      "families": {
+        "extract": 2304,
+        "compute": 2304,
+        "explain": 384,
+        "language": 1220
+      },
+      "unknown": 136,
+      "tokens": 379625,
+      "targets": 24829
+    },
+    "dev": {
+      "rows": 224,
+      "families": {
+        "extract": 64,
+        "compute": 64,
+        "language": 96
+      },
+      "unknown": 7,
+      "tokens": 14427,
+      "targets": 672
+    },
+    "replay": {
+      "rows": 2876,
+      "families": {
+        "writing-request": 284,
+        "writing-reminder": 28,
+        "transform-number": 234,
+        "transform-word": 164,
+        "program-int_1": 14,
+        "program-list_2": 104,
+        "program-str_2": 60,
+        "program-str_1": 20,
+        "program-list_3": 56,
+        "program-int_3": 40,
+        "program-list_1": 18,
+        "program-int_2": 72,
+        "program-str_3": 10,
+        "earlier-copy": 935,
+        "earlier": 837
+      },
+      "unknown": 0,
+      "tokens": 202997,
+      "targets": 53712
+    },
+    "guard": {
+      "rows": 640,
+      "families": {
+        "writing-request": 62,
+        "writing-reminder": 18,
+        "transform-word": 32,
+        "transform-number": 48,
+        "program-list_2": 14,
+        "program-str_2": 16,
+        "program-int_1": 4,
+        "program-list_1": 6,
+        "program-int_3": 10,
+        "program-int_2": 10,
+        "program-str_1": 6,
+        "program-str_3": 4,
+        "program-list_3": 10,
+        "earlier": 204,
+        "earlier-copy": 196
+      },
+      "unknown": 0,
+      "tokens": 44987,
+      "targets": 11714
+    }
+  },
+  "indexes": "dc231dcd4a3850f7f7974b4e3bb388bf48c4785e7cd93eb7a5cfa384c0e7bb49",
+  "split": {
+    "numbers": {
+      "train": 2304,
+      "dev": 64
+    },
+    "language": {
+      "train": 610,
+      "dev": 48
+    }
+  },
+  "turns": "32af5d551472c1f89728616afa79f14c3983fa2555617a5329ce56d4b2b77766",
+  "examples": "4f743008e2765c232c8d881e77d53cf6f69a2a6e66e9679082f20e48161ae843"
+}

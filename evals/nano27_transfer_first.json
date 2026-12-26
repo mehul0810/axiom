@@ -1,0 +1,45 @@
+{
+  "identity": {
+    "tasks": "dc34948942688f0b7bd461350cce331cb03bbcd448136c3fe88b56b04468f1aa",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "385dd2f03ebe4d22e574dad7b7238073f3777993c2d4a8c72e15e440d8237d2e",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "files": {
+      "evals/nano27_transfer.py": "2d5a9cc78692c036a64a38d1f5ec13e7d1732456677a5dda6d77498d09f297ad",
+      "evals/transfer27.py": "ff396adc2d25e7dd7b11440f0677ebfc233da7623c1db7452ebb1efd50294c4e",
+      "evals/nano27_collect.py": "10efe202b2d8c25d15ba26608cf39bd2ff3ee1adfe7553732c84900fcb3e73e8",
+      "evals/nano27_worker.py": "fd17f488836d57348a60d873d4a092a9f8033f62fc5507ec18ee26c2e9acec0c",
+      "evals/nano27_results.json": "c09f13d5ad3d650582c667ced08d122fd953d7e0a156dabf6f98b4e2cbaf9c1c",
+      "evals/nano27_first.json": "76937f44d4fbb1b2ce128c1c8162d1e0d7cbb58017e687fb554faf08c479602e",
+      "model/nano27/literal.json": "87b9c26879565cd4f1fff901f11225e110ad3c7c95e63699c1071d38286cec87"
+    }
+  },
+  "screen": {
+    "earlier": {
+      "count": 51120,
+      "digest": "228ff8aa51ea5d35c3b47a1ae7e0bbeb7a2041a5333216c4858bccdb61c298ef"
+    },
+    "current": "a45c441710735502a49120d69a0de30daad366c49265738b603d62437060a295"
+  },
+  "audit": {
+    "texts": 13712,
+    "digest": "26932978ba1d99fe39f8e753beec18020ccdc2755751b3cf910c3d31c98516c7",
+    "matches": {
+      "fresh": 0,
+      "confirm": 0
+    }
+  },
+  "runs": {
+    "controls": "44088e749c2367d228cd962b01dcf8581700c77d05b1eaa9acf387cb12254db8",
+    "candidate": "79d4eed7a3f1df1bc0ccd7943278576ff5d9e28fbb6a578ea71a73f94e1c521d",
+    "qwen35-4b": "dcb674a53f01cfb2d4f13ee1ed5d4faf5ff47faa349c64f9d863a0790c6da74f"
+  }
+}

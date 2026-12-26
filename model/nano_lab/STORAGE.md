@@ -1,8 +1,8 @@
 # Reusing Nano training artifacts
 
 Use [the research review](STRATEGY.md) for the decision and experiment design.
-Keep the latest two research versions together. The reviewed pair is **2.4
-and 2.5**. Earlier files required by an active consumer are dependencies.
+Keep the latest two versions of the derived cache together. The current pair
+is **2.6 and 2.7**. Earlier files required by an active consumer are dependencies.
 An experiment directory's age alone never establishes that a file is unused.
 
 ## Reproduce the audits
@@ -34,6 +34,16 @@ example, [APFS clones](https://developer.apple.com/library/archive/documentation
 can share disk blocks while retaining separate writable files. Confirm
 private allocation and measure volume free space separately. Preserve the
 original paths required by the loader and never replace them with links.
+
+### Current cache
+
+The [2.7 freeze](../nano27/freeze.py) indexes the verified 2.6 parent
+and selected 2.7 generator by reference. Only the selected update needs a
+new checkpoint. The cache drops older reproducible entries automatically.
+Use `"$PY" -B -m model.nano27 --check` for a read-only preview check.
+The earlier [storage audit](STRATEGY.md) and its commands above concern
+the 2.4 and 2.5 research files. The two-version policy applies to disposable
+cache entries. It does not authorize deleting original files or evidence.
 
 ### Reuse in Nano 2.6
 

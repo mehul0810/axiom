@@ -132,6 +132,11 @@ and a separate reading selector. The [comparison](model/nano26/RESULTS.md)
 uses the same 143 public tasks as 2.5, plus 400 first-use tasks and two
 retention checks. Both paths are opt-in. The installed CLI is unchanged.
 
+[Nano 2.7](model/nano27/README.md) tests a language-model update and a
+separate reader that can extract a source number or execute a bounded
+calculation. See the [public, independent and retention comparisons](model/nano27/RESULTS.md)
+against guarded Nano 2.6, standalone Nano 2.6 and raw Qwen.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

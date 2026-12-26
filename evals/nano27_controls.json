@@ -1,0 +1,40 @@
+{
+  "identity": {
+    "files": {
+      "evals/unseen27.py": "a04950e4c16f81030647193fc97d388d4424868d9bf2162ee65610531dbdd732",
+      "evals/unseen22.py": "3b71a01e15b7b2f4c0cd5a2113585d88e2e596d8edea5e8c62b269ed0a826fb5",
+      "evals/nano27_worker.py": "fd17f488836d57348a60d873d4a092a9f8033f62fc5507ec18ee26c2e9acec0c",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano24_controls.py": "cb9b251914d7e52f5986bd120eec32ecca373eb12826b047bd305a5beda8dcec",
+      "evals/public.py": "aa21b32610298a19670ee7d71eabbaef1781b756eb4ec774ea0b36beedfb37e6",
+      "evals/nano27_controls.py": "7f5b5b29774ac915bbd6978d976f5fcd20891ddb4211e5deb4c2e1aca56e7349",
+      "model/nano27/PLAN.md": "27b7ffbdeb7dba37f68807b7d52812010e6b0974f7a7b90f6f468b045216d10b",
+      "model/nano26/guarded.json": "d7b40a2ab1ad88e2562fe12efdb743983f441e96df1c189b9be82cd1c5a26f7c",
+      "model/nano26/candidate.json": "39d6c07c0889389812291e257be3bcb861f39d385d644ecc3b0750f64ab0f200",
+      "evals/nano26_first.json": "ed46bb21d31b8574523e617b6d6ed3c8e5525da6420e5c508d6a67e5d999b814",
+      "evals/nano26_confirm_first.json": "2030d596249aefb6e65f5b3346d863b63fd0caea511d7e47d1b1a8de7017f3f2",
+      "evals/nano26_guard_first.json": "83d22c7b26b9ce436c29c72c869d62123d8ef31c00c9afa90aed057abd4b9995",
+      "model/nano26/pilot_inputs.json": "95071ab2c94bb902ffe5a338ef28b60f62c624c3455e719ca5d86807f01f4559"
+    },
+    "tasks": "e04d49f2c5959ecc554d6d4e52aad2438b9222599d9c3d431385f1c6d59b7d4a",
+    "procedure": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "12b84454f29edefc04b15970ef5587c9244d90f3bb5a0b0ee6667311776addaa",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    }
+  },
+  "exclusions": {
+    "count": 51120,
+    "digest": "228ff8aa51ea5d35c3b47a1ae7e0bbeb7a2041a5333216c4858bccdb61c298ef"
+  },
+  "runs": {
+    "controls": "dc3b2d3a5f1de2c0ba2542126b9a111f6603854e0c8fe1b060019998d9e31c53",
+    "qwen35-4b": "eb176b3cba1a7f7d462ea9922c1edd3b3dba0e430404faf401a8d8088d89b1a0"
+  }
+}

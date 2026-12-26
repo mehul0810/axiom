@@ -1,0 +1,171 @@
+{
+  "identity": {
+    "model/nano27/fit.py": "a6b9acd61737990433515687f0b26f944fdbb13e376d0e8300e9ac05eef3a47f",
+    "model/nano27/features.py": "84cb605a34a938247212cc7745c28560002c087175c838f665c8d93d08b1b941",
+    "model/nano27/selector.py": "2c2cf4d4eabd9609a5ef53b5ffa22ef046f5eeb2e6e4a13df816356181689ab5",
+    "model/nano27/semantics.py": "ee28967733b5057be8b2593ab39823b619724ced8b5162fa4adeac3ec9537dcf",
+    "model/nano27/diagnostics.py": "f3603a116e1d592617d4471245f04135361f31094315f8cc9eeeb63ca0496fb3",
+    "model/nano27/arithmetic.py": "cbf8616617d48aa00c93b98d01fb0badcc33e9ed2b0d80ad44cca2dfe3f0f0ac",
+    "model/nano27/data.json": "65063860dfd912fefcb3d66a0236ef052e18a09ad661018a64090982d03909f3",
+    "model/nano26/candidate.json": "39d6c07c0889389812291e257be3bcb861f39d385d644ecc3b0750f64ab0f200",
+    "local/nano/experiment26/selector.json": "9128192020ab22ece45db6ee48102790928f0c656dfb4e96a144e21c16152dd1"
+  },
+  "groups": {
+    "intent": 4608,
+    "extract": 2304,
+    "compute": 2304,
+    "language": 948
+  },
+  "dev": {
+    "by_prediction": {
+      "extract": {
+        "proposed": 67,
+        "selected": {
+          "threshold": 0.0,
+          "correct": 34,
+          "wrong": 33
+        }
+      },
+      "compute": {
+        "proposed": 75,
+        "selected": {
+          "threshold": 1.0,
+          "correct": 12,
+          "wrong": 15
+        }
+      },
+      "language": {
+        "proposed": 81,
+        "selected": {
+          "threshold": 0.15,
+          "correct": 27,
+          "wrong": 40
+        }
+      }
+    },
+    "total": 248,
+    "exact": 73,
+    "pairs": 14
+  },
+  "trials": [
+    {
+      "weight": 0.0,
+      "dev": {
+        "by_prediction": {
+          "extract": {
+            "proposed": 88,
+            "selected": {
+              "threshold": 0.5,
+              "correct": 33,
+              "wrong": 24
+            }
+          },
+          "compute": {
+            "proposed": 54,
+            "selected": {
+              "threshold": 1.0,
+              "correct": 10,
+              "wrong": 10
+            }
+          },
+          "language": {
+            "proposed": 81,
+            "selected": {
+              "threshold": 0.15,
+              "correct": 27,
+              "wrong": 40
+            }
+          }
+        },
+        "total": 248,
+        "exact": 70,
+        "pairs": 13
+      },
+      "margins": {
+        "extract": 0.5,
+        "compute": 1.0,
+        "language": 0.15
+      }
+    },
+    {
+      "weight": 1.0,
+      "dev": {
+        "by_prediction": {
+          "extract": {
+            "proposed": 67,
+            "selected": {
+              "threshold": 0.0,
+              "correct": 34,
+              "wrong": 33
+            }
+          },
+          "compute": {
+            "proposed": 75,
+            "selected": {
+              "threshold": 1.0,
+              "correct": 12,
+              "wrong": 15
+            }
+          },
+          "language": {
+            "proposed": 81,
+            "selected": {
+              "threshold": 0.15,
+              "correct": 27,
+              "wrong": 40
+            }
+          }
+        },
+        "total": 248,
+        "exact": 73,
+        "pairs": 14
+      },
+      "margins": {
+        "extract": 0.0,
+        "compute": 1.0,
+        "language": 0.15
+      }
+    },
+    {
+      "weight": 2.0,
+      "dev": {
+        "by_prediction": {
+          "extract": {
+            "proposed": 61,
+            "selected": {
+              "threshold": 0.3,
+              "correct": 24,
+              "wrong": 22
+            }
+          },
+          "compute": {
+            "proposed": 81,
+            "selected": {
+              "threshold": 2.0,
+              "correct": 10,
+              "wrong": 7
+            }
+          },
+          "language": {
+            "proposed": 81,
+            "selected": {
+              "threshold": 0.15,
+              "correct": 27,
+              "wrong": 40
+            }
+          }
+        },
+        "total": 248,
+        "exact": 61,
+        "pairs": 10
+      },
+      "margins": {
+        "extract": 0.3,
+        "compute": 2.0,
+        "language": 0.15
+      }
+    }
+  ],
+  "selected": 1.0,
+  "params": "fb216d0ecafaad8fa82fbd8575e1dff10cbd5c6c1c95a8b7a1dbf82f56b1d3d9"
+}

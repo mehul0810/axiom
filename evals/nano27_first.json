@@ -1,0 +1,43 @@
+{
+  "identity": {
+    "tasks": "c234b3376589b056983cbdb755e49e79d620757a0f4fe837507ae62e673a4f63",
+    "history": "90b43c9ee6d2aa56cd13bfe3839f4548f5e7b5846b959fc776a0d0f5bcd800d7",
+    "files": {
+      "evals/nano27_collect.py": "10efe202b2d8c25d15ba26608cf39bd2ff3ee1adfe7553732c84900fcb3e73e8",
+      "evals/confirm27.py": "c511d494eacf873b02cffdeec6f8283dbfc3838b58b297c95ef52eaffa1964f6",
+      "model/nano27/candidate.json": "dd97a109c25b544644eeeda7ed0be2ac714d4679a3c7c1106d34f0c0145dfb58",
+      "evals/nano27_controls.json": "7b69e8397eb3506580ed4300bd09675d8c247c9f586ba77d6cb73afe947723e7",
+      "evals/nano26_first.json": "ed46bb21d31b8574523e617b6d6ed3c8e5525da6420e5c508d6a67e5d999b814",
+      "evals/nano26_confirm_first.json": "2030d596249aefb6e65f5b3346d863b63fd0caea511d7e47d1b1a8de7017f3f2",
+      "evals/nano26_guard_first.json": "83d22c7b26b9ce436c29c72c869d62123d8ef31c00c9afa90aed057abd4b9995",
+      "evals/nano26_history.py": "5e928a6b6750f4c6c900577638f1f43706dbbe4d64c15507b1372cbe298be85c",
+      "evals/nano26_grades.py": "b18727a35fa1c659948baba1a19126f50ac9ee0a05cc1b42dc1a84d687b65ed1",
+      "evals/nano26_collect.py": "0e0ab250439315df7e3cae2d2c69e1e0a4221a6f0440b8504144e3570b2fe686"
+    },
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "22e60d22688c9371d3a57488e24f69bcffc0e780f3050f066acd86abd483ce3b",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    }
+  },
+  "screen": {
+    "earlier": {
+      "count": 51120,
+      "digest": "228ff8aa51ea5d35c3b47a1ae7e0bbeb7a2041a5333216c4858bccdb61c298ef"
+    },
+    "current": "31d0703016a872528263f6788aec65d84d7d91761c096dfe61adbb8e0735360b"
+  },
+  "runs": {
+    "candidate": "2cc2aaada794fdd4d81dd9a1a3d2e1504ede1ff103c32846b402b17c959bfc30",
+    "parents": "4c0f722c16d2bb6e6f8e5bdc766bcf511c4e75147e7a3d38e1e0c03a998a9bd4",
+    "confirm-qwen": "f3a980a0ed4bd5e86244fe6f223d7ac2c739a5307608989998ced09e47ee2a9e",
+    "retention": "1685fac549aef2326fd735661fc1fd1363f47e74e0d3549188d6ed634d5b1332",
+    "history": "fade8263778b4665b5e5b2d2646d70ca02fdf3901e63fd6528a705b4b5764365"
+  }
+}

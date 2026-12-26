@@ -1,0 +1,19 @@
+{
+  "numbers": {
+    "accepted": true,
+    "source": "06cc598c6fbbaa7d5899bffe690a2143a09640c9f0cf697711c7a56350327435",
+    "rendered": "6ebb3c857778aec81926a81a6f3ed985778afd196b5f0f5046591a0275443957",
+    "examples": 5376,
+    "families": 56,
+    "review": "Independent model review of both wordings per family. Ten families clarified. Separate formulas and mention orders checked on all 5,376 rows."
+  },
+  "language": {
+    "accepted": true,
+    "source": "7647033918f43644d3e5140ebb703b5bed5854a1ac056d2d79e2e060539dd215",
+    "rendered": "4b26b70680c4eea8a5cb4f37f85f519d5850e2061bc2eca58d6bcdca80b327c6",
+    "examples": 720,
+    "families": 80,
+    "review": "Independent model review of both tellings per family. Missing-fact scenes now also have explicit answers to the same questions. Across 720 passages the tests find 1,280 exact spans and 160 missing facts."
+  },
+  "scope": "Original training and development scenes only. Programmatic checks and independent AI review, without human adjudication or benchmark answers."
+}

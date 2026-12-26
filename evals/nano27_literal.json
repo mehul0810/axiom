@@ -1,0 +1,301 @@
+{
+  "first": "05834bd4e1a20bfaefc8adf95c8afca9b7d6294d45ee6e4241321dee18af1afe",
+  "source": "9d2c61251be11ce327f41b4112ff8ba7522ab8686333daa5325b4d826bd9bba2",
+  "promote": false,
+  "trial": {
+    "pin": "87b9c26879565cd4f1fff901f11225e110ad3c7c95e63699c1071d38286cec87",
+    "exposed": {
+      "history": {
+        "total": 6029,
+        "proposals": 548,
+        "changed": 5,
+        "gains": 4,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      },
+      "recent": {
+        "total": 600,
+        "proposals": 182,
+        "changed": 24,
+        "gains": 6,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      },
+      "public": {
+        "total": 143,
+        "proposals": 0,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      },
+      "fresh": {
+        "total": 200,
+        "proposals": 113,
+        "changed": 4,
+        "gains": 2,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      },
+      "confirm": {
+        "total": 100,
+        "proposals": 76,
+        "changed": 1,
+        "gains": 1,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      }
+    },
+    "independent": {
+      "total": 120,
+      "pairs": 60,
+      "counts": {
+        "axiom-nano-2.6-guarded": 24,
+        "axiom-nano-2.6-lm": 11,
+        "qwen35-4b": 113,
+        "axiom-nano-2.7": 25,
+        "axiom-nano-2.7-strict": 25,
+        "axiom-nano-2.7-lm": 12,
+        "axiom-nano-2.7-literal": 31
+      },
+      "complete": {
+        "axiom-nano-2.6-guarded": 1,
+        "axiom-nano-2.6-lm": 0,
+        "qwen35-4b": 53,
+        "axiom-nano-2.7": 2,
+        "axiom-nano-2.7-strict": 2,
+        "axiom-nano-2.7-lm": 0,
+        "axiom-nano-2.7-literal": 4
+      },
+      "axiom-nano-2.7": {
+        "gains": 6,
+        "losses": 0,
+        "delta_pp": 5.0,
+        "lost_ids": [],
+        "unit_gains": 6,
+        "unit_losses": 0,
+        "p": 0.03125,
+        "ci95_pp": [
+          1.6667,
+          9.1667
+        ],
+        "paired": {
+          "gains": 2,
+          "losses": 0,
+          "delta_pp": 3.3333,
+          "lost_ids": [],
+          "p": 0.5,
+          "ci95_pp": [
+            0.0,
+            8.3333
+          ]
+        }
+      },
+      "axiom-nano-2.6-guarded": {
+        "gains": 7,
+        "losses": 0,
+        "delta_pp": 5.8333,
+        "lost_ids": [],
+        "unit_gains": 7,
+        "unit_losses": 0,
+        "p": 0.015625,
+        "ci95_pp": [
+          2.5,
+          10.0
+        ],
+        "paired": {
+          "gains": 3,
+          "losses": 0,
+          "delta_pp": 5.0,
+          "lost_ids": [],
+          "p": 0.25,
+          "ci95_pp": [
+            0.0,
+            11.6667
+          ]
+        }
+      },
+      "qwen35-4b": {
+        "gains": 0,
+        "losses": 82,
+        "delta_pp": -68.3333,
+        "unit_gains": 0,
+        "unit_losses": 52,
+        "p": 4.440892098500626e-16,
+        "ci95_pp": [
+          -76.6667,
+          -59.1667
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 49,
+          "delta_pp": -81.6667,
+          "p": 3.552713678800501e-15,
+          "ci95_pp": [
+            -91.6667,
+            -71.6667
+          ]
+        }
+      }
+    },
+    "passed": true
+  },
+  "conservative": {
+    "pin": "f10d5305f647fc409302f5fcae59ce75769c965ffe361380693c29faf03d1d7f",
+    "exposed": {
+      "history": {
+        "total": 6029,
+        "proposals": 548,
+        "changed": 5,
+        "gains": 4,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      },
+      "recent": {
+        "total": 600,
+        "proposals": 182,
+        "changed": 23,
+        "gains": 5,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      },
+      "public": {
+        "total": 143,
+        "proposals": 0,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      },
+      "fresh": {
+        "total": 200,
+        "proposals": 113,
+        "changed": 4,
+        "gains": 2,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      },
+      "confirm": {
+        "total": 100,
+        "proposals": 76,
+        "changed": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0,
+        "lost_ids": [],
+        "pending_ids": []
+      }
+    },
+    "independent": {
+      "total": 120,
+      "pairs": 60,
+      "counts": {
+        "axiom-nano-2.6-guarded": 24,
+        "axiom-nano-2.6-lm": 11,
+        "qwen35-4b": 113,
+        "axiom-nano-2.7": 25,
+        "axiom-nano-2.7-strict": 25,
+        "axiom-nano-2.7-lm": 12,
+        "axiom-nano-2.7-literal": 31
+      },
+      "complete": {
+        "axiom-nano-2.6-guarded": 1,
+        "axiom-nano-2.6-lm": 0,
+        "qwen35-4b": 53,
+        "axiom-nano-2.7": 2,
+        "axiom-nano-2.7-strict": 2,
+        "axiom-nano-2.7-lm": 0,
+        "axiom-nano-2.7-literal": 4
+      },
+      "axiom-nano-2.7": {
+        "gains": 6,
+        "losses": 0,
+        "delta_pp": 5.0,
+        "lost_ids": [],
+        "unit_gains": 6,
+        "unit_losses": 0,
+        "p": 0.03125,
+        "ci95_pp": [
+          1.6667,
+          9.1667
+        ],
+        "paired": {
+          "gains": 2,
+          "losses": 0,
+          "delta_pp": 3.3333,
+          "lost_ids": [],
+          "p": 0.5,
+          "ci95_pp": [
+            0.0,
+            8.3333
+          ]
+        }
+      },
+      "axiom-nano-2.6-guarded": {
+        "gains": 7,
+        "losses": 0,
+        "delta_pp": 5.8333,
+        "lost_ids": [],
+        "unit_gains": 7,
+        "unit_losses": 0,
+        "p": 0.015625,
+        "ci95_pp": [
+          2.5,
+          10.0
+        ],
+        "paired": {
+          "gains": 3,
+          "losses": 0,
+          "delta_pp": 5.0,
+          "lost_ids": [],
+          "p": 0.25,
+          "ci95_pp": [
+            0.0,
+            11.6667
+          ]
+        }
+      },
+      "qwen35-4b": {
+        "gains": 0,
+        "losses": 82,
+        "delta_pp": -68.3333,
+        "unit_gains": 0,
+        "unit_losses": 52,
+        "p": 4.440892098500626e-16,
+        "ci95_pp": [
+          -76.6667,
+          -59.1667
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 49,
+          "delta_pp": -81.6667,
+          "p": 3.552713678800501e-15,
+          "ci95_pp": [
+            -91.6667,
+            -71.6667
+          ]
+        }
+      }
+    },
+    "passed": true
+  }
+}
