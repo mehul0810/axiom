@@ -1,0 +1,175 @@
+{
+  "weights": "22aa4d69c36eff726e3072e18dec9b05a5015ec9a5acf365a1d00f204ca4f5b2",
+  "counts": {
+    "execution": {
+      "total": 128,
+      "before": 79,
+      "after": 69,
+      "gains": 5,
+      "losses": 15
+    },
+    "format": {
+      "total": 128,
+      "before": 105,
+      "after": 75,
+      "gains": 1,
+      "losses": 31
+    },
+    "implementation": {
+      "total": 128,
+      "before": 113,
+      "after": 117,
+      "gains": 5,
+      "losses": 1
+    },
+    "logic": {
+      "total": 128,
+      "before": 102,
+      "after": 91,
+      "gains": 4,
+      "losses": 15
+    },
+    "math": {
+      "total": 128,
+      "before": 77,
+      "after": 66,
+      "gains": 6,
+      "losses": 17
+    },
+    "original": {
+      "total": 1024,
+      "before": 277,
+      "after": 264,
+      "gains": 49,
+      "losses": 62
+    },
+    "schema": {
+      "total": 128,
+      "before": 128,
+      "after": 128,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "total": 1792,
+  "before": 881,
+  "after": 810,
+  "gains": 70,
+  "losses": 141,
+  "development": {
+    "previous": {
+      "prose": {
+        "tokens": 42967,
+        "loss": 5.633626192851849
+      },
+      "instruction": {
+        "exact": {
+          "instruction": 6
+        },
+        "total": {
+          "instruction": 256
+        },
+        "loss": 3.6282815529916994,
+        "tokens": 3074
+      },
+      "program": {
+        "exact": {
+          "program": 15
+        },
+        "total": {
+          "program": 256
+        },
+        "loss": 0.6581554031599194,
+        "tokens": 11757
+      },
+      "passage": {
+        "exact": {
+          "passage": 0
+        },
+        "total": {
+          "passage": 128
+        },
+        "loss": 7.165767841693261,
+        "tokens": 377
+      },
+      "earlier": {
+        "exact": {
+          "math": 40,
+          "logic": 46,
+          "execution": 45,
+          "format": 61,
+          "schema": 64,
+          "implementation": 43
+        },
+        "total": {
+          "math": 64,
+          "logic": 64,
+          "execution": 64,
+          "format": 64,
+          "schema": 64,
+          "implementation": 64
+        },
+        "loss": 0.08288568589330018,
+        "tokens": 7166
+      },
+      "loss": 3.433743335318005
+    },
+    "current": {
+      "prose": {
+        "tokens": 42967,
+        "loss": 4.991353525527126
+      },
+      "instruction": {
+        "exact": {
+          "instruction": 38
+        },
+        "total": {
+          "instruction": 256
+        },
+        "loss": 1.8802744779171072,
+        "tokens": 3074
+      },
+      "program": {
+        "exact": {
+          "program": 245
+        },
+        "total": {
+          "program": 256
+        },
+        "loss": 0.0032849450434634217,
+        "tokens": 11757
+      },
+      "passage": {
+        "exact": {
+          "passage": 0
+        },
+        "total": {
+          "passage": 128
+        },
+        "loss": 4.968054854901463,
+        "tokens": 377
+      },
+      "earlier": {
+        "exact": {
+          "math": 34,
+          "logic": 43,
+          "execution": 46,
+          "format": 51,
+          "schema": 64,
+          "implementation": 43
+        },
+        "total": {
+          "math": 64,
+          "logic": 64,
+          "execution": 64,
+          "format": 64,
+          "schema": 64,
+          "implementation": 64
+        },
+        "loss": 0.10598929970416815,
+        "tokens": 7166
+      },
+      "loss": 2.3897914206186655
+    }
+  }
+}

@@ -14,7 +14,7 @@ case "${1-}" in
         exit 2
     fi
     cd "$axiom_dir"
-    exec "$nano_python" -B -m model.nano19 "$@"
+    exec "$nano_python" -B -m model.nano20 "$@"
     ;;
   patch)
     shift
