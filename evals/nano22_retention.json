@@ -1,0 +1,226 @@
+{
+  "source": "a5c5e2243a3e01d9e74dd134cbebb5866b45e5365f6e80aa692d37a2314e5156",
+  "fits": "b99736677c6312957411804f18a2c5140cc57da060954bc21cc9981f2a6902cc",
+  "totals": {
+    "familiar": 1792,
+    "earlier": 384
+  },
+  "retention": {
+    "repeat": {
+      "familiar": {
+        "before": 787,
+        "after": 791,
+        "gains": 40,
+        "losses": 36
+      },
+      "earlier": {
+        "before": 271,
+        "after": 279,
+        "gains": 12,
+        "losses": 4
+      }
+    },
+    "diverse": {
+      "familiar": {
+        "before": 787,
+        "after": 789,
+        "gains": 50,
+        "losses": 48
+      },
+      "earlier": {
+        "before": 271,
+        "after": 273,
+        "gains": 12,
+        "losses": 10
+      }
+    }
+  },
+  "development": {
+    "axiom-nano-2.1-lm": {
+      "instruction": {
+        "exact": {
+          "copyedit": 0,
+          "total": 0,
+          "choice": 0,
+          "schedule": 0,
+          "update": 0,
+          "redact": 0,
+          "custody": 0,
+          "exception": 0,
+          "invitation": 0,
+          "roster": 0
+        },
+        "total": {
+          "copyedit": 12,
+          "total": 12,
+          "choice": 12,
+          "schedule": 12,
+          "update": 12,
+          "redact": 12,
+          "custody": 12,
+          "exception": 12,
+          "invitation": 12,
+          "roster": 12
+        },
+        "loss": 6.098509647059099,
+        "tokens": 3344
+      },
+      "program": {
+        "exact": {
+          "crop": 0,
+          "rolling": 0,
+          "rows": 0,
+          "running": 0,
+          "bins": 0,
+          "ledger": 0,
+          "patch": 0,
+          "merge": 0,
+          "tags": 0,
+          "lines": 0,
+          "counts": 0,
+          "runs": 0
+        },
+        "total": {
+          "crop": 10,
+          "rolling": 10,
+          "rows": 10,
+          "running": 10,
+          "bins": 10,
+          "ledger": 10,
+          "patch": 10,
+          "merge": 10,
+          "tags": 10,
+          "lines": 10,
+          "counts": 10,
+          "runs": 10
+        },
+        "loss": 3.526525378489193,
+        "tokens": 13197
+      }
+    },
+    "repeat": {
+      "instruction": {
+        "exact": {
+          "copyedit": 0,
+          "total": 0,
+          "choice": 0,
+          "schedule": 0,
+          "update": 0,
+          "redact": 0,
+          "custody": 0,
+          "exception": 0,
+          "invitation": 0,
+          "roster": 0
+        },
+        "total": {
+          "copyedit": 12,
+          "total": 12,
+          "choice": 12,
+          "schedule": 12,
+          "update": 12,
+          "redact": 12,
+          "custody": 12,
+          "exception": 12,
+          "invitation": 12,
+          "roster": 12
+        },
+        "loss": 6.249280537144419,
+        "tokens": 3344
+      },
+      "program": {
+        "exact": {
+          "crop": 0,
+          "rolling": 0,
+          "rows": 0,
+          "running": 0,
+          "bins": 0,
+          "ledger": 0,
+          "patch": 0,
+          "merge": 0,
+          "tags": 0,
+          "lines": 0,
+          "counts": 0,
+          "runs": 0
+        },
+        "total": {
+          "crop": 10,
+          "rolling": 10,
+          "rows": 10,
+          "running": 10,
+          "bins": 10,
+          "ledger": 10,
+          "patch": 10,
+          "merge": 10,
+          "tags": 10,
+          "lines": 10,
+          "counts": 10,
+          "runs": 10
+        },
+        "loss": 3.520956929871609,
+        "tokens": 13197
+      }
+    },
+    "diverse": {
+      "instruction": {
+        "exact": {
+          "copyedit": 0,
+          "total": 0,
+          "choice": 0,
+          "schedule": 0,
+          "update": 0,
+          "redact": 0,
+          "custody": 0,
+          "exception": 0,
+          "invitation": 0,
+          "roster": 0
+        },
+        "total": {
+          "copyedit": 12,
+          "total": 12,
+          "choice": 12,
+          "schedule": 12,
+          "update": 12,
+          "redact": 12,
+          "custody": 12,
+          "exception": 12,
+          "invitation": 12,
+          "roster": 12
+        },
+        "loss": 2.367649169629841,
+        "tokens": 3344
+      },
+      "program": {
+        "exact": {
+          "crop": 0,
+          "rolling": 0,
+          "rows": 0,
+          "running": 0,
+          "bins": 0,
+          "ledger": 0,
+          "patch": 0,
+          "merge": 0,
+          "tags": 0,
+          "lines": 0,
+          "counts": 0,
+          "runs": 0
+        },
+        "total": {
+          "crop": 10,
+          "rolling": 10,
+          "rows": 10,
+          "running": 10,
+          "bins": 10,
+          "ledger": 10,
+          "patch": 10,
+          "merge": 10,
+          "tags": 10,
+          "lines": 10,
+          "counts": 10,
+          "runs": 10
+        },
+        "loss": 1.447938181825178,
+        "tokens": 13197
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "identity": {
+    "mlx": "0.33.0",
+    "parent": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+    "parent_pin": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b",
+    "implementation": {
+      "model/nano22/train.py": "69d670fb482859ce1a21ef2d9cf7d02ce5258b8a743e1f768466b398cd3cbd99",
+      "model/nano19/train.py": "22ba416538fb422a444fa17c6ea7aa8eba6fc52eb44c5f050bc3137eda409105",
+      "model/nano_lab/engine.py": "444617ac466f7f50f4402f61e06f1056f8fb3cbce803a56f1086eabb56ad6f02",
+      "model/nano20/pretrain.py": "0f56fd58fa7a5d81d0cbe77a53a2bd63c8381150295eed2b727aca95c4b7c969",
+      "evals/nano22_controls.py": "af204c198d8ca77996c2c2ca918f80411d45c95cb03a600176198b9c809945e5",
+      "evals/nano22_controls.json": "dba506dca89007d0bb244bab2190af712b411c4fcbb3b96ef3df73d6b329b34f",
+      "model/nano/engine.py": "d42a1a97ea466fc6ef205dc7ad9a4aba67b6b17c355525754dbcd910c2bd9c2a",
+      "model/nano16/language_data.py": "d009c59b4542dff74c2c11d006bd7b928ed2ea2aed83742c7a1f71288e2d7b67",
+      "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab"
+    },
+    "inputs": "7be32d5aefe63a793c6d8783228c42c3f49793f329152652671c5d0f2cd53f11",
+    "peak": 2e-05,
+    "seed": 2204
+  },
+  "data": {
+    "checks": {
+      "checks": 35760,
+      "functions": 3576,
+      "reference": "5256ae80ac148847374c5ffebe7c6f43207c84ec30acd126673b03af08315b04"
+    },
+    "development": {
+      "instruction": 120,
+      "program": 120
+    },
+    "records": "000f0f58a77325f5cbef462471934eda84060fb35d79aecaacda699dfef5d252",
+    "reserved": 5680,
+    "source": {
+      "evals/nano22_controls.py": "af204c198d8ca77996c2c2ca918f80411d45c95cb03a600176198b9c809945e5",
+      "evals/unseen22.py": "3b71a01e15b7b2f4c0cd5a2113585d88e2e596d8edea5e8c62b269ed0a826fb5",
+      "model/nano20/verify_code.py": "e2547f53777c5d2c975ca45d0c6f6a871988db1c17358b3f4161a803d5a5f819",
+      "model/nano21/candidate.json": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b",
+      "model/nano21/prepare.py": "b2dc222f4af23caa2f8c5a1a213daffd8cdfcdd6559d1ee98bb07c2e5a97b266",
+      "model/nano21/train.py": "5592191b69e166240e675eb4776448997b24a9eaa8162ad7178076a2295ee010",
+      "model/nano22/PLAN.md": "58818c6d9807bdbca1259e5682afa75c0b7ffa7145b528756d9f71cadc8ce70e",
+      "model/nano22/instructions.py": "60bfe3fb1e4acd031ae6b89805e6ce2720cf842d2cfe3b3ffabf9acdf91fb3c8",
+      "model/nano22/prepare.py": "32fc5787438b2df4b25292b60b714459b46b1469ad41bcec9561b490ad49ee39",
+      "model/nano22/programs.py": "b57faf8098b9d2c3f26b5c6e0467dfc214565bc90cf175057239bc094387c98d"
+    },
+    "summary": {
+      "diverse": {
+        "earlier": {
+          "answers": 3859,
+          "families": {
+            "earlier": 6132
+          },
+          "prompt_shapes": 6026,
+          "targets": 49152,
+          "turns": 6132
+        },
+        "instruction": {
+          "answers": 1162,
+          "families": {
+            "choice": 130,
+            "copyedit": 90,
+            "custody": 122,
+            "exception": 96,
+            "invitation": 126,
+            "redact": 92,
+            "roster": 128,
+            "schedule": 116,
+            "total": 136,
+            "update": 126
+          },
+          "prompt_shapes": 956,
+          "targets": 32768,
+          "turns": 1162
+        },
+        "program": {
+          "answers": 688,
+          "families": {
+            "bins": 46,
+            "counts": 56,
+            "crop": 46,
+            "ledger": 60,
+            "lines": 56,
+            "merge": 64,
+            "patch": 66,
+            "rolling": 54,
+            "rows": 62,
+            "running": 62,
+            "runs": 64,
+            "tags": 52
+          },
+          "names": 344,
+          "prompt_shapes": 661,
+          "structures": 166,
+          "targets": 73728,
+          "turns": 688
+        }
+      },
+      "repeat": {
+        "earlier": {
+          "answers": 3859,
+          "families": {
+            "earlier": 6132
+          },
+          "prompt_shapes": 6026,
+          "targets": 49152,
+          "turns": 6132
+        },
+        "instruction": {
+          "answers": 1039,
+          "families": {
+            "instruction": 1040
+          },
+          "prompt_shapes": 474,
+          "targets": 32768,
+          "turns": 1040
+        },
+        "program": {
+          "answers": 1548,
+          "families": {
+            "program": 1548
+          },
+          "names": 774,
+          "prompt_shapes": 1548,
+          "structures": 769,
+          "targets": 73728,
+          "turns": 1548
+        }
+      }
+    }
+  },
+  "arms": {
+    "repeat": {
+      "arm": "repeat",
+      "updates": 365,
+      "targets": 155648,
+      "seconds": 56.453876583022065,
+      "sha256": "15ab6e3a70396c67cfea44d0800f146a0e026f07f1993663e4c825d0366ad35d"
+    },
+    "diverse": {
+      "arm": "diverse",
+      "updates": 335,
+      "targets": 155648,
+      "seconds": 58.020039332972374,
+      "sha256": "804c91e1df8058adef559d9380b90104440c5ed6e369b2e586f8065ebe9533d3"
+    }
+  }
+}
