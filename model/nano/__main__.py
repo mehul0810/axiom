@@ -67,7 +67,7 @@ def dev_cases(tok):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="axiom nano", description=__doc__)
-    parser.add_argument("--version", choices=("1.0", "1.1"), default="1.0",
+    parser.add_argument("--version", choices=("1.0", "1.1", "1.2"), default="1.0",
                         help="select an independent local Nano checkpoint (default 1.0)")
     parser.add_argument("prompt", nargs="?")
     parser.add_argument("--max-tokens", type=int, default=96)
@@ -78,8 +78,14 @@ def main(argv=None):
         parser.error("Choose a prompt, --check or --dev.")
     if not 1 <= args.max_tokens <= 384:
         parser.error("--max-tokens must be between 1 and 384.")
-    folder = EXPORT if args.version=="1.0" else BASE/"1.1"
-    meta = verify(folder)
+    folder = EXPORT if args.version=="1.0" else BASE/args.version
+    if args.version=="1.2":
+        from model.nano12 import runtime
+        meta = runtime.verify(folder)
+        decode = runtime.generate
+    else:
+        meta = verify(folder)
+        decode = generate
     if args.check:
         print("Axiom Nano", args.version, meta["params"], meta["sha256"])
         return
@@ -89,20 +95,23 @@ def main(argv=None):
     with model_session("nano", mode="eco"):
         import mlx.core as mx
         from .model import Decoder
-        net = Decoder("fp16")
-        net.load_weights(str(folder/"model.safetensors"), strict=True)
-        net.eval()
-        mx.eval(net.parameters())
+        if args.version=="1.2":
+            net = runtime.load(folder,meta)
+        else:
+            net = Decoder("fp16")
+            net.load_weights(str(folder/"model.safetensors"), strict=True)
+            net.eval()
+            mx.eval(net.parameters())
         if args.dev:
             passed = total = 0
             for ids, expected in dev_cases(tok):
-                reply, stopped = generate(mx, net, tok, ids, args.max_tokens)
+                reply, stopped = decode(mx, net, tok, ids, args.max_tokens)
                 total += 1
                 passed += int(stopped and reply == expected)
             print(json.dumps(dict(protocol="nano-familiar-dev", passed=passed, total=total,
                                   max_tokens=args.max_tokens, sha256=meta["sha256"])))
         else:
-            reply, stopped = generate(mx, net, tok, ids, args.max_tokens)
+            reply, stopped = decode(mx, net, tok, ids, args.max_tokens)
             print(reply)
             if not stopped:
                 print("Generation reached the token limit.", file=sys.stderr)
