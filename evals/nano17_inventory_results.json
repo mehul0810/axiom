@@ -1,0 +1,55 @@
+{
+  "adaptive": {
+    "improved_categories": 1,
+    "losses": 0,
+    "p": 0.125,
+    "wins": 4
+  },
+  "models": {
+    "axiom-nano-1.6": {
+      "actions": 0,
+      "correct": 4,
+      "delta": {
+        "improved_categories": 0,
+        "losses": 0,
+        "p": 1.0,
+        "wins": 0
+      },
+      "pairs": 1
+    },
+    "axiom-nano-1.6-rsi": {
+      "actions": 0,
+      "correct": 4,
+      "delta": {
+        "improved_categories": 0,
+        "losses": 0,
+        "p": 1.0,
+        "wins": 0
+      },
+      "pairs": 1
+    },
+    "axiom-nano-1.7-fixed": {
+      "actions": 5,
+      "correct": 9,
+      "delta": {
+        "improved_categories": 1,
+        "losses": 0,
+        "p": 0.0625,
+        "wins": 5
+      },
+      "pairs": 1
+    },
+    "axiom-nano-1.7-rsi": {
+      "actions": 10,
+      "correct": 14,
+      "delta": {
+        "improved_categories": 1,
+        "losses": 0,
+        "p": 0.001953125,
+        "wins": 10
+      },
+      "pairs": 5
+    }
+  },
+  "raw": "647beb3ceca445c6950748bb2ec9fe8b4c58b1790ee0a30448b537e95147ca12"
+}

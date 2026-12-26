@@ -50,6 +50,15 @@ Neither improved the broad 400-question set or public sample. Both are
 opt-in experiments. See the [comparison and limitations](model/nano16/RESULTS.md)
 and check the installed package with `./axiom nano --version 1.6 --check`.
 
+[Axiom Nano 1.7](model/nano17/README.md) trains evidence and inventory
+readers with verified adaptive practice. The initial trial scored 16/160
+versus 10 for 1.6. A separate recovery model scored 23/160 versus 19
+on a second independent set. Both preserved the tested 1.6 successes
+and missed the [transfer targets](model/nano17/RESULTS.md). The
+[public audit](model/nano17/PUBLIC.md) explains the unchanged 1/70.
+Check the opt-in models with `./axiom nano --version 1.7 --check` or
+`./axiom nano --version 1.7-bridge --check`.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
