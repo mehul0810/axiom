@@ -5,6 +5,7 @@
 | Directory | Purpose |
 | --- | --- |
 | [`nano/`](nano/README.md) | Standalone Axiom Nano 1.0 model, verified data generator, trainer and inference command. |
+| [`nano11/`](nano11/README.md) | Nano 1.1 curriculum, data checks, training and scale criteria. |
 | [`qwen_eval/`](qwen_eval/) | Pinned dependencies (`requirements-chat.txt`), model integrity verification (`speed.py`), 24-case Qwen backend comparison ([`RESULTS.md`](qwen_eval/RESULTS.md)), prefix-cache benchmark ([`CACHE.md`](qwen_eval/CACHE.md)), and repository agent smoke checks ([`agent_smoke.md`](qwen_eval/agent_smoke.md)). |
 
 ## Archived experiments

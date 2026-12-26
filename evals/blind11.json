@@ -1,0 +1,3534 @@
+[
+  {
+    "id": "blind11-python-01",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 line print? Output only.\nprint(\"arena\".rfind(\"a\"))",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-python-02",
+    "suite": "nano-python",
+    "prompt": "Python 3 output only, please.\nprint(\"desk\".upper())",
+    "grade": "exact",
+    "expected": "DESK"
+  },
+  {
+    "id": "blind11-python-03",
+    "suite": "nano-python",
+    "prompt": "Run this Python 3 line mentally. Give only stdout.\nprint(\"filter\".partition(\"l\")[2])",
+    "grade": "exact",
+    "expected": "ter"
+  },
+  {
+    "id": "blind11-python-04",
+    "suite": "nano-python",
+    "prompt": "Predict the output in Python 3. No explanation.\nprint(\"pea\".center(5,\"-\"))",
+    "grade": "exact",
+    "expected": "-pea-"
+  },
+  {
+    "id": "blind11-python-05",
+    "suite": "nano-python",
+    "prompt": "In Python 3, what appears on screen? Just the result.\nprint(\"ab\"*3)",
+    "grade": "exact",
+    "expected": "ababab"
+  },
+  {
+    "id": "blind11-python-06",
+    "suite": "nano-python",
+    "prompt": "Python 3: reply with the printed text alone.\nprint(len(\"on ice\"))",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind11-python-07",
+    "suite": "nano-python",
+    "prompt": "Give the single line printed by this Python 3 code.\nprint(\"bookkeeper\".count(\"oo\"))",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-python-08",
+    "suite": "nano-python",
+    "prompt": "Show only the console output (Python 3).\nprint(\"mint tea\".replace(\"t\",\"p\",1))",
+    "grade": "exact",
+    "expected": "minp tea"
+  },
+  {
+    "id": "blind11-python-09",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 line print? Output only.\nprint(\"iVY\".swapcase())",
+    "grade": "exact",
+    "expected": "Ivy"
+  },
+  {
+    "id": "blind11-python-10",
+    "suite": "nano-python",
+    "prompt": "Python 3 output only, please.\nprint(\"oak-pine\".split(\"-\")[1])",
+    "grade": "exact",
+    "expected": "pine"
+  },
+  {
+    "id": "blind11-python-11",
+    "suite": "nano-python",
+    "prompt": "Run this Python 3 line mentally. Give only stdout.\nprint(\"/\".join([\"a\",\"b\",\"c\"]))",
+    "grade": "exact",
+    "expected": "a/b/c"
+  },
+  {
+    "id": "blind11-python-12",
+    "suite": "nano-python",
+    "prompt": "Predict the output in Python 3. No explanation.\nprint(\"7\".zfill(3))",
+    "grade": "exact",
+    "expected": "007"
+  },
+  {
+    "id": "blind11-python-13",
+    "suite": "nano-python",
+    "prompt": "In Python 3, what appears on screen? Just the result.\nprint(\"maple\".find(\"pl\"))",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-python-14",
+    "suite": "nano-python",
+    "prompt": "Python 3: reply with the printed text alone.\nprint(\"oofoxoo\".strip(\"o\"))",
+    "grade": "exact",
+    "expected": "fox"
+  },
+  {
+    "id": "blind11-python-15",
+    "suite": "nano-python",
+    "prompt": "Give the single line printed by this Python 3 code.\nprint(\"sand\".startswith(\"sa\"))",
+    "grade": "exact",
+    "expected": "True"
+  },
+  {
+    "id": "blind11-python-16",
+    "suite": "nano-python",
+    "prompt": "Show only the console output (Python 3).\nprint(ord(\"C\"))",
+    "grade": "exact",
+    "expected": "67"
+  },
+  {
+    "id": "blind11-python-17",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 line print? Output only.\nprint(chr(101))",
+    "grade": "exact",
+    "expected": "e"
+  },
+  {
+    "id": "blind11-python-18",
+    "suite": "nano-python",
+    "prompt": "Python 3 output only, please.\nprint(sorted([7,1,9])[1])",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-python-19",
+    "suite": "nano-python",
+    "prompt": "Run this Python 3 line mentally. Give only stdout.\nprint(len(set([4,2,2,4,1])))",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-python-20",
+    "suite": "nano-python",
+    "prompt": "Predict the output in Python 3. No explanation.\nprint([8,4,9].index(4))",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-python-21",
+    "suite": "nano-python",
+    "prompt": "In Python 3, what appears on screen? Just the result.\nprint(sum([3,-2,7]))",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-python-22",
+    "suite": "nano-python",
+    "prompt": "Python 3: reply with the printed text alone.\nprint(max([-5,-2,-8]))",
+    "grade": "exact",
+    "expected": "-2"
+  },
+  {
+    "id": "blind11-python-23",
+    "suite": "nano-python",
+    "prompt": "Give the single line printed by this Python 3 code.\nprint(min(\"zip\"))",
+    "grade": "exact",
+    "expected": "i"
+  },
+  {
+    "id": "blind11-python-24",
+    "suite": "nano-python",
+    "prompt": "Show only the console output (Python 3).\nprint((6,0,5)[-1])",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-python-25",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 line print? Output only.\nprint([4,6,8].pop(0))",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-python-26",
+    "suite": "nano-python",
+    "prompt": "Python 3 output only, please.\nprint({\"hot\":3}.get(\"cold\",7))",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-python-27",
+    "suite": "nano-python",
+    "prompt": "Run this Python 3 line mentally. Give only stdout.\nprint(len({\"x\":0,\"y\":2}))",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-python-28",
+    "suite": "nano-python",
+    "prompt": "Predict the output in Python 3. No explanation.\nprint(\"p\" in {\"q\":5})",
+    "grade": "exact",
+    "expected": "False"
+  },
+  {
+    "id": "blind11-python-29",
+    "suite": "nano-python",
+    "prompt": "In Python 3, what appears on screen? Just the result.\nprint(len(range(1,10,3)))",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-python-30",
+    "suite": "nano-python",
+    "prompt": "Python 3: reply with the printed text alone.\nprint(sum(range(2,6)))",
+    "grade": "exact",
+    "expected": "14"
+  },
+  {
+    "id": "blind11-python-31",
+    "suite": "nano-python",
+    "prompt": "Give the single line printed by this Python 3 code.\nprint(list(range(6,0,-2))[1])",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-python-32",
+    "suite": "nano-python",
+    "prompt": "Show only the console output (Python 3).\nprint(sum(i*i for i in range(4)))",
+    "grade": "exact",
+    "expected": "14"
+  },
+  {
+    "id": "blind11-python-33",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 line print? Output only.\nprint(sum(n>3 for n in [4,2,6]))",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-python-34",
+    "suite": "nano-python",
+    "prompt": "Python 3 output only, please.\nprint([x+2 for x in (2,5)][0])",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-python-35",
+    "suite": "nano-python",
+    "prompt": "Run this Python 3 line mentally. Give only stdout.\nprint(all([True,0,1]))",
+    "grade": "exact",
+    "expected": "False"
+  },
+  {
+    "id": "blind11-python-36",
+    "suite": "nano-python",
+    "prompt": "Predict the output in Python 3. No explanation.\nprint(any([0,\"\",4]))",
+    "grade": "exact",
+    "expected": "True"
+  },
+  {
+    "id": "blind11-python-37",
+    "suite": "nano-python",
+    "prompt": "In Python 3, what appears on screen? Just the result.\nprint(bool(\"0\"))",
+    "grade": "exact",
+    "expected": "True"
+  },
+  {
+    "id": "blind11-python-38",
+    "suite": "nano-python",
+    "prompt": "Python 3: reply with the printed text alone.\nprint(None is None)",
+    "grade": "exact",
+    "expected": "True"
+  },
+  {
+    "id": "blind11-python-39",
+    "suite": "nano-python",
+    "prompt": "Give the single line printed by this Python 3 code.\nprint([] or \"dry\")",
+    "grade": "exact",
+    "expected": "dry"
+  },
+  {
+    "id": "blind11-python-40",
+    "suite": "nano-python",
+    "prompt": "Show only the console output (Python 3).\nprint(\"Y\" if 9<3 else \"N\")",
+    "grade": "exact",
+    "expected": "N"
+  },
+  {
+    "id": "blind11-python-41",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 line print? Output only.\nprint(2 < 5 <= 5)",
+    "grade": "exact",
+    "expected": "True"
+  },
+  {
+    "id": "blind11-python-42",
+    "suite": "nano-python",
+    "prompt": "Python 3 output only, please.\nprint(not (2==3))",
+    "grade": "exact",
+    "expected": "True"
+  },
+  {
+    "id": "blind11-python-43",
+    "suite": "nano-python",
+    "prompt": "Run this Python 3 line mentally. Give only stdout.\nprint(8//3)",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-python-44",
+    "suite": "nano-python",
+    "prompt": "Predict the output in Python 3. No explanation.\nprint(-7//2)",
+    "grade": "exact",
+    "expected": "-4"
+  },
+  {
+    "id": "blind11-python-45",
+    "suite": "nano-python",
+    "prompt": "In Python 3, what appears on screen? Just the result.\nprint(-8%3)",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-python-46",
+    "suite": "nano-python",
+    "prompt": "Python 3: reply with the printed text alone.\nprint(2**4-1)",
+    "grade": "exact",
+    "expected": "15"
+  },
+  {
+    "id": "blind11-python-47",
+    "suite": "nano-python",
+    "prompt": "Give the single line printed by this Python 3 code.\nprint(4+2*5)",
+    "grade": "exact",
+    "expected": "14"
+  },
+  {
+    "id": "blind11-python-48",
+    "suite": "nano-python",
+    "prompt": "Show only the console output (Python 3).\nprint((9-3)*2)",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "blind11-python-49",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 line print? Output only.\nprint(abs(-12))",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "blind11-python-50",
+    "suite": "nano-python",
+    "prompt": "Python 3 output only, please.\nprint(round(3.7))",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-python-51",
+    "suite": "nano-python",
+    "prompt": "Run this Python 3 line mentally. Give only stdout.\nprint(int(\"11\",2))",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-python-52",
+    "suite": "nano-python",
+    "prompt": "Predict the output in Python 3. No explanation.\nprint(int(4.9))",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-python-53",
+    "suite": "nano-python",
+    "prompt": "In Python 3, what appears on screen? Just the result.\nprint(str(12)+str(3))",
+    "grade": "exact",
+    "expected": "123"
+  },
+  {
+    "id": "blind11-python-54",
+    "suite": "nano-python",
+    "prompt": "Python 3: reply with the printed text alone.\nprint(divmod(17,5)[1])",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-python-55",
+    "suite": "nano-python",
+    "prompt": "Give the single line printed by this Python 3 code.\nprint(pow(3,3,5))",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-python-56",
+    "suite": "nano-python",
+    "prompt": "Show only the console output (Python 3).\nprint(5 & 3)",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-python-57",
+    "suite": "nano-python",
+    "prompt": "What does this Python 3 line print? Output only.\nprint(1 << 3)",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-python-58",
+    "suite": "nano-python",
+    "prompt": "Python 3 output only, please.\nprint(type(7.0).__name__)",
+    "grade": "exact",
+    "expected": "float"
+  },
+  {
+    "id": "blind11-python-59",
+    "suite": "nano-python",
+    "prompt": "Run this Python 3 line mentally. Give only stdout.\nprint((lambda x:x-4)(11))",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-python-60",
+    "suite": "nano-python",
+    "prompt": "Predict the output in Python 3. No explanation.\nprint(\"{}:{}\".format(4,2))",
+    "grade": "exact",
+    "expected": "4:2"
+  },
+  {
+    "id": "blind11-php-01",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 line print? Output only.\necho strlen('ice tea');",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-php-02",
+    "suite": "nano-php",
+    "prompt": "PHP 8 output only, please.\necho substr('jacket',2,3);",
+    "grade": "exact",
+    "expected": "cke"
+  },
+  {
+    "id": "blind11-php-03",
+    "suite": "nano-php",
+    "prompt": "Run this PHP 8 line mentally. Give only stdout.\necho substr('cliff',-2);",
+    "grade": "exact",
+    "expected": "ff"
+  },
+  {
+    "id": "blind11-php-04",
+    "suite": "nano-php",
+    "prompt": "Predict the output in PHP 8. No explanation.\necho 'kite'[1];",
+    "grade": "exact",
+    "expected": "i"
+  },
+  {
+    "id": "blind11-php-05",
+    "suite": "nano-php",
+    "prompt": "In PHP 8, what appears on screen? Just the result.\necho strtoupper('lime');",
+    "grade": "exact",
+    "expected": "LIME"
+  },
+  {
+    "id": "blind11-php-06",
+    "suite": "nano-php",
+    "prompt": "PHP 8: reply with the printed text alone.\necho strtolower('OSLO');",
+    "grade": "exact",
+    "expected": "oslo"
+  },
+  {
+    "id": "blind11-php-07",
+    "suite": "nano-php",
+    "prompt": "Give the single line printed by this PHP 8 code.\necho ucfirst('fox');",
+    "grade": "exact",
+    "expected": "Fox"
+  },
+  {
+    "id": "blind11-php-08",
+    "suite": "nano-php",
+    "prompt": "Show only the console output (PHP 8).\necho strrev('bird');",
+    "grade": "exact",
+    "expected": "drib"
+  },
+  {
+    "id": "blind11-php-09",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 line print? Output only.\necho trim('..hat.','.');",
+    "grade": "exact",
+    "expected": "hat"
+  },
+  {
+    "id": "blind11-php-10",
+    "suite": "nano-php",
+    "prompt": "PHP 8 output only, please.\necho str_repeat('go',2);",
+    "grade": "exact",
+    "expected": "gogo"
+  },
+  {
+    "id": "blind11-php-11",
+    "suite": "nano-php",
+    "prompt": "Run this PHP 8 line mentally. Give only stdout.\necho str_replace('a','u','cat');",
+    "grade": "exact",
+    "expected": "cut"
+  },
+  {
+    "id": "blind11-php-12",
+    "suite": "nano-php",
+    "prompt": "Predict the output in PHP 8. No explanation.\necho strpos('stove','ov');",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-php-13",
+    "suite": "nano-php",
+    "prompt": "In PHP 8, what appears on screen? Just the result.\necho substr_count('banana','na');",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-php-14",
+    "suite": "nano-php",
+    "prompt": "PHP 8: reply with the printed text alone.\necho implode('-', ['x','y']);",
+    "grade": "exact",
+    "expected": "x-y"
+  },
+  {
+    "id": "blind11-php-15",
+    "suite": "nano-php",
+    "prompt": "Give the single line printed by this PHP 8 code.\necho explode(':','7:ink')[1];",
+    "grade": "exact",
+    "expected": "ink"
+  },
+  {
+    "id": "blind11-php-16",
+    "suite": "nano-php",
+    "prompt": "Show only the console output (PHP 8).\necho str_pad('4',3,'0',STR_PAD_LEFT);",
+    "grade": "exact",
+    "expected": "004"
+  },
+  {
+    "id": "blind11-php-17",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 line print? Output only.\necho sprintf('%03d',19);",
+    "grade": "exact",
+    "expected": "019"
+  },
+  {
+    "id": "blind11-php-18",
+    "suite": "nano-php",
+    "prompt": "PHP 8 output only, please.\necho ord('b');",
+    "grade": "exact",
+    "expected": "98"
+  },
+  {
+    "id": "blind11-php-19",
+    "suite": "nano-php",
+    "prompt": "Run this PHP 8 line mentally. Give only stdout.\necho chr(68);",
+    "grade": "exact",
+    "expected": "D"
+  },
+  {
+    "id": "blind11-php-20",
+    "suite": "nano-php",
+    "prompt": "Predict the output in PHP 8. No explanation.\necho '9' . '5';",
+    "grade": "exact",
+    "expected": "95"
+  },
+  {
+    "id": "blind11-php-21",
+    "suite": "nano-php",
+    "prompt": "In PHP 8, what appears on screen? Just the result.\necho count([1,1,1,3]);",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-php-22",
+    "suite": "nano-php",
+    "prompt": "PHP 8: reply with the printed text alone.\necho count(array_unique([2,5,5]));",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-php-23",
+    "suite": "nano-php",
+    "prompt": "Give the single line printed by this PHP 8 code.\necho [7,8,1][2];",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-php-24",
+    "suite": "nano-php",
+    "prompt": "Show only the console output (PHP 8).\necho ['k'=>'gem']['k'];",
+    "grade": "exact",
+    "expected": "gem"
+  },
+  {
+    "id": "blind11-php-25",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 line print? Output only.\necho array_sum([4,3,-2]);",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-php-26",
+    "suite": "nano-php",
+    "prompt": "PHP 8 output only, please.\necho array_product([2,3,4]);",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind11-php-27",
+    "suite": "nano-php",
+    "prompt": "Run this PHP 8 line mentally. Give only stdout.\necho array_search('b',['a','b','c']);",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-php-28",
+    "suite": "nano-php",
+    "prompt": "Predict the output in PHP 8. No explanation.\necho array_keys(['red'=>6])[0];",
+    "grade": "exact",
+    "expected": "red"
+  },
+  {
+    "id": "blind11-php-29",
+    "suite": "nano-php",
+    "prompt": "In PHP 8, what appears on screen? Just the result.\necho array_values(['k'=>3])[0];",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-php-30",
+    "suite": "nano-php",
+    "prompt": "PHP 8: reply with the printed text alone.\necho array_reverse([8,2,3])[0];",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-php-31",
+    "suite": "nano-php",
+    "prompt": "Give the single line printed by this PHP 8 code.\necho array_merge([2],[5,7])[1];",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-php-32",
+    "suite": "nano-php",
+    "prompt": "Show only the console output (PHP 8).\necho count(array_filter([0,1,2,0]));",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-php-33",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 line print? Output only.\necho range(2,8,2)[2];",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind11-php-34",
+    "suite": "nano-php",
+    "prompt": "PHP 8 output only, please.\necho max(4,7,2);",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-php-35",
+    "suite": "nano-php",
+    "prompt": "Run this PHP 8 line mentally. Give only stdout.\necho min([9,-1,8]);",
+    "grade": "exact",
+    "expected": "-1"
+  },
+  {
+    "id": "blind11-php-36",
+    "suite": "nano-php",
+    "prompt": "Predict the output in PHP 8. No explanation.\necho abs(-6);",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind11-php-37",
+    "suite": "nano-php",
+    "prompt": "In PHP 8, what appears on screen? Just the result.\necho intdiv(19,4);",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-php-38",
+    "suite": "nano-php",
+    "prompt": "PHP 8: reply with the printed text alone.\necho 17 % 6;",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-php-39",
+    "suite": "nano-php",
+    "prompt": "Give the single line printed by this PHP 8 code.\necho 3 ** 2;",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-php-40",
+    "suite": "nano-php",
+    "prompt": "Show only the console output (PHP 8).\necho 5 + 6 * 2;",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind11-php-41",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 line print? Output only.\necho (7+1)/2;",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-php-42",
+    "suite": "nano-php",
+    "prompt": "PHP 8 output only, please.\necho round(5.6);",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind11-php-43",
+    "suite": "nano-php",
+    "prompt": "Run this PHP 8 line mentally. Give only stdout.\necho ceil(3.1);",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-php-44",
+    "suite": "nano-php",
+    "prompt": "Predict the output in PHP 8. No explanation.\necho floor(7.8);",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-php-45",
+    "suite": "nano-php",
+    "prompt": "In PHP 8, what appears on screen? Just the result.\necho sqrt(49);",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-php-46",
+    "suite": "nano-php",
+    "prompt": "PHP 8: reply with the printed text alone.\necho (int)'045';",
+    "grade": "exact",
+    "expected": "45"
+  },
+  {
+    "id": "blind11-php-47",
+    "suite": "nano-php",
+    "prompt": "Give the single line printed by this PHP 8 code.\necho (int)3.99;",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-php-48",
+    "suite": "nano-php",
+    "prompt": "Show only the console output (PHP 8).\necho '2' + '6';",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-php-49",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 line print? Output only.\necho decbin(9);",
+    "grade": "exact",
+    "expected": "1001"
+  },
+  {
+    "id": "blind11-php-50",
+    "suite": "nano-php",
+    "prompt": "PHP 8 output only, please.\necho bindec('110');",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind11-php-51",
+    "suite": "nano-php",
+    "prompt": "Run this PHP 8 line mentally. Give only stdout.\necho (5 > 7 ? 'up' : 'down');",
+    "grade": "exact",
+    "expected": "down"
+  },
+  {
+    "id": "blind11-php-52",
+    "suite": "nano-php",
+    "prompt": "Predict the output in PHP 8. No explanation.\necho ('3' === 3 ? 'same' : 'diff');",
+    "grade": "exact",
+    "expected": "diff"
+  },
+  {
+    "id": "blind11-php-53",
+    "suite": "nano-php",
+    "prompt": "In PHP 8, what appears on screen? Just the result.\necho (empty('0') ? 'yes' : 'no');",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind11-php-54",
+    "suite": "nano-php",
+    "prompt": "PHP 8: reply with the printed text alone.\necho (null ?? 'fog');",
+    "grade": "exact",
+    "expected": "fog"
+  },
+  {
+    "id": "blind11-php-55",
+    "suite": "nano-php",
+    "prompt": "Give the single line printed by this PHP 8 code.\necho (0 ?: 8);",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-php-56",
+    "suite": "nano-php",
+    "prompt": "Show only the console output (PHP 8).\necho (in_array(3,[2,3]) ? 1 : 0);",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-php-57",
+    "suite": "nano-php",
+    "prompt": "What does this PHP 8 line print? Output only.\necho (is_string(5) ? 's' : 'n');",
+    "grade": "exact",
+    "expected": "n"
+  },
+  {
+    "id": "blind11-php-58",
+    "suite": "nano-php",
+    "prompt": "PHP 8 output only, please.\necho gettype(2);",
+    "grade": "exact",
+    "expected": "integer"
+  },
+  {
+    "id": "blind11-php-59",
+    "suite": "nano-php",
+    "prompt": "Run this PHP 8 line mentally. Give only stdout.\necho (2 << 2);",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-php-60",
+    "suite": "nano-php",
+    "prompt": "Predict the output in PHP 8. No explanation.\necho (fn($n) => $n + 1)(8);",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-js-01",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript line print? Output only.\nconsole.log(\"river\".length);",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-js-02",
+    "suite": "nano-js",
+    "prompt": "JavaScript output only, please.\nconsole.log(\"wizard\"[3]);",
+    "grade": "exact",
+    "expected": "a"
+  },
+  {
+    "id": "blind11-js-03",
+    "suite": "nano-js",
+    "prompt": "Run this JavaScript line mentally. Give only stdout.\nconsole.log(\"sprout\".slice(1,4));",
+    "grade": "exact",
+    "expected": "pro"
+  },
+  {
+    "id": "blind11-js-04",
+    "suite": "nano-js",
+    "prompt": "Predict the output in JavaScript. No explanation.\nconsole.log(\"paper\".slice(-2));",
+    "grade": "exact",
+    "expected": "er"
+  },
+  {
+    "id": "blind11-js-05",
+    "suite": "nano-js",
+    "prompt": "In JavaScript, what appears on screen? Just the result.\nconsole.log(\"green\".substring(0,2));",
+    "grade": "exact",
+    "expected": "gr"
+  },
+  {
+    "id": "blind11-js-06",
+    "suite": "nano-js",
+    "prompt": "JavaScript: reply with the printed text alone.\nconsole.log(\"halo\".charAt(2));",
+    "grade": "exact",
+    "expected": "l"
+  },
+  {
+    "id": "blind11-js-07",
+    "suite": "nano-js",
+    "prompt": "Give the single line printed by this JavaScript code.\nconsole.log(\"rope\".indexOf(\"pe\"));",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-js-08",
+    "suite": "nano-js",
+    "prompt": "Show only the console output (JavaScript).\nconsole.log(\"cocoa\".lastIndexOf(\"o\"));",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-js-09",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript line print? Output only.\nconsole.log(\"blue\".includes(\"ue\"));",
+    "grade": "exact",
+    "expected": "true"
+  },
+  {
+    "id": "blind11-js-10",
+    "suite": "nano-js",
+    "prompt": "JavaScript output only, please.\nconsole.log(\"yard\".endsWith(\"x\"));",
+    "grade": "exact",
+    "expected": "false"
+  },
+  {
+    "id": "blind11-js-11",
+    "suite": "nano-js",
+    "prompt": "Run this JavaScript line mentally. Give only stdout.\nconsole.log(\"fog\".toUpperCase());",
+    "grade": "exact",
+    "expected": "FOG"
+  },
+  {
+    "id": "blind11-js-12",
+    "suite": "nano-js",
+    "prompt": "Predict the output in JavaScript. No explanation.\nconsole.log(\"SUN\".toLowerCase());",
+    "grade": "exact",
+    "expected": "sun"
+  },
+  {
+    "id": "blind11-js-13",
+    "suite": "nano-js",
+    "prompt": "In JavaScript, what appears on screen? Just the result.\nconsole.log(\"  boat  \".trim());",
+    "grade": "exact",
+    "expected": "boat"
+  },
+  {
+    "id": "blind11-js-14",
+    "suite": "nano-js",
+    "prompt": "JavaScript: reply with the printed text alone.\nconsole.log(\"ha\".repeat(3));",
+    "grade": "exact",
+    "expected": "hahaha"
+  },
+  {
+    "id": "blind11-js-15",
+    "suite": "nano-js",
+    "prompt": "Give the single line printed by this JavaScript code.\nconsole.log(\"cat\".replace(\"a\",\"u\"));",
+    "grade": "exact",
+    "expected": "cut"
+  },
+  {
+    "id": "blind11-js-16",
+    "suite": "nano-js",
+    "prompt": "Show only the console output (JavaScript).\nconsole.log(\"red,ink\".split(\",\")[1]);",
+    "grade": "exact",
+    "expected": "ink"
+  },
+  {
+    "id": "blind11-js-17",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript line print? Output only.\nconsole.log(\"6\".padStart(3,\"0\"));",
+    "grade": "exact",
+    "expected": "006"
+  },
+  {
+    "id": "blind11-js-18",
+    "suite": "nano-js",
+    "prompt": "JavaScript output only, please.\nconsole.log(String.fromCharCode(72));",
+    "grade": "exact",
+    "expected": "H"
+  },
+  {
+    "id": "blind11-js-19",
+    "suite": "nano-js",
+    "prompt": "Run this JavaScript line mentally. Give only stdout.\nconsole.log(\"A\".charCodeAt(0));",
+    "grade": "exact",
+    "expected": "65"
+  },
+  {
+    "id": "blind11-js-20",
+    "suite": "nano-js",
+    "prompt": "Predict the output in JavaScript. No explanation.\nconsole.log([5,3,8].length);",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-js-21",
+    "suite": "nano-js",
+    "prompt": "In JavaScript, what appears on screen? Just the result.\nconsole.log([6,1,7][1]);",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-js-22",
+    "suite": "nano-js",
+    "prompt": "JavaScript: reply with the printed text alone.\nconsole.log([5,8].push(4));",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-js-23",
+    "suite": "nano-js",
+    "prompt": "Give the single line printed by this JavaScript code.\nconsole.log([9,6,4].pop());",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-js-24",
+    "suite": "nano-js",
+    "prompt": "Show only the console output (JavaScript).\nconsole.log([1,5,7].shift());",
+    "grade": "exact",
+    "expected": "1"
+  },
+  {
+    "id": "blind11-js-25",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript line print? Output only.\nconsole.log([8,5,3].reverse()[0]);",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-js-26",
+    "suite": "nano-js",
+    "prompt": "JavaScript output only, please.\nconsole.log([\"s\",\"t\",\"a\"].join(\".\"));",
+    "grade": "exact",
+    "expected": "s.t.a"
+  },
+  {
+    "id": "blind11-js-27",
+    "suite": "nano-js",
+    "prompt": "Run this JavaScript line mentally. Give only stdout.\nconsole.log([4,6,8].indexOf(8));",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-js-28",
+    "suite": "nano-js",
+    "prompt": "Predict the output in JavaScript. No explanation.\nconsole.log([2,4,6].includes(\"2\"));",
+    "grade": "exact",
+    "expected": "false"
+  },
+  {
+    "id": "blind11-js-29",
+    "suite": "nano-js",
+    "prompt": "In JavaScript, what appears on screen? Just the result.\nconsole.log([5,2,9].map(x=>x*2)[1]);",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-js-30",
+    "suite": "nano-js",
+    "prompt": "JavaScript: reply with the printed text alone.\nconsole.log([2,3,4].filter(x=>x>2).length);",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-js-31",
+    "suite": "nano-js",
+    "prompt": "Give the single line printed by this JavaScript code.\nconsole.log([2,1,4].reduce((a,b)=>a+b,0));",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-js-32",
+    "suite": "nano-js",
+    "prompt": "Show only the console output (JavaScript).\nconsole.log([7,2,5].find(x=>x<6));",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-js-33",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript line print? Output only.\nconsole.log([4,6].every(x=>x%2===0));",
+    "grade": "exact",
+    "expected": "true"
+  },
+  {
+    "id": "blind11-js-34",
+    "suite": "nano-js",
+    "prompt": "JavaScript output only, please.\nconsole.log([1,2].some(x=>x>4));",
+    "grade": "exact",
+    "expected": "false"
+  },
+  {
+    "id": "blind11-js-35",
+    "suite": "nano-js",
+    "prompt": "Run this JavaScript line mentally. Give only stdout.\nconsole.log(new Set([1,2,1]).size);",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-js-36",
+    "suite": "nano-js",
+    "prompt": "Predict the output in JavaScript. No explanation.\nconsole.log(({cat:4}).cat);",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-js-37",
+    "suite": "nano-js",
+    "prompt": "In JavaScript, what appears on screen? Just the result.\nconsole.log(Object.keys({a:1,b:2}).length);",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-js-38",
+    "suite": "nano-js",
+    "prompt": "JavaScript: reply with the printed text alone.\nconsole.log(typeof null);",
+    "grade": "exact",
+    "expected": "object"
+  },
+  {
+    "id": "blind11-js-39",
+    "suite": "nano-js",
+    "prompt": "Give the single line printed by this JavaScript code.\nconsole.log(typeof false);",
+    "grade": "exact",
+    "expected": "boolean"
+  },
+  {
+    "id": "blind11-js-40",
+    "suite": "nano-js",
+    "prompt": "Show only the console output (JavaScript).\nconsole.log(Boolean([]));",
+    "grade": "exact",
+    "expected": "true"
+  },
+  {
+    "id": "blind11-js-41",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript line print? Output only.\nconsole.log(Number(\"09\"));",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-js-42",
+    "suite": "nano-js",
+    "prompt": "JavaScript output only, please.\nconsole.log(parseInt(\"12px\",10));",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "blind11-js-43",
+    "suite": "nano-js",
+    "prompt": "Run this JavaScript line mentally. Give only stdout.\nconsole.log(String(4)+5);",
+    "grade": "exact",
+    "expected": "45"
+  },
+  {
+    "id": "blind11-js-44",
+    "suite": "nano-js",
+    "prompt": "Predict the output in JavaScript. No explanation.\nconsole.log(\"8\"-3);",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-js-45",
+    "suite": "nano-js",
+    "prompt": "In JavaScript, what appears on screen? Just the result.\nconsole.log(2+3+\"4\");",
+    "grade": "exact",
+    "expected": "54"
+  },
+  {
+    "id": "blind11-js-46",
+    "suite": "nano-js",
+    "prompt": "JavaScript: reply with the printed text alone.\nconsole.log(\"5\"===5);",
+    "grade": "exact",
+    "expected": "false"
+  },
+  {
+    "id": "blind11-js-47",
+    "suite": "nano-js",
+    "prompt": "Give the single line printed by this JavaScript code.\nconsole.log(0 || 9);",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-js-48",
+    "suite": "nano-js",
+    "prompt": "Show only the console output (JavaScript).\nconsole.log(0 ?? 5);",
+    "grade": "exact",
+    "expected": "0"
+  },
+  {
+    "id": "blind11-js-49",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript line print? Output only.\nconsole.log(!1);",
+    "grade": "exact",
+    "expected": "false"
+  },
+  {
+    "id": "blind11-js-50",
+    "suite": "nano-js",
+    "prompt": "JavaScript output only, please.\nconsole.log(3<2 ? \"A\" : \"B\");",
+    "grade": "exact",
+    "expected": "B"
+  },
+  {
+    "id": "blind11-js-51",
+    "suite": "nano-js",
+    "prompt": "Run this JavaScript line mentally. Give only stdout.\nconsole.log(Math.max(1,-3,6));",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind11-js-52",
+    "suite": "nano-js",
+    "prompt": "Predict the output in JavaScript. No explanation.\nconsole.log(Math.floor(-2.3));",
+    "grade": "exact",
+    "expected": "-3"
+  },
+  {
+    "id": "blind11-js-53",
+    "suite": "nano-js",
+    "prompt": "In JavaScript, what appears on screen? Just the result.\nconsole.log(Math.round(2.7));",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-js-54",
+    "suite": "nano-js",
+    "prompt": "JavaScript: reply with the printed text alone.\nconsole.log(Math.abs(-7));",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-js-55",
+    "suite": "nano-js",
+    "prompt": "Give the single line printed by this JavaScript code.\nconsole.log(Math.trunc(9.8));",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-js-56",
+    "suite": "nano-js",
+    "prompt": "Show only the console output (JavaScript).\nconsole.log(13%5);",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-js-57",
+    "suite": "nano-js",
+    "prompt": "What does this JavaScript line print? Output only.\nconsole.log(2**5);",
+    "grade": "exact",
+    "expected": "32"
+  },
+  {
+    "id": "blind11-js-58",
+    "suite": "nano-js",
+    "prompt": "JavaScript output only, please.\nconsole.log(6+3*4);",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "blind11-js-59",
+    "suite": "nano-js",
+    "prompt": "Run this JavaScript line mentally. Give only stdout.\nconsole.log((2+7)*2);",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "blind11-js-60",
+    "suite": "nano-js",
+    "prompt": "Predict the output in JavaScript. No explanation.\nconsole.log(((x)=>x+3)(5));",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-math-01",
+    "suite": "nano-math",
+    "prompt": "What is 28 plus 16? Answer only.",
+    "grade": "exact",
+    "expected": "44"
+  },
+  {
+    "id": "blind11-math-02",
+    "suite": "nano-math",
+    "prompt": "59 - 24 = ? Give just the number.",
+    "grade": "exact",
+    "expected": "35"
+  },
+  {
+    "id": "blind11-math-03",
+    "suite": "nano-math",
+    "prompt": "Multiply 7 by 8. Number only.",
+    "grade": "exact",
+    "expected": "56"
+  },
+  {
+    "id": "blind11-math-04",
+    "suite": "nano-math",
+    "prompt": "Divide 81 by 9. Reply with digits only.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-math-05",
+    "suite": "nano-math",
+    "prompt": "Half of 74? Return a single integer.",
+    "grade": "exact",
+    "expected": "37"
+  },
+  {
+    "id": "blind11-math-06",
+    "suite": "nano-math",
+    "prompt": "Double 26. Answer only.",
+    "grade": "exact",
+    "expected": "52"
+  },
+  {
+    "id": "blind11-math-07",
+    "suite": "nano-math",
+    "prompt": "Triple 14. Give just the number.",
+    "grade": "exact",
+    "expected": "42"
+  },
+  {
+    "id": "blind11-math-08",
+    "suite": "nano-math",
+    "prompt": "One quarter of 52 equals what? Number only.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind11-math-09",
+    "suite": "nano-math",
+    "prompt": "How much is 20% of 65? Reply with digits only.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind11-math-10",
+    "suite": "nano-math",
+    "prompt": "Find 3/4 of 28. Return a single integer.",
+    "grade": "exact",
+    "expected": "21"
+  },
+  {
+    "id": "blind11-math-11",
+    "suite": "nano-math",
+    "prompt": "Add 12, 5 and 19. Answer only.",
+    "grade": "exact",
+    "expected": "36"
+  },
+  {
+    "id": "blind11-math-12",
+    "suite": "nano-math",
+    "prompt": "31 minus 6 minus 8? Give just the number.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind11-math-13",
+    "suite": "nano-math",
+    "prompt": "Compute 5 + 3 x 4 using standard precedence. Number only.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind11-math-14",
+    "suite": "nano-math",
+    "prompt": "(6 + 2) times 9? Reply with digits only.",
+    "grade": "exact",
+    "expected": "72"
+  },
+  {
+    "id": "blind11-math-15",
+    "suite": "nano-math",
+    "prompt": "What is 7 squared? Return a single integer.",
+    "grade": "exact",
+    "expected": "49"
+  },
+  {
+    "id": "blind11-math-16",
+    "suite": "nano-math",
+    "prompt": "Cube 4. Answer only.",
+    "grade": "exact",
+    "expected": "64"
+  },
+  {
+    "id": "blind11-math-17",
+    "suite": "nano-math",
+    "prompt": "Square root of 121? Give just the number.",
+    "grade": "exact",
+    "expected": "11"
+  },
+  {
+    "id": "blind11-math-18",
+    "suite": "nano-math",
+    "prompt": "What remains after dividing 29 by 6 in whole numbers? Number only.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-math-19",
+    "suite": "nano-math",
+    "prompt": "Which number plus 18 equals 40? Reply with digits only.",
+    "grade": "exact",
+    "expected": "22"
+  },
+  {
+    "id": "blind11-math-20",
+    "suite": "nano-math",
+    "prompt": "Solve 3x = 27 for x. Return a single integer.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-math-21",
+    "suite": "nano-math",
+    "prompt": "How much greater is 42 than 17? Answer only.",
+    "grade": "exact",
+    "expected": "25"
+  },
+  {
+    "id": "blind11-math-22",
+    "suite": "nano-math",
+    "prompt": "Round 67 to the closest ten. Give just the number.",
+    "grade": "exact",
+    "expected": "70"
+  },
+  {
+    "id": "blind11-math-23",
+    "suite": "nano-math",
+    "prompt": "Which digit is in the tens place of 381? Number only.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-math-24",
+    "suite": "nano-math",
+    "prompt": "Write sixty-three in digits. Reply with digits only.",
+    "grade": "exact",
+    "expected": "63"
+  },
+  {
+    "id": "blind11-math-25",
+    "suite": "nano-math",
+    "prompt": "How many even integers lie strictly between 1 and 11? Return a single integer.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-math-26",
+    "suite": "nano-math",
+    "prompt": "Mean of 4, 8, 15? Answer only.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-math-27",
+    "suite": "nano-math",
+    "prompt": "Median of 7, 2, 13? Give just the number.",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-math-28",
+    "suite": "nano-math",
+    "prompt": "What is the range (max minus min) of 2, 9, 1, 4? Number only.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-math-29",
+    "suite": "nano-math",
+    "prompt": "What is the smallest common multiple above zero of 4 and 6? Reply with digits only.",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "blind11-math-30",
+    "suite": "nano-math",
+    "prompt": "Greatest common divisor of 12 and 18? Return a single integer.",
+    "grade": "exact",
+    "expected": "6"
+  },
+  {
+    "id": "blind11-math-31",
+    "suite": "nano-math",
+    "prompt": "A rectangle measures 4 by 9. Its area? Answer only.",
+    "grade": "exact",
+    "expected": "36"
+  },
+  {
+    "id": "blind11-math-32",
+    "suite": "nano-math",
+    "prompt": "A square has side 6. What is its perimeter? Give just the number.",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind11-math-33",
+    "suite": "nano-math",
+    "prompt": "How many faces do two separate cubes have altogether? Number only.",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "blind11-math-34",
+    "suite": "nano-math",
+    "prompt": "How many degrees complete a 110 degree angle to 180? Reply with digits only.",
+    "grade": "exact",
+    "expected": "70"
+  },
+  {
+    "id": "blind11-math-35",
+    "suite": "nano-math",
+    "prompt": "How many centimeters in 3 meters? Return a single integer.",
+    "grade": "exact",
+    "expected": "300"
+  },
+  {
+    "id": "blind11-math-36",
+    "suite": "nano-math",
+    "prompt": "Convert 2 hours and 15 minutes to minutes. Answer only.",
+    "grade": "exact",
+    "expected": "135"
+  },
+  {
+    "id": "blind11-math-37",
+    "suite": "nano-math",
+    "prompt": "How many minutes pass from 1:40 pm to 2:05 pm? Give just the number.",
+    "grade": "exact",
+    "expected": "25"
+  },
+  {
+    "id": "blind11-math-38",
+    "suite": "nano-math",
+    "prompt": "What is 3 weeks plus 2 days in days? Number only.",
+    "grade": "exact",
+    "expected": "23"
+  },
+  {
+    "id": "blind11-math-39",
+    "suite": "nano-math",
+    "prompt": "How many items in two dozen? Reply with digits only.",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind11-math-40",
+    "suite": "nano-math",
+    "prompt": "How many cents are four US quarters worth? Return a single integer.",
+    "grade": "exact",
+    "expected": "100"
+  },
+  {
+    "id": "blind11-math-41",
+    "suite": "nano-math",
+    "prompt": "Six boxes each hold 5 pens. How many pens total? Answer only.",
+    "grade": "exact",
+    "expected": "30"
+  },
+  {
+    "id": "blind11-math-42",
+    "suite": "nano-math",
+    "prompt": "Split 48 cards equally among 6 players. Cards per player? Give just the number.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-math-43",
+    "suite": "nano-math",
+    "prompt": "A bus has 12 riders. Five leave and 3 board. How many now? Number only.",
+    "grade": "exact",
+    "expected": "10"
+  },
+  {
+    "id": "blind11-math-44",
+    "suite": "nano-math",
+    "prompt": "Mina has 19 beads and gives 7 away. How many remain? Reply with digits only.",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "blind11-math-45",
+    "suite": "nano-math",
+    "prompt": "A $20 toy is $3 off. How many dollars do I pay before tax? Return a single integer.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind11-math-46",
+    "suite": "nano-math",
+    "prompt": "At $4 each, how many books can $28 buy? Answer only.",
+    "grade": "exact",
+    "expected": "7"
+  },
+  {
+    "id": "blind11-math-47",
+    "suite": "nano-math",
+    "prompt": "I pay $50 for a $38 bill. Change in dollars? Give just the number.",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "blind11-math-48",
+    "suite": "nano-math",
+    "prompt": "Each bag fits 4 balls. Fewest bags for 17 balls? Number only.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-math-49",
+    "suite": "nano-math",
+    "prompt": "How many complete groups of 3 can you form with 14 coins? Reply with digits only.",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-math-50",
+    "suite": "nano-math",
+    "prompt": "One red tile for every two blue tiles. With 10 blue, how many red? Return a single integer.",
+    "grade": "exact",
+    "expected": "5"
+  },
+  {
+    "id": "blind11-math-51",
+    "suite": "nano-math",
+    "prompt": "Two scores total 33. One is 18. What is the other? Answer only.",
+    "grade": "exact",
+    "expected": "15"
+  },
+  {
+    "id": "blind11-math-52",
+    "suite": "nano-math",
+    "prompt": "A jar is half full at 9 cups. How many cups when full? Give just the number.",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "blind11-math-53",
+    "suite": "nano-math",
+    "prompt": "You walk 3 km every day for 8 days. Total km? Number only.",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind11-math-54",
+    "suite": "nano-math",
+    "prompt": "A car travels 60 km per hour for half an hour. Distance in km? Reply with digits only.",
+    "grade": "exact",
+    "expected": "30"
+  },
+  {
+    "id": "blind11-math-55",
+    "suite": "nano-math",
+    "prompt": "How many legs do 3 four-legged stools have in total? Return a single integer.",
+    "grade": "exact",
+    "expected": "12"
+  },
+  {
+    "id": "blind11-math-56",
+    "suite": "nano-math",
+    "prompt": "Page numbers 8 through 16 inclusive cover how many pages? Answer only.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-math-57",
+    "suite": "nano-math",
+    "prompt": "Starting at 12, add 4 three times. Where do you land? Give just the number.",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind11-math-58",
+    "suite": "nano-math",
+    "prompt": "Start at 100 and count down by 7 twice. Result? Number only.",
+    "grade": "exact",
+    "expected": "86"
+  },
+  {
+    "id": "blind11-math-59",
+    "suite": "nano-math",
+    "prompt": "At 5 points per win and 1 per draw, score for 3 wins and 2 draws? Reply with digits only.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind11-math-60",
+    "suite": "nano-math",
+    "prompt": "I need 20 stamps and have 6 pairs. How many more stamps? Return a single integer.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind11-reason-01",
+    "suite": "nano-reason",
+    "prompt": "Uma is older than Jay. Jay is older than Ren. Who is youngest? Name only.",
+    "grade": "exact",
+    "expected": "Ren"
+  },
+  {
+    "id": "blind11-reason-02",
+    "suite": "nano-reason",
+    "prompt": "Tia is taller than Oli but shorter than Lin. Tallest name only.",
+    "grade": "exact",
+    "expected": "Lin"
+  },
+  {
+    "id": "blind11-reason-03",
+    "suite": "nano-reason",
+    "prompt": "Bo outran Fei. Gus outran Bo. Who finished second of the three? Name only.",
+    "grade": "exact",
+    "expected": "Bo"
+  },
+  {
+    "id": "blind11-reason-04",
+    "suite": "nano-reason",
+    "prompt": "Max weighs less than Kit. Who is heavier? Give one name.",
+    "grade": "exact",
+    "expected": "Kit"
+  },
+  {
+    "id": "blind11-reason-05",
+    "suite": "nano-reason",
+    "prompt": "A costs more than B and less than C. Cheapest letter only.",
+    "grade": "exact",
+    "expected": "B"
+  },
+  {
+    "id": "blind11-reason-06",
+    "suite": "nano-reason",
+    "prompt": "Red is lighter than Gold. Blue is heavier than Gold. Which is in the middle by weight? Color only.",
+    "grade": "exact",
+    "expected": "Gold"
+  },
+  {
+    "id": "blind11-reason-07",
+    "suite": "nano-reason",
+    "prompt": "A line goes Ned, Rae, Pam. Who stands directly behind Ned? Name only.",
+    "grade": "exact",
+    "expected": "Rae"
+  },
+  {
+    "id": "blind11-reason-08",
+    "suite": "nano-reason",
+    "prompt": "Omar is immediately before Bea. Bea is immediately before Cal. Who is between them? Name only.",
+    "grade": "exact",
+    "expected": "Bea"
+  },
+  {
+    "id": "blind11-reason-09",
+    "suite": "nano-reason",
+    "prompt": "Of J, K and L, K comes last and J comes after L. First letter only.",
+    "grade": "exact",
+    "expected": "L"
+  },
+  {
+    "id": "blind11-reason-10",
+    "suite": "nano-reason",
+    "prompt": "The hut is east of the lake. Which way from hut to lake? Lowercase direction only.",
+    "grade": "exact",
+    "expected": "west"
+  },
+  {
+    "id": "blind11-reason-11",
+    "suite": "nano-reason",
+    "prompt": "Face north and turn left. Which way do you face? Lowercase word only.",
+    "grade": "exact",
+    "expected": "west"
+  },
+  {
+    "id": "blind11-reason-12",
+    "suite": "nano-reason",
+    "prompt": "Point south. Rotate a half turn. Direction in lowercase only.",
+    "grade": "exact",
+    "expected": "north"
+  },
+  {
+    "id": "blind11-reason-13",
+    "suite": "nano-reason",
+    "prompt": "Walk east 3 steps then west 3 steps. Back at start? yes or no only.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind11-reason-14",
+    "suite": "nano-reason",
+    "prompt": "The ball is above the book. The book is above the mat. Is the ball below the mat? yes or no only.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind11-reason-15",
+    "suite": "nano-reason",
+    "prompt": "Today is Friday. Tomorrow? Full weekday only.",
+    "grade": "exact",
+    "expected": "Saturday"
+  },
+  {
+    "id": "blind11-reason-16",
+    "suite": "nano-reason",
+    "prompt": "Yesterday was Sunday. What is today? Weekday only.",
+    "grade": "exact",
+    "expected": "Monday"
+  },
+  {
+    "id": "blind11-reason-17",
+    "suite": "nano-reason",
+    "prompt": "Two days after Tuesday is which weekday? Full name only.",
+    "grade": "exact",
+    "expected": "Thursday"
+  },
+  {
+    "id": "blind11-reason-18",
+    "suite": "nano-reason",
+    "prompt": "Which month immediately precedes March? Full English name only.",
+    "grade": "exact",
+    "expected": "February"
+  },
+  {
+    "id": "blind11-reason-19",
+    "suite": "nano-reason",
+    "prompt": "It is December. What month comes next? Month name only.",
+    "grade": "exact",
+    "expected": "January"
+  },
+  {
+    "id": "blind11-reason-20",
+    "suite": "nano-reason",
+    "prompt": "All nims are red. Zed is a nim. Is Zed red? yes or no only.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind11-reason-21",
+    "suite": "nano-reason",
+    "prompt": "No wugs swim. Pax is a wug. Can Pax swim? yes or no only.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind11-reason-22",
+    "suite": "nano-reason",
+    "prompt": "Every rose is a flower. Every flower here is pink. A rose here is what color? Lowercase only.",
+    "grade": "exact",
+    "expected": "pink"
+  },
+  {
+    "id": "blind11-reason-23",
+    "suite": "nano-reason",
+    "prompt": "If the gate opens, a bell rings. The gate opens. Does a bell ring? yes or no only.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind11-reason-24",
+    "suite": "nano-reason",
+    "prompt": "If the lamp is on, the room is lit. The room is dark and unlit. Is the lamp on? yes or no only.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind11-reason-25",
+    "suite": "nano-reason",
+    "prompt": "All zorps sing. Rio sings. Must Rio be a zorp? yes or no only.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind11-reason-26",
+    "suite": "nano-reason",
+    "prompt": "Some toys are blue. Must all toys be blue? yes or no only.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind11-reason-27",
+    "suite": "nano-reason",
+    "prompt": "Either Ada or Pip won, exactly one. Pip lost. Winner name only.",
+    "grade": "exact",
+    "expected": "Ada"
+  },
+  {
+    "id": "blind11-reason-28",
+    "suite": "nano-reason",
+    "prompt": "Exactly one box holds a ring. It is neither box A nor box C. Choices A B C. Letter only.",
+    "grade": "exact",
+    "expected": "B"
+  },
+  {
+    "id": "blind11-reason-29",
+    "suite": "nano-reason",
+    "prompt": "Coin is in cup 1 or 2. Cup 1 is empty. Which cup? Digit only.",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-reason-30",
+    "suite": "nano-reason",
+    "prompt": "A switch starts off and flips three times. Reply on or off only.",
+    "grade": "exact",
+    "expected": "on"
+  },
+  {
+    "id": "blind11-reason-31",
+    "suite": "nano-reason",
+    "prompt": "Door starts open. Close it, open it, close it. Final state: open or closed only.",
+    "grade": "exact",
+    "expected": "closed"
+  },
+  {
+    "id": "blind11-reason-32",
+    "suite": "nano-reason",
+    "prompt": "Start with a red hat. Swap it for a blue one. Current color only, lowercase.",
+    "grade": "exact",
+    "expected": "blue"
+  },
+  {
+    "id": "blind11-reason-33",
+    "suite": "nano-reason",
+    "prompt": "Leo has a key. He gives it to Sam, who passes it to Ana. Who has it? Name only.",
+    "grade": "exact",
+    "expected": "Ana"
+  },
+  {
+    "id": "blind11-reason-34",
+    "suite": "nano-reason",
+    "prompt": "Nia owns a dog named Bud. Who owns Bud? Name only.",
+    "grade": "exact",
+    "expected": "Nia"
+  },
+  {
+    "id": "blind11-reason-35",
+    "suite": "nano-reason",
+    "prompt": "Rob is Eva's father. Eva is Kay's mother. Rob is Kay's what? Lowercase kinship word only.",
+    "grade": "exact",
+    "expected": "grandfather"
+  },
+  {
+    "id": "blind11-reason-36",
+    "suite": "nano-reason",
+    "prompt": "Kim is Al's sister. How is Al related to Kim if Al is male? Lowercase word only.",
+    "grade": "exact",
+    "expected": "brother"
+  },
+  {
+    "id": "blind11-reason-37",
+    "suite": "nano-reason",
+    "prompt": "Choose the fruit from chair, pear, spoon. One word only.",
+    "grade": "exact",
+    "expected": "pear"
+  },
+  {
+    "id": "blind11-reason-38",
+    "suite": "nano-reason",
+    "prompt": "Which is not a color: green, bread, yellow? Word only.",
+    "grade": "exact",
+    "expected": "bread"
+  },
+  {
+    "id": "blind11-reason-39",
+    "suite": "nano-reason",
+    "prompt": "Which one flies naturally: stone, eagle, desk? One word.",
+    "grade": "exact",
+    "expected": "eagle"
+  },
+  {
+    "id": "blind11-reason-40",
+    "suite": "nano-reason",
+    "prompt": "Which word is a number: train, six, hat? Word only.",
+    "grade": "exact",
+    "expected": "six"
+  },
+  {
+    "id": "blind11-reason-41",
+    "suite": "nano-reason",
+    "prompt": "Hot is to cold as up is to what? Lowercase opposite only.",
+    "grade": "exact",
+    "expected": "down"
+  },
+  {
+    "id": "blind11-reason-42",
+    "suite": "nano-reason",
+    "prompt": "Glove goes on hand. Sock goes on what? One lowercase body part.",
+    "grade": "exact",
+    "expected": "foot"
+  },
+  {
+    "id": "blind11-reason-43",
+    "suite": "nano-reason",
+    "prompt": "Which comes first alphabetically: violet, amber, gold? Word only.",
+    "grade": "exact",
+    "expected": "amber"
+  },
+  {
+    "id": "blind11-reason-44",
+    "suite": "nano-reason",
+    "prompt": "Which comes last alphabetically: cat, cap, can? Word only.",
+    "grade": "exact",
+    "expected": "cat"
+  },
+  {
+    "id": "blind11-reason-45",
+    "suite": "nano-reason",
+    "prompt": "Which is later today: 8am or 3pm? Copy one option.",
+    "grade": "exact",
+    "expected": "3pm"
+  },
+  {
+    "id": "blind11-reason-46",
+    "suite": "nano-reason",
+    "prompt": "Which lasts longer: 70 minutes or 1 hour? Copy one option.",
+    "grade": "exact",
+    "expected": "70 minutes"
+  },
+  {
+    "id": "blind11-reason-47",
+    "suite": "nano-reason",
+    "prompt": "Select the smallest: 12, 21, 9. Digits only.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-reason-48",
+    "suite": "nano-reason",
+    "prompt": "Which is between 0.3 and 0.5: 0.2, 0.4, 0.6? Number only.",
+    "grade": "exact",
+    "expected": "0.4"
+  },
+  {
+    "id": "blind11-reason-49",
+    "suite": "nano-reason",
+    "prompt": "Continue counting by threes: 4 7 10 13. Next number only.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "blind11-reason-50",
+    "suite": "nano-reason",
+    "prompt": "Each term doubles: 3, 6, 12, 24. Next number only.",
+    "grade": "exact",
+    "expected": "48"
+  },
+  {
+    "id": "blind11-reason-51",
+    "suite": "nano-reason",
+    "prompt": "Count backward by two: 15 13 11. Next integer only.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind11-reason-52",
+    "suite": "nano-reason",
+    "prompt": "Repeat A B B in order. A B B A B B __. One letter.",
+    "grade": "exact",
+    "expected": "A"
+  },
+  {
+    "id": "blind11-reason-53",
+    "suite": "nano-reason",
+    "prompt": "Next English letter after Q? Uppercase only.",
+    "grade": "exact",
+    "expected": "R"
+  },
+  {
+    "id": "blind11-reason-54",
+    "suite": "nano-reason",
+    "prompt": "Skip one letter each time: A C E G. Next capital only.",
+    "grade": "exact",
+    "expected": "I"
+  },
+  {
+    "id": "blind11-reason-55",
+    "suite": "nano-reason",
+    "prompt": "Alternate sun and moon: sun moon sun. Next word only.",
+    "grade": "exact",
+    "expected": "moon"
+  },
+  {
+    "id": "blind11-reason-56",
+    "suite": "nano-reason",
+    "prompt": "Using A=1 B=2 C=3, encode CAB. Digits only, no spaces.",
+    "grade": "exact",
+    "expected": "312"
+  },
+  {
+    "id": "blind11-reason-57",
+    "suite": "nano-reason",
+    "prompt": "Code map: red=R, blue=B. Decode BR as two lowercase words separated by a space.",
+    "grade": "exact",
+    "expected": "blue red"
+  },
+  {
+    "id": "blind11-reason-58",
+    "suite": "nano-reason",
+    "prompt": "Three seats: 1,2,3. Pat has 1, Jen has 3. Which is free? Digit only.",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-reason-59",
+    "suite": "nano-reason",
+    "prompt": "You pass the runner in second place. Your new rank? Digit only.",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-reason-60",
+    "suite": "nano-reason",
+    "prompt": "A bag holds only black marbles. Draw one. Color only in lowercase.",
+    "grade": "exact",
+    "expected": "black"
+  },
+  {
+    "id": "blind11-json-01",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Object with key city and value Oslo.",
+    "grade": "json",
+    "expected": {
+      "city": "Oslo"
+    }
+  },
+  {
+    "id": "blind11-json-02",
+    "suite": "nano-json",
+    "prompt": "JSON only: Set the field size to 4 as a number.",
+    "grade": "json",
+    "expected": {
+      "size": 4
+    }
+  },
+  {
+    "id": "blind11-json-03",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Record paid as true.",
+    "grade": "json",
+    "expected": {
+      "paid": true
+    }
+  },
+  {
+    "id": "blind11-json-04",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. One key, error, with null value.",
+    "grade": "json",
+    "expected": {
+      "error": null
+    }
+  },
+  {
+    "id": "blind11-json-05",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Make an object mapping zip to string 007.",
+    "grade": "json",
+    "expected": {
+      "zip": "007"
+    }
+  },
+  {
+    "id": "blind11-json-06",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Represent name=Ray and age=19 as fields, age numeric.",
+    "grade": "json",
+    "expected": {
+      "name": "Ray",
+      "age": 19
+    }
+  },
+  {
+    "id": "blind11-json-07",
+    "suite": "nano-json",
+    "prompt": "JSON only: Use keys pet and count for cat and 2 respectively.",
+    "grade": "json",
+    "expected": {
+      "pet": "cat",
+      "count": 2
+    }
+  },
+  {
+    "id": "blind11-json-08",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. A user object with id 9 and active false. Only those fields.",
+    "grade": "json",
+    "expected": {
+      "id": 9,
+      "active": false
+    }
+  },
+  {
+    "id": "blind11-json-09",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Map x to -1 and y to 0.",
+    "grade": "json",
+    "expected": {
+      "x": -1,
+      "y": 0
+    }
+  },
+  {
+    "id": "blind11-json-10",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Convert title: Rain, year: 2020 to an object with numeric year.",
+    "grade": "json",
+    "expected": {
+      "title": "Rain",
+      "year": 2020
+    }
+  },
+  {
+    "id": "blind11-json-11",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Object from csv header id,tag and row 7,hot. Numeric id.",
+    "grade": "json",
+    "expected": {
+      "id": 7,
+      "tag": "hot"
+    }
+  },
+  {
+    "id": "blind11-json-12",
+    "suite": "nano-json",
+    "prompt": "JSON only: Use label for plum and price for 2.5.",
+    "grade": "json",
+    "expected": {
+      "label": "plum",
+      "price": 2.5
+    }
+  },
+  {
+    "id": "blind11-json-13",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Store A as code and false as valid.",
+    "grade": "json",
+    "expected": {
+      "code": "A",
+      "valid": false
+    }
+  },
+  {
+    "id": "blind11-json-14",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Object mapping tea to 3 and pie to 1.",
+    "grade": "json",
+    "expected": {
+      "tea": 3,
+      "pie": 1
+    }
+  },
+  {
+    "id": "blind11-json-15",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Object with note equal to empty string.",
+    "grade": "json",
+    "expected": {
+      "note": ""
+    }
+  },
+  {
+    "id": "blind11-json-16",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. An empty object.",
+    "grade": "json",
+    "expected": {}
+  },
+  {
+    "id": "blind11-json-17",
+    "suite": "nano-json",
+    "prompt": "JSON only: Empty array please.",
+    "grade": "json",
+    "expected": []
+  },
+  {
+    "id": "blind11-json-18",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Make an array of numbers 5 then 1 then 4.",
+    "grade": "json",
+    "expected": [
+      5,
+      1,
+      4
+    ]
+  },
+  {
+    "id": "blind11-json-19",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. List the strings a, c, b in given order.",
+    "grade": "json",
+    "expected": [
+      "a",
+      "c",
+      "b"
+    ]
+  },
+  {
+    "id": "blind11-json-20",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Array containing true, false and null in order.",
+    "grade": "json",
+    "expected": [
+      true,
+      false,
+      null
+    ]
+  },
+  {
+    "id": "blind11-json-21",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Wrap the string sky in a one-element array.",
+    "grade": "json",
+    "expected": [
+      "sky"
+    ]
+  },
+  {
+    "id": "blind11-json-22",
+    "suite": "nano-json",
+    "prompt": "JSON only: Array with number 8 followed by string 8.",
+    "grade": "json",
+    "expected": [
+      8,
+      "8"
+    ]
+  },
+  {
+    "id": "blind11-json-23",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Split red/blue on slash into an array.",
+    "grade": "json",
+    "expected": [
+      "red",
+      "blue"
+    ]
+  },
+  {
+    "id": "blind11-json-24",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Turn the letters of fox into a list.",
+    "grade": "json",
+    "expected": [
+      "f",
+      "o",
+      "x"
+    ]
+  },
+  {
+    "id": "blind11-json-25",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Sort [9,2,5] ascending.",
+    "grade": "json",
+    "expected": [
+      2,
+      5,
+      9
+    ]
+  },
+  {
+    "id": "blind11-json-26",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Reverse [\"p\",\"q\",\"r\"].",
+    "grade": "json",
+    "expected": [
+      "r",
+      "q",
+      "p"
+    ]
+  },
+  {
+    "id": "blind11-json-27",
+    "suite": "nano-json",
+    "prompt": "JSON only: Remove duplicates from [3,3,2,3] preserving order.",
+    "grade": "json",
+    "expected": [
+      3,
+      2
+    ]
+  },
+  {
+    "id": "blind11-json-28",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Keep only even numbers in [1,2,3,4].",
+    "grade": "json",
+    "expected": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "blind11-json-29",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Append 6 to [4,5].",
+    "grade": "json",
+    "expected": [
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "blind11-json-30",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Join arrays [1] and [2,3] into a flat array.",
+    "grade": "json",
+    "expected": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "blind11-json-31",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Replace null with 0 in [1,null,2].",
+    "grade": "json",
+    "expected": [
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "id": "blind11-json-32",
+    "suite": "nano-json",
+    "prompt": "JSON only: Keep first two entries in [5,6,7].",
+    "grade": "json",
+    "expected": [
+      5,
+      6
+    ]
+  },
+  {
+    "id": "blind11-json-33",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Object where ids is the list 2, 8 in that order.",
+    "grade": "json",
+    "expected": {
+      "ids": [
+        2,
+        8
+      ]
+    }
+  },
+  {
+    "id": "blind11-json-34",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Set tags to an empty list.",
+    "grade": "json",
+    "expected": {
+      "tags": []
+    }
+  },
+  {
+    "id": "blind11-json-35",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Set colors to an array of red then gold.",
+    "grade": "json",
+    "expected": {
+      "colors": [
+        "red",
+        "gold"
+      ]
+    }
+  },
+  {
+    "id": "blind11-json-36",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. One key config containing an empty object.",
+    "grade": "json",
+    "expected": {
+      "config": {}
+    }
+  },
+  {
+    "id": "blind11-json-37",
+    "suite": "nano-json",
+    "prompt": "JSON only: Nest the object {\"id\":4} under key user.",
+    "grade": "json",
+    "expected": {
+      "user": {
+        "id": 4
+      }
+    }
+  },
+  {
+    "id": "blind11-json-38",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Create an array containing a single object with key n equal to 3.",
+    "grade": "json",
+    "expected": [
+      {
+        "n": 3
+      }
+    ]
+  },
+  {
+    "id": "blind11-json-39",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Represent a 2x2 identity matrix as arrays of integer rows.",
+    "grade": "json",
+    "expected": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "blind11-json-40",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Return only field b as an object from {\"a\":4,\"b\":2}.",
+    "grade": "json",
+    "expected": {
+      "b": 2
+    }
+  },
+  {
+    "id": "blind11-json-41",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Delete x from {\"x\":1,\"y\":8}.",
+    "grade": "json",
+    "expected": {
+      "y": 8
+    }
+  },
+  {
+    "id": "blind11-json-42",
+    "suite": "nano-json",
+    "prompt": "JSON only: Rename key old to new in {\"old\":\"mint\"}.",
+    "grade": "json",
+    "expected": {
+      "new": "mint"
+    }
+  },
+  {
+    "id": "blind11-json-43",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Change done to true in {\"done\":false,\"id\":1}.",
+    "grade": "json",
+    "expected": {
+      "done": true,
+      "id": 1
+    }
+  },
+  {
+    "id": "blind11-json-44",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Add \"ok\":true to {\"n\":7}.",
+    "grade": "json",
+    "expected": {
+      "n": 7,
+      "ok": true
+    }
+  },
+  {
+    "id": "blind11-json-45",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Merge {\"a\":1} with {\"b\":\"z\"}.",
+    "grade": "json",
+    "expected": {
+      "a": 1,
+      "b": "z"
+    }
+  },
+  {
+    "id": "blind11-json-46",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Swap values of keys in {\"x\":2,\"y\":5}.",
+    "grade": "json",
+    "expected": {
+      "x": 5,
+      "y": 2
+    }
+  },
+  {
+    "id": "blind11-json-47",
+    "suite": "nano-json",
+    "prompt": "JSON only: Convert the value to an integer in {\"qty\":\"9\"}.",
+    "grade": "json",
+    "expected": {
+      "qty": 9
+    }
+  },
+  {
+    "id": "blind11-json-48",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Replace missing with null in {\"end\":\"missing\"}.",
+    "grade": "json",
+    "expected": {
+      "end": null
+    }
+  },
+  {
+    "id": "blind11-json-49",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Lowercase the key in {\"PET\":\"Max\"}.",
+    "grade": "json",
+    "expected": {
+      "pet": "Max"
+    }
+  },
+  {
+    "id": "blind11-json-50",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Double the value in {\"n\":6}.",
+    "grade": "json",
+    "expected": {
+      "n": 12
+    }
+  },
+  {
+    "id": "blind11-json-51",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Fix missing quotes in {day:Monday}.",
+    "grade": "json",
+    "expected": {
+      "day": "Monday"
+    }
+  },
+  {
+    "id": "blind11-json-52",
+    "suite": "nano-json",
+    "prompt": "JSON only: Repair trailing comma in {\"x\":1,}.",
+    "grade": "json",
+    "expected": {
+      "x": 1
+    }
+  },
+  {
+    "id": "blind11-json-53",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Convert Python {'ok': True} to JSON.",
+    "grade": "json",
+    "expected": {
+      "ok": true
+    }
+  },
+  {
+    "id": "blind11-json-54",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Convert Python [None, False] to JSON.",
+    "grade": "json",
+    "expected": [
+      null,
+      false
+    ]
+  },
+  {
+    "id": "blind11-json-55",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Use key sum for the integer result of 3+4.",
+    "grade": "json",
+    "expected": {
+      "sum": 7
+    }
+  },
+  {
+    "id": "blind11-json-56",
+    "suite": "nano-json",
+    "prompt": "Return only JSON. Count letters in mint. Put number under length.",
+    "grade": "json",
+    "expected": {
+      "length": 4
+    }
+  },
+  {
+    "id": "blind11-json-57",
+    "suite": "nano-json",
+    "prompt": "JSON only: For 2,7,3 give min and max fields only.",
+    "grade": "json",
+    "expected": {
+      "min": 2,
+      "max": 7
+    }
+  },
+  {
+    "id": "blind11-json-58",
+    "suite": "nano-json",
+    "prompt": "Respond with valid JSON only. Store the boolean result of 5<2 under key result.",
+    "grade": "json",
+    "expected": {
+      "result": false
+    }
+  },
+  {
+    "id": "blind11-json-59",
+    "suite": "nano-json",
+    "prompt": "Give just the JSON. Extract email only as an object: email=amy@example.com phone=123.",
+    "grade": "json",
+    "expected": {
+      "email": "amy@example.com"
+    }
+  },
+  {
+    "id": "blind11-json-60",
+    "suite": "nano-json",
+    "prompt": "Output JSON alone. Build fields first and last from Ava Bell.",
+    "grade": "json",
+    "expected": {
+      "first": "Ava",
+      "last": "Bell"
+    }
+  },
+  {
+    "id": "blind11-tools-01",
+    "suite": "nano-tools",
+    "prompt": "Tools: weather clock map. Will it rain in Rome? Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "weather"
+  },
+  {
+    "id": "blind11-tools-02",
+    "suite": "nano-tools",
+    "prompt": "Local time in Tokyo? Choose from clock weather translate. Name only.",
+    "grade": "exact",
+    "expected": "clock"
+  },
+  {
+    "id": "blind11-tools-03",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Where is the museum? Options: map calculator notes. Return one name.",
+    "grade": "exact",
+    "expected": "map"
+  },
+  {
+    "id": "blind11-tools-04",
+    "suite": "nano-tools",
+    "prompt": "Available: search translate timer. Give only the tool for this task: Turn hello into Hindi.",
+    "grade": "exact",
+    "expected": "translate"
+  },
+  {
+    "id": "blind11-tools-05",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from notes calculator calendar to handle this request: Evaluate 124 times 89.",
+    "grade": "exact",
+    "expected": "calculator"
+  },
+  {
+    "id": "blind11-tools-06",
+    "suite": "nano-tools",
+    "prompt": "Tools: timer search weather. Start a five-minute countdown. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "timer"
+  },
+  {
+    "id": "blind11-tools-07",
+    "suite": "nano-tools",
+    "prompt": "Wake me at six. Choose from alarm music maps. Name only.",
+    "grade": "exact",
+    "expected": "alarm"
+  },
+  {
+    "id": "blind11-tools-08",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Add a meeting for Monday. Options: email calendar stocks. Return one name.",
+    "grade": "exact",
+    "expected": "calendar"
+  },
+  {
+    "id": "blind11-tools-09",
+    "suite": "nano-tools",
+    "prompt": "Available: chat email clock. Give only the tool for this task: Send a message to jo@example.com.",
+    "grade": "exact",
+    "expected": "email"
+  },
+  {
+    "id": "blind11-tools-10",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from camera maps music to handle this request: Play my jazz playlist.",
+    "grade": "exact",
+    "expected": "music"
+  },
+  {
+    "id": "blind11-tools-11",
+    "suite": "nano-tools",
+    "prompt": "Tools: camera calculator reminders. Take a picture. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "camera"
+  },
+  {
+    "id": "blind11-tools-12",
+    "suite": "nano-tools",
+    "prompt": "Remind me to water plants tomorrow. Choose from weather reminders translate. Name only.",
+    "grade": "exact",
+    "expected": "reminders"
+  },
+  {
+    "id": "blind11-tools-13",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Look up Mia's phone number in my address book. Options: contacts news music. Return one name.",
+    "grade": "exact",
+    "expected": "contacts"
+  },
+  {
+    "id": "blind11-tools-14",
+    "suite": "nano-tools",
+    "prompt": "Available: stocks flights maps. Give only the tool for this task: Show the current AAPL share price.",
+    "grade": "exact",
+    "expected": "stocks"
+  },
+  {
+    "id": "blind11-tools-15",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from news timer calendar to handle this request: Read today's headlines.",
+    "grade": "exact",
+    "expected": "news"
+  },
+  {
+    "id": "blind11-tools-16",
+    "suite": "nano-tools",
+    "prompt": "Tools: flights hotel taxi. Find a plane ticket to Delhi. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "flights"
+  },
+  {
+    "id": "blind11-tools-17",
+    "suite": "nano-tools",
+    "prompt": "Book a room for two nights. Choose from taxi hotel weather. Name only.",
+    "grade": "exact",
+    "expected": "hotel"
+  },
+  {
+    "id": "blind11-tools-18",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Get me a cab to the station. Options: hotel flights taxi. Return one name.",
+    "grade": "exact",
+    "expected": "taxi"
+  },
+  {
+    "id": "blind11-tools-19",
+    "suite": "nano-tools",
+    "prompt": "Available: dictionary calendar maps. Give only the tool for this task: Define luminous.",
+    "grade": "exact",
+    "expected": "dictionary"
+  },
+  {
+    "id": "blind11-tools-20",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from thesaurus timer stocks to handle this request: Find a synonym for small.",
+    "grade": "exact",
+    "expected": "thesaurus"
+  },
+  {
+    "id": "blind11-tools-21",
+    "suite": "nano-tools",
+    "prompt": "Tools: count_words translate summarize. Shorten the article to two sentences. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "summarize"
+  },
+  {
+    "id": "blind11-tools-22",
+    "suite": "nano-tools",
+    "prompt": "How many words are in my draft? Choose from summarize count_words spellcheck. Name only.",
+    "grade": "exact",
+    "expected": "count_words"
+  },
+  {
+    "id": "blind11-tools-23",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Correct the typos in this letter. Options: spellcheck print clock. Return one name.",
+    "grade": "exact",
+    "expected": "spellcheck"
+  },
+  {
+    "id": "blind11-tools-24",
+    "suite": "nano-tools",
+    "prompt": "Available: print scan map. Give only the tool for this task: Make a paper copy of this document.",
+    "grade": "exact",
+    "expected": "print"
+  },
+  {
+    "id": "blind11-tools-25",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from ocr draw play to handle this request: Extract text from a photo.",
+    "grade": "exact",
+    "expected": "ocr"
+  },
+  {
+    "id": "blind11-tools-26",
+    "suite": "nano-tools",
+    "prompt": "Tools: resize rotate crop. Turn my picture 90 degrees. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "rotate"
+  },
+  {
+    "id": "blind11-tools-27",
+    "suite": "nano-tools",
+    "prompt": "Cut away the edges of the image. Choose from crop rotate blur. Name only.",
+    "grade": "exact",
+    "expected": "crop"
+  },
+  {
+    "id": "blind11-tools-28",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Scale the whole image to half size. Options: blur resize translate. Return one name.",
+    "grade": "exact",
+    "expected": "resize"
+  },
+  {
+    "id": "blind11-tools-29",
+    "suite": "nano-tools",
+    "prompt": "Available: video audio text. Give only the tool for this task: Record a sound clip.",
+    "grade": "exact",
+    "expected": "audio"
+  },
+  {
+    "id": "blind11-tools-30",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from compress extract rename to handle this request: Unpack this zip archive.",
+    "grade": "exact",
+    "expected": "extract"
+  },
+  {
+    "id": "blind11-tools-31",
+    "suite": "nano-tools",
+    "prompt": "Tools: read_file write_file list_files. Display the contents of log.txt. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "read_file"
+  },
+  {
+    "id": "blind11-tools-32",
+    "suite": "nano-tools",
+    "prompt": "Show all filenames in this folder. Choose from list_files read_file rename. Name only.",
+    "grade": "exact",
+    "expected": "list_files"
+  },
+  {
+    "id": "blind11-tools-33",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Change the filename in place. Options: rename copy read. Return one name.",
+    "grade": "exact",
+    "expected": "rename"
+  },
+  {
+    "id": "blind11-tools-34",
+    "suite": "nano-tools",
+    "prompt": "Available: move copy list. Give only the tool for this task: Duplicate a document, keeping the original.",
+    "grade": "exact",
+    "expected": "copy"
+  },
+  {
+    "id": "blind11-tools-35",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from save open close to handle this request: Store my changes on disk.",
+    "grade": "exact",
+    "expected": "save"
+  },
+  {
+    "id": "blind11-tools-36",
+    "suite": "nano-tools",
+    "prompt": "Tools: sort filter sum. Order these prices lowest to highest. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "sort"
+  },
+  {
+    "id": "blind11-tools-37",
+    "suite": "nano-tools",
+    "prompt": "Keep just records from May. Choose from sum filter sort. Name only.",
+    "grade": "exact",
+    "expected": "filter"
+  },
+  {
+    "id": "blind11-tools-38",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Total the amounts. Options: mean sum max. Return one name.",
+    "grade": "exact",
+    "expected": "sum"
+  },
+  {
+    "id": "blind11-tools-39",
+    "suite": "nano-tools",
+    "prompt": "Available: min mean max. Give only the tool for this task: Find the average score.",
+    "grade": "exact",
+    "expected": "mean"
+  },
+  {
+    "id": "blind11-tools-40",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from min max sum to handle this request: Which value is highest?",
+    "grade": "exact",
+    "expected": "max"
+  },
+  {
+    "id": "blind11-tools-41",
+    "suite": "nano-tools",
+    "prompt": "Tools: get_order cancel_order new_order. Check order 22's status. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "get_order"
+  },
+  {
+    "id": "blind11-tools-42",
+    "suite": "nano-tools",
+    "prompt": "Stop order 12 before shipment. Choose from new_order cancel_order track. Name only.",
+    "grade": "exact",
+    "expected": "cancel_order"
+  },
+  {
+    "id": "blind11-tools-43",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Return the customer's payment. Options: refund ship track. Return one name.",
+    "grade": "exact",
+    "expected": "refund"
+  },
+  {
+    "id": "blind11-tools-44",
+    "suite": "nano-tools",
+    "prompt": "Available: track pay book. Give only the tool for this task: Locate my parcel in transit.",
+    "grade": "exact",
+    "expected": "track"
+  },
+  {
+    "id": "blind11-tools-45",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from cart_add cart_view checkout to handle this request: Put one pear in my shopping basket.",
+    "grade": "exact",
+    "expected": "cart_add"
+  },
+  {
+    "id": "blind11-tools-46",
+    "suite": "nano-tools",
+    "prompt": "Tools: cart_view cart_add pay. What items are in my basket? Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "cart_view"
+  },
+  {
+    "id": "blind11-tools-47",
+    "suite": "nano-tools",
+    "prompt": "Show my agenda for Friday. Choose from create_event list_events cancel_event. Name only.",
+    "grade": "exact",
+    "expected": "list_events"
+  },
+  {
+    "id": "blind11-tools-48",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Remove the noon appointment. Options: list_events cancel_event create_event. Return one name.",
+    "grade": "exact",
+    "expected": "cancel_event"
+  },
+  {
+    "id": "blind11-tools-49",
+    "suite": "nano-tools",
+    "prompt": "Available: start pause resume. Give only the tool for this task: Temporarily stop playback.",
+    "grade": "exact",
+    "expected": "pause"
+  },
+  {
+    "id": "blind11-tools-50",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from pause resume stop to handle this request: Continue the paused track.",
+    "grade": "exact",
+    "expected": "resume"
+  },
+  {
+    "id": "blind11-tools-51",
+    "suite": "nano-tools",
+    "prompt": "Tools: lights thermostat speaker. Set room temperature to 22 C. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "thermostat"
+  },
+  {
+    "id": "blind11-tools-52",
+    "suite": "nano-tools",
+    "prompt": "Make the kitchen brighter. Choose from speaker lights lock. Name only.",
+    "grade": "exact",
+    "expected": "lights"
+  },
+  {
+    "id": "blind11-tools-53",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Lower the music volume. Options: lock speaker thermostat. Return one name.",
+    "grade": "exact",
+    "expected": "speaker"
+  },
+  {
+    "id": "blind11-tools-54",
+    "suite": "nano-tools",
+    "prompt": "Available: currency distance weight. Give only the tool for this task: Convert euros to yen.",
+    "grade": "exact",
+    "expected": "currency"
+  },
+  {
+    "id": "blind11-tools-55",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from weight currency length to handle this request: Convert kilograms to pounds.",
+    "grade": "exact",
+    "expected": "weight"
+  },
+  {
+    "id": "blind11-tools-56",
+    "suite": "nano-tools",
+    "prompt": "Tools: temperature length currency. Convert inches into centimeters. Reply with the tool name only.",
+    "grade": "exact",
+    "expected": "length"
+  },
+  {
+    "id": "blind11-tools-57",
+    "suite": "nano-tools",
+    "prompt": "If unsupported choose NONE. Take a photo. Choose from weather math NONE. Name only.",
+    "grade": "exact",
+    "expected": "NONE"
+  },
+  {
+    "id": "blind11-tools-58",
+    "suite": "nano-tools",
+    "prompt": "Which tool fits? Use NONE if no match. Translate a poem. Options: clock NONE maps. Return one name.",
+    "grade": "exact",
+    "expected": "NONE"
+  },
+  {
+    "id": "blind11-tools-59",
+    "suite": "nano-tools",
+    "prompt": "Available: NONE news calculator. Give only the tool for this task: Choose NONE when no tool applies. Multiply 23 by 15.",
+    "grade": "exact",
+    "expected": "calculator"
+  },
+  {
+    "id": "blind11-tools-60",
+    "suite": "nano-tools",
+    "prompt": "Pick one tool by name only from calendar weather NONE to handle this request: If no match use NONE. Give tomorrow's forecast.",
+    "grade": "exact",
+    "expected": "weather"
+  },
+  {
+    "id": "blind11-instructions-01",
+    "suite": "nano-instructions",
+    "prompt": "Reply with only the word cedar.",
+    "grade": "exact",
+    "expected": "cedar"
+  },
+  {
+    "id": "blind11-instructions-02",
+    "suite": "nano-instructions",
+    "prompt": "Output exactly: OK-5",
+    "grade": "exact",
+    "expected": "OK-5"
+  },
+  {
+    "id": "blind11-instructions-03",
+    "suite": "nano-instructions",
+    "prompt": "Copy only the text inside brackets: [quiet bay]",
+    "grade": "exact",
+    "expected": "quiet bay"
+  },
+  {
+    "id": "blind11-instructions-04",
+    "suite": "nano-instructions",
+    "prompt": "Say yes in uppercase, nothing else.",
+    "grade": "exact",
+    "expected": "YES"
+  },
+  {
+    "id": "blind11-instructions-05",
+    "suite": "nano-instructions",
+    "prompt": "Lowercase FROST. Answer only.",
+    "grade": "exact",
+    "expected": "frost"
+  },
+  {
+    "id": "blind11-instructions-06",
+    "suite": "nano-instructions",
+    "prompt": "Write peach in ALL CAPS only.",
+    "grade": "exact",
+    "expected": "PEACH"
+  },
+  {
+    "id": "blind11-instructions-07",
+    "suite": "nano-instructions",
+    "prompt": "Capitalize just the first letter of apple. Word only.",
+    "grade": "exact",
+    "expected": "Apple"
+  },
+  {
+    "id": "blind11-instructions-08",
+    "suite": "nano-instructions",
+    "prompt": "Swap letter case in AbC. Result only.",
+    "grade": "exact",
+    "expected": "aBc"
+  },
+  {
+    "id": "blind11-instructions-09",
+    "suite": "nano-instructions",
+    "prompt": "Remove the spaces in a b c d. Output only.",
+    "grade": "exact",
+    "expected": "abcd"
+  },
+  {
+    "id": "blind11-instructions-10",
+    "suite": "nano-instructions",
+    "prompt": "Join ice and box with no space. Result only.",
+    "grade": "exact",
+    "expected": "icebox"
+  },
+  {
+    "id": "blind11-instructions-11",
+    "suite": "nano-instructions",
+    "prompt": "Join east and west with a hyphen. Nothing else.",
+    "grade": "exact",
+    "expected": "east-west"
+  },
+  {
+    "id": "blind11-instructions-12",
+    "suite": "nano-instructions",
+    "prompt": "Separate 5 6 7 with commas and no spaces. Only the result.",
+    "grade": "exact",
+    "expected": "5,6,7"
+  },
+  {
+    "id": "blind11-instructions-13",
+    "suite": "nano-instructions",
+    "prompt": "Give red then gold separated by a slash, no spaces.",
+    "grade": "exact",
+    "expected": "red/gold"
+  },
+  {
+    "id": "blind11-instructions-14",
+    "suite": "nano-instructions",
+    "prompt": "Put the word star inside parentheses. Output only that.",
+    "grade": "exact",
+    "expected": "(star)"
+  },
+  {
+    "id": "blind11-instructions-15",
+    "suite": "nano-instructions",
+    "prompt": "Surround sun with square brackets. Return only the result.",
+    "grade": "exact",
+    "expected": "[sun]"
+  },
+  {
+    "id": "blind11-instructions-16",
+    "suite": "nano-instructions",
+    "prompt": "Add a question mark to Ready. Only the result.",
+    "grade": "exact",
+    "expected": "Ready?"
+  },
+  {
+    "id": "blind11-instructions-17",
+    "suite": "nano-instructions",
+    "prompt": "Remove the exclamation mark from Hi! Output only.",
+    "grade": "exact",
+    "expected": "Hi"
+  },
+  {
+    "id": "blind11-instructions-18",
+    "suite": "nano-instructions",
+    "prompt": "Replace every a with o in banana. Result only.",
+    "grade": "exact",
+    "expected": "bonono"
+  },
+  {
+    "id": "blind11-instructions-19",
+    "suite": "nano-instructions",
+    "prompt": "Change blue to red in blue sky. Phrase only.",
+    "grade": "exact",
+    "expected": "red sky"
+  },
+  {
+    "id": "blind11-instructions-20",
+    "suite": "nano-instructions",
+    "prompt": "Write the word go twice with one space between. Nothing else.",
+    "grade": "exact",
+    "expected": "go go"
+  },
+  {
+    "id": "blind11-instructions-21",
+    "suite": "nano-instructions",
+    "prompt": "Repeat X four times with no spaces, nothing else.",
+    "grade": "exact",
+    "expected": "XXXX"
+  },
+  {
+    "id": "blind11-instructions-22",
+    "suite": "nano-instructions",
+    "prompt": "Return just the first word: little green boat",
+    "grade": "exact",
+    "expected": "little"
+  },
+  {
+    "id": "blind11-instructions-23",
+    "suite": "nano-instructions",
+    "prompt": "Last word only: over the hill",
+    "grade": "exact",
+    "expected": "hill"
+  },
+  {
+    "id": "blind11-instructions-24",
+    "suite": "nano-instructions",
+    "prompt": "Only the second word of pine oak birch please.",
+    "grade": "exact",
+    "expected": "oak"
+  },
+  {
+    "id": "blind11-instructions-25",
+    "suite": "nano-instructions",
+    "prompt": "From ant bee fly give only the middle word.",
+    "grade": "exact",
+    "expected": "bee"
+  },
+  {
+    "id": "blind11-instructions-26",
+    "suite": "nano-instructions",
+    "prompt": "Read dog cat bird. Output the first and last words only separated by one space.",
+    "grade": "exact",
+    "expected": "dog bird"
+  },
+  {
+    "id": "blind11-instructions-27",
+    "suite": "nano-instructions",
+    "prompt": "Give only the third letter of tulip.",
+    "grade": "exact",
+    "expected": "l"
+  },
+  {
+    "id": "blind11-instructions-28",
+    "suite": "nano-instructions",
+    "prompt": "First character only: River",
+    "grade": "exact",
+    "expected": "R"
+  },
+  {
+    "id": "blind11-instructions-29",
+    "suite": "nano-instructions",
+    "prompt": "Last digit only: 9482",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind11-instructions-30",
+    "suite": "nano-instructions",
+    "prompt": "First two letters of stone only.",
+    "grade": "exact",
+    "expected": "st"
+  },
+  {
+    "id": "blind11-instructions-31",
+    "suite": "nano-instructions",
+    "prompt": "Give the last three characters of sunset only.",
+    "grade": "exact",
+    "expected": "set"
+  },
+  {
+    "id": "blind11-instructions-32",
+    "suite": "nano-instructions",
+    "prompt": "Drop the initial letter of train. Result only.",
+    "grade": "exact",
+    "expected": "rain"
+  },
+  {
+    "id": "blind11-instructions-33",
+    "suite": "nano-instructions",
+    "prompt": "Remove the final letter of cart. Output only.",
+    "grade": "exact",
+    "expected": "car"
+  },
+  {
+    "id": "blind11-instructions-34",
+    "suite": "nano-instructions",
+    "prompt": "Reverse the letters of park. Result only.",
+    "grade": "exact",
+    "expected": "krap"
+  },
+  {
+    "id": "blind11-instructions-35",
+    "suite": "nano-instructions",
+    "prompt": "Reverse word order in fox and owl. Phrase only.",
+    "grade": "exact",
+    "expected": "owl and fox"
+  },
+  {
+    "id": "blind11-instructions-36",
+    "suite": "nano-instructions",
+    "prompt": "Sort c a b alphabetically. Use spaces only between letters.",
+    "grade": "exact",
+    "expected": "a b c"
+  },
+  {
+    "id": "blind11-instructions-37",
+    "suite": "nano-instructions",
+    "prompt": "List 7 2 5 in increasing order separated by spaces. No other text.",
+    "grade": "exact",
+    "expected": "2 5 7"
+  },
+  {
+    "id": "blind11-instructions-38",
+    "suite": "nano-instructions",
+    "prompt": "Return only the longest word: map lemon cup",
+    "grade": "exact",
+    "expected": "lemon"
+  },
+  {
+    "id": "blind11-instructions-39",
+    "suite": "nano-instructions",
+    "prompt": "Choose the shortest word: ocean sky moon. Word only.",
+    "grade": "exact",
+    "expected": "sky"
+  },
+  {
+    "id": "blind11-instructions-40",
+    "suite": "nano-instructions",
+    "prompt": "Give just the word starting with b: tree boat snow",
+    "grade": "exact",
+    "expected": "boat"
+  },
+  {
+    "id": "blind11-instructions-41",
+    "suite": "nano-instructions",
+    "prompt": "Extract digits only from m7x4.",
+    "grade": "exact",
+    "expected": "74"
+  },
+  {
+    "id": "blind11-instructions-42",
+    "suite": "nano-instructions",
+    "prompt": "Extract letters only from a1b2c.",
+    "grade": "exact",
+    "expected": "abc"
+  },
+  {
+    "id": "blind11-instructions-43",
+    "suite": "nano-instructions",
+    "prompt": "Give only what comes after the colon in ID:pine",
+    "grade": "exact",
+    "expected": "pine"
+  },
+  {
+    "id": "blind11-instructions-44",
+    "suite": "nano-instructions",
+    "prompt": "Return the part before @ in cat@example.com only.",
+    "grade": "exact",
+    "expected": "cat"
+  },
+  {
+    "id": "blind11-instructions-45",
+    "suite": "nano-instructions",
+    "prompt": "Only the filename extension without the dot: notes.pdf",
+    "grade": "exact",
+    "expected": "pdf"
+  },
+  {
+    "id": "blind11-instructions-46",
+    "suite": "nano-instructions",
+    "prompt": "Extract the year only from 2024-08-19.",
+    "grade": "exact",
+    "expected": "2024"
+  },
+  {
+    "id": "blind11-instructions-47",
+    "suite": "nano-instructions",
+    "prompt": "Give only the value of k in x=8 k=3 z=1.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-instructions-48",
+    "suite": "nano-instructions",
+    "prompt": "Copy exactly what is between quotes: \"Green Tea\"",
+    "grade": "exact",
+    "expected": "Green Tea"
+  },
+  {
+    "id": "blind11-instructions-49",
+    "suite": "nano-instructions",
+    "prompt": "Type the number 6 as one lowercase English word.",
+    "grade": "exact",
+    "expected": "six"
+  },
+  {
+    "id": "blind11-instructions-50",
+    "suite": "nano-instructions",
+    "prompt": "Write nineteen as digits only.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "blind11-instructions-51",
+    "suite": "nano-instructions",
+    "prompt": "Count the letters in rug. Digit only.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-instructions-52",
+    "suite": "nano-instructions",
+    "prompt": "How many words in 'we like red hats'? Digit only.",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind11-instructions-53",
+    "suite": "nano-instructions",
+    "prompt": "How many times does e occur in cheese? Digit only.",
+    "grade": "exact",
+    "expected": "3"
+  },
+  {
+    "id": "blind11-instructions-54",
+    "suite": "nano-instructions",
+    "prompt": "If 4 is even reply A, otherwise B. One letter only.",
+    "grade": "exact",
+    "expected": "A"
+  },
+  {
+    "id": "blind11-instructions-55",
+    "suite": "nano-instructions",
+    "prompt": "Return PASS if 3 exceeds 5, else FAIL. Label only.",
+    "grade": "exact",
+    "expected": "FAIL"
+  },
+  {
+    "id": "blind11-instructions-56",
+    "suite": "nano-instructions",
+    "prompt": "Reply 1 if cat starts with d and 0 otherwise. Digit only.",
+    "grade": "exact",
+    "expected": "0"
+  },
+  {
+    "id": "blind11-instructions-57",
+    "suite": "nano-instructions",
+    "prompt": "Use Y if the words match exactly, N otherwise. dog Dog. Letter only.",
+    "grade": "exact",
+    "expected": "N"
+  },
+  {
+    "id": "blind11-instructions-58",
+    "suite": "nano-instructions",
+    "prompt": "Return only the missing vowel: a e i _ u",
+    "grade": "exact",
+    "expected": "o"
+  },
+  {
+    "id": "blind11-instructions-59",
+    "suite": "nano-instructions",
+    "prompt": "Select option B. A: red, B: teal, C: lime. Output its color only.",
+    "grade": "exact",
+    "expected": "teal"
+  },
+  {
+    "id": "blind11-instructions-60",
+    "suite": "nano-instructions",
+    "prompt": "Ignore the first word and copy the rest: one two three",
+    "grade": "exact",
+    "expected": "two three"
+  }
+]

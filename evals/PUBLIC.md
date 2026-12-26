@@ -21,8 +21,8 @@ independently of the model selected by the worker.
 Preparation downloads missing data into ignored `local/public/`. It checks
 SHA-256 pins before saving. Check and inference read only cached datasets.
 Check verifies the packet, not the availability of weights or Metal.
-Choose a fresh report filename. The run reports completion only after all
-three arms finish. A low model score is a measurement, not a runner error.
+Choose a fresh report filename. The run reports completion only after every
+requested arm has a result. A low model score is a measurement, not a runner error.
 The report contains untrusted model replies. Keep it private.
 
 The Axiom training artifacts are local and do not ship with a clone.
@@ -73,6 +73,40 @@ or code are executed. The prompt and ID digest is
 Keep this packet out of training and checkpoint selection. Once inspected
 for improvements it becomes regression material. Use fresh independent
 tasks for subsequent claims of generalization.
+
+## Compare Nano 1.1 against all four baselines
+
+Set `NANO11_SHA256` to the SHA-256 of the final export selected on development
+data. The worker verifies `local/nano/1.1/model.safetensors` against that digest.
+`--nano11` includes both original pilots, the external Qwen reference and the
+original [Nano 1.0 checkpoint](../model/nano/RESULTS.md). Both Nano workers
+use the pinned `model/nano` runtime. Do not pass `--nano` with `--nano11`.
+
+```sh
+./axiom bench --public --blind11 --check
+./axiom bench --public --expanded --nano11 "$NANO11_SHA256" --output local/public/nano11-expanded.json
+./axiom bench --public --transfer --nano11 "$NANO11_SHA256" --output local/public/nano11-transfer.json
+./axiom bench --public --blind11 --nano11 "$NANO11_SHA256" --output local/public/nano11-blind.json
+```
+
+The 70 public and 48 previous transfer tasks are regression measures.
+The [blind packet](blind11.py) has 60 fresh cases per category, 480 in
+total. It always runs all five models from scratch. Each model receives
+only IDs and prompts. Record the first result separately and keep the blind
+packet out of training, prompt engineering and checkpoint selection. Its
+ordered prompt and ID digest is
+`1d0f71682aab3e05b9aaea349561eba6c668eda9420895bc6d30684f4e7c242e`.
+
+For `--expanded` and `--transfer` only, add `--reuse-nano10` to resume from
+the four completed baseline arms. This opt-in mode requires the exact private
+`local/public/nano-expanded.json` or `local/public/nano-transfer.json` pinned in
+[public.py](public.py). It checks the file digest, ordered prompts, decoding
+settings and grading modules, preserves the original answers and grades, and
+runs only Nano 1.1. The report's `reused` field records the previous model IDs,
+file, digest and original module hashes. Timings in reused rows belong to the
+earlier runs. To check the inputs without inference, replace `--output PATH`
+with `--check`. If the pinned reports are unavailable, omit `--reuse-nano10`
+to rerun all five arms.
 
 ## Local results for the original 21 cases
 

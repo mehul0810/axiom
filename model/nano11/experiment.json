@@ -1,0 +1,182 @@
+{
+  "categories": {
+    "education": {
+      "examples": 269761,
+      "rejected": {
+        "fragment": 1430
+      },
+      "targets": 20000358
+    },
+    "execution": {
+      "examples": 155118,
+      "rejected": {},
+      "targets": 15000212
+    },
+    "format": {
+      "examples": 141267,
+      "rejected": {},
+      "targets": 8000078
+    },
+    "implementation": {
+      "examples": 151789,
+      "rejected": {},
+      "targets": 20000298
+    },
+    "logic": {
+      "examples": 213711,
+      "rejected": {},
+      "targets": 10000103
+    },
+    "math": {
+      "examples": 567841,
+      "rejected": {
+        "excluded": 1
+      },
+      "targets": 15000059
+    },
+    "retrieval": {
+      "examples": 11401,
+      "rejected": {},
+      "targets": 5000503
+    },
+    "schema": {
+      "examples": 83112,
+      "rejected": {},
+      "targets": 7000238
+    }
+  },
+  "excluded_prompts": 598,
+  "exclusion_sha256": "59a21d2afd9645ae4471b1a3ee1c469a940c803d3840eb0a631942ad10ff41dd",
+  "files": {
+    "dev-education.npy": "5777526ad1b593a30c0cc569503f48eb90d2a53a33bf59ee2761161a05d483b8",
+    "dev-execution.npy": "4e6ce10be8b7109adaa8993c33c9d8a31b755b79f13cd0fdefde932d857b25a5",
+    "dev-format.npy": "600723a05f87bcced53942bc387f666ff808c07f287c3960eb9a894d807305be",
+    "dev-implementation.npy": "a7519733ba49226f7dbc182d0c91646e80c812d100eeaeee05d650272e70a911",
+    "dev-logic.npy": "457bf6e83e1f3cac155a206d9d5c668de6cc917a800b92ebb578b0858f89e0c9",
+    "dev-math.npy": "09eed96b28e7b6edfc2f0c07e25d77224924fd3d1fcfb4a2396dd9b705bfca2e",
+    "dev-retrieval.npy": "a232bdccc5e841a2a3caf2ce6e133182d05867ded403e1b7f370b8dd07a5126a",
+    "dev-schema.npy": "63b4b7121fdbbb9deb9d643aaf2d5cc5a38c6a8de26281953b1246579e1dc3a2",
+    "train-1024.npy": "96da115a7a42f886a719a402e5700f3f4edd0de9d4159f2b5850375ece8dd7e2",
+    "train-2048.npy": "d33b5c84e71aa7c9ed58f2a3cc75d4db85dbc13a96db627b5c082099a44aaf01",
+    "train-256.npy": "e7f819bb4d3d429058e4a0e803b6e0ec32caa6508ae041f4d37aa1fa11239706",
+    "train-512.npy": "3a735caef3db5f2022d74a69729b2c1bc0acc7158248c8c86510c45b5a6d83b5"
+  },
+  "pools": {
+    "education": {
+      "files": {
+        "articles.txt": "0701027604b32bbf27237c416c94b443886a28055f4dd018c54a8754fe1b4b3d",
+        "education": "8be8982ab5cec45bea140eed8db95965730b5d12528775a45456c973ed3dfe61"
+      },
+      "sources": {
+        "collect.py": "9282897c323f78503da36dc39d0185ce8c652ddb9878fc98fb3b611a1a4067bd",
+        "sources.py": "f6a97f9f42a2b75fd5034b390122bc7adc653ace335b78574b3ca79b19e324e3"
+      },
+      "stats": {
+        "education": {
+          "duplicates": 0,
+          "max_size": 511,
+          "oversized": 37,
+          "rows": 274982,
+          "targets": 20800035
+        }
+      }
+    },
+    "lessons": {
+      "files": {
+        "format": "a0984b8a1e313f14a27f8c11bd511648c0e307771db38a32418f34557ddc4d3a",
+        "logic": "a317d181ae72576b565d7b855be4b699f5877c1f0c1c4881710dac4b8c5ee860",
+        "math": "8584c10269015b98b515d1d932515e1da6e352ba171c33106dca9d72ba61db2c",
+        "schema": "c57ee624d17e547eba887ab0501fb39d79cd88e3e1c5c4d6d0b0a7f0b9ba2ffe"
+      },
+      "sources": {
+        "collect.py": "9282897c323f78503da36dc39d0185ce8c652ddb9878fc98fb3b611a1a4067bd",
+        "lessons.py": "00f980fd119e149c6938e1d3c6528adb33c3529b3fe87d2b495353004e0eca22",
+        "sources.py": "f6a97f9f42a2b75fd5034b390122bc7adc653ace335b78574b3ca79b19e324e3"
+      },
+      "stats": {
+        "format": {
+          "duplicates": 26,
+          "max_size": 104,
+          "oversized": 0,
+          "rows": 146928,
+          "targets": 8320076
+        },
+        "logic": {
+          "duplicates": 122,
+          "max_size": 78,
+          "oversized": 0,
+          "rows": 222266,
+          "targets": 10400007
+        },
+        "math": {
+          "duplicates": 202963,
+          "max_size": 52,
+          "oversized": 0,
+          "rows": 590591,
+          "targets": 15600018
+        },
+        "schema": {
+          "duplicates": 23142,
+          "max_size": 168,
+          "oversized": 0,
+          "rows": 86447,
+          "targets": 7280048
+        }
+      }
+    },
+    "programs": {
+      "files": {
+        "execution": "95c28fb6473496892600faab208ba64064bfa8c0ac5afbb8ba86a20ad93a870f",
+        "implementation": "4245ba67af9ec37bc00fdd8977834f0742fa11b04a945e9e1c2137276e6ef207",
+        "retrieval": "87b461c39ff2debdd5f11e9483f561a02355c348a65fbbd9b2df00855b456d0d"
+      },
+      "sources": {
+        "collect.py": "9282897c323f78503da36dc39d0185ce8c652ddb9878fc98fb3b611a1a4067bd",
+        "programs.py": "a269eba0d4c77a96447ae040b5c00d87efd0e4eb1fc681e90f832f6a55af7b8e",
+        "sources.py": "f6a97f9f42a2b75fd5034b390122bc7adc653ace335b78574b3ca79b19e324e3"
+      },
+      "stats": {
+        "execution": {
+          "duplicates": 4362,
+          "max_size": 215,
+          "oversized": 0,
+          "rows": 161316,
+          "targets": 15600078
+        },
+        "implementation": {
+          "duplicates": 41247,
+          "max_size": 302,
+          "oversized": 0,
+          "rows": 157863,
+          "targets": 20800097
+        },
+        "retrieval": {
+          "duplicates": 0,
+          "max_size": 1062,
+          "oversized": 0,
+          "rows": 11778,
+          "targets": 5200369
+        }
+      }
+    }
+  },
+  "preparation": "cb09e2392b9967fea42362b0e6f87f2bd4785162307136aea88029ecde2918f5",
+  "stages": {
+    "1024": {
+      "targets": 20000524,
+      "windows": 19851
+    },
+    "2048": {
+      "targets": 10000740,
+      "windows": 4957
+    },
+    "256": {
+      "targets": 25000254,
+      "windows": 100693
+    },
+    "512": {
+      "targets": 45000331,
+      "windows": 89746
+    }
+  }
+}

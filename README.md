@@ -12,6 +12,11 @@ research model trained from random weights on verified short instructions.
 Use `./axiom nano` for local single-turn inference. It has no Qwen dependency
 and does not change the model used by `./axiom chat`.
 
+[Axiom Nano 1.1](model/nano11/README.md) uses the same architecture with
+a 100M-target training curriculum. Select the local research checkpoint
+explicitly with `./axiom nano --version 1.1`. See its
+[evaluation and limitations](model/nano11/RESULTS.md).
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

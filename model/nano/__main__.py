@@ -1,4 +1,4 @@
-"""Run the local Axiom Nano 1.0 research checkpoint. No chat backend or tools."""
+"""Run the local Axiom Nano research checkpoint. No chat backend or tools."""
 import argparse
 import hashlib
 import json
@@ -67,18 +67,21 @@ def dev_cases(tok):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="axiom nano", description=__doc__)
+    parser.add_argument("--version", choices=("1.0", "1.1"), default="1.0",
+                        help="select an independent local Nano checkpoint (default 1.0)")
     parser.add_argument("prompt", nargs="?")
     parser.add_argument("--max-tokens", type=int, default=96)
     parser.add_argument("--check", action="store_true", help="verify export and runtime offline")
-    parser.add_argument("--dev", action="store_true", help="score all 1,024 familiar-template dev cases")
+    parser.add_argument("--dev", action="store_true", help="score the original 1,024 Nano 1.0 development cases")
     args = parser.parse_args(argv)
     if sum((args.check, args.dev, args.prompt is not None)) != 1:
         parser.error("Choose a prompt, --check or --dev.")
     if not 1 <= args.max_tokens <= 384:
         parser.error("--max-tokens must be between 1 and 384.")
-    meta = verify(EXPORT)
+    folder = EXPORT if args.version=="1.0" else BASE/"1.1"
+    meta = verify(folder)
     if args.check:
-        print("Axiom Nano 1.0", meta["params"], meta["sha256"])
+        print("Axiom Nano", args.version, meta["params"], meta["sha256"])
         return
     tok = Tokenizer()
     if not args.dev:
@@ -87,7 +90,7 @@ def main(argv=None):
         import mlx.core as mx
         from .model import Decoder
         net = Decoder("fp16")
-        net.load_weights(str(EXPORT/"model.safetensors"), strict=True)
+        net.load_weights(str(folder/"model.safetensors"), strict=True)
         net.eval()
         mx.eval(net.parameters())
         if args.dev:

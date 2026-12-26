@@ -13,6 +13,9 @@ LOCAL = ROOT / "local"
 CONTEXT = 2048
 CAP = 384
 NANO = "axiom-nano-1.0"
+NANO11 = "axiom-nano-1.1"
+NANO_VERSIONS = {NANO: "1.0", NANO11: "1.1"}
+NANO10_SHA256 = "5760b146630aa01c2e4ba35714e0accfa8b13d15d69977b26e1954fa9cc2121e"
 MODELS = ("axiom65", "axiom156", "qwen35-4b")
 # From archive/scratch-experiments model/pilot_evaluation and the two
 # matched post-supervision checkpoints. Never import an arbitrary model path.
@@ -36,25 +39,29 @@ def verified(path, sha):
     return data
 
 
-def nano_weights(digest):
+def nano_weights(digest, key=NANO):
+    if key not in NANO_VERSIONS:
+        raise ValueError("Unknown Nano version")
     if not digest or not re.fullmatch("[0-9a-f]{64}", digest):
         raise ValueError("Nano requires the expected lowercase SHA-256")
-    return verified(LOCAL / "nano/1.0/model.safetensors", digest)
+    if key == NANO11 and digest in (NANO10_SHA256, CHECKPOINTS["axiom65"][1]):
+        raise ValueError("Nano 1.1 cannot reuse baseline weights")
+    return verified(LOCAL / "nano" / NANO_VERSIONS[key] / "model.safetensors", digest)
 
 
 def axiom(key, stage, mx, nano=None):
-    pilot = "axiom65" if key == NANO else key
+    pilot = "axiom65" if key in NANO_VERSIONS else key
     params, digest, config = CHECKPOINTS[pilot]
     size = pilot.removeprefix("axiom")
-    runtime = LOCAL / "pilot-variants" / (size + "m")
+    runtime = ROOT / "model/nano" if key in NANO_VERSIONS else LOCAL / "pilot-variants" / (size + "m")
     files = dict(PINS, **{"config.json": config})
     for name, sha in files.items():
         (stage / name).write_bytes(verified(runtime / name, sha))
-    if key == NANO:
+    if key in NANO_VERSIONS:
         # A training export may be replaced while a comparison is running.
         digest = nano
         weights = stage / "model.safetensors"
-        weights.write_bytes(nano_weights(digest))
+        weights.write_bytes(nano_weights(digest, key))
     else:
         weights = LOCAL / ("pilot" + size) / "foundation/model.safetensors"
         with weights.open("rb") as stream:
@@ -117,7 +124,7 @@ def reference(mx):
 
 
 def run(key, prompts, nano=None):
-    if (key not in MODELS and key != NANO) or (key == NANO) != bool(nano):
+    if (key not in MODELS and key not in NANO_VERSIONS) or (key in NANO_VERSIONS) != bool(nano):
         raise ValueError("Unknown benchmark model")
     sys.path[:0] = [str(ROOT), str(ROOT / "src")]
     from axiom_resources import Planner, model_session
