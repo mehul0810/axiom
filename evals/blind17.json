@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "blind17-reading-001",
+    "suite": "blind17-reading",
+    "prompt": "Omar drives the blue van. The blue van serves York and the red van serves Leeds. Which city does Omar serve? Reply with only the city.",
+    "grade": "exact",
+    "expected": "York"
+  },
+  {
+    "id": "blind17-reading-002",
+    "suite": "blind17-reading",
+    "prompt": "Omar drives the red van. The blue van serves York and the red van serves Leeds. Which city does Omar serve? Reply with only the city.",
+    "grade": "exact",
+    "expected": "Leeds"
+  },
+  {
+    "id": "blind17-reading-003",
+    "suite": "blind17-reading",
+    "prompt": "The poet hired a guide. Mira and Luca are both here. Mira is the poet. Who hired the guide? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Mira"
+  },
+  {
+    "id": "blind17-reading-004",
+    "suite": "blind17-reading",
+    "prompt": "The poet hired a guide. Mira and Luca are both here. Luca is the poet. Who hired the guide? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Luca"
+  },
+  {
+    "id": "blind17-reading-005",
+    "suite": "blind17-reading",
+    "prompt": "Ivy left a note in the case. The case is inside the trunk. Which contains the note, the trunk or the basket? Reply with only one word.",
+    "grade": "exact",
+    "expected": "trunk"
+  },
+  {
+    "id": "blind17-reading-006",
+    "suite": "blind17-reading",
+    "prompt": "Ivy left a note in the case. The case is inside the basket. Which contains the note, the trunk or the basket? Reply with only one word.",
+    "grade": "exact",
+    "expected": "basket"
+  },
+  {
+    "id": "blind17-reading-007",
+    "suite": "blind17-reading",
+    "prompt": "The clinic is on Pine Street. The library is on Oak Street. Jen works at the clinic. Which street does Jen work on? Reply with only the street name without Street.",
+    "grade": "exact",
+    "expected": "Pine"
+  },
+  {
+    "id": "blind17-reading-008",
+    "suite": "blind17-reading",
+    "prompt": "The clinic is on Pine Street. The library is on Oak Street. Jen works at the library. Which street does Jen work on? Reply with only the street name without Street.",
+    "grade": "exact",
+    "expected": "Oak"
+  },
+  {
+    "id": "blind17-reading-009",
+    "suite": "blind17-reading",
+    "prompt": "The violin belongs to Hugo. The flute belongs to Bea. Noor plays the flute. Who owns the instrument Noor plays? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Bea"
+  },
+  {
+    "id": "blind17-reading-010",
+    "suite": "blind17-reading",
+    "prompt": "The violin belongs to Hugo. The flute belongs to Bea. Noor plays the violin. Who owns the instrument Noor plays? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Hugo"
+  },
+  {
+    "id": "blind17-reading-011",
+    "suite": "blind17-reading",
+    "prompt": "The fox is our mascot. The fox wears a gold scarf and the wolf wears a green scarf. What color is our mascot's scarf? Reply with only the color.",
+    "grade": "exact",
+    "expected": "gold"
+  },
+  {
+    "id": "blind17-reading-012",
+    "suite": "blind17-reading",
+    "prompt": "The wolf is our mascot. The fox wears a gold scarf and the wolf wears a green scarf. What color is our mascot's scarf? Reply with only the color.",
+    "grade": "exact",
+    "expected": "green"
+  },
+  {
+    "id": "blind17-reading-013",
+    "suite": "blind17-reading",
+    "prompt": "Kay's brother is Nico. Nico's dog is Pip and his cat is Kit. What is the name of Kay's brother's cat? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Kit"
+  },
+  {
+    "id": "blind17-reading-014",
+    "suite": "blind17-reading",
+    "prompt": "Kay's brother is Nico. Nico's dog is Pip and his cat is Kit. What is the name of Kay's brother's dog? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Pip"
+  },
+  {
+    "id": "blind17-reading-015",
+    "suite": "blind17-reading",
+    "prompt": "The camera was packed by the pilot. The pilot reports to Fern. To whom does the person who packed the camera report? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Fern"
+  },
+  {
+    "id": "blind17-reading-016",
+    "suite": "blind17-reading",
+    "prompt": "The camera was packed by the pilot. The pilot reports to Otis. To whom does the person who packed the camera report? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Otis"
+  },
+  {
+    "id": "blind17-reading-017",
+    "suite": "blind17-reading",
+    "prompt": "Both trains stop at Harbor. The express leaves at noon, the local at dawn. Lex took the local. When did Lex leave? Reply with only one word.",
+    "grade": "exact",
+    "expected": "dawn"
+  },
+  {
+    "id": "blind17-reading-018",
+    "suite": "blind17-reading",
+    "prompt": "Both trains stop at Harbor. The express leaves at noon, the local at dawn. Lex took the express. When did Lex leave? Reply with only one word.",
+    "grade": "exact",
+    "expected": "noon"
+  },
+  {
+    "id": "blind17-reading-019",
+    "suite": "blind17-reading",
+    "prompt": "The winner chose the box marked A. Box B holds silk. Box A holds wool. Which fabric did the winner choose? Reply with only the fabric.",
+    "grade": "exact",
+    "expected": "wool"
+  },
+  {
+    "id": "blind17-reading-020",
+    "suite": "blind17-reading",
+    "prompt": "The winner chose the box marked B. Box B holds silk. Box A holds wool. Which fabric did the winner choose? Reply with only the fabric.",
+    "grade": "exact",
+    "expected": "silk"
+  },
+  {
+    "id": "blind17-reading-021",
+    "suite": "blind17-reading",
+    "prompt": "Ari invited only the drummer, who brought Lily. Whom did Ari's guest bring? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Lily"
+  },
+  {
+    "id": "blind17-reading-022",
+    "suite": "blind17-reading",
+    "prompt": "Ari invited only the drummer, who brought Jude. Whom did Ari's guest bring? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Jude"
+  },
+  {
+    "id": "blind17-reading-023",
+    "suite": "blind17-reading",
+    "prompt": "The nurse lives in Rome, the judge in Nice. Rex visits the home of the judge. In which city is the home Rex visits? Reply with only the city.",
+    "grade": "exact",
+    "expected": "Nice"
+  },
+  {
+    "id": "blind17-reading-024",
+    "suite": "blind17-reading",
+    "prompt": "The nurse lives in Rome, the judge in Nice. Rex visits the home of the nurse. In which city is the home Rex visits? Reply with only the city.",
+    "grade": "exact",
+    "expected": "Rome"
+  },
+  {
+    "id": "blind17-reading-025",
+    "suite": "blind17-reading",
+    "prompt": "The upstairs room is for chess and the downstairs room is for dance. The chess group meets on Friday and the other group on Monday. Which day is the upstairs meeting? Reply with only the day.",
+    "grade": "exact",
+    "expected": "Friday"
+  },
+  {
+    "id": "blind17-reading-026",
+    "suite": "blind17-reading",
+    "prompt": "The upstairs room is for chess and the downstairs room is for dance. The dance group meets on Friday and the other group on Monday. Which day is the upstairs meeting? Reply with only the day.",
+    "grade": "exact",
+    "expected": "Monday"
+  },
+  {
+    "id": "blind17-reading-027",
+    "suite": "blind17-reading",
+    "prompt": "The cabin key hangs in the same room as the map. The map is in the hall and the bell is in the study. Which room holds the key? Reply with only one word.",
+    "grade": "exact",
+    "expected": "hall"
+  },
+  {
+    "id": "blind17-reading-028",
+    "suite": "blind17-reading",
+    "prompt": "The cabin key hangs in the same room as the bell. The map is in the hall and the bell is in the study. Which room holds the key? Reply with only one word.",
+    "grade": "exact",
+    "expected": "study"
+  },
+  {
+    "id": "blind17-reading-029",
+    "suite": "blind17-reading",
+    "prompt": "Theo edits the bulletin. The bulletin editor interviews the captain. The captain is Rae. Whom does Theo interview? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Rae"
+  },
+  {
+    "id": "blind17-reading-030",
+    "suite": "blind17-reading",
+    "prompt": "Theo edits the bulletin. The bulletin editor interviews the captain. The captain is Bo. Whom does Theo interview? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Bo"
+  },
+  {
+    "id": "blind17-reading-031",
+    "suite": "blind17-reading",
+    "prompt": "My aunt sent a parcel to her neighbor's home. Her neighbor lives in Lima. To which city did she send the parcel? Reply with only the city.",
+    "grade": "exact",
+    "expected": "Lima"
+  },
+  {
+    "id": "blind17-reading-032",
+    "suite": "blind17-reading",
+    "prompt": "My aunt sent a parcel to her neighbor's home. Her neighbor lives in Oslo. To which city did she send the parcel? Reply with only the city.",
+    "grade": "exact",
+    "expected": "Oslo"
+  },
+  {
+    "id": "blind17-reading-033",
+    "suite": "blind17-reading",
+    "prompt": "Kim baked the pie that won first place. The first prize is a medal and the second is a mug. What did Kim win? Reply with only one word.",
+    "grade": "exact",
+    "expected": "medal"
+  },
+  {
+    "id": "blind17-reading-034",
+    "suite": "blind17-reading",
+    "prompt": "Kim baked the pie that won second place. The first prize is a medal and the second is a mug. What did Kim win? Reply with only one word.",
+    "grade": "exact",
+    "expected": "mug"
+  },
+  {
+    "id": "blind17-reading-035",
+    "suite": "blind17-reading",
+    "prompt": "The orchard supplies pears to the cafe and figs to the inn. Sol runs the inn. What fruit does the orchard supply to Sol's business? Reply with only the plural fruit name.",
+    "grade": "exact",
+    "expected": "figs"
+  },
+  {
+    "id": "blind17-reading-036",
+    "suite": "blind17-reading",
+    "prompt": "The orchard supplies pears to the cafe and figs to the inn. Sol runs the cafe. What fruit does the orchard supply to Sol's business? Reply with only the plural fruit name.",
+    "grade": "exact",
+    "expected": "pears"
+  },
+  {
+    "id": "blind17-reading-037",
+    "suite": "blind17-reading",
+    "prompt": "The team's coach is Nell and its captain is Gus. The coach picked the route. Who picked it? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Nell"
+  },
+  {
+    "id": "blind17-reading-038",
+    "suite": "blind17-reading",
+    "prompt": "The team's coach is Nell and its captain is Gus. The captain picked the route. Who picked it? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Gus"
+  },
+  {
+    "id": "blind17-reading-039",
+    "suite": "blind17-reading",
+    "prompt": "A bus makes exactly three stops in order, the pier, the park and the zoo. Ada boards at the pier and rides one stop. Where does she get off? Reply with only one word.",
+    "grade": "exact",
+    "expected": "park"
+  },
+  {
+    "id": "blind17-reading-040",
+    "suite": "blind17-reading",
+    "prompt": "A bus makes exactly three stops in order, the pier, the park and the zoo. Ada boards at the park and rides one stop. Where does she get off? Reply with only one word.",
+    "grade": "exact",
+    "expected": "zoo"
+  },
+  {
+    "id": "blind17-state-001",
+    "suite": "blind17-state",
+    "prompt": "Leah gives her hat to Miro. Miro passes it to Anya. Who has the hat now? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Anya"
+  },
+  {
+    "id": "blind17-state-002",
+    "suite": "blind17-state",
+    "prompt": "Leah gives her hat to Miro. Miro passes it to Leah. Who has the hat now? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Leah"
+  },
+  {
+    "id": "blind17-state-003",
+    "suite": "blind17-state",
+    "prompt": "A pen and a ruler are in the drawer. Ben moves the pen to the shelf, then puts the pen in the bag. Where is the pen now? Reply with only one word.",
+    "grade": "exact",
+    "expected": "bag"
+  },
+  {
+    "id": "blind17-state-004",
+    "suite": "blind17-state",
+    "prompt": "A pen and a ruler are in the drawer. Ben moves the pen to the shelf, then puts the ruler in the bag. Where is the pen now? Reply with only one word.",
+    "grade": "exact",
+    "expected": "shelf"
+  },
+  {
+    "id": "blind17-state-005",
+    "suite": "blind17-state",
+    "prompt": "Jo and Mei swap scarves. Jo started with red and Mei with blue. What color is Jo's scarf now? Reply with only the color.",
+    "grade": "exact",
+    "expected": "blue"
+  },
+  {
+    "id": "blind17-state-006",
+    "suite": "blind17-state",
+    "prompt": "Jo and Mei swap scarves. Jo started with red and Mei with blue. What color is Mei's scarf now? Reply with only the color.",
+    "grade": "exact",
+    "expected": "red"
+  },
+  {
+    "id": "blind17-state-007",
+    "suite": "blind17-state",
+    "prompt": "Raj lends a kite to Dana. Dana returns it. Then Raj borrows a sled from Gil. Who has the sled now? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Raj"
+  },
+  {
+    "id": "blind17-state-008",
+    "suite": "blind17-state",
+    "prompt": "Raj lends a kite to Dana. Dana returns it. Then Dana borrows a sled from Gil. Who has the sled now? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Dana"
+  },
+  {
+    "id": "blind17-state-009",
+    "suite": "blind17-state",
+    "prompt": "The gate starts open. Sue closes it. Pat opens it. Is the gate now open or closed? Reply with only one word.",
+    "grade": "exact",
+    "expected": "open"
+  },
+  {
+    "id": "blind17-state-010",
+    "suite": "blind17-state",
+    "prompt": "The gate starts open. Sue closes it. Pat locks it. Is the gate now open or closed? Reply with only one word.",
+    "grade": "exact",
+    "expected": "closed"
+  },
+  {
+    "id": "blind17-state-011",
+    "suite": "blind17-state",
+    "prompt": "A coin starts under the left cup. I swap the left and middle cups, then the right and middle cups. The coin follows its cup. Where is it now? Reply with only left, middle or right.",
+    "grade": "exact",
+    "expected": "right"
+  },
+  {
+    "id": "blind17-state-012",
+    "suite": "blind17-state",
+    "prompt": "A coin starts under the left cup. I swap the left and middle cups, then the right and left cups. The coin follows its cup. Where is it now? Reply with only left, middle or right.",
+    "grade": "exact",
+    "expected": "middle"
+  },
+  {
+    "id": "blind17-state-013",
+    "suite": "blind17-state",
+    "prompt": "Tina sets a book down in the den. She goes to the loft, taking the book along. Where is the book now? Reply with only one word.",
+    "grade": "exact",
+    "expected": "loft"
+  },
+  {
+    "id": "blind17-state-014",
+    "suite": "blind17-state",
+    "prompt": "Tina sets a book down in the den. She goes to the loft, leaving the book behind. Where is the book now? Reply with only one word.",
+    "grade": "exact",
+    "expected": "den"
+  },
+  {
+    "id": "blind17-state-015",
+    "suite": "blind17-state",
+    "prompt": "Bo puts a stamp in a tin and carries the tin to the desk. Bo then takes the tin to the sofa. Where is the stamp now, at the desk or at the sofa? Reply with only one word.",
+    "grade": "exact",
+    "expected": "sofa"
+  },
+  {
+    "id": "blind17-state-016",
+    "suite": "blind17-state",
+    "prompt": "Bo puts a stamp in a tin and carries the tin to the desk. Bo then takes the lamp to the sofa. Where is the stamp now, at the desk or at the sofa? Reply with only one word.",
+    "grade": "exact",
+    "expected": "desk"
+  },
+  {
+    "id": "blind17-state-017",
+    "suite": "blind17-state",
+    "prompt": "Cal sells his bike to Priya. Priya lends it to Ezra. Who owns the bike now? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Priya"
+  },
+  {
+    "id": "blind17-state-018",
+    "suite": "blind17-state",
+    "prompt": "Cal sells his bike to Priya. Priya sells it to Ezra. Who owns the bike now? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Ezra"
+  },
+  {
+    "id": "blind17-state-019",
+    "suite": "blind17-state",
+    "prompt": "Liam is on duty. Noor takes over from Liam. At noon Tess relieves Noor. Who is on duty just after noon? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Tess"
+  },
+  {
+    "id": "blind17-state-020",
+    "suite": "blind17-state",
+    "prompt": "Liam is on duty. Noor takes over from Liam. At noon Liam relieves Noor. Who is on duty just after noon? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Liam"
+  },
+  {
+    "id": "blind17-state-021",
+    "suite": "blind17-state",
+    "prompt": "The sign reads STOP. Each flip changes STOP to GO or GO to STOP. I flip it twice. What does it read? Reply with only the uppercase word.",
+    "grade": "exact",
+    "expected": "STOP"
+  },
+  {
+    "id": "blind17-state-022",
+    "suite": "blind17-state",
+    "prompt": "The sign reads STOP. Each flip changes STOP to GO or GO to STOP. I flip it thrice. What does it read? Reply with only the uppercase word.",
+    "grade": "exact",
+    "expected": "GO"
+  },
+  {
+    "id": "blind17-state-023",
+    "suite": "blind17-state",
+    "prompt": "Ava hands her ticket to Tom, who hands it to Nan. Nan returns it to Ava. Who holds it last? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Ava"
+  },
+  {
+    "id": "blind17-state-024",
+    "suite": "blind17-state",
+    "prompt": "Ava hands her ticket to Tom, who hands it to Nan. Nan returns it to Tom. Who holds it last? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Tom"
+  },
+  {
+    "id": "blind17-state-025",
+    "suite": "blind17-state",
+    "prompt": "Rosa puts the ball in the basket. Ned empties the basket into the crate, then empties the bucket into the pool. Where is the ball? Reply with only one word.",
+    "grade": "exact",
+    "expected": "crate"
+  },
+  {
+    "id": "blind17-state-026",
+    "suite": "blind17-state",
+    "prompt": "Rosa puts the ball in the basket. Ned empties the basket into the crate, then empties the crate into the pool. Where is the ball? Reply with only one word.",
+    "grade": "exact",
+    "expected": "pool"
+  },
+  {
+    "id": "blind17-state-027",
+    "suite": "blind17-state",
+    "prompt": "Finn wears a green cap. He swaps it for a tan cap, then changes from tan to black. What color cap is he wearing? Reply with only the color.",
+    "grade": "exact",
+    "expected": "black"
+  },
+  {
+    "id": "blind17-state-028",
+    "suite": "blind17-state",
+    "prompt": "Finn wears a green cap. He swaps it for a tan cap, then changes from tan to green. What color cap is he wearing? Reply with only the color.",
+    "grade": "exact",
+    "expected": "green"
+  },
+  {
+    "id": "blind17-state-029",
+    "suite": "blind17-state",
+    "prompt": "A red bead is on top of a blue bead. I place a white bead on top, then remove one bead from the top. Which color is on top now? Reply with only the color.",
+    "grade": "exact",
+    "expected": "red"
+  },
+  {
+    "id": "blind17-state-030",
+    "suite": "blind17-state",
+    "prompt": "A red bead is on top of a blue bead. I place a white bead on top, then remove two beads from the top. Which color is on top now? Reply with only the color.",
+    "grade": "exact",
+    "expected": "blue"
+  },
+  {
+    "id": "blind17-state-031",
+    "suite": "blind17-state",
+    "prompt": "Jen has the map and Moe has the compass. They trade items. Then Moe gives his new item to Sid. Who holds the map? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Sid"
+  },
+  {
+    "id": "blind17-state-032",
+    "suite": "blind17-state",
+    "prompt": "Jen has the map and Moe has the compass. They trade items. Then Moe gives his new item to Sid. Who holds the compass? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Jen"
+  },
+  {
+    "id": "blind17-state-033",
+    "suite": "blind17-state",
+    "prompt": "The play moves from May to June. That change is canceled. When is the play scheduled now? Reply with only the month.",
+    "grade": "exact",
+    "expected": "May"
+  },
+  {
+    "id": "blind17-state-034",
+    "suite": "blind17-state",
+    "prompt": "The play moves from May to June. That change is confirmed. When is the play scheduled now? Reply with only the month.",
+    "grade": "exact",
+    "expected": "June"
+  },
+  {
+    "id": "blind17-state-035",
+    "suite": "blind17-state",
+    "prompt": "Sam is in the kitchen. He walks into the yard, then into the barn. He retraces one step, counting each move between places as one step. Where is he now? Reply with only one word.",
+    "grade": "exact",
+    "expected": "yard"
+  },
+  {
+    "id": "blind17-state-036",
+    "suite": "blind17-state",
+    "prompt": "Sam is in the kitchen. He walks into the yard, then into the barn. He retraces both steps, counting each move between places as one step. Where is he now? Reply with only one word.",
+    "grade": "exact",
+    "expected": "kitchen"
+  },
+  {
+    "id": "blind17-state-037",
+    "suite": "blind17-state",
+    "prompt": "The lamp is off. Zia switches it on, then switches it off. Is it on or off now? Reply with only one word.",
+    "grade": "exact",
+    "expected": "off"
+  },
+  {
+    "id": "blind17-state-038",
+    "suite": "blind17-state",
+    "prompt": "The lamp is off. Zia switches it on, then leaves it alone. Is it on or off now? Reply with only one word.",
+    "grade": "exact",
+    "expected": "on"
+  },
+  {
+    "id": "blind17-state-039",
+    "suite": "blind17-state",
+    "prompt": "Eli sets a dial to low, then to high. Uma resets it to medium before leaving. What setting remains? Reply with only one word.",
+    "grade": "exact",
+    "expected": "medium"
+  },
+  {
+    "id": "blind17-state-040",
+    "suite": "blind17-state",
+    "prompt": "Eli sets a dial to low, then to high. Uma resets it to low before leaving. What setting remains? Reply with only one word.",
+    "grade": "exact",
+    "expected": "low"
+  },
+  {
+    "id": "blind17-stories-001",
+    "suite": "blind17-stories",
+    "prompt": "A shop had 23 mugs. It sold 6 and received 4 more. How many mugs does it have now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "21"
+  },
+  {
+    "id": "blind17-stories-002",
+    "suite": "blind17-stories",
+    "prompt": "A shop had 23 mugs. It sold 9 and received 4 more. How many mugs does it have now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "blind17-stories-003",
+    "suite": "blind17-stories",
+    "prompt": "There were 14 birds in the field. Five flew away and 2 landed. How many birds are there now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "11"
+  },
+  {
+    "id": "blind17-stories-004",
+    "suite": "blind17-stories",
+    "prompt": "There were 14 birds in the field. Five flew away and 7 landed. How many birds are there now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "blind17-stories-005",
+    "suite": "blind17-stories",
+    "prompt": "A bus leaves with 28 riders. At the next stop 12 get off and 3 get on. How many riders are on board now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "blind17-stories-006",
+    "suite": "blind17-stories",
+    "prompt": "A bus leaves with 28 riders. At the next stop 12 get off and 8 get on. How many riders are on board now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind17-stories-007",
+    "suite": "blind17-stories",
+    "prompt": "We filled 4 trays with 5 rolls each and ate 3 rolls. How many rolls are left? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind17-stories-008",
+    "suite": "blind17-stories",
+    "prompt": "We filled 4 trays with 8 rolls each and ate 3 rolls. How many rolls are left? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "29"
+  },
+  {
+    "id": "blind17-stories-009",
+    "suite": "blind17-stories",
+    "prompt": "Out of 60 tickets, 18 sold online and 21 sold at the door. How many remain unsold? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "21"
+  },
+  {
+    "id": "blind17-stories-010",
+    "suite": "blind17-stories",
+    "prompt": "Out of 60 tickets, 18 sold online and 12 sold at the door. How many remain unsold? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "30"
+  },
+  {
+    "id": "blind17-stories-011",
+    "suite": "blind17-stories",
+    "prompt": "A jar held some beans. After 7 were added and 3 removed, it held 20. How many were in it at first? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "blind17-stories-012",
+    "suite": "blind17-stories",
+    "prompt": "A jar held some beans. After 7 were added and 3 removed, it held 13. How many were in it at first? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind17-stories-013",
+    "suite": "blind17-stories",
+    "prompt": "The tank held 36 liters. It leaked 8 liters, then we poured 6 liters in. How many liters are in it now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "34"
+  },
+  {
+    "id": "blind17-stories-014",
+    "suite": "blind17-stories",
+    "prompt": "The tank held 36 liters. It leaked 8 liters, then we poured 14 liters in. How many liters are in it now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "42"
+  },
+  {
+    "id": "blind17-stories-015",
+    "suite": "blind17-stories",
+    "prompt": "Nina picks 17 apples and gives 5 to Jo. Jo had 4 apples before that. How many apples does Jo now have? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "9"
+  },
+  {
+    "id": "blind17-stories-016",
+    "suite": "blind17-stories",
+    "prompt": "Nina picks 17 apples and gives 5 to Jo. Jo had 11 apples before that. How many apples does Jo now have? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "16"
+  },
+  {
+    "id": "blind17-stories-017",
+    "suite": "blind17-stories",
+    "prompt": "A club had 32 members. Six left. Then 9 joined and two more left. How many members remain? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "33"
+  },
+  {
+    "id": "blind17-stories-018",
+    "suite": "blind17-stories",
+    "prompt": "A club had 32 members. Six left. Then 5 joined and two more left. How many members remain? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "29"
+  },
+  {
+    "id": "blind17-stories-019",
+    "suite": "blind17-stories",
+    "prompt": "A farmer packs 3 boxes of 6 eggs and sets aside 4 extra eggs. How many eggs are there in all? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "22"
+  },
+  {
+    "id": "blind17-stories-020",
+    "suite": "blind17-stories",
+    "prompt": "A farmer packs 3 boxes of 6 eggs and sets aside 7 extra eggs. How many eggs are there in all? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "25"
+  },
+  {
+    "id": "blind17-stories-021",
+    "suite": "blind17-stories",
+    "prompt": "I had 45 stickers and gave 4 to each of 5 friends. How many stickers do I have left? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "25"
+  },
+  {
+    "id": "blind17-stories-022",
+    "suite": "blind17-stories",
+    "prompt": "I had 45 stickers and gave 6 to each of 5 friends. How many stickers do I have left? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "15"
+  },
+  {
+    "id": "blind17-stories-023",
+    "suite": "blind17-stories",
+    "prompt": "A team scored 15 points, lost 4 on a penalty and earned 8 more. What is its final score? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "blind17-stories-024",
+    "suite": "blind17-stories",
+    "prompt": "A team scored 15 points, lost 4 on a penalty and earned 2 more. What is its final score? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind17-stories-025",
+    "suite": "blind17-stories",
+    "prompt": "We split 30 pears equally among 5 baskets. We take 2 pears from the first basket. How many pears remain in that basket? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind17-stories-026",
+    "suite": "blind17-stories",
+    "prompt": "We split 30 pears equally among 5 baskets. We take 4 pears from the first basket. How many pears remain in that basket? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "2"
+  },
+  {
+    "id": "blind17-stories-027",
+    "suite": "blind17-stories",
+    "prompt": "A spool starts with 50 meters of cord. We cut off 9 meters twice and then another 3 meters. How many meters remain? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "29"
+  },
+  {
+    "id": "blind17-stories-028",
+    "suite": "blind17-stories",
+    "prompt": "A spool starts with 50 meters of cord. We cut off 9 meters twice and then another 7 meters. How many meters remain? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "25"
+  },
+  {
+    "id": "blind17-stories-029",
+    "suite": "blind17-stories",
+    "prompt": "The shelf held 19 books. Some were borrowed and 6 returned. It now holds 17 books. How many were borrowed? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind17-stories-030",
+    "suite": "blind17-stories",
+    "prompt": "The shelf held 19 books. Some were borrowed and 6 returned. It now holds 21 books. How many were borrowed? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "4"
+  },
+  {
+    "id": "blind17-stories-031",
+    "suite": "blind17-stories",
+    "prompt": "I save 8 coins each day for 3 days and spend 11 of those coins. How many of those coins remain? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind17-stories-032",
+    "suite": "blind17-stories",
+    "prompt": "I save 8 coins each day for 5 days and spend 11 of those coins. How many of those coins remain? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "29"
+  },
+  {
+    "id": "blind17-stories-033",
+    "suite": "blind17-stories",
+    "prompt": "The baker baked 40 buns, sold half of them and donated 7 more. How many buns remain? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind17-stories-034",
+    "suite": "blind17-stories",
+    "prompt": "The baker baked 40 buns, sold half of them and donated 3 more. How many buns remain? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "17"
+  },
+  {
+    "id": "blind17-stories-035",
+    "suite": "blind17-stories",
+    "prompt": "We have 12 empty seats. A group of 7 sits down, then 3 seated guests leave. How many seats are empty now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "8"
+  },
+  {
+    "id": "blind17-stories-036",
+    "suite": "blind17-stories",
+    "prompt": "We have 12 empty seats. A group of 7 sits down, then 6 seated guests leave. How many seats are empty now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "11"
+  },
+  {
+    "id": "blind17-stories-037",
+    "suite": "blind17-stories",
+    "prompt": "An order needs 55 tiles. We already have 27 and buy 15 more. How many tiles are we still short? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "13"
+  },
+  {
+    "id": "blind17-stories-038",
+    "suite": "blind17-stories",
+    "prompt": "An order needs 55 tiles. We already have 27 and buy 9 more. How many tiles are we still short? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "19"
+  },
+  {
+    "id": "blind17-stories-039",
+    "suite": "blind17-stories",
+    "prompt": "I had 10 pencils. I bought 2 packs of 6 pencils and lost 4 pencils. How many do I have now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "18"
+  },
+  {
+    "id": "blind17-stories-040",
+    "suite": "blind17-stories",
+    "prompt": "I had 10 pencils. I bought 2 packs of 9 pencils and lost 4 pencils. How many do I have now? Reply with only the number in digits.",
+    "grade": "exact",
+    "expected": "24"
+  },
+  {
+    "id": "blind17-semantic-001",
+    "suite": "blind17-semantic",
+    "prompt": "All the medals in this box are silver. No silver medal is gold. This medal is in the box. Must it be silver? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-002",
+    "suite": "blind17-semantic",
+    "prompt": "All the medals in this box are silver. No silver medal is gold. This medal is in the box. Must it be gold? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-003",
+    "suite": "blind17-semantic",
+    "prompt": "Only members may enter. Uma is a member. Does Uma meet the membership requirement? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-004",
+    "suite": "blind17-semantic",
+    "prompt": "Only members may enter. Uma is a visitor who is not a member. Does Uma meet the membership requirement? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-005",
+    "suite": "blind17-semantic",
+    "prompt": "No square tile is blue. This tile is square. Could it be blue under that rule? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-006",
+    "suite": "blind17-semantic",
+    "prompt": "No square tile is blue. This tile is round. Could it be blue under that rule? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-007",
+    "suite": "blind17-semantic",
+    "prompt": "Dion is taller than Kate. Kate is taller than Finn. Who is tallest? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Dion"
+  },
+  {
+    "id": "blind17-semantic-008",
+    "suite": "blind17-semantic",
+    "prompt": "Dion is taller than Kate. Kate is taller than Finn. Who is shortest? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Finn"
+  },
+  {
+    "id": "blind17-semantic-009",
+    "suite": "blind17-semantic",
+    "prompt": "Kira finished before Sol and after Wynn. Who finished first among them? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Wynn"
+  },
+  {
+    "id": "blind17-semantic-010",
+    "suite": "blind17-semantic",
+    "prompt": "Kira finished before Sol and after Wynn. Who finished last among them? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Sol"
+  },
+  {
+    "id": "blind17-semantic-011",
+    "suite": "blind17-semantic",
+    "prompt": "The key is either in the safe or in the desk. It is not in the safe. Where is it? Reply with only one word.",
+    "grade": "exact",
+    "expected": "desk"
+  },
+  {
+    "id": "blind17-semantic-012",
+    "suite": "blind17-semantic",
+    "prompt": "The key is either in the safe or in the desk. It is not in the desk. Where is it? Reply with only one word.",
+    "grade": "exact",
+    "expected": "safe"
+  },
+  {
+    "id": "blind17-semantic-013",
+    "suite": "blind17-semantic",
+    "prompt": "If a ticket is valid, its light is green. The light is red. Could the ticket be valid if only one color can show? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-014",
+    "suite": "blind17-semantic",
+    "prompt": "If a ticket is valid, its light is green. The light is green. Could the ticket be valid if only one color can show? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-015",
+    "suite": "blind17-semantic",
+    "prompt": "Not all the boats have sails. Must at least one boat lack a sail? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-016",
+    "suite": "blind17-semantic",
+    "prompt": "Not all the boats have sails. Must at least one boat have a sail? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-017",
+    "suite": "blind17-semantic",
+    "prompt": "Every plum in the bowl is ripe. Some fruit in the bowl is a plum. Must there be a ripe fruit in the bowl? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-018",
+    "suite": "blind17-semantic",
+    "prompt": "Every plum in the bowl is ripe. Some fruit in the bowl is a plum. Must there be a ripe pear in the bowl? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-019",
+    "suite": "blind17-semantic",
+    "prompt": "The cube is heavier than the ball but lighter than the cone. Which is heaviest? Reply with only one word.",
+    "grade": "exact",
+    "expected": "cone"
+  },
+  {
+    "id": "blind17-semantic-020",
+    "suite": "blind17-semantic",
+    "prompt": "The cube is heavier than the ball but lighter than the cone. Which is lightest? Reply with only one word.",
+    "grade": "exact",
+    "expected": "ball"
+  },
+  {
+    "id": "blind17-semantic-021",
+    "suite": "blind17-semantic",
+    "prompt": "Lena either caught or missed the train. She did not miss it. Did she miss it? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-022",
+    "suite": "blind17-semantic",
+    "prompt": "Lena either caught or missed the train. She did not miss it. Did she catch it? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-023",
+    "suite": "blind17-semantic",
+    "prompt": "Two lights are on and one is off. The blue light is on and the red light is off. Is the third light on or off? Reply with only one word.",
+    "grade": "exact",
+    "expected": "on"
+  },
+  {
+    "id": "blind17-semantic-024",
+    "suite": "blind17-semantic",
+    "prompt": "Two lights are on and one is off. The blue light is on and the red light is on. Is the third light on or off? Reply with only one word.",
+    "grade": "exact",
+    "expected": "off"
+  },
+  {
+    "id": "blind17-semantic-025",
+    "suite": "blind17-semantic",
+    "prompt": "A ticket admits exactly one person. Two friends have one ticket between them. Can both enter using just those tickets? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-026",
+    "suite": "blind17-semantic",
+    "prompt": "A ticket admits exactly one person. Two friends have two tickets between them. Can both enter using just those tickets? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-027",
+    "suite": "blind17-semantic",
+    "prompt": "Jay is west of Lin, and Lin is west of Mo. Is Jay east of Mo? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-028",
+    "suite": "blind17-semantic",
+    "prompt": "Jay is west of Lin, and Lin is west of Mo. Is Jay west of Mo? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-029",
+    "suite": "blind17-semantic",
+    "prompt": "Exactly one of Pia and Dev won. Pia won. Who won? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Pia"
+  },
+  {
+    "id": "blind17-semantic-030",
+    "suite": "blind17-semantic",
+    "prompt": "Exactly one of Pia and Dev won. Pia lost. Who won? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Dev"
+  },
+  {
+    "id": "blind17-semantic-031",
+    "suite": "blind17-semantic",
+    "prompt": "A package must weigh less than 10 kilos. Does a 10-kilo package meet that weight limit? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-032",
+    "suite": "blind17-semantic",
+    "prompt": "A package must weigh less than 10 kilos. Does a 9-kilo package meet that weight limit? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-033",
+    "suite": "blind17-semantic",
+    "prompt": "All robins are birds. Some birds fly. From these statements alone, must all robins fly? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-034",
+    "suite": "blind17-semantic",
+    "prompt": "All robins are birds. Some birds fly. From these statements alone, must all robins be birds? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-035",
+    "suite": "blind17-semantic",
+    "prompt": "The green rope is as long as the pink rope. The pink rope is shorter than the black rope. Which is longer, the green rope or the black rope? Reply with only the color.",
+    "grade": "exact",
+    "expected": "black"
+  },
+  {
+    "id": "blind17-semantic-036",
+    "suite": "blind17-semantic",
+    "prompt": "The green rope is as long as the pink rope. The pink rope is longer than the black rope. Which is longer, the green rope or the black rope? Reply with only the color.",
+    "grade": "exact",
+    "expected": "green"
+  },
+  {
+    "id": "blind17-semantic-037",
+    "suite": "blind17-semantic",
+    "prompt": "Everyone except Jay signed the card. Jay and Pam were both in the group. Did Pam sign it? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "yes"
+  },
+  {
+    "id": "blind17-semantic-038",
+    "suite": "blind17-semantic",
+    "prompt": "Everyone except Jay signed the card. Jay and Pam were both in the group. Did Jay sign it? Reply with only yes or no in lowercase.",
+    "grade": "exact",
+    "expected": "no"
+  },
+  {
+    "id": "blind17-semantic-039",
+    "suite": "blind17-semantic",
+    "prompt": "The prize goes to the lowest bid. Ada bids 12, Zed bids 16 and Mel bids 10. Who wins? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Mel"
+  },
+  {
+    "id": "blind17-semantic-040",
+    "suite": "blind17-semantic",
+    "prompt": "The prize goes to the lowest bid. Ada bids 12, Zed bids 16 and Mel bids 14. Who wins? Reply with only the name.",
+    "grade": "exact",
+    "expected": "Ada"
+  }
+]
