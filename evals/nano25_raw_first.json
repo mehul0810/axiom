@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "public": "0f538717a1243e70c492afb1c7b74474b47bd79da8630ad3d7c7898a074611a5",
+    "raw": "765e3666370d99f02423b5b3d922fd21ceca79d23b40223381a85f093dc72010",
+    "weights": {
+      "parent": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+      "selected": "568c703b9672b36e15d4f3a49efe41d8102fcfb101a15cbcd6620d79fc234093",
+      "adapter": "03d15cf5ee326df9f74c1a27bc2c581ca19012a9eb9f7ba4580fedd2b1ac8b18",
+      "full": "568c703b9672b36e15d4f3a49efe41d8102fcfb101a15cbcd6620d79fc234093"
+    },
+    "files": {
+      "evals/nano25_raw_worker.py": "b9d88263ab09841f2b33acbfd184da01e4ca93ee385d94a55b75c9a6b5caf0d7",
+      "model/nano21/apple.py": "f295b708fb030ef0317e4eff7d0c3d24373b8e038e74774eefdddd934899144d",
+      "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "evals/nano24_raw.py": "6c141d5dbd2ce8d858f48e8febe640bd3e5c76b40703241e4677e864e3477e9e",
+      "evals/nano24_collect.py": "177574d69798f2b9d10e99356c00f70f15dcc416adbeb62792cc0822666378e9",
+      "evals/nano24_retention.py": "25fcddd2be839de386fec6c39dfa85abfb52398365394fe1b360c1b93fd10e93",
+      "evals/nano22_retention.py": "a5c5e2243a3e01d9e74dd134cbebb5866b45e5365f6e80aa692d37a2314e5156",
+      "model/nano15/protection.py": "6e5aac7bf578af83e526d4e262af2d06c67c5d368d319fff50ac76c047286a7c",
+      "evals/nano20_language.py": "8c10e5c7390f3143c20837c88fbdd94865180aa4793156b005876be9c475e447",
+      "evals/nano23_grades.py": "832902640132b92625e4c13f4c74b60ff6e60996468005c459e102dbc20ee021",
+      "evals/nano22b_grades.py": "5d4bdd20c84249ef7ed0798eb2c0c2d3292df653b8c0ea5fdc778343be79c04e",
+      "evals/nano11_gate.py": "cb3b4c69bf6bff39000f60c1f1ac13698f1964bd12ab74450cde8e20fdbe7491",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+      "evals/nano25_raw.py": "66961e5972af5eb725988252eca379a1cb885b4b73885cc968a8ea49ab4cc46b",
+      "model/nano25/fits.json": "53c7a4473eeaac673f63fb05f7a2f9705a50e7d3c3bdaeb302f7e2ca0e04598c",
+      "evals/nano24_raw_first.json": "2bc2c186dc51a6dba9216c8787a43853bf45ebab69a9c7eebbed9799878d0dc4",
+      "evals/nano24_raw.json": "50008289f97d960d61ec7e05acfbd54fbeefa263eceffe335d06a306483d43da",
+      "evals/nano24_retention_first.json": "2e6ea1b0b2771d4d9e66f2291f867ded191ecade087e69592f145d1da1ed7563"
+    }
+  },
+  "first": "64918a706843e14fdfebe48207c2f74208e707f896fa44b32162c9588316f524",
+  "hits": "3cd402179507ab3ff4983ca085fccd0a7a7ae6162f02e19d8a3e3191428f9f12"
+}
