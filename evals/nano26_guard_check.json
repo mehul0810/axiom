@@ -1,0 +1,546 @@
+{
+  "first": "83d22c7b26b9ce436c29c72c869d62123d8ef31c00c9afa90aed057abd4b9995",
+  "preview": "guarded",
+  "vs_original": {
+    "reading": {
+      "changed": 8,
+      "protected_numeric": 4,
+      "original_correct": 22,
+      "transition": {
+        "gains": 0,
+        "losses": 3,
+        "delta_pp": -3.75,
+        "lost_ids": [
+          "fg26-reading-18-b",
+          "fg26-reading-21-a",
+          "fg26-reading-29-a"
+        ],
+        "unit_gains": 0,
+        "unit_losses": 3,
+        "p": 0.25,
+        "ci95_pp": [
+          -8.75,
+          0.0
+        ]
+      }
+    },
+    "computation": {
+      "changed": 4,
+      "protected_numeric": 4,
+      "original_correct": 2,
+      "transition": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "overall": {
+      "changed": 12,
+      "protected_numeric": 8,
+      "original_correct": 24,
+      "transition": {
+        "gains": 0,
+        "losses": 3,
+        "delta_pp": -2.5,
+        "lost_ids": [
+          "fg26-reading-18-b",
+          "fg26-reading-21-a",
+          "fg26-reading-29-a"
+        ],
+        "unit_gains": 0,
+        "unit_losses": 3,
+        "p": 0.25,
+        "ci95_pp": [
+          -5.8333,
+          0.0
+        ]
+      }
+    }
+  },
+  "reading": {
+    "total": 80,
+    "counts": {
+      "axiom-nano-2.5": 19,
+      "axiom-nano-2.6": 19,
+      "axiom-nano-2.5-lm": 8,
+      "axiom-nano-2.6-lm": 6,
+      "axiom-nano-2.3-lm": 5,
+      "qwen35-4b": 62
+    },
+    "suites": {
+      "axiom-nano-2.5": {
+        "instruction": 19
+      },
+      "axiom-nano-2.6": {
+        "instruction": 19
+      },
+      "axiom-nano-2.5-lm": {
+        "instruction": 8
+      },
+      "axiom-nano-2.6-lm": {
+        "instruction": 6
+      },
+      "axiom-nano-2.3-lm": {
+        "instruction": 5
+      },
+      "qwen35-4b": {
+        "instruction": 62
+      }
+    },
+    "pairs": 40,
+    "complete": {
+      "axiom-nano-2.5": 1,
+      "axiom-nano-2.6": 1,
+      "axiom-nano-2.5-lm": 0,
+      "axiom-nano-2.6-lm": 1,
+      "axiom-nano-2.3-lm": 1,
+      "qwen35-4b": 25
+    },
+    "integrated": {
+      "gains": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "lost_ids": [],
+      "unit_gains": 0,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "integrated_vs_qwen": {
+      "gains": 6,
+      "losses": 49,
+      "delta_pp": -53.75,
+      "unit_gains": 2,
+      "unit_losses": 32,
+      "p": 6.938353180885315e-08,
+      "ci95_pp": [
+        -66.25,
+        -41.25
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 24,
+        "delta_pp": -60.0,
+        "p": 1.1920928955078125e-07,
+        "ci95_pp": [
+          -75.0,
+          -45.0
+        ]
+      }
+    },
+    "raw": {
+      "gains": 2,
+      "losses": 4,
+      "delta_pp": -2.5,
+      "lost_ids": [
+        "fg26-reading-08-a",
+        "fg26-reading-19-a",
+        "fg26-reading-27-a",
+        "fg26-reading-30-a"
+      ],
+      "unit_gains": 2,
+      "unit_losses": 4,
+      "p": 0.6875,
+      "ci95_pp": [
+        -8.75,
+        3.75
+      ],
+      "paired": {
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 2.5,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          7.5
+        ]
+      }
+    },
+    "raw_vs_retained": {
+      "gains": 1,
+      "losses": 0,
+      "delta_pp": 1.25,
+      "lost_ids": [],
+      "unit_gains": 1,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        3.75
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "raw_vs_qwen": {
+      "gains": 0,
+      "losses": 56,
+      "delta_pp": -70.0,
+      "unit_gains": 0,
+      "unit_losses": 34,
+      "p": 1.1641532182693481e-10,
+      "ci95_pp": [
+        -81.25,
+        -58.75
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 24,
+        "delta_pp": -60.0,
+        "p": 1.1920928955078125e-07,
+        "ci95_pp": [
+          -75.0,
+          -45.0
+        ]
+      }
+    }
+  },
+  "computation": {
+    "total": 40,
+    "counts": {
+      "axiom-nano-2.5": 2,
+      "axiom-nano-2.6": 2,
+      "axiom-nano-2.5-lm": 0,
+      "axiom-nano-2.6-lm": 0,
+      "axiom-nano-2.3-lm": 0,
+      "qwen35-4b": 3
+    },
+    "suites": {
+      "axiom-nano-2.5": {
+        "instruction": 2
+      },
+      "axiom-nano-2.6": {
+        "instruction": 2
+      },
+      "axiom-nano-2.5-lm": {
+        "instruction": 0
+      },
+      "axiom-nano-2.6-lm": {
+        "instruction": 0
+      },
+      "axiom-nano-2.3-lm": {
+        "instruction": 0
+      },
+      "qwen35-4b": {
+        "instruction": 3
+      }
+    },
+    "pairs": 20,
+    "complete": {
+      "axiom-nano-2.5": 1,
+      "axiom-nano-2.6": 1,
+      "axiom-nano-2.5-lm": 0,
+      "axiom-nano-2.6-lm": 0,
+      "axiom-nano-2.3-lm": 0,
+      "qwen35-4b": 1
+    },
+    "integrated": {
+      "gains": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "lost_ids": [],
+      "unit_gains": 0,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "integrated_vs_qwen": {
+      "gains": 2,
+      "losses": 3,
+      "delta_pp": -2.5,
+      "unit_gains": 1,
+      "unit_losses": 2,
+      "p": 1.0,
+      "ci95_pp": [
+        -17.5,
+        12.5
+      ],
+      "paired": {
+        "gains": 1,
+        "losses": 1,
+        "delta_pp": 0.0,
+        "p": 1.0,
+        "ci95_pp": [
+          -15.0,
+          15.0
+        ]
+      }
+    },
+    "raw": {
+      "gains": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "lost_ids": [],
+      "unit_gains": 0,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "raw_vs_retained": {
+      "gains": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "lost_ids": [],
+      "unit_gains": 0,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "raw_vs_qwen": {
+      "gains": 0,
+      "losses": 3,
+      "delta_pp": -7.5,
+      "unit_gains": 0,
+      "unit_losses": 2,
+      "p": 0.5,
+      "ci95_pp": [
+        -20.0,
+        0.0
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 1,
+        "delta_pp": -5.0,
+        "p": 1.0,
+        "ci95_pp": [
+          -15.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "overall": {
+    "total": 120,
+    "counts": {
+      "axiom-nano-2.5": 21,
+      "axiom-nano-2.6": 21,
+      "axiom-nano-2.5-lm": 8,
+      "axiom-nano-2.6-lm": 6,
+      "axiom-nano-2.3-lm": 5,
+      "qwen35-4b": 65
+    },
+    "suites": {
+      "axiom-nano-2.5": {
+        "instruction": 21
+      },
+      "axiom-nano-2.6": {
+        "instruction": 21
+      },
+      "axiom-nano-2.5-lm": {
+        "instruction": 8
+      },
+      "axiom-nano-2.6-lm": {
+        "instruction": 6
+      },
+      "axiom-nano-2.3-lm": {
+        "instruction": 5
+      },
+      "qwen35-4b": {
+        "instruction": 65
+      }
+    },
+    "pairs": 60,
+    "complete": {
+      "axiom-nano-2.5": 2,
+      "axiom-nano-2.6": 2,
+      "axiom-nano-2.5-lm": 0,
+      "axiom-nano-2.6-lm": 1,
+      "axiom-nano-2.3-lm": 1,
+      "qwen35-4b": 26
+    },
+    "integrated": {
+      "gains": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "lost_ids": [],
+      "unit_gains": 0,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "integrated_vs_qwen": {
+      "gains": 8,
+      "losses": 52,
+      "delta_pp": -36.6667,
+      "unit_gains": 3,
+      "unit_losses": 34,
+      "p": 1.233129296451807e-07,
+      "ci95_pp": [
+        -48.3333,
+        -25.0
+      ],
+      "paired": {
+        "gains": 1,
+        "losses": 25,
+        "delta_pp": -40.0,
+        "p": 8.046627044677734e-07,
+        "ci95_pp": [
+          -53.3333,
+          -26.6667
+        ]
+      }
+    },
+    "raw": {
+      "gains": 2,
+      "losses": 4,
+      "delta_pp": -1.6667,
+      "lost_ids": [
+        "fg26-reading-08-a",
+        "fg26-reading-19-a",
+        "fg26-reading-27-a",
+        "fg26-reading-30-a"
+      ],
+      "unit_gains": 2,
+      "unit_losses": 4,
+      "p": 0.6875,
+      "ci95_pp": [
+        -5.8333,
+        2.5
+      ],
+      "paired": {
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 1.6667,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          5.0
+        ]
+      }
+    },
+    "raw_vs_retained": {
+      "gains": 1,
+      "losses": 0,
+      "delta_pp": 0.8333,
+      "lost_ids": [],
+      "unit_gains": 1,
+      "unit_losses": 0,
+      "p": 1.0,
+      "ci95_pp": [
+        0.0,
+        2.5
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "raw_vs_qwen": {
+      "gains": 0,
+      "losses": 59,
+      "delta_pp": -49.1667,
+      "unit_gains": 0,
+      "unit_losses": 36,
+      "p": 2.9103830456733704e-11,
+      "ci95_pp": [
+        -60.0,
+        -38.3333
+      ],
+      "paired": {
+        "gains": 0,
+        "losses": 25,
+        "delta_pp": -41.6667,
+        "p": 5.960464477539063e-08,
+        "ci95_pp": [
+          -55.0,
+          -30.0
+        ]
+      }
+    }
+  }
+}

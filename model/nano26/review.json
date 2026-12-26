@@ -1,0 +1,7 @@
+{
+  "accepted": true,
+  "source": "bb9ae3adec36732a9ec6a038ff2627a3df42d4bda5632d9b388a69c01b15c374",
+  "rows_sha256_compact_utf8": "e5249cb10d4fe0a59fb90f1deccac81151c6cfbab15c4dbfb255a9819ead1a09",
+  "review": "An independent reviewer inspected all 48 training scenes and rendered examples. Fixed a false missing location, ambiguous timing, and scene coherence. Reverse checks matched 11520 supplied spans and 2304 missing facts in 3456 four-row contrasts. Eight lesson tests passed. This checks constructed labels and examples, not human review of every variation.",
+  "scope": "Training scenes only. No evaluation keys or responses used."
+}

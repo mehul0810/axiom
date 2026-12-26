@@ -1,0 +1,236 @@
+{
+  "identity": {
+    "model/nano26/select.py": "9eea0a2b257fb361403d42b861be67416d67980561cdcbff5a80182887e4bb8a",
+    "model/nano26/matched.json": "30f48dd1257e5225d88f80db44648658cbce483a786d1e28c69e7749db9dfab8",
+    "model/nano26/pilot.json": "d5afc7a14d6f265eddac2eabc418633324e11f9a6f910d4cab43b15a86fef30a",
+    "local/nano/experiment26/reading.json": "3db9e238091c153655f1227e69e73a0311cde15f2dd32316a2b4e5abfeb01f50",
+    "model/nano26/pilot_inputs.json": "95071ab2c94bb902ffe5a338ef28b60f62c624c3455e719ca5d86807f01f4559"
+  },
+  "best": {
+    "arm": "diverse-2602",
+    "scale": 0.25,
+    "dev": {
+      "exact": 5,
+      "pairs": 0,
+      "total": 128,
+      "missing": 0,
+      "loss": 4.91786845932659,
+      "guard": 239,
+      "gains": 1,
+      "losses": 0
+    }
+  },
+  "trials": [
+    {
+      "arm": "diverse-2501",
+      "scale": 0.0625,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.48010736449152,
+        "guard": 239,
+        "gains": 1,
+        "losses": 0
+      }
+    },
+    {
+      "arm": "diverse-2501",
+      "scale": 0.125,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.286647274962857,
+        "guard": 238,
+        "gains": 1,
+        "losses": 1
+      }
+    },
+    {
+      "arm": "diverse-2501",
+      "scale": 0.25,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 4.891886491041917,
+        "guard": 240,
+        "gains": 3,
+        "losses": 1
+      }
+    },
+    {
+      "arm": "diverse-2501",
+      "scale": 0.5,
+      "dev": {
+        "exact": 6,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 4.233004056490385,
+        "guard": 240,
+        "gains": 4,
+        "losses": 2
+      }
+    },
+    {
+      "arm": "diverse-2501",
+      "scale": 1.0,
+      "dev": {
+        "exact": 13,
+        "pairs": 0,
+        "total": 128,
+        "missing": 6,
+        "loss": 3.744975130782168,
+        "guard": 240,
+        "gains": 8,
+        "losses": 6
+      }
+    },
+    {
+      "arm": "diverse-2602",
+      "scale": 0.0625,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.4857013408954325,
+        "guard": 239,
+        "gains": 1,
+        "losses": 0
+      }
+    },
+    {
+      "arm": "diverse-2602",
+      "scale": 0.125,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.299265706641043,
+        "guard": 239,
+        "gains": 1,
+        "losses": 0
+      }
+    },
+    {
+      "arm": "diverse-2602",
+      "scale": 0.25,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 4.91786845932659,
+        "guard": 239,
+        "gains": 1,
+        "losses": 0
+      }
+    },
+    {
+      "arm": "diverse-2602",
+      "scale": 0.5,
+      "dev": {
+        "exact": 6,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 4.263835841773922,
+        "guard": 240,
+        "gains": 5,
+        "losses": 3
+      }
+    },
+    {
+      "arm": "diverse-2602",
+      "scale": 1.0,
+      "dev": {
+        "exact": 16,
+        "pairs": 1,
+        "total": 128,
+        "missing": 8,
+        "loss": 3.768133799235026,
+        "guard": 240,
+        "gains": 13,
+        "losses": 11
+      }
+    },
+    {
+      "arm": "rich",
+      "scale": 0.0625,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.592425126295823,
+        "guard": 238,
+        "gains": 1,
+        "losses": 1
+      }
+    },
+    {
+      "arm": "rich",
+      "scale": 0.125,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.5167602473854,
+        "guard": 239,
+        "gains": 3,
+        "losses": 2
+      }
+    },
+    {
+      "arm": "rich",
+      "scale": 0.25,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.372552985818977,
+        "guard": 240,
+        "gains": 6,
+        "losses": 4
+      }
+    },
+    {
+      "arm": "rich",
+      "scale": 0.5,
+      "dev": {
+        "exact": 5,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.1333813137478295,
+        "guard": 239,
+        "gains": 11,
+        "losses": 10
+      }
+    },
+    {
+      "arm": "rich",
+      "scale": 1.0,
+      "dev": {
+        "exact": 2,
+        "pairs": 0,
+        "total": 128,
+        "missing": 0,
+        "loss": 5.0949590308034525,
+        "guard": 230,
+        "gains": 17,
+        "losses": 25
+      }
+    }
+  ],
+  "weights": "df259ba7badaa1a5d37ef86882aaa86cec2e440299a5714360cab51235787e24"
+}

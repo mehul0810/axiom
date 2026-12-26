@@ -35,15 +35,19 @@ can share disk blocks while retaining separate writable files. Confirm
 private allocation and measure volume free space separately. Preserve the
 original paths required by the loader and never replace them with links.
 
-### Reuse in the next experiment
+### Reuse in Nano 2.6
 
 ```sh
-"$PY" -B -m model.nano_lab.storage --index
+"$PY" -B -m model.nano26.runtime
+"$PY" -B -m model.nano26 --check
 ```
 
-This opt-in command verifies the two current fits, selection and runtime.
-It indexes ten references to six distinct checkpoint digests in the local
-derived cache. It writes no weights. The index covers the training parents,
+After the [2.6 fits](../nano26/README.md), the first command verifies
+training and selection, indexes checkpoint references in place, and checks
+the runtime record. The second checks the preview without writing. Earlier
+`model.nano_lab.storage --index` is specific to 2.4 and 2.5. Its attempt
+to reintroduce 2.4 is rejected after 2.6 enters the cache.
+The index covers the training parents,
 fit and selection files. It does not enumerate every runtime, recount,
 training-data or CLI dependency. A missing reference is never permission
 to remove a file.

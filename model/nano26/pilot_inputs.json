@@ -1,0 +1,307 @@
+{
+  "identity": {
+    "parent": {
+      "parent": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+      "mlx": "0.33.0",
+      "files": {
+        "model/nano26/train.py": "b1d07b2b15fd5dc63fe65d8e1c197f5e78d156c93d6c4558c988082fe542028e",
+        "local/nano/experiment26/reading.json": "3db9e238091c153655f1227e69e73a0311cde15f2dd32316a2b4e5abfeb01f50",
+        "evals/nano26_controls.json": "5053d61ab51ecb025b1ace61cdc186304890720df9efde72491415da0e713173",
+        "model/nano21/candidate.json": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b",
+        "model/nano25/fits.json": "53c7a4473eeaac673f63fb05f7a2f9705a50e7d3c3bdaeb302f7e2ca0e04598c",
+        "model/nano20/pretrain.py": "0f56fd58fa7a5d81d0cbe77a53a2bd63c8381150295eed2b727aca95c4b7c969",
+        "model/nano25/train.py": "378bbce6eb24a57cb8919d7c59950eace313a097bfdbd1aff25382046da4ef75",
+        "model/nano_lab/budget.py": "16c77a1220f5c72fded81af8ea020a0ab2025505622658ece74232380dc31f5f",
+        "model/nano_lab/storage.py": "4664fa0be85e233070c6e82ea1fe8a2d63df897667874d5a6ec0b87065633101",
+        "model/nano25/network.py": "64e52033a4867d284fb1a93fccc31f424b7d53458b769be29ff52411ed49e7ef",
+        "model/nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+        "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab",
+        "model/nano_lab/engine.py": "444617ac466f7f50f4402f61e06f1056f8fb3cbce803a56f1086eabb56ad6f02",
+        "model/nano16/language_data.py": "d009c59b4542dff74c2c11d006bd7b928ed2ea2aed83742c7a1f71288e2d7b67",
+        "model/nano19/train.py": "22ba416538fb422a444fa17c6ea7aa8eba6fc52eb44c5f050bc3137eda409105",
+        "model/nano18/train.py": "8f2e03fe205db17a54660312b559ca3bb2c68f7b70d9699b81545cc1758d600a",
+        "model/nano15/protection.py": "6e5aac7bf578af83e526d4e262af2d06c67c5d368d319fff50ac76c047286a7c"
+      },
+      "data": {
+        "model/nano26/lessons.py": "bb9ae3adec36732a9ec6a038ff2627a3df42d4bda5632d9b388a69c01b15c374",
+        "model/nano26/development.py": "ef602e66f37e10fd66ed950fbb4f3a15fb06039bb1b1e956b31edd7fd97c41a3",
+        "model/nano25/prepare.py": "a0dfd8b215cffb4da2b07c0368930b03cf52ccd571777061f62cdb429efa9f06",
+        "model/nano_lab/budget.py": "16c77a1220f5c72fded81af8ea020a0ab2025505622658ece74232380dc31f5f",
+        "evals/nano26_controls.py": "340030c90ddffc235651ae6fe596498f2464ed3f8e518ad3563bc30b351c10e0",
+        "model/nano26/prepare.py": "c1743a5a5da1c2105e0544736e7dd85b9e7959424ebabdc48dbc42604a9301be",
+        "model/nano26/review.json": "39413484a26efa3ea287e95302a10f2a9958ae7823f490bf12ca5af72b1d7c71",
+        "model/nano26/QUALITY.md": "d66ec2ad3687f6059737b9a609db85e8efe57c1e3b426d18d6b1bf3a093e9ae5",
+        "evals/nano26_controls.json": "5053d61ab51ecb025b1ace61cdc186304890720df9efde72491415da0e713173",
+        "model/nano26/PLAN.md": "b90514e12cb1c134fcd64d61d010ec0f1990e945d53dd8424b93128b9f7c9141",
+        "model/nano25/fits.json": "53c7a4473eeaac673f63fb05f7a2f9705a50e7d3c3bdaeb302f7e2ca0e04598c"
+      }
+    },
+    "files": {
+      "model/nano26/pilot.py": "2eb5e486ec6801026f0f3f22b5001a6dc0d1392ccae05de4d3771af6c5b42d42",
+      "model/nano/engine.py": "d42a1a97ea466fc6ef205dc7ad9a4aba67b6b17c355525754dbcd910c2bd9c2a",
+      "model/nano26/pilot_data.py": "f7c8077638abc392e994c135bf7ce1b955525d4c17ae7b5a6766d9425b79439f",
+      "model/nano11/prepare.py": "cb09e2392b9967fea42362b0e6f87f2bd4785162307136aea88029ecde2918f5",
+      "model/nano11/train.py": "f481891bd7c081dee010b19f862afebd144557a58b788c7252537da7c89a8d37",
+      "model/nano20/corpus.py": "c085542ef33740e577f26f94b9d7cc3a9629adb1a8ec26ec991bbf15df36ccf2",
+      "model/nano21/prepare.py": "b2dc222f4af23caa2f8c5a1a213daffd8cdfcdd6559d1ee98bb07c2e5a97b266",
+      "model/nano21/prose.py": "adf2be64162612179cb006de9beac73a856fe9d6c140ab1059cf6918ab41a305",
+      "model/nano22/balanced_data.py": "81121b0e439e8286d8bc12d8b9c29d3d001603c15191ad51132666bf63df124d",
+      "model/nano20/prepare.py": "5b8f5f5feb143906c103a7a71f943042cb67fb084a3ccc3ecb62fce0839b5bd6",
+      "model/nano12/prepare.py": "6f8316c5de8c36e4055bdedcfbe2ef33aadb15b3c2f0b3768334253a9f01bd53",
+      "model/nano21/reserve.py": "59143df41c36ac3f0dceb7221ad272ab915faee01c50aa6a1cf394fe8e4291a2"
+    }
+  },
+  "data": {
+    "builder": "f7c8077638abc392e994c135bf7ce1b955525d4c17ae7b5a6766d9425b79439f",
+    "sources": {
+      "development_program_bodies": 128,
+      "pins": {
+        "model/nano20/candidate.json": "eb8718b1280510fc3c58ff5c5104abd9f6dd3a4074ad87fce82f718b479426c6",
+        "model/nano21/candidate.json": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b",
+        "model/nano22/balanced_fits.json": "5dcc5a76f2159fe7452e0660484905581d27f58d2f680fd4ba3ca52fb84ced4b"
+      },
+      "checks": [
+        {
+          "checks": 60000,
+          "functions": 6000,
+          "reference": "44a87212a0cec3179202757e2c61c7a7d41696af486bcf5503a400e87d099094"
+        },
+        {
+          "checks": 60000,
+          "functions": 6000,
+          "reference": "45181f16a8ca3f4b6aad2062865784915e24e65e510c591ec926694889cdfa94"
+        },
+        {
+          "checks": 4160,
+          "functions": 416,
+          "reference": "0b263f9d6178ca037328eaf8e57102e59a49ccbe6295171e4297e32cca983ffc"
+        },
+        {
+          "checks": 44400,
+          "functions": 4440,
+          "reference": "85a8896a5e9d7b4d48f4592b3b8ce0757df2361c6a6bf7b8343d3a27eba3b988"
+        }
+      ],
+      "corpus": {
+        "development.jsonl": "fde331bff79b09b25b81b31db3e625a435f040906542a48c20c5809bebf2d444",
+        "training.jsonl": "6ccb4edf23093c8563205834c5b045161a47452d2dc7d9ea36a96e1e5a445698"
+      },
+      "replay": "b001be864453668256a8ae67685a676ed6c5d8a0146adca1429e9321bd1b6fed",
+      "lessons": "bb9ae3adec36732a9ec6a038ff2627a3df42d4bda5632d9b388a69c01b15c374",
+      "readings": "fc1dad57f335ee8a6d24a4a0aaf9a4e699d91b1b46553329c9aa7571a1d6631d",
+      "education": {
+        "pin": "de6be443ff4eb45dfa6ec20f3258c3d4a60dd8e3346397a310eefd229183419c",
+        "files": {
+          "education": "8be8982ab5cec45bea140eed8db95965730b5d12528775a45456c973ed3dfe61",
+          "articles.txt": "0701027604b32bbf27237c416c94b443886a28055f4dd018c54a8754fe1b4b3d"
+        },
+        "development": {
+          "dev-education.npy": "5777526ad1b593a30c0cc569503f48eb90d2a53a33bf59ee2761161a05d483b8",
+          "dev-execution.npy": "4e6ce10be8b7109adaa8993c33c9d8a31b755b79f13cd0fdefde932d857b25a5",
+          "dev-format.npy": "600723a05f87bcced53942bc387f666ff808c07f287c3960eb9a894d807305be",
+          "dev-implementation.npy": "a7519733ba49226f7dbc182d0c91646e80c812d100eeaeee05d650272e70a911",
+          "dev-logic.npy": "457bf6e83e1f3cac155a206d9d5c668de6cc917a800b92ebb578b0858f89e0c9",
+          "dev-math.npy": "09eed96b28e7b6edfc2f0c07e25d77224924fd3d1fcfb4a2396dd9b705bfca2e",
+          "dev-retrieval.npy": "a232bdccc5e841a2a3caf2ce6e133182d05867ded403e1b7f370b8dd07a5126a",
+          "dev-schema.npy": "63b4b7121fdbbb9deb9d643aaf2d5cc5a38c6a8de26281953b1246579e1dc3a2"
+        },
+        "excluded_articles": 127,
+        "rows": 274982
+      }
+    },
+    "inventory": {
+      "code_21": {
+        "rows": 8874,
+        "targets": 1052130,
+        "reserved": 1320,
+        "oversized": 34
+      },
+      "code_22b": {
+        "rows": 880,
+        "targets": 98650,
+        "reserved": 380,
+        "body_matches": 38,
+        "excluded_pairs": 25
+      },
+      "instruction_26": {
+        "rows": 1536,
+        "targets": 117756
+      },
+      "instruction_22b": {
+        "rows": 1436,
+        "targets": 124034
+      },
+      "instruction_21": {
+        "rows": 1250,
+        "targets": 100112,
+        "reserved": 8458,
+        "oversized": 512
+      },
+      "instruction_20": {
+        "rows": 8192,
+        "targets": 488355
+      },
+      "reasoning_21": {
+        "rows": 4006,
+        "targets": 236647
+      },
+      "reasoning_20": {
+        "rows": 1024,
+        "targets": 53892
+      },
+      "earlier_21": {
+        "rows": 25144,
+        "targets": 1762066,
+        "reserved": 6099,
+        "oversized": 73
+      },
+      "prose": {
+        "rows": 6144,
+        "targets": 264263,
+        "unique": 6144,
+        "exposures": {
+          "1": 6144
+        },
+        "unique_targets": 264263
+      }
+    },
+    "arms": {
+      "control": {
+        "groups": {
+          "code": {
+            "rows": 2106,
+            "targets": 249956,
+            "unique": 2106,
+            "exposures": {
+              "1": 2106
+            },
+            "unique_targets": 249956,
+            "answer_targets": 100679
+          },
+          "instruction": {
+            "rows": 3752,
+            "targets": 249888,
+            "unique": 3752,
+            "exposures": {
+              "1": 3752
+            },
+            "unique_targets": 249888,
+            "answer_targets": 52140
+          },
+          "reasoning": {
+            "rows": 874,
+            "targets": 49914,
+            "unique": 874,
+            "exposures": {
+              "1": 874
+            },
+            "unique_targets": 49914,
+            "answer_targets": 17507
+          },
+          "earlier": {
+            "rows": 2160,
+            "targets": 149980,
+            "unique": 2160,
+            "exposures": {
+              "1": 2160
+            },
+            "unique_targets": 149980,
+            "answer_targets": 15215
+          },
+          "prose": {
+            "rows": 6984,
+            "targets": 300262,
+            "unique": 6144,
+            "exposures": {
+              "1": 5304,
+              "2": 840
+            },
+            "unique_targets": 264263
+          }
+        },
+        "targets": 1000000,
+        "sha256": "4cda913d85128c9266cfa277100557059a4ed2575962683fb221cf9ad602a901",
+        "program_bodies_checked": 2106
+      },
+      "rich": {
+        "groups": {
+          "code": {
+            "rows": 1674,
+            "targets": 199984,
+            "unique": 1674,
+            "exposures": {
+              "1": 1674
+            },
+            "unique_targets": 199984,
+            "answer_targets": 80029
+          },
+          "instruction": {
+            "rows": 2258,
+            "targets": 149981,
+            "unique": 2258,
+            "exposures": {
+              "1": 2258
+            },
+            "unique_targets": 149981,
+            "answer_targets": 30440
+          },
+          "reasoning": {
+            "rows": 874,
+            "targets": 49914,
+            "unique": 874,
+            "exposures": {
+              "1": 874
+            },
+            "unique_targets": 49914,
+            "answer_targets": 17507
+          },
+          "earlier": {
+            "rows": 1446,
+            "targets": 99985,
+            "unique": 1446,
+            "exposures": {
+              "1": 1446
+            },
+            "unique_targets": 99985,
+            "answer_targets": 10142
+          },
+          "prose": {
+            "rows": 11627,
+            "targets": 500136,
+            "unique": 6144,
+            "exposures": {
+              "1": 661,
+              "2": 5483
+            },
+            "unique_targets": 264263
+          }
+        },
+        "targets": 1000000,
+        "sha256": "2a890d3ccac7a2aae5b5c62c03a9652e83f9cdb32461ad7aac987431f7bcadce",
+        "program_bodies_checked": 1674
+      }
+    },
+    "reserved": 11679,
+    "exclusions": "7611aa3e5fa1ab433898dcf16585e97a4792ee6d4726bb59415cd54d5bd0f782"
+  },
+  "arrays": {
+    "control": {
+      "windows": 4110,
+      "sha256": "25c11736d05156c9ad1302bf43958225fac5fc4089f5e99edb43ee09407dfd29",
+      "keys": [
+        "packed-25c11736d05156c9ad1302bf43958225fac5fc4089f5e99edb43ee09407dfd29-0"
+      ]
+    },
+    "rich": {
+      "windows": 4121,
+      "sha256": "7dfc8b84313d0cea78c6539885b75be4202bfa6fa4bb6b6a621ae5fbd41add8a",
+      "keys": [
+        "packed-7dfc8b84313d0cea78c6539885b75be4202bfa6fa4bb6b6a621ae5fbd41add8a-0"
+      ]
+    }
+  },
+  "seed": 26003,
+  "width": 256,
+  "batch": 16,
+  "steps": 258
+}

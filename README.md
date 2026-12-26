@@ -127,6 +127,11 @@ standalone language performance from routing and measures transfer to
 unfamiliar wording. The [shared Nano workflow](model/nano_lab/STORAGE.md)
 documents training budgets, two-version caching and checkpoint reuse.
 
+[Nano 2.6](model/nano26/README.md) tests an independent 65M generator
+and a separate reading selector. The [comparison](model/nano26/RESULTS.md)
+uses the same 143 public tasks as 2.5, plus 400 first-use tasks and two
+retention checks. Both paths are opt-in. The installed CLI is unchanged.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

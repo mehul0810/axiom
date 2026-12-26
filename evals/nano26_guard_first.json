@@ -1,0 +1,26 @@
+{
+  "identity": {
+    "tasks": "86c396fe25df65a881c15e7799fd8bd966ce10dd04a90334312c48efd5ecaa2a",
+    "protocol": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "5b8742c28c3c4e2688bc95def48d2649c35c0b46976dfee30d8935f95ecdda90",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "files": {
+      "evals/nano26_guard_check.py": "a0929040acefee68e78188c33a72e3f9eb31a94921773c559a7f8f37aed31e5a",
+      "evals/freshguard26.py": "03d324dc03b55490fe65a8aabb6b0d4888e42d78605729f9d6aff26a317c0460",
+      "model/nano26/guarded.json": "d7b40a2ab1ad88e2562fe12efdb743983f441e96df1c189b9be82cd1c5a26f7c",
+      "model/nano26/RECOVERY.md": "2b95bc3870af4cfdd436da1d27cc4159c6bc905daae862e92d2ff055389afd37",
+      "evals/nano26_recovery.json": "0fff52fe41a37b6be1c84506b2572ec713b036d482f6984ed18a8f1ed0ac70c2",
+      "evals/nano26_confirm_first.json": "2030d596249aefb6e65f5b3346d863b63fd0caea511d7e47d1b1a8de7017f3f2"
+    }
+  },
+  "exclusions": "4ffb0d7b3be20f99c9b333011b3061457e8a5f323ba94e7b5319973e83aebc7e",
+  "first": "1cc640c8efc1a3b4fd2a4a1de4f2a457150915526e9d8696db9eb50f693214da"
+}

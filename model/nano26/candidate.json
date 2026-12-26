@@ -1,0 +1,18 @@
+{
+  "checkpoint": "selected.safetensors",
+  "weights": "df259ba7badaa1a5d37ef86882aaa86cec2e440299a5714360cab51235787e24",
+  "reader": "9128192020ab22ece45db6ee48102790928f0c656dfb4e96a144e21c16152dd1",
+  "parent": "db9c1448992f2e647b5f46c34b5b97f2933841cdd97c49b796a4bd5c0cfaaf86",
+  "files": {
+    "__main__.py": "c1749d5dbb2561e0248286e1f0a2328cff0d1783c46bf805e9c8e37de8d1b89f",
+    "runtime.py": "3b728d5b5d6bd32d2ad4a03976d835e619250370ccefda6d5e7a92c11de312ac",
+    "selector.py": "ce5a172d76963055e53100ede3990f8aad825e565d6be4aef68b166669c4b65a",
+    "fit_reader.py": "1b27b2662def777110b12af3fc8fc4d121cf55d4ce1acc90f104e7974c6b1dde",
+    "select.py": "9eea0a2b257fb361403d42b861be67416d67980561cdcbff5a80182887e4bb8a",
+    "matched.json": "30f48dd1257e5225d88f80db44648658cbce483a786d1e28c69e7749db9dfab8",
+    "pilot.json": "d5afc7a14d6f265eddac2eabc418633324e11f9a6f910d4cab43b15a86fef30a",
+    "pilot_inputs.json": "95071ab2c94bb902ffe5a338ef28b60f62c624c3455e719ca5d86807f01f4559",
+    "selection.json": "7073b7fa77c77da331ba1fad5599f82eedf41f8eb28e2974ff43176f6e4fad92",
+    "reader_fit.json": "963b16da020bce590f748168f2bf071fb96166a35c03eaf5208f6522404c4ba8"
+  }
+}
