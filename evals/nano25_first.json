@@ -1,0 +1,26 @@
+{
+  "identity": {
+    "groups": "fa44efc2d2b6c26b5a1403e48563d5dbf26a21636e51c65cc5a705c7b5ed895a",
+    "files": {
+      "evals/nano25_worker.py": "93bfd5d58b06b83111db67aa82d9a829cecd5b1303fd9a470a98d263c4c82aad",
+      "evals/nano25_raw_worker.py": "b9d88263ab09841f2b33acbfd184da01e4ca93ee385d94a55b75c9a6b5caf0d7",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano24_preserved.py": "c6f55ccc0da2f85a300c775de5de7bdafcf9a1dcc6136459f9044d14bca07be8",
+      "evals/nano24_grades.py": "4aff6360f7c6038fd4603da735ace5ab417c6d953641a20f287306af248889eb",
+      "evals/nano24_retention.py": "25fcddd2be839de386fec6c39dfa85abfb52398365394fe1b360c1b93fd10e93",
+      "evals/nano25_controls.py": "be63aa412147c07e7379bd5c60c261dd3ffa13a4cad1e9871a1df6f7784161bb",
+      "evals/nano25_collect.py": "3ae949994cfe20ecf3cfc58c5e27613f82aa9a08d636f4999ac066269644572f",
+      "evals/nano25.py": "97bea73245f4fb74255abfabd5be8b3592d1d68da08f7b2b41750022e9977a2a",
+      "model/nano25/candidate.json": "db9c1448992f2e647b5f46c34b5b97f2933841cdd97c49b796a4bd5c0cfaaf86",
+      "evals/nano25_controls.json": "63860aef6f425c87417bfacde32ecc7b73377b8fb5a819b2a0a05ae35684cc12",
+      "evals/nano24_preserved_first.json": "d89d6537489dffe2136bacc66919a1d0a9b16ec407a93b42cb3d47e721a024be",
+      "evals/nano24_preserved.json": "13f22122eee5f90fc3db4a9a9c4912afec372ebc504d45bbeda05fa0f78914d1",
+      "evals/nano24_results.json": "c210fd6940814a3cf0f12c56674395c2ca1d6c84b6d2ca1909ff118a19e88123",
+      "evals/nano24_sandbox.json": "cf231ed540aae23bef2e9561b13dabc5baa19b37a8fabcb2acc4d201b9d9a6a2",
+      "model/nano25/fits.json": "53c7a4473eeaac673f63fb05f7a2f9705a50e7d3c3bdaeb302f7e2ca0e04598c"
+    }
+  },
+  "first": "80e6ea1c0bd328ee814ce4764634af643fb8482e1c32ba9a33c2c0cf1a23bdaf",
+  "raw": "9af2c1717c5c7d427cb0a6accee3630cea4ad9dd8fa49dde345d26289a536cbd",
+  "pending": 0
+}
