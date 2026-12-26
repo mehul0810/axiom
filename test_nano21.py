@@ -19,6 +19,8 @@ class Nano21Training(unittest.TestCase):
         url = "https://simple.wikipedia.org/wiki/River_otter"
         paragraph = "The river otter is a mammal. It often lives beside a stream."
         self.assertTrue(prepare.quality.eligible(url,paragraph))
+        self.assertFalse(prepare.quality.eligible("https://simple.wikipedia.org/wiki/Championship_2023",
+            "Qualifying began in May 2023. The top teams took part in the final."))
         for text in ("His family lives beside a stream. He feeds an otter.",
                      "A mammal lives beside a stream. The otter likes water.",
                      "The river otter (, also known as a mammal) is small.",

@@ -50,7 +50,8 @@ def eligible(url, text):
     # Require an article subject in the opening sentence. Skip fragments
     # which become intelligible only with the previous paragraph.
     opening = sentences[0]
-    return bool(words.intersection(_WORD.findall(opening.casefold())))
+    overlap = words.intersection(_WORD.findall(opening.casefold()))
+    return any(word.isalpha() and len(word)>1 for word in overlap)
 
 
 def approved(tok):
