@@ -1,0 +1,86 @@
+{
+  "first": "2bc2c186dc51a6dba9216c8787a43853bf45ebab69a9c7eebbed9799878d0dc4",
+  "verdicts": "b69c0c13bf4e1e963166cbad61138a3c4b85cff77a4085b1596134e4db0b0b6b",
+  "sandbox": 46,
+  "holdout": {
+    "total": 57,
+    "counts": {
+      "axiom-nano-2.3-lm": 0,
+      "axiom-nano-2.4-lm": 0
+    },
+    "suites": {
+      "axiom-nano-2.3-lm": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-2.4-lm": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      }
+    },
+    "vs_parent": {
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "code": {
+    "total": 16,
+    "counts": {
+      "axiom-nano-2.3-lm": 0,
+      "axiom-nano-2.4-lm": 0
+    },
+    "suites": {
+      "axiom-nano-2.3-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      },
+      "axiom-nano-2.4-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      }
+    },
+    "vs_parent": {
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "expanded": {
+    "total": 70,
+    "counts": {
+      "axiom-nano-2.3-lm": 0,
+      "axiom-nano-2.4-lm": 1
+    },
+    "suites": {
+      "axiom-nano-2.3-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-2.4-lm": {
+        "humanevalplus": 1,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      }
+    },
+    "vs_parent": {
+      "gains": 1,
+      "losses": 0
+    }
+  },
+  "public": {
+    "axiom-nano-2.3-lm": 0,
+    "axiom-nano-2.4-lm": 1
+  }
+}
