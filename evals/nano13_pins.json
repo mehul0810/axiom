@@ -1,0 +1,13 @@
+{
+  "controls13/axiom-nano-1.0.json": "aca07b50de9036b74ca0e6df5cc61c1d5e9d45e4243faabf5b525c75bc53e6d9",
+  "controls13/axiom-nano-1.1.json": "e831e7391f1a5d7c53d1f8d7adaa6a03cd6ff9e8a80da1a2c74df44e39d0cee4",
+  "controls13/axiom-nano-1.2.json": "732657fa8c2f66d701be9c9906c7ebaaf3e0734df321eab9c2a9576ceebc39ff",
+  "controls13/axiom156.json": "13bd48309fa4cde0ec5489cb89bf8c258c36f60d427d841eacbcb4207930abd1",
+  "controls13/axiom65.json": "6f4fec6b5f561c2c4019d095783d9031ba46058f485e6c64cd1e43d3e6ccaf88",
+  "controls13/qwen35-4b.json": "b010fba6c8f10c84e82195ff4f3f118b6257d65e50d35ede65250678c77d07ff",
+  "nano12-blind11.json": "55acccf5bd53e5b19a6d9d738cbef9eaa80acccd9ddea3d71eb4ae325effdbc5",
+  "nano12-blind12.json": "8e4b804c936d324168f20e41a3db5dc36913fe63f2215a1b15f6a75585ab25d4",
+  "nano12-expanded.json": "4c68ee08fb0a275e8bf0a5c2692e6576e6779c7931249416b169709ecda5f827",
+  "nano12-grounding.json": "258cf874e8c3120d573159b5a0ee2e956b5ac3493136a88cdcee3b4cd1dc21e1",
+  "nano12-transfer.json": "8a5977f52aff589953cb9df4534cc2725fe0f60bf44b0c238b19116b865427cb"
+}

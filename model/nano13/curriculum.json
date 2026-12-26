@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "code": 6144,
+    "execution": 3456,
+    "format": 3456,
+    "implementation": 3456,
+    "json": 15360,
+    "logic": 3456,
+    "math": 3456,
+    "note": 12288,
+    "ordering": 4480,
+    "quantity": 4480,
+    "record": 12288,
+    "tool": 15360,
+    "trace": 4480
+  },
+  "examples": 92160,
+  "rejected_groups": {
+    "duplicate": 41
+  },
+  "reserved": 1254,
+  "seed": 1301,
+  "sha256": "a54e7764e53772ea1aca8ac8658d06c488506575dbf9e0aea3ea431e150abb3e",
+  "sources": {
+    "model/nano11/prepare.py": "cb09e2392b9967fea42362b0e6f87f2bd4785162307136aea88029ecde2918f5",
+    "model/nano12/contrast.py": "5f3f5dd4196117ebc4cabf8a5f161a152cf1ef9100b594e4522a492f49d45c35",
+    "model/nano12/curriculum.json": "b001be864453668256a8ae67685a676ed6c5d8a0146adca1429e9321bd1b6fed",
+    "model/nano12/lessons.py": "3019c218677422dfe01c00d3ea050ab4bcc2873218f26896dfc3e543d5f861d8",
+    "model/nano12/spans.py": "76f2eeb18377d94679d1003d59b46965a33606ce94074e18a2679e7ba984f41c",
+    "model/nano12/varied.py": "f1e26089950326b26888c1708b928f229b23b8be32587eaa60a09b8d16bbdaab",
+    "model/nano13/bindings.py": "0cb40d6d1ae9df8c45061e13e7dd789d32a891ab3b87aca54cd8fe8d00c91602",
+    "model/nano13/development.json": "b6e697fdee764d8d2ff314a15b154c7d2493e0b2568c0575b6305d23df9dac31",
+    "model/nano13/prepare.py": "ed4b6bb952f7ba757de996cddd9f763f52e055e1d842265ac3a10d89fd5b026b",
+    "model/nano13/structured.py": "bb5ca1addcf8d241fe0d057e67f8d0437a26d4ee7297df14e02f0e19b98549ca",
+    "model/nano13/values.py": "7932cef420e4e88760092264500f27d71a254491b063514da3e16e988408757d",
+    "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab"
+  },
+  "turn_tokens": 6534430
+}
