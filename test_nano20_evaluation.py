@@ -72,4 +72,6 @@ class Nano20EvaluationTests(unittest.TestCase):
         self.assertNotIn("/48",table)
         self.assertNotIn("/60",table)
         self.assertEqual(len(table.splitlines()),5)
+        published = (report.worker.runtime.HERE/"RESULTS.md").read_text()
+        self.assertIn(table,published)
         self.assertEqual(result["retention_totals"]["total"],4183)

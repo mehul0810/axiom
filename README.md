@@ -75,6 +75,14 @@ generator still regressed on some tasks. See the [matched comparison
 with 1.8-guarded and raw Qwen](model/nano19/RESULTS.md).
 Verify the opt-in installation with `./axiom nano --version 1.9 --check`.
 
+[Axiom Nano 2.0](model/nano20/README.md) continues training on screened
+prose and execution-tested Python lessons. Prose prediction improved,
+but the integrated model matched 1.9 on all three public samples and
+solved none of 60 new tasks. The standalone generator lost earlier
+skills. Keep 1.9 as the reference. See the [public comparison with
+1.9 and raw Qwen](model/nano20/RESULTS.md). Verify the opt-in installation
+with `./axiom nano --version 2.0 --check`.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
