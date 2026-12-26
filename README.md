@@ -37,6 +37,12 @@ new questions it scored 62 versus 48 for 1.3. It lost five earlier
 successes and three on the new set. It missed the [acceptance criteria](model/nano14/RESULTS.md)
 and stays opt-in. Verify the local export with `./axiom nano --version 1.4 --check`.
 
+[Axiom Nano 1.5](model/nano15/README.md) trains two readers to agree
+on multi-step decisions above the frozen 1.3 model. On 240 new questions
+it scored 27 versus 11 for 1.3, with one lost answer. It remains opt-in.
+See the [retention and transfer results](model/nano15/RESULTS.md).
+Check the installed model with `./axiom nano --version 1.5 --check`.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
