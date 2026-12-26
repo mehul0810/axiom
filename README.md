@@ -115,6 +115,13 @@ lost 85 earlier successes. A separate fallback fixed 23 prior failures
 with no measured losses but tied 2.3 on fresh reading questions. Keep
 the 2.3 preview. See the [comparison with 2.3 and raw Qwen](model/nano24/RESULTS.md).
 
+The [Nano 2.5 experiment](model/nano25/README.md) compares a rank-16
+adapter with a full update on identical training budgets. The integrated
+reader improved from 6 to 8 of 40 new reading answers but lost 11
+earlier successes. Both language updates remain isolated. See the
+[comparison with 2.4 and raw Qwen](model/nano25/RESULTS.md) and the
+[opt-in extraction tool](model/nano25/README.md#explicit-extraction).
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

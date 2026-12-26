@@ -1,0 +1,54 @@
+{
+  "first": "142acd67f5785319e6e911a544cbda1ee0afd7c58a11500dd43366586c3ee8c5",
+  "original_literal_substrings": {
+    "axiom-nano-2.4": 7,
+    "axiom-nano-2.5": 8,
+    "extract": 12,
+    "qwen35-4b": 38
+  },
+  "counts": {
+    "axiom-nano-2.4": 7,
+    "axiom-nano-2.5": 9,
+    "extract": 12,
+    "qwen35-4b": 37
+  },
+  "complete": {
+    "axiom-nano-2.4": 0,
+    "axiom-nano-2.5": 0,
+    "extract": 1,
+    "qwen35-4b": 17
+  },
+  "vs_integrated": {
+    "axiom-nano-2.4": {
+      "lost_ids": [
+        "confirm25-04",
+        "confirm25-26",
+        "confirm25-27"
+      ],
+      "gains": 8,
+      "losses": 3,
+      "pairs": {
+        "wins": 1,
+        "losses": 0,
+        "improved_categories": 1,
+        "p": 1.0
+      }
+    },
+    "axiom-nano-2.5": {
+      "lost_ids": [
+        "confirm25-04",
+        "confirm25-26",
+        "confirm25-27"
+      ],
+      "gains": 6,
+      "losses": 3,
+      "pairs": {
+        "wins": 1,
+        "losses": 0,
+        "improved_categories": 1,
+        "p": 1.0
+      }
+    }
+  },
+  "abstentions": 2
+}
