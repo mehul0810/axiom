@@ -1,0 +1,71 @@
+{
+  "total": 5098,
+  "rerouted": 15,
+  "gains": 1,
+  "losses": 1,
+  "pending": 0,
+  "groups": {
+    "retention": {
+      "total": 3992,
+      "rerouted": 15,
+      "gains": 1,
+      "losses": 1,
+      "pending": 0
+    },
+    "rephrased": {
+      "total": 58,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    },
+    "previous_dev": {
+      "total": 768,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    },
+    "pilot_dev": {
+      "total": 240,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    },
+    "daily": {
+      "total": 12,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    },
+    "scope": {
+      "total": 28,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0,
+      "pending": 0
+    }
+  },
+  "raw": {
+    "familiar": {
+      "total": 1792,
+      "before": 787,
+      "after": 789,
+      "gains": 69,
+      "losses": 67
+    },
+    "earlier": {
+      "total": 384,
+      "before": 271,
+      "after": 272,
+      "gains": 19,
+      "losses": 18
+    }
+  },
+  "first": "2e6ea1b0b2771d4d9e66f2291f867ded191ecade087e69592f145d1da1ed7563",
+  "verdicts": "923996a3c00399f0341f73e1d5b25fd6fbd84cf061ba9212c0d84493426a3b05",
+  "reviewed": 0,
+  "ratings": null
+}
