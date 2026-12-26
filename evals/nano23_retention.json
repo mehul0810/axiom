@@ -1,0 +1,34 @@
+{
+  "total": 5058,
+  "rerouted": 8,
+  "gains": 0,
+  "losses": 0,
+  "groups": {
+    "retention": {
+      "total": 3992,
+      "rerouted": 8,
+      "gains": 0,
+      "losses": 0
+    },
+    "rephrased": {
+      "total": 58,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "previous_dev": {
+      "total": 768,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "pilot_dev": {
+      "total": 240,
+      "rerouted": 0,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "first": "7ad9dcd9a0240192c774f68c9f5d3711e2b64330cc5432aebf071df9d73bbf10",
+  "verdicts": "f9652725e24309c6f29cb1b8586fa5b5d3c95e17c4183e59f6302dd1e158872d"
+}

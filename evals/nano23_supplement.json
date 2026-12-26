@@ -1,0 +1,36 @@
+{
+  "first": "ebf8f684abf95ae6fa26bdf80f9db9a382680fa9631ccd7afcac123eddb832f9",
+  "ratings": "59bb757e798d69df2343e64c443b6498c3fbf4880bfe8f6dd3f97bedcbbf19e1",
+  "total": 12,
+  "passed": {
+    "axiom-nano-2.2": 0,
+    "axiom-nano-2.3": 0,
+    "qwen35-4b": 9
+  },
+  "suites": {
+    "writing": {
+      "axiom-nano-2.2": 0,
+      "axiom-nano-2.3": 0,
+      "qwen35-4b": 2,
+      "total": 3
+    },
+    "facts": {
+      "axiom-nano-2.2": 0,
+      "axiom-nano-2.3": 0,
+      "qwen35-4b": 2,
+      "total": 3
+    },
+    "lists": {
+      "axiom-nano-2.2": 0,
+      "axiom-nano-2.3": 0,
+      "qwen35-4b": 2,
+      "total": 3
+    },
+    "python": {
+      "axiom-nano-2.2": 0,
+      "axiom-nano-2.3": 0,
+      "qwen35-4b": 3,
+      "total": 3
+    }
+  }
+}
