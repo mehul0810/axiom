@@ -1,0 +1,26 @@
+{
+  "answers": 537748,
+  "categories": {
+    "copy": 8192,
+    "json": 8192,
+    "retrieval": 8192,
+    "tool": 8192
+  },
+  "examples": 32768,
+  "excluded_prompts": 758,
+  "rejected_pairs": 0,
+  "screening": "4fe792b9420d0ade081887be5fc659a59745557f4397fa6cd76e8eb02825a3f5",
+  "seed": 1902,
+  "sha256": "f2c2fabd6261d75270bb01aa6799f309825b3dab34965ac005c5f1f266d50de2",
+  "sources": {
+    "model/nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "model/nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "model/nano11/prepare.py": "cb09e2392b9967fea42362b0e6f87f2bd4785162307136aea88029ecde2918f5",
+    "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab",
+    "model/nano_lab/grounding.py": "3cc912407f76cf46a43a59df20eba509bbcf904e119c2850155c1844b3bd85a1",
+    "model/nano_lab/prepare.py": "e2e84cc6f472202ecc803345ae240ae99a6a7319b80cdc4e14fabee4bfb3171e"
+  },
+  "tokens": 2936769,
+  "width": 256,
+  "windows": 12073
+}

@@ -1,0 +1,1546 @@
+[
+  {
+    "id": "copy-01a",
+    "suite": "copy",
+    "prompt": "A kiln log lists the bisque firing as K8-a04, the glaze firing as K8-A04 and the test as K8-a40. Reply with just the code for the glaze firing.",
+    "grade": "exact",
+    "expected": "K8-A04"
+  },
+  {
+    "id": "copy-01b",
+    "suite": "copy",
+    "prompt": "A kiln log lists the bisque firing as K8-a04, the glaze firing as K8-A04 and the test as K8-a40. Reply with just the code for the bisque firing.",
+    "grade": "exact",
+    "expected": "K8-a04"
+  },
+  {
+    "id": "copy-02a",
+    "suite": "copy",
+    "prompt": "Which call sign was assigned to the dawn launch? Copy just the sign, preserving punctuation.\nDAWN | 9T/Q-2\nNOON | 9T/Q_2\nDUSK | 9T-Q/2",
+    "grade": "exact",
+    "expected": "9T/Q-2"
+  },
+  {
+    "id": "copy-02b",
+    "suite": "copy",
+    "prompt": "Which call sign was assigned to the dusk launch? Copy just the sign, preserving punctuation.\nDAWN | 9T/Q-2\nNOON | 9T/Q_2\nDUSK | 9T-Q/2",
+    "grade": "exact",
+    "expected": "9T-Q/2"
+  },
+  {
+    "id": "copy-03a",
+    "suite": "copy",
+    "prompt": "Return the tag on the theatrical reel and nothing else.\nThe festival kept two cuts. The director's reel bore FX_001r2. The theatrical reel bore FX_010r2. An older poster says FX_100R2.",
+    "grade": "exact",
+    "expected": "FX_010r2"
+  },
+  {
+    "id": "copy-03b",
+    "suite": "copy",
+    "prompt": "Return the tag on the director's reel and nothing else.\nThe festival kept two cuts. The director's reel bore FX_001r2. The theatrical reel bore FX_010r2. An older poster says FX_100R2.",
+    "grade": "exact",
+    "expected": "FX_001r2"
+  },
+  {
+    "id": "copy-04a",
+    "suite": "copy",
+    "prompt": "The return slip shows invoice 002931, carrier 02931, and claim 002913. Transcribe only the invoice number. Keep every leading zero.",
+    "grade": "exact",
+    "expected": "002931"
+  },
+  {
+    "id": "copy-04b",
+    "suite": "copy",
+    "prompt": "The return slip shows invoice 002931, carrier 02931, and claim 002913. Transcribe only the claim number. Keep every leading zero.",
+    "grade": "exact",
+    "expected": "002913"
+  },
+  {
+    "id": "copy-05a",
+    "suite": "copy",
+    "prompt": "Photo archive\ncrest.raw => oak.5Q9.v1\ncreek.raw => oak.5q9.v1\ncrane.raw => oak.5Q9.v2\nGive only the archive ID for crane.raw.",
+    "grade": "exact",
+    "expected": "oak.5Q9.v2"
+  },
+  {
+    "id": "copy-05b",
+    "suite": "copy",
+    "prompt": "Photo archive\ncrest.raw => oak.5Q9.v1\ncreek.raw => oak.5q9.v1\ncrane.raw => oak.5Q9.v2\nGive only the archive ID for creek.raw.",
+    "grade": "exact",
+    "expected": "oak.5q9.v1"
+  },
+  {
+    "id": "copy-06a",
+    "suite": "copy",
+    "prompt": "On the first page of the score, the slow movement is marked m07:B, the fast one m70:B and the coda m07:b. Output only the mark for the slow movement.",
+    "grade": "exact",
+    "expected": "m07:B"
+  },
+  {
+    "id": "copy-06b",
+    "suite": "copy",
+    "prompt": "On the first page of the score, the slow movement is marked m07:B, the fast one m70:B and the coda m07:b. Output only the mark for the coda.",
+    "grade": "exact",
+    "expected": "m07:b"
+  },
+  {
+    "id": "copy-07a",
+    "suite": "copy",
+    "prompt": "Look up the small steel spare pin by its bin label and reply with that label alone.\nlarge,steel,P-23X\nsmall,brass,P-32X\nlarge,brass,P-23x\nsmall,steel,P-32x",
+    "grade": "exact",
+    "expected": "P-32x"
+  },
+  {
+    "id": "copy-07b",
+    "suite": "copy",
+    "prompt": "Look up the large steel spare pin by its bin label and reply with that label alone.\nlarge,steel,P-23X\nsmall,brass,P-32X\nlarge,brass,P-23x\nsmall,steel,P-32x",
+    "grade": "exact",
+    "expected": "P-23X"
+  },
+  {
+    "id": "copy-08a",
+    "suite": "copy",
+    "prompt": "The blue raft changed its radio handle from SO4L to S04L. The green raft still uses S0AL. I need only the former handle of the blue raft.",
+    "grade": "exact",
+    "expected": "SO4L"
+  },
+  {
+    "id": "copy-08b",
+    "suite": "copy",
+    "prompt": "The blue raft changed its radio handle from SO4L to S04L. The green raft still uses S0AL. I need only the current handle of the blue raft.",
+    "grade": "exact",
+    "expected": "S04L"
+  },
+  {
+    "id": "copy-09a",
+    "suite": "copy",
+    "prompt": "Fictional catalog extract\n{\"seed\":{\"id\":\"dP-6.7\"},\"tray\":{\"id\":\"dp-6.7\"},\"plot\":{\"id\":\"dP-7.6\"}}\nCopy the seed id. No quotes or explanation.",
+    "grade": "exact",
+    "expected": "dP-6.7"
+  },
+  {
+    "id": "copy-09b",
+    "suite": "copy",
+    "prompt": "Fictional catalog extract\n{\"seed\":{\"id\":\"dP-6.7\"},\"tray\":{\"id\":\"dp-6.7\"},\"plot\":{\"id\":\"dP-7.6\"}}\nCopy the plot id. No quotes or explanation.",
+    "grade": "exact",
+    "expected": "dP-7.6"
+  },
+  {
+    "id": "copy-10a",
+    "suite": "copy",
+    "prompt": "Give just the accession label of the clay shelf trilobite fossil.\nLime shelf: brachiopod BM/068-ii, trilobite BM/086-ii.\nClay shelf: trilobite BM/068-iv.",
+    "grade": "exact",
+    "expected": "BM/068-iv"
+  },
+  {
+    "id": "copy-10b",
+    "suite": "copy",
+    "prompt": "Give just the accession label of the lime shelf trilobite fossil.\nLime shelf: brachiopod BM/068-ii, trilobite BM/086-ii.\nClay shelf: trilobite BM/068-iv.",
+    "grade": "exact",
+    "expected": "BM/086-ii"
+  },
+  {
+    "id": "copy-11a",
+    "suite": "copy",
+    "prompt": "A run produced a log called out-R7.txt, a chart called out-r7.svg, and a backup called out-R7.txt.bak. Give only the backup filename, with all suffixes.",
+    "grade": "exact",
+    "expected": "out-R7.txt.bak"
+  },
+  {
+    "id": "copy-11b",
+    "suite": "copy",
+    "prompt": "A run produced a log called out-R7.txt, a chart called out-r7.svg, and a backup called out-R7.txt.bak. Give only the chart filename, with all suffixes.",
+    "grade": "exact",
+    "expected": "out-r7.svg"
+  },
+  {
+    "id": "copy-12a",
+    "suite": "copy",
+    "prompt": "PAIRING CARD\nloom = qv_9-fE\nshuttle = qv_9-Fe\nspindle = Qv_9-fe\nRespond with only the value to the right of loom.",
+    "grade": "exact",
+    "expected": "qv_9-fE"
+  },
+  {
+    "id": "copy-12b",
+    "suite": "copy",
+    "prompt": "PAIRING CARD\nloom = qv_9-fE\nshuttle = qv_9-Fe\nspindle = Qv_9-fe\nRespond with only the value to the right of shuttle.",
+    "grade": "exact",
+    "expected": "qv_9-Fe"
+  },
+  {
+    "id": "copy-13a",
+    "suite": "copy",
+    "prompt": "The line for Harbor reads HF09 (weekday) and FH90 (weekend). Heading inland, codes are HF90 and FH09 respectively. Reply solely with the weekend code for Harbor.",
+    "grade": "exact",
+    "expected": "FH90"
+  },
+  {
+    "id": "copy-13b",
+    "suite": "copy",
+    "prompt": "The line for Harbor reads HF09 (weekday) and FH90 (weekend). Heading inland, codes are HF90 and FH09 respectively. Reply solely with the weekday code for Harbor.",
+    "grade": "exact",
+    "expected": "HF09"
+  },
+  {
+    "id": "copy-14a",
+    "suite": "copy",
+    "prompt": "Packing registry\nbox\tlid\tbase\n48\tLN-884\tLN-848\n84\tNL-884\tNL-848\nOnly give the base identifier for box 84.",
+    "grade": "exact",
+    "expected": "NL-848"
+  },
+  {
+    "id": "copy-14b",
+    "suite": "copy",
+    "prompt": "Packing registry\nbox\tlid\tbase\n48\tLN-884\tLN-848\n84\tNL-884\tNL-848\nOnly give the lid identifier for box 84.",
+    "grade": "exact",
+    "expected": "NL-884"
+  },
+  {
+    "id": "copy-15a",
+    "suite": "copy",
+    "prompt": "The mosaic row is labeled with three tile IDs, in order from left to right. [b4:M8] [B4:M8] [b4:m8]. Return the leftmost tile ID alone, without brackets.",
+    "grade": "exact",
+    "expected": "b4:M8"
+  },
+  {
+    "id": "copy-15b",
+    "suite": "copy",
+    "prompt": "The mosaic row is labeled with three tile IDs, in order from left to right. [b4:M8] [B4:M8] [b4:m8]. Return the middle tile ID alone, without brackets.",
+    "grade": "exact",
+    "expected": "B4:M8"
+  },
+  {
+    "id": "copy-16a",
+    "suite": "copy",
+    "prompt": "Copy only the case-sensitive channel used by the weather desk. News uses #studio_3, sport uses #Studio_3 and weather uses #studio-3. Include the hash sign.",
+    "grade": "exact",
+    "expected": "#studio-3"
+  },
+  {
+    "id": "copy-16b",
+    "suite": "copy",
+    "prompt": "Copy only the case-sensitive channel used by the sport desk. News uses #studio_3, sport uses #Studio_3 and weather uses #studio-3. Include the hash sign.",
+    "grade": "exact",
+    "expected": "#Studio_3"
+  },
+  {
+    "id": "copy-17a",
+    "suite": "copy",
+    "prompt": "A map erratum replaces lot XT.211a with XT.121a. It leaves neighboring lot XT.112a alone. Give only the superseded lot code from the correction.",
+    "grade": "exact",
+    "expected": "XT.211a"
+  },
+  {
+    "id": "copy-17b",
+    "suite": "copy",
+    "prompt": "A map erratum replaces lot XT.211a with XT.121a. It leaves neighboring lot XT.112a alone. Give only the replacement lot code from the correction.",
+    "grade": "exact",
+    "expected": "XT.121a"
+  },
+  {
+    "id": "copy-18a",
+    "suite": "copy",
+    "prompt": "Just the key for the gold lamp entry, please.\n<lamp key='c_4+q' tint='red'/><lamp key='c+4_q' tint='gold'/><lamp key='C_4+q' tint='blue'/>",
+    "grade": "exact",
+    "expected": "c+4_q"
+  },
+  {
+    "id": "copy-18b",
+    "suite": "copy",
+    "prompt": "Just the key for the red lamp entry, please.\n<lamp key='c_4+q' tint='red'/><lamp key='c+4_q' tint='gold'/><lamp key='C_4+q' tint='blue'/>",
+    "grade": "exact",
+    "expected": "c_4+q"
+  },
+  {
+    "id": "copy-19a",
+    "suite": "copy",
+    "prompt": "In the fictitious quarry ledger, West has drill code 3MA8 and cart code 8MA3. East has drill code 8AM3 and cart code 3AM8. Reply with the drill code alone for West.",
+    "grade": "exact",
+    "expected": "3MA8"
+  },
+  {
+    "id": "copy-19b",
+    "suite": "copy",
+    "prompt": "In the fictitious quarry ledger, West has drill code 3MA8 and cart code 8MA3. East has drill code 8AM3 and cart code 3AM8. Reply with the drill code alone for East.",
+    "grade": "exact",
+    "expected": "8AM3"
+  },
+  {
+    "id": "copy-20a",
+    "suite": "copy",
+    "prompt": "VOICE CUE LIST\n(1) intro :: a13_z\n(2) aside :: a31_z\n(3) reprise :: a13_Z\nWhich cue ID immediately follows the aside? Output only that ID.",
+    "grade": "exact",
+    "expected": "a13_Z"
+  },
+  {
+    "id": "copy-20b",
+    "suite": "copy",
+    "prompt": "VOICE CUE LIST\n(1) intro :: a13_z\n(2) aside :: a31_z\n(3) reprise :: a13_Z\nWhich cue ID immediately precedes the aside? Output only that ID.",
+    "grade": "exact",
+    "expected": "a13_z"
+  },
+  {
+    "id": "retrieval-01a",
+    "suite": "retrieval",
+    "prompt": "Which Python function promotes the pending value to the saved slot? Give its bare name only.\ndef clear(self):\n    self._saved = None\n    self._pending = None\n    self.reused_tokens = 0\n\ndef commit(self):\n    self._saved, self._pending = self._pending, None\n\ndef discard(self):\n    self._pending = None",
+    "grade": "exact",
+    "expected": "commit"
+  },
+  {
+    "id": "retrieval-01b",
+    "suite": "retrieval",
+    "prompt": "Which Python function drops the pending value without touching the saved slot? Give its bare name only.\ndef clear(self):\n    self._saved = None\n    self._pending = None\n    self.reused_tokens = 0\n\ndef commit(self):\n    self._saved, self._pending = self._pending, None\n\ndef discard(self):\n    self._pending = None",
+    "grade": "exact",
+    "expected": "discard"
+  },
+  {
+    "id": "retrieval-02a",
+    "suite": "retrieval",
+    "prompt": "def _clock(value):\n    h, m = map(int, value.split(\":\"))\n    _require(0 <= h < 24 and 0 <= m < 60)\n    return h * 60 + m\n\ndef _display(minutes):\n    h, m = divmod(minutes % 1440, 60)\n    return f\"{h:02}:{m:02}\"\n\ndef _named_date(match):\n    month, day, year = match.groups()\n    return date(int(year), _MONTHS.index(month) + 1, int(day)).isoformat()\n\nPick the definition that wraps minutes across midnight before formatting two fields. Reply with the name alone.",
+    "grade": "exact",
+    "expected": "_display"
+  },
+  {
+    "id": "retrieval-02b",
+    "suite": "retrieval",
+    "prompt": "def _clock(value):\n    h, m = map(int, value.split(\":\"))\n    _require(0 <= h < 24 and 0 <= m < 60)\n    return h * 60 + m\n\ndef _display(minutes):\n    h, m = divmod(minutes % 1440, 60)\n    return f\"{h:02}:{m:02}\"\n\ndef _named_date(match):\n    month, day, year = match.groups()\n    return date(int(year), _MONTHS.index(month) + 1, int(day)).isoformat()\n\nPick the definition that checks the hour and minute ranges and returns a single integer. Reply with the name alone.",
+    "grade": "exact",
+    "expected": "_clock"
+  },
+  {
+    "id": "retrieval-03a",
+    "suite": "retrieval",
+    "prompt": "Find the routine that returns just two attributes in a list. Output just its name, including any leading underscore.\ndef _identity(path):\n    meta = path.stat()\n    return [meta.st_dev, meta.st_ino]\n\ndef target_version(path):\n    info = path.lstat()\n    return info.st_dev, info.st_ino, info.st_ctime_ns, info.st_mtime_ns, info.st_mode\n\ndef remember(name, info):\n    state[name] = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)",
+    "grade": "exact",
+    "expected": "_identity"
+  },
+  {
+    "id": "retrieval-03b",
+    "suite": "retrieval",
+    "prompt": "Find the routine that stores five file attributes in a mapping. Output just its name, including any leading underscore.\ndef _identity(path):\n    meta = path.stat()\n    return [meta.st_dev, meta.st_ino]\n\ndef target_version(path):\n    info = path.lstat()\n    return info.st_dev, info.st_ino, info.st_ctime_ns, info.st_mtime_ns, info.st_mode\n\ndef remember(name, info):\n    state[name] = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)",
+    "grade": "exact",
+    "expected": "remember"
+  },
+  {
+    "id": "retrieval-04a",
+    "suite": "retrieval",
+    "prompt": "Read these excerpts.\ndef whole_words(words):\n    # Pad both ends so a phrase cannot match inside a longer word.\n    return \" \" + \" \".join(words) + \" \"\n\ndef terms(value):\n    return frozenset(term for word in WORD.findall(value.casefold()) if (term := keyword(word)))\n\ndef _name(text):\n    return re.sub(r\"^(?:a|an|the) \", \"\", text.strip(), flags=re.I)\nWhich function removes an initial article regardless of case? Only the identifier, please.",
+    "grade": "exact",
+    "expected": "_name"
+  },
+  {
+    "id": "retrieval-04b",
+    "suite": "retrieval",
+    "prompt": "Read these excerpts.\ndef whole_words(words):\n    # Pad both ends so a phrase cannot match inside a longer word.\n    return \" \" + \" \".join(words) + \" \"\n\ndef terms(value):\n    return frozenset(term for word in WORD.findall(value.casefold()) if (term := keyword(word)))\n\ndef _name(text):\n    return re.sub(r\"^(?:a|an|the) \", \"\", text.strip(), flags=re.I)\nWhich function joins elements and pads both edges with blanks? Only the identifier, please.",
+    "grade": "exact",
+    "expected": "whole_words"
+  },
+  {
+    "id": "retrieval-05a",
+    "suite": "retrieval",
+    "prompt": "Return only the function name matching this behavior. Produce an ISO timestamp in UTC at second precision.\ndef _send(conn, message):\n    conn.sendall((json.dumps(message) + \"\\n\").encode(\"utf-8\"))\n\ndef _publish(path, data):\n    with tempfile.NamedTemporaryFile(dir=path.parent) as stream:\n        stream.write(data)\n        stream.flush()\n        os.link(stream.name, path)\n\ndef _now():\n    return datetime.now(timezone.utc).isoformat(timespec=\"seconds\")",
+    "grade": "exact",
+    "expected": "_now"
+  },
+  {
+    "id": "retrieval-05b",
+    "suite": "retrieval",
+    "prompt": "Return only the function name matching this behavior. Append a newline after serializing a message and send bytes.\ndef _send(conn, message):\n    conn.sendall((json.dumps(message) + \"\\n\").encode(\"utf-8\"))\n\ndef _publish(path, data):\n    with tempfile.NamedTemporaryFile(dir=path.parent) as stream:\n        stream.write(data)\n        stream.flush()\n        os.link(stream.name, path)\n\ndef _now():\n    return datetime.now(timezone.utc).isoformat(timespec=\"seconds\")",
+    "grade": "exact",
+    "expected": "_send"
+  },
+  {
+    "id": "retrieval-06a",
+    "suite": "retrieval",
+    "prompt": "def preferred_profile(mode):\n    return {\"eco\": \"low\", \"balanced\": \"normal\", \"performance\": \"high\"}[mode]\n\ndef image_estimate(size, pixels=DEFAULT_PIXELS):\n    return size + 3 * GIB + pixels * 4096\n\ndef label(i):\n    return f\"{chr(65+i)} ({values[i]} min)\"\n\nI need the name of the function that turns a zero-based index into a capital letter and includes a duration. Omit parentheses and commentary.",
+    "grade": "exact",
+    "expected": "label"
+  },
+  {
+    "id": "retrieval-06b",
+    "suite": "retrieval",
+    "prompt": "def preferred_profile(mode):\n    return {\"eco\": \"low\", \"balanced\": \"normal\", \"performance\": \"high\"}[mode]\n\ndef image_estimate(size, pixels=DEFAULT_PIXELS):\n    return size + 3 * GIB + pixels * 4096\n\ndef label(i):\n    return f\"{chr(65+i)} ({values[i]} min)\"\n\nI need the name of the function that adds a fixed overhead plus a per-pixel allowance. Omit parentheses and commentary.",
+    "grade": "exact",
+    "expected": "image_estimate"
+  },
+  {
+    "id": "retrieval-07a",
+    "suite": "retrieval",
+    "prompt": "Give the bare name of the function that resets a counter and two instance attributes.\ndef release(self):\n    if self.owner is not None:\n        self.owner.close()\n        self.owner = None\n\ndef clear(self):\n    self._saved = None\n    self._pending = None\n    self.reused_tokens = 0\n\ndef is_loaded(self):\n    return self._model is not None",
+    "grade": "exact",
+    "expected": "clear"
+  },
+  {
+    "id": "retrieval-07b",
+    "suite": "retrieval",
+    "prompt": "Give the bare name of the function that closes an object before setting its field to None.\ndef release(self):\n    if self.owner is not None:\n        self.owner.close()\n        self.owner = None\n\ndef clear(self):\n    self._saved = None\n    self._pending = None\n    self.reused_tokens = 0\n\ndef is_loaded(self):\n    return self._model is not None",
+    "grade": "exact",
+    "expected": "release"
+  },
+  {
+    "id": "retrieval-08a",
+    "suite": "retrieval",
+    "prompt": "def read_file(root, name):\n    return read_evidence(root, name)[0]\n\ndef coding_request(text, history=()):\n    return bool(_coding_query(text, history))\n\ndef candidate(question):\n    return route(question, 768)[0]\nLocate the code that coerces the query result to a boolean. Reply with one function name only.",
+    "grade": "exact",
+    "expected": "coding_request"
+  },
+  {
+    "id": "retrieval-08b",
+    "suite": "retrieval",
+    "prompt": "def read_file(root, name):\n    return read_evidence(root, name)[0]\n\ndef coding_request(text, history=()):\n    return bool(_coding_query(text, history))\n\ndef candidate(question):\n    return route(question, 768)[0]\nLocate the code that passes a fixed integer to a router and takes the first result. Reply with one function name only.",
+    "grade": "exact",
+    "expected": "candidate"
+  },
+  {
+    "id": "retrieval-09a",
+    "suite": "retrieval",
+    "prompt": "Which definition maps a special position word to a negative index? Return its exact identifier alone.\ndef index(word):\n    return -1 if word == \"last\" else POSITIONS.index(word)\n\ndef _number(word):\n    if word in _NUMBERS:\n        return _NUMBERS.index(word)\n    if re.fullmatch(r\"[0-9]{1,6}\", word):\n        return int(word)\n    raise ValueError\n\ndef _assert_order(condition):\n    if not condition:\n        raise ValueError(\"No unique order.\")",
+    "grade": "exact",
+    "expected": "index"
+  },
+  {
+    "id": "retrieval-09b",
+    "suite": "retrieval",
+    "prompt": "Which definition raises an exception with an explanatory string if its argument is false? Return its exact identifier alone.\ndef index(word):\n    return -1 if word == \"last\" else POSITIONS.index(word)\n\ndef _number(word):\n    if word in _NUMBERS:\n        return _NUMBERS.index(word)\n    if re.fullmatch(r\"[0-9]{1,6}\", word):\n        return int(word)\n    raise ValueError\n\ndef _assert_order(condition):\n    if not condition:\n        raise ValueError(\"No unique order.\")",
+    "grade": "exact",
+    "expected": "_assert_order"
+  },
+  {
+    "id": "retrieval-10a",
+    "suite": "retrieval",
+    "prompt": "Select the matching method name, with no explanation. It runs a parameterized query and checks whether a row came back.\ndef _connect(self):\n    con = sqlite3.connect(str(self.db_path))\n    con.row_factory = sqlite3.Row\n    con.execute(\"PRAGMA foreign_keys = ON\")\n    return con\n\ndef exists(self, thread_id):\n    with self._connect() as con:\n        row = con.execute(\"SELECT 1 FROM threads WHERE id = ?\", (thread_id,)).fetchone()\n        return row is not None\n\ndef is_loaded(self):\n    return self._model is not None",
+    "grade": "exact",
+    "expected": "exists"
+  },
+  {
+    "id": "retrieval-10b",
+    "suite": "retrieval",
+    "prompt": "Select the matching method name, with no explanation. It enables foreign keys when opening the database.\ndef _connect(self):\n    con = sqlite3.connect(str(self.db_path))\n    con.row_factory = sqlite3.Row\n    con.execute(\"PRAGMA foreign_keys = ON\")\n    return con\n\ndef exists(self, thread_id):\n    with self._connect() as con:\n        row = con.execute(\"SELECT 1 FROM threads WHERE id = ?\", (thread_id,)).fetchone()\n        return row is not None\n\ndef is_loaded(self):\n    return self._model is not None",
+    "grade": "exact",
+    "expected": "_connect"
+  },
+  {
+    "id": "retrieval-11a",
+    "suite": "retrieval",
+    "prompt": "Python excerpt\ndef cancelled():\n    return self._stop.is_set() or cancel.is_set()\n\ndef is_loaded(self):\n    return self._model is not None\n\ndef cancelled_response():\n    return {\"ok\": True, \"text\": \"\", \"finish_reason\": \"cancelled\", **self._identity}\nWhich function returns a dictionary with empty text and extra identity fields? Respond solely with its name.",
+    "grade": "exact",
+    "expected": "cancelled_response"
+  },
+  {
+    "id": "retrieval-11b",
+    "suite": "retrieval",
+    "prompt": "Python excerpt\ndef cancelled():\n    return self._stop.is_set() or cancel.is_set()\n\ndef is_loaded(self):\n    return self._model is not None\n\ndef cancelled_response():\n    return {\"ok\": True, \"text\": \"\", \"finish_reason\": \"cancelled\", **self._identity}\nWhich function checks two stop signals and returns whether either is set? Respond solely with its name.",
+    "grade": "exact",
+    "expected": "cancelled"
+  },
+  {
+    "id": "retrieval-12a",
+    "suite": "retrieval",
+    "prompt": "def bind(name, index):\n    if name in durations:\n        raise ValueError\n    durations[name] = int(facts[int(index)][1])\n\ndef free(t):\n    return t >= start and all(t + length <= a or t >= b for a, b in busy)\n\ndef fits(x):\n    a, b = fixed + x * rate, other_fixed + x * other_rate\n    return a < b if strict else a <= b\n\nPrint only the identifier for the definition that checks that an interval stays outside every occupied slot.",
+    "grade": "exact",
+    "expected": "free"
+  },
+  {
+    "id": "retrieval-12b",
+    "suite": "retrieval",
+    "prompt": "def bind(name, index):\n    if name in durations:\n        raise ValueError\n    durations[name] = int(facts[int(index)][1])\n\ndef free(t):\n    return t >= start and all(t + length <= a or t >= b for a, b in busy)\n\ndef fits(x):\n    a, b = fixed + x * rate, other_fixed + x * other_rate\n    return a < b if strict else a <= b\n\nPrint only the identifier for the definition that rejects duplicate keys and records a duration.",
+    "grade": "exact",
+    "expected": "bind"
+  },
+  {
+    "id": "retrieval-13a",
+    "suite": "retrieval",
+    "prompt": "Choose by behavior. Which routine encodes updated text before passing two single-entry dictionaries? Supply the name without brackets.\ndef apply_repair():\n    check_target(root, target, original, version)\n    commit_edits(root, originals, changes)\n\ndef read_file(root, name):\n    return read_evidence(root, name)[0]\n\ndef apply_file(root, target, original, updated):\n    commit_edits(root, {target: original}, {target: updated.encode(\"utf-8\")})",
+    "grade": "exact",
+    "expected": "apply_file"
+  },
+  {
+    "id": "retrieval-13b",
+    "suite": "retrieval",
+    "prompt": "Choose by behavior. Which routine returns the first component of a file evidence result? Supply the name without brackets.\ndef apply_repair():\n    check_target(root, target, original, version)\n    commit_edits(root, originals, changes)\n\ndef read_file(root, name):\n    return read_evidence(root, name)[0]\n\ndef apply_file(root, target, original, updated):\n    commit_edits(root, {target: original}, {target: updated.encode(\"utf-8\")})",
+    "grade": "exact",
+    "expected": "read_file"
+  },
+  {
+    "id": "retrieval-14a",
+    "suite": "retrieval",
+    "prompt": "Extract just the name of the Python function that accepts exit statuses from 1 through 123 inclusive.\ndef _valid_request_id(value):\n    return isinstance(value, str) and 1 <= len(value) <= MAX_REQUEST_ID_LENGTH\n\ndef can_repair(status):\n    \"\"\"Timeouts, launch failures and signal exits are not coding failures.\"\"\"\n    return 1 <= status < 124\n\ndef has_unclosed_fence(text):\n    \"\"\"Return True if a reply ends inside an unclosed triple-backtick code block.\"\"\"\n    return (text or \"\").count(\"```\") % 2 == 1",
+    "grade": "exact",
+    "expected": "can_repair"
+  },
+  {
+    "id": "retrieval-14b",
+    "suite": "retrieval",
+    "prompt": "Extract just the name of the Python function that requires a nonempty string no longer than a specified maximum.\ndef _valid_request_id(value):\n    return isinstance(value, str) and 1 <= len(value) <= MAX_REQUEST_ID_LENGTH\n\ndef can_repair(status):\n    \"\"\"Timeouts, launch failures and signal exits are not coding failures.\"\"\"\n    return 1 <= status < 124\n\ndef has_unclosed_fence(text):\n    \"\"\"Return True if a reply ends inside an unclosed triple-backtick code block.\"\"\"\n    return (text or \"\").count(\"```\") % 2 == 1",
+    "grade": "exact",
+    "expected": "_valid_request_id"
+  },
+  {
+    "id": "retrieval-15a",
+    "suite": "retrieval",
+    "prompt": "def without_source_paths(text: str) -> str:\n    return _SOURCE_PATH.sub(\" \", text[:MAX_QUERY_CHARS])\n\ndef terms(value):\n    return frozenset(term for word in WORD.findall(value.casefold()) if (term := keyword(word)))\n\ndef keyword(word):\n    if word in STOP_WORDS:\n        return None\n    return word[:-1] if len(word) > 4 and word.endswith(\"s\") and not word.endswith(\"ss\") else word\n\nWhich of these helpers collects normalized items into an immutable set? Answer with only the Python name.",
+    "grade": "exact",
+    "expected": "terms"
+  },
+  {
+    "id": "retrieval-15b",
+    "suite": "retrieval",
+    "prompt": "def without_source_paths(text: str) -> str:\n    return _SOURCE_PATH.sub(\" \", text[:MAX_QUERY_CHARS])\n\ndef terms(value):\n    return frozenset(term for word in WORD.findall(value.casefold()) if (term := keyword(word)))\n\ndef keyword(word):\n    if word in STOP_WORDS:\n        return None\n    return word[:-1] if len(word) > 4 and word.endswith(\"s\") and not word.endswith(\"ss\") else word\n\nWhich of these helpers can drop a final s for sufficiently long words? Answer with only the Python name.",
+    "grade": "exact",
+    "expected": "keyword"
+  },
+  {
+    "id": "retrieval-16a",
+    "suite": "retrieval",
+    "prompt": "Identify the routine that returns a ranking tuple with two negated values. Write just its name.\ndef describe(self):\n    assumption = \" (assuming 16 GiB)\" if self.assumed else \"\"\n    return f\"{self.required / GIB:.2f} GiB of a {self.budget_gib:g} GiB budget{assumption}\"\n\ndef preferred_profile(mode):\n    return {\"eco\": \"low\", \"balanced\": \"normal\", \"performance\": \"high\"}[mode]\n\ndef order(row):\n    tier, score, name, _, references = row\n    return name != best, -tier, related.isdisjoint(references), -score, name",
+    "grade": "exact",
+    "expected": "order"
+  },
+  {
+    "id": "retrieval-16b",
+    "suite": "retrieval",
+    "prompt": "Identify the routine that translates an operating mode to a level using a dictionary. Write just its name.\ndef describe(self):\n    assumption = \" (assuming 16 GiB)\" if self.assumed else \"\"\n    return f\"{self.required / GIB:.2f} GiB of a {self.budget_gib:g} GiB budget{assumption}\"\n\ndef preferred_profile(mode):\n    return {\"eco\": \"low\", \"balanced\": \"normal\", \"performance\": \"high\"}[mode]\n\ndef order(row):\n    tier, score, name, _, references = row\n    return name != best, -tier, related.isdisjoint(references), -score, name",
+    "grade": "exact",
+    "expected": "preferred_profile"
+  },
+  {
+    "id": "retrieval-17a",
+    "suite": "retrieval",
+    "prompt": "Match this description to a function and output only its name. Uses lstat and includes the file mode in the result.\ndef _version(info):\n    return (info.st_dev, info.st_ino, info.st_size, info.st_ctime_ns, info.st_mtime_ns)\n\ndef _remove_empty(directories):\n    for directory in reversed(directories):\n        try:\n            directory.rmdir()\n        except OSError:\n            pass\n\ndef target_version(path):\n    info = path.lstat()\n    return info.st_dev, info.st_ino, info.st_ctime_ns, info.st_mtime_ns, info.st_mode",
+    "grade": "exact",
+    "expected": "target_version"
+  },
+  {
+    "id": "retrieval-17b",
+    "suite": "retrieval",
+    "prompt": "Match this description to a function and output only its name. Takes an existing metadata object and includes the file size in the result.\ndef _version(info):\n    return (info.st_dev, info.st_ino, info.st_size, info.st_ctime_ns, info.st_mtime_ns)\n\ndef _remove_empty(directories):\n    for directory in reversed(directories):\n        try:\n            directory.rmdir()\n        except OSError:\n            pass\n\ndef target_version(path):\n    info = path.lstat()\n    return info.st_dev, info.st_ino, info.st_ctime_ns, info.st_mtime_ns, info.st_mode",
+    "grade": "exact",
+    "expected": "_version"
+  },
+  {
+    "id": "retrieval-18a",
+    "suite": "retrieval",
+    "prompt": "Python helpers\ndef before_load(self):\n    plan = self(0)\n    if getattr(plan, \"blocked\", \"\"):\n        plan.check()\n    return plan\n\ndef check(self):\n    if self.blocked:\n        raise RuntimeError(f\"Generation paused: {self.blocked}. Free memory or let the Mac cool and retry.\")\n    return self\n\ndef release(self):\n    if self.owner is not None:\n        self.owner.close()\n        self.owner = None\nReturn the name alone of the helper that asks for a plan with zero and conditionally checks it.",
+    "grade": "exact",
+    "expected": "before_load"
+  },
+  {
+    "id": "retrieval-18b",
+    "suite": "retrieval",
+    "prompt": "Python helpers\ndef before_load(self):\n    plan = self(0)\n    if getattr(plan, \"blocked\", \"\"):\n        plan.check()\n    return plan\n\ndef check(self):\n    if self.blocked:\n        raise RuntimeError(f\"Generation paused: {self.blocked}. Free memory or let the Mac cool and retry.\")\n    return self\n\ndef release(self):\n    if self.owner is not None:\n        self.owner.close()\n        self.owner = None\nReturn the name alone of the helper that raises a runtime exception if the instance is blocked.",
+    "grade": "exact",
+    "expected": "check"
+  },
+  {
+    "id": "retrieval-19a",
+    "suite": "retrieval",
+    "prompt": "Which function uses a regex to allow one to six digits? Copy its identifier alone.\ndef number(token):\n    word = token.lower()\n    if word in _CARDINALS:\n        return _CARDINALS.index(word)\n    if word in _ORDINALS:\n        return _ORDINALS.index(word) + 1\n    return int(word)\n\ndef _number(word):\n    if word in _NUMBERS:\n        return _NUMBERS.index(word)\n    if re.fullmatch(r\"[0-9]{1,6}\", word):\n        return int(word)\n    raise ValueError\n\ndef index(word):\n    return -1 if word == \"last\" else POSITIONS.index(word)",
+    "grade": "exact",
+    "expected": "_number"
+  },
+  {
+    "id": "retrieval-19b",
+    "suite": "retrieval",
+    "prompt": "Which function adds one to the index for an ordinal? Copy its identifier alone.\ndef number(token):\n    word = token.lower()\n    if word in _CARDINALS:\n        return _CARDINALS.index(word)\n    if word in _ORDINALS:\n        return _ORDINALS.index(word) + 1\n    return int(word)\n\ndef _number(word):\n    if word in _NUMBERS:\n        return _NUMBERS.index(word)\n    if re.fullmatch(r\"[0-9]{1,6}\", word):\n        return int(word)\n    raise ValueError\n\ndef index(word):\n    return -1 if word == \"last\" else POSITIONS.index(word)",
+    "grade": "exact",
+    "expected": "number"
+  },
+  {
+    "id": "retrieval-20a",
+    "suite": "retrieval",
+    "prompt": "def _command(action, root, digest):\n    executable = \"./axiom\" if Path.cwd() == ROOT else str(ROOT / \"axiom\")\n    return shlex.join([executable, \"patch\", action, str(root), digest])\n\ndef _publish(path, data):\n    with tempfile.NamedTemporaryFile(dir=path.parent) as stream:\n        stream.write(data)\n        stream.flush()\n        os.link(stream.name, path)\n\ndef _remove_empty(directories):\n    for directory in reversed(directories):\n        try:\n            directory.rmdir()\n        except OSError:\n            pass\n\nName the function that tries removals in reverse order and ignores OS errors. No other text.",
+    "grade": "exact",
+    "expected": "_remove_empty"
+  },
+  {
+    "id": "retrieval-20b",
+    "suite": "retrieval",
+    "prompt": "def _command(action, root, digest):\n    executable = \"./axiom\" if Path.cwd() == ROOT else str(ROOT / \"axiom\")\n    return shlex.join([executable, \"patch\", action, str(root), digest])\n\ndef _publish(path, data):\n    with tempfile.NamedTemporaryFile(dir=path.parent) as stream:\n        stream.write(data)\n        stream.flush()\n        os.link(stream.name, path)\n\ndef _remove_empty(directories):\n    for directory in reversed(directories):\n        try:\n            directory.rmdir()\n        except OSError:\n            pass\n\nName the function that flushes a temporary file and creates a link to it. No other text.",
+    "grade": "exact",
+    "expected": "_publish"
+  },
+  {
+    "id": "json-01a",
+    "suite": "json",
+    "prompt": "A lamp record reads 'shelf=04; watts=17; dimmable=yes'. Return only a JSON object with shelf as text, watts as an integer and dimmable as a boolean.",
+    "grade": "json",
+    "expected": {
+      "shelf": "04",
+      "watts": 17,
+      "dimmable": true
+    }
+  },
+  {
+    "id": "json-01b",
+    "suite": "json",
+    "prompt": "A lamp record reads 'shelf=04; watts=17; dimmable=no'. Return only a JSON object with shelf as text, watts as an integer and dimmable as a boolean.",
+    "grade": "json",
+    "expected": {
+      "shelf": "04",
+      "watts": 17,
+      "dimmable": false
+    }
+  },
+  {
+    "id": "json-02a",
+    "suite": "json",
+    "prompt": "Parcel data, in the form tag|pieces|carrier\n001|2|Swift\n019|0|-\nRespond solely with the JSON object for tag 019. Use tag (string), pieces (integer) and carrier (string, or null for -).",
+    "grade": "json",
+    "expected": {
+      "tag": "019",
+      "pieces": 0,
+      "carrier": null
+    }
+  },
+  {
+    "id": "json-02b",
+    "suite": "json",
+    "prompt": "Parcel data, in the form tag|pieces|carrier\n001|2|Swift\n019|0|-\nRespond solely with the JSON object for tag 001. Use tag (string), pieces (integer) and carrier (string, or null for -).",
+    "grade": "json",
+    "expected": {
+      "tag": "001",
+      "pieces": 2,
+      "carrier": "Swift"
+    }
+  },
+  {
+    "id": "json-03a",
+    "suite": "json",
+    "prompt": "Archive events: A4 joined at 9, P2 at 12, T7 at 13, K8 at 18. Emit only a JSON array of the event IDs logged after 12, in time order. Exclude 12 itself.",
+    "grade": "json",
+    "expected": [
+      "T7",
+      "K8"
+    ]
+  },
+  {
+    "id": "json-03b",
+    "suite": "json",
+    "prompt": "Archive events: A4 joined at 9, P2 at 12, T7 at 13, K8 at 18. Emit only a JSON array of the event IDs logged before 12, in time order. Exclude 12 itself.",
+    "grade": "json",
+    "expected": [
+      "A4"
+    ]
+  },
+  {
+    "id": "json-04a",
+    "suite": "json",
+    "prompt": "Output a JSON object alone. Read 'panel=J7; row=3; col=08' and keep panel as a string. Combine row then col into an array of integers under the key cell. No other keys.",
+    "grade": "json",
+    "expected": {
+      "panel": "J7",
+      "cell": [
+        3,
+        8
+      ]
+    }
+  },
+  {
+    "id": "json-04b",
+    "suite": "json",
+    "prompt": "Output a JSON object alone. Read 'panel=J7; row=3; col=80' and keep panel as a string. Combine row then col into an array of integers under the key cell. No other keys.",
+    "grade": "json",
+    "expected": {
+      "panel": "J7",
+      "cell": [
+        3,
+        80
+      ]
+    }
+  },
+  {
+    "id": "json-05a",
+    "suite": "json",
+    "prompt": "In sequence, the three beacons are lit, dark, dark. Map lit to true, dark to false, and unseen to null. Return one JSON array, without prose.",
+    "grade": "json",
+    "expected": [
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "id": "json-05b",
+    "suite": "json",
+    "prompt": "In sequence, the three beacons are lit, unseen, dark. Map lit to true, dark to false, and unseen to null. Return one JSON array, without prose.",
+    "grade": "json",
+    "expected": [
+      true,
+      null,
+      false
+    ]
+  },
+  {
+    "id": "json-06a",
+    "suite": "json",
+    "prompt": "Inventory source: [{\"sku\":\"0003\",\"n\":0},{\"sku\":\"0100\",\"n\":5}]. Use 7 as the value for sku 0100 instead. Return only a JSON object mapping each unchanged SKU string to its integer count.",
+    "grade": "json",
+    "expected": {
+      "0003": 0,
+      "0100": 7
+    }
+  },
+  {
+    "id": "json-06b",
+    "suite": "json",
+    "prompt": "Inventory source: [{\"sku\":\"0003\",\"n\":0},{\"sku\":\"0100\",\"n\":5}]. Use 0 as the value for sku 0100 instead. Return only a JSON object mapping each unchanged SKU string to its integer count.",
+    "grade": "json",
+    "expected": {
+      "0003": 0,
+      "0100": 0
+    }
+  },
+  {
+    "id": "json-07a",
+    "suite": "json",
+    "prompt": "Checkout slip: item=reed, returned=false, due=2028-05-06. Provide only JSON with keys item (text), returned (boolean), due (date string if outstanding, null if returned).",
+    "grade": "json",
+    "expected": {
+      "item": "reed",
+      "returned": false,
+      "due": "2028-05-06"
+    }
+  },
+  {
+    "id": "json-07b",
+    "suite": "json",
+    "prompt": "Checkout slip: item=reed, returned=true, due=2028-05-06. Provide only JSON with keys item (text), returned (boolean), due (date string if outstanding, null if returned).",
+    "grade": "json",
+    "expected": {
+      "item": "reed",
+      "returned": true,
+      "due": null
+    }
+  },
+  {
+    "id": "json-08a",
+    "suite": "json",
+    "prompt": "Convert the following TSV into a JSON array of objects. Preserve row order. The header gives the keys. Treat team as text and score as a signed integer. JSON only.\nteam\tscore\nDune\t-3\nReef\t+1",
+    "grade": "json",
+    "expected": [
+      {
+        "team": "Dune",
+        "score": -3
+      },
+      {
+        "team": "Reef",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "json-08b",
+    "suite": "json",
+    "prompt": "Convert the following TSV into a JSON array of objects. Preserve row order. The header gives the keys. Treat team as text and score as a signed integer. JSON only.\nteam\tscore\nDune\t-3\nReef\t-1",
+    "grade": "json",
+    "expected": [
+      {
+        "team": "Dune",
+        "score": -3
+      },
+      {
+        "team": "Reef",
+        "score": -1
+      }
+    ]
+  },
+  {
+    "id": "json-09a",
+    "suite": "json",
+    "prompt": "Read the print job settings: pages=8, paper=linen, duplex=off. Answer with just JSON. Keep pages as a top-level integer and place paper (text) and duplex (boolean) under an object called options.",
+    "grade": "json",
+    "expected": {
+      "pages": 8,
+      "options": {
+        "paper": "linen",
+        "duplex": false
+      }
+    }
+  },
+  {
+    "id": "json-09b",
+    "suite": "json",
+    "prompt": "Read the print job settings: pages=8, paper=linen, duplex=on. Answer with just JSON. Keep pages as a top-level integer and place paper (text) and duplex (boolean) under an object called options.",
+    "grade": "json",
+    "expected": {
+      "pages": 8,
+      "options": {
+        "paper": "linen",
+        "duplex": true
+      }
+    }
+  },
+  {
+    "id": "json-10a",
+    "suite": "json",
+    "prompt": "Lake gauges in cm: teal -4, ochre 0, white 3, rose -1. Return only JSON with integer values for the gauges strictly below zero. Use the lowercase color names as keys.",
+    "grade": "json",
+    "expected": {
+      "teal": -4,
+      "rose": -1
+    }
+  },
+  {
+    "id": "json-10b",
+    "suite": "json",
+    "prompt": "Lake gauges in cm: teal -4, ochre 0, white 3, rose -1. Return only JSON with integer values for the gauges at or above zero. Use the lowercase color names as keys.",
+    "grade": "json",
+    "expected": {
+      "ochre": 0,
+      "white": 3
+    }
+  },
+  {
+    "id": "json-11a",
+    "suite": "json",
+    "prompt": "Text from the tickets: A:07; B:00; C:11. Return a JSON array containing only the three values in order, encoded as integers. No explanation.",
+    "grade": "json",
+    "expected": [
+      7,
+      0,
+      11
+    ]
+  },
+  {
+    "id": "json-11b",
+    "suite": "json",
+    "prompt": "Text from the tickets: A:07; B:00; C:11. Return a JSON array containing only the three values in order, encoded as two-character strings. No explanation.",
+    "grade": "json",
+    "expected": [
+      "07",
+      "00",
+      "11"
+    ]
+  },
+  {
+    "id": "json-12a",
+    "suite": "json",
+    "prompt": "Read {\"gate\":\"west\",\"status\":\"open\",\"cycles\":\"003\"}. Give only a JSON object with gate renamed to side and cycles converted to an integer. Keep the status field.",
+    "grade": "json",
+    "expected": {
+      "side": "west",
+      "status": "open",
+      "cycles": 3
+    }
+  },
+  {
+    "id": "json-12b",
+    "suite": "json",
+    "prompt": "Read {\"gate\":\"west\",\"status\":\"open\",\"cycles\":\"003\"}. Give only a JSON object with gate renamed to side and cycles converted to an integer. Omit the status field.",
+    "grade": "json",
+    "expected": {
+      "side": "west",
+      "cycles": 3
+    }
+  },
+  {
+    "id": "json-13a",
+    "suite": "json",
+    "prompt": "Make a JSON object from this diary entry. 'At 07:45 the new visitor tally was unknown. Venue: hut 5.' Include only time (HH:MM string), visitors (integer or null if unknown), venue (string). Give JSON only.",
+    "grade": "json",
+    "expected": {
+      "time": "07:45",
+      "visitors": null,
+      "venue": "hut 5"
+    }
+  },
+  {
+    "id": "json-13b",
+    "suite": "json",
+    "prompt": "Make a JSON object from this diary entry. 'At 07:45 the new visitor tally was zero. Venue: hut 5.' Include only time (HH:MM string), visitors (integer or null if unknown), venue (string). Give JSON only.",
+    "grade": "json",
+    "expected": {
+      "time": "07:45",
+      "visitors": 0,
+      "venue": "hut 5"
+    }
+  },
+  {
+    "id": "json-14a",
+    "suite": "json",
+    "prompt": "Convert lengths 1.5, 2.25, 0.5 to an array in descending order. Return only the JSON array of numbers.",
+    "grade": "json",
+    "expected": [
+      2.25,
+      1.5,
+      0.5
+    ]
+  },
+  {
+    "id": "json-14b",
+    "suite": "json",
+    "prompt": "Convert lengths 1.5, 2.25, 0.5 to an array in ascending order. Return only the JSON array of numbers.",
+    "grade": "json",
+    "expected": [
+      0.5,
+      1.5,
+      2.25
+    ]
+  },
+  {
+    "id": "json-15a",
+    "suite": "json",
+    "prompt": "Produce only JSON, mapping each bin to its list of item numbers. Preserve input order, keep duplicates and parse numbers as integers.\nR 9\nS 3\nR 9",
+    "grade": "json",
+    "expected": {
+      "R": [
+        9,
+        9
+      ],
+      "S": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "json-15b",
+    "suite": "json",
+    "prompt": "Produce only JSON, mapping each bin to its list of item numbers. Preserve input order, keep duplicates and parse numbers as integers.\nR 9\nS 3\nS 9",
+    "grade": "json",
+    "expected": {
+      "R": [
+        9
+      ],
+      "S": [
+        3,
+        9
+      ]
+    }
+  },
+  {
+    "id": "json-16a",
+    "suite": "json",
+    "prompt": "Reference sheet: board 6 is matte and costs 2.75 credits, board 9 is gloss and costs 3.25 credits. Return board 9 as a JSON array in this order: number (integer), finish (string), cost (number). Nothing else.",
+    "grade": "json",
+    "expected": [
+      9,
+      "gloss",
+      3.25
+    ]
+  },
+  {
+    "id": "json-16b",
+    "suite": "json",
+    "prompt": "Reference sheet: board 6 is matte and costs 2.75 credits, board 9 is gloss and costs 3.25 credits. Return board 6 as a JSON array in this order: number (integer), finish (string), cost (number). Nothing else.",
+    "grade": "json",
+    "expected": [
+      6,
+      "matte",
+      2.75
+    ]
+  },
+  {
+    "id": "json-17a",
+    "suite": "json",
+    "prompt": "Return only a JSON object with keys batch and tags. Source: batch=007; tags=NONE. Keep batch as text, split tags at commas into a list of strings, and use an empty list for NONE.",
+    "grade": "json",
+    "expected": {
+      "batch": "007",
+      "tags": []
+    }
+  },
+  {
+    "id": "json-17b",
+    "suite": "json",
+    "prompt": "Return only a JSON object with keys batch and tags. Source: batch=007; tags=ice,fog. Keep batch as text, split tags at commas into a list of strings, and use an empty list for NONE.",
+    "grade": "json",
+    "expected": {
+      "batch": "007",
+      "tags": [
+        "ice",
+        "fog"
+      ]
+    }
+  },
+  {
+    "id": "json-18a",
+    "suite": "json",
+    "prompt": "Audio take: id TK2, stereo flag 1, notes were not supplied. Only output JSON with id as a string, stereo as a boolean (1 means true) and notes as a string, using the empty string if no notes were supplied.",
+    "grade": "json",
+    "expected": {
+      "id": "TK2",
+      "stereo": true,
+      "notes": ""
+    }
+  },
+  {
+    "id": "json-18b",
+    "suite": "json",
+    "prompt": "Audio take: id TK2, stereo flag 1, notes read 'soft'. Only output JSON with id as a string, stereo as a boolean (1 means true) and notes as a string, using the empty string if no notes were supplied.",
+    "grade": "json",
+    "expected": {
+      "id": "TK2",
+      "stereo": true,
+      "notes": "soft"
+    }
+  },
+  {
+    "id": "json-19a",
+    "suite": "json",
+    "prompt": "Initial state: {\"zone\":\"N3\",\"count\":4,\"ready\":false}. The only change is to set count to 0. Reply solely with the full updated JSON object, preserving field types.",
+    "grade": "json",
+    "expected": {
+      "zone": "N3",
+      "count": 0,
+      "ready": false
+    }
+  },
+  {
+    "id": "json-19b",
+    "suite": "json",
+    "prompt": "Initial state: {\"zone\":\"N3\",\"count\":4,\"ready\":false}. The only change is to set ready to true. Reply solely with the full updated JSON object, preserving field types.",
+    "grade": "json",
+    "expected": {
+      "zone": "N3",
+      "count": 4,
+      "ready": true
+    }
+  },
+  {
+    "id": "json-20a",
+    "suite": "json",
+    "prompt": "The ferry manifest lists Ada (deck 1), Lou (deck 2), Kim (deck 1). Return just an object in JSON with deck (integer) and names (string array in boarding order) for deck 1. The listed order is the boarding order.",
+    "grade": "json",
+    "expected": {
+      "deck": 1,
+      "names": [
+        "Ada",
+        "Kim"
+      ]
+    }
+  },
+  {
+    "id": "json-20b",
+    "suite": "json",
+    "prompt": "The ferry manifest lists Ada (deck 1), Lou (deck 2), Kim (deck 1). Return just an object in JSON with deck (integer) and names (string array in boarding order) for deck 2. The listed order is the boarding order.",
+    "grade": "json",
+    "expected": {
+      "deck": 2,
+      "names": [
+        "Lou"
+      ]
+    }
+  },
+  {
+    "id": "tool-01a",
+    "suite": "tool",
+    "prompt": "Look up slot 7 in aisle 03.\nSchema: {\"tool\":\"lookup_bin\",\"arguments\":{\"aisle\":string,\"slot\":integer}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "lookup_bin",
+      "arguments": {
+        "aisle": "03",
+        "slot": 7
+      }
+    }
+  },
+  {
+    "id": "tool-01b",
+    "suite": "tool",
+    "prompt": "Look up slot 17 in aisle 03.\nSchema: {\"tool\":\"lookup_bin\",\"arguments\":{\"aisle\":string,\"slot\":integer}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "lookup_bin",
+      "arguments": {
+        "aisle": "03",
+        "slot": 17
+      }
+    }
+  },
+  {
+    "id": "tool-02a",
+    "suite": "tool",
+    "prompt": "For album Blue Fern, set the live filter to off.\nUse {\"tool\":\"list_tracks\",\"arguments\":{\"album\":string,\"live\":boolean}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "list_tracks",
+      "arguments": {
+        "album": "Blue Fern",
+        "live": false
+      }
+    }
+  },
+  {
+    "id": "tool-02b",
+    "suite": "tool",
+    "prompt": "For album Blue Fern, set the live filter to on.\nUse {\"tool\":\"list_tracks\",\"arguments\":{\"album\":string,\"live\":boolean}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "list_tracks",
+      "arguments": {
+        "album": "Blue Fern",
+        "live": true
+      }
+    }
+  },
+  {
+    "id": "tool-03a",
+    "suite": "tool",
+    "prompt": "Prepare the map at scale 250 on sheet 9C.\nThe call has fields name (\"fold_map\") and args (object with scale as integer and sheet as string). Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "name": "fold_map",
+      "args": {
+        "scale": 250,
+        "sheet": "9C"
+      }
+    }
+  },
+  {
+    "id": "tool-03b",
+    "suite": "tool",
+    "prompt": "Prepare the map at scale 250 on sheet C9.\nThe call has fields name (\"fold_map\") and args (object with scale as integer and sheet as string). Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "name": "fold_map",
+      "args": {
+        "scale": 250,
+        "sheet": "C9"
+      }
+    }
+  },
+  {
+    "id": "tool-04a",
+    "suite": "tool",
+    "prompt": "Count entries for group dawn. Include entries with zero units.\nCall format: {\"tool\":\"tally\",\"group\":string,\"include_zero\":boolean}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "tally",
+      "group": "dawn",
+      "include_zero": true
+    }
+  },
+  {
+    "id": "tool-04b",
+    "suite": "tool",
+    "prompt": "Count entries for group dawn. Exclude entries with zero units.\nCall format: {\"tool\":\"tally\",\"group\":string,\"include_zero\":boolean}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "tally",
+      "group": "dawn",
+      "include_zero": false
+    }
+  },
+  {
+    "id": "tool-05a",
+    "suite": "tool",
+    "prompt": "Place a point at x=-8, y=3.\nschema: {\"tool\":\"plot_point\",\"arguments\":{\"xy\":[integer,integer]}}. Use x before y. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "plot_point",
+      "arguments": {
+        "xy": [
+          -8,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "tool-05b",
+    "suite": "tool",
+    "prompt": "Place a point at y=-8, x=3.\nschema: {\"tool\":\"plot_point\",\"arguments\":{\"xy\":[integer,integer]}}. Use x before y. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "plot_point",
+      "arguments": {
+        "xy": [
+          3,
+          -8
+        ]
+      }
+    }
+  },
+  {
+    "id": "tool-06a",
+    "suite": "tool",
+    "prompt": "Preview two copies of a badge reading Trail Crew.\nUse tool \"preview_badge\". Fields: tool (string) and input (object with title as a string and copies as an integer). Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "preview_badge",
+      "input": {
+        "title": "Trail Crew",
+        "copies": 2
+      }
+    }
+  },
+  {
+    "id": "tool-06b",
+    "suite": "tool",
+    "prompt": "Preview ten copies of a badge reading Trail Crew.\nUse tool \"preview_badge\". Fields: tool (string) and input (object with title as a string and copies as an integer). Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "preview_badge",
+      "input": {
+        "title": "Trail Crew",
+        "copies": 10
+      }
+    }
+  },
+  {
+    "id": "tool-07a",
+    "suite": "tool",
+    "prompt": "Find tiles with hue sand, size 6.\nCall {\"tool\":\"find_tile\",\"arguments\":{\"hue\":string,\"size\":integer or null}}. Null means no size limit. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "find_tile",
+      "arguments": {
+        "hue": "sand",
+        "size": 6
+      }
+    }
+  },
+  {
+    "id": "tool-07b",
+    "suite": "tool",
+    "prompt": "Find tiles with hue sand, any size.\nCall {\"tool\":\"find_tile\",\"arguments\":{\"hue\":string,\"size\":integer or null}}. Null means no size limit. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "find_tile",
+      "arguments": {
+        "hue": "sand",
+        "size": null
+      }
+    }
+  },
+  {
+    "id": "tool-08a",
+    "suite": "tool",
+    "prompt": "Estimate travel time from Mill to Pier.\nThe function is \"route_time\". Shape: {\"function\":string,\"params\":{\"from\":string,\"to\":string}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "function": "route_time",
+      "params": {
+        "from": "Mill",
+        "to": "Pier"
+      }
+    }
+  },
+  {
+    "id": "tool-08b",
+    "suite": "tool",
+    "prompt": "Estimate travel time from Pier to Mill.\nThe function is \"route_time\". Shape: {\"function\":string,\"params\":{\"from\":string,\"to\":string}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "function": "route_time",
+      "params": {
+        "from": "Pier",
+        "to": "Mill"
+      }
+    }
+  },
+  {
+    "id": "tool-09a",
+    "suite": "tool",
+    "prompt": "Show lines 20 through 22 inclusive.\nUse {\"tool\":\"slice_log\",\"arguments\":{\"start\":integer,\"end\":integer}}. Both bounds are inclusive. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "slice_log",
+      "arguments": {
+        "start": 20,
+        "end": 22
+      }
+    }
+  },
+  {
+    "id": "tool-09b",
+    "suite": "tool",
+    "prompt": "Show lines 20 through 28 inclusive.\nUse {\"tool\":\"slice_log\",\"arguments\":{\"start\":integer,\"end\":integer}}. Both bounds are inclusive. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "slice_log",
+      "arguments": {
+        "start": 20,
+        "end": 28
+      }
+    }
+  },
+  {
+    "id": "tool-10a",
+    "suite": "tool",
+    "prompt": "Search the catalog for \"birch\" with descending ordering.\nShape: {\"name\":\"catalog\",\"args\":{\"q\":string,\"sort\":\"asc\" or \"desc\"}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "name": "catalog",
+      "args": {
+        "q": "birch",
+        "sort": "desc"
+      }
+    }
+  },
+  {
+    "id": "tool-10b",
+    "suite": "tool",
+    "prompt": "Search the catalog for \"birch\" with ascending ordering.\nShape: {\"name\":\"catalog\",\"args\":{\"q\":string,\"sort\":\"asc\" or \"desc\"}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "name": "catalog",
+      "args": {
+        "q": "birch",
+        "sort": "asc"
+      }
+    }
+  },
+  {
+    "id": "tool-11a",
+    "suite": "tool",
+    "prompt": "Preview gain -2.5, with mute disabled.\nUse {\"tool\":\"mix_preview\",\"arguments\":{\"gain\":number,\"mute\":boolean}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "mix_preview",
+      "arguments": {
+        "gain": -2.5,
+        "mute": false
+      }
+    }
+  },
+  {
+    "id": "tool-11b",
+    "suite": "tool",
+    "prompt": "Preview gain 2.5, with mute disabled.\nUse {\"tool\":\"mix_preview\",\"arguments\":{\"gain\":number,\"mute\":boolean}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "mix_preview",
+      "arguments": {
+        "gain": 2.5,
+        "mute": false
+      }
+    }
+  },
+  {
+    "id": "tool-12a",
+    "suite": "tool",
+    "prompt": "The carton says 0190, but the inner bag says 0019. Show the bag barcode.\nFormat: {\"tool\":\"barcode\",\"value\":string}. Preserve zeros. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "barcode",
+      "value": "0019"
+    }
+  },
+  {
+    "id": "tool-12b",
+    "suite": "tool",
+    "prompt": "The carton says 0190, but the inner bag says 0019. Show the carton barcode.\nFormat: {\"tool\":\"barcode\",\"value\":string}. Preserve zeros. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "barcode",
+      "value": "0190"
+    }
+  },
+  {
+    "id": "tool-13a",
+    "suite": "tool",
+    "prompt": "List runs tagged cold and dry.\nRequired: {\"tool\":\"list_runs\",\"arguments\":{\"tags\":array of strings}}. Keep the requested order. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "list_runs",
+      "arguments": {
+        "tags": [
+          "cold",
+          "dry"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tool-13b",
+    "suite": "tool",
+    "prompt": "List runs tagged dry and cold.\nRequired: {\"tool\":\"list_runs\",\"arguments\":{\"tags\":array of strings}}. Keep the requested order. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "list_runs",
+      "arguments": {
+        "tags": [
+          "dry",
+          "cold"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tool-14a",
+    "suite": "tool",
+    "prompt": "Show the first frame of clip BV8.\nUse a name field set to \"show_frame\" and an args object with clip (string) and index (zero-based integer). Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "name": "show_frame",
+      "args": {
+        "clip": "BV8",
+        "index": 0
+      }
+    }
+  },
+  {
+    "id": "tool-14b",
+    "suite": "tool",
+    "prompt": "Show the third frame of clip BV8.\nUse a name field set to \"show_frame\" and an args object with clip (string) and index (zero-based integer). Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "name": "show_frame",
+      "args": {
+        "clip": "BV8",
+        "index": 2
+      }
+    }
+  },
+  {
+    "id": "tool-15a",
+    "suite": "tool",
+    "prompt": "Read the duration of note G4.\nCalls: {\"tool\":\"read_pitch\",\"arguments\":{\"note\":string}} for pitch or {\"tool\":\"read_duration\",\"arguments\":{\"note\":string}} for duration. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "read_duration",
+      "arguments": {
+        "note": "G4"
+      }
+    }
+  },
+  {
+    "id": "tool-15b",
+    "suite": "tool",
+    "prompt": "Read the pitch of note G4.\nCalls: {\"tool\":\"read_pitch\",\"arguments\":{\"note\":string}} for pitch or {\"tool\":\"read_duration\",\"arguments\":{\"note\":string}} for duration. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "read_pitch",
+      "arguments": {
+        "note": "G4"
+      }
+    }
+  },
+  {
+    "id": "tool-16a",
+    "suite": "tool",
+    "prompt": "Show only columns sky then wind, up to 5 rows.\nStructure: {\"tool\":\"table_view\",\"args\":{\"columns\":array of strings,\"limit\":integer}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "table_view",
+      "args": {
+        "columns": [
+          "sky",
+          "wind"
+        ],
+        "limit": 5
+      }
+    }
+  },
+  {
+    "id": "tool-16b",
+    "suite": "tool",
+    "prompt": "Show only columns sky then wind, up to 15 rows.\nStructure: {\"tool\":\"table_view\",\"args\":{\"columns\":array of strings,\"limit\":integer}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "table_view",
+      "args": {
+        "columns": [
+          "sky",
+          "wind"
+        ],
+        "limit": 15
+      }
+    }
+  },
+  {
+    "id": "tool-17a",
+    "suite": "tool",
+    "prompt": "Compare v2 on the right and v1 on the left.\nUse {\"tool\":\"compare\",\"arguments\":{\"left\":string,\"right\":string}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "compare",
+      "arguments": {
+        "left": "v1",
+        "right": "v2"
+      }
+    }
+  },
+  {
+    "id": "tool-17b",
+    "suite": "tool",
+    "prompt": "Compare v1 on the right and v2 on the left.\nUse {\"tool\":\"compare\",\"arguments\":{\"left\":string,\"right\":string}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "compare",
+      "arguments": {
+        "left": "v2",
+        "right": "v1"
+      }
+    }
+  },
+  {
+    "id": "tool-18a",
+    "suite": "tool",
+    "prompt": "Look up the tide at Port Azul at 4 pm.\nRequest shape: {\"action\":\"lookup_tide\",\"input\":{\"port\":string,\"hour\":integer}}. Use 24-hour time. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "action": "lookup_tide",
+      "input": {
+        "port": "Port Azul",
+        "hour": 16
+      }
+    }
+  },
+  {
+    "id": "tool-18b",
+    "suite": "tool",
+    "prompt": "Look up the tide at Port Azul at 4 am.\nRequest shape: {\"action\":\"lookup_tide\",\"input\":{\"port\":string,\"hour\":integer}}. Use 24-hour time. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "action": "lookup_tide",
+      "input": {
+        "port": "Port Azul",
+        "hour": 4
+      }
+    }
+  },
+  {
+    "id": "tool-19a",
+    "suite": "tool",
+    "prompt": "Read meter M-8 in millimeters.\nCall: {\"tool\":\"read_meter\",\"arguments\":{\"meter\":string,\"unit\":\"cm\" or \"mm\"}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "read_meter",
+      "arguments": {
+        "meter": "M-8",
+        "unit": "mm"
+      }
+    }
+  },
+  {
+    "id": "tool-19b",
+    "suite": "tool",
+    "prompt": "Read meter M-8 in centimeters.\nCall: {\"tool\":\"read_meter\",\"arguments\":{\"meter\":string,\"unit\":\"cm\" or \"mm\"}}. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "tool": "read_meter",
+      "arguments": {
+        "meter": "M-8",
+        "unit": "cm"
+      }
+    }
+  },
+  {
+    "id": "tool-20a",
+    "suite": "tool",
+    "prompt": "Preview the card. Front reads Cove. Leave the back blank.\nUse {\"name\":\"preview_card\",\"args\":{\"front\":string,\"back\":string or null}}. Use null for a blank back. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "name": "preview_card",
+      "args": {
+        "front": "Cove",
+        "back": null
+      }
+    }
+  },
+  {
+    "id": "tool-20b",
+    "suite": "tool",
+    "prompt": "Preview the card. Front reads Cove. Back reads Bay.\nUse {\"name\":\"preview_card\",\"args\":{\"front\":string,\"back\":string or null}}. Use null for a blank back. Return only one JSON call with exactly those keys.",
+    "grade": "json",
+    "expected": {
+      "name": "preview_card",
+      "args": {
+        "front": "Cove",
+        "back": "Bay"
+      }
+    }
+  }
+]
