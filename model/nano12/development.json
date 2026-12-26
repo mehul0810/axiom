@@ -1,0 +1,450 @@
+[
+  {
+    "id": "field-01-base",
+    "category": "field",
+    "variant": "base",
+    "prompt": "Inbound dock: Cedar\nOutbound dock: Maple\nReturns dock: Elm\nWhich dock handles returns? Give only its exact label.",
+    "answer": "Elm"
+  },
+  {
+    "id": "field-01-wording",
+    "category": "field",
+    "variant": "wording",
+    "prompt": "Inbound dock: Cedar\nOutbound dock: Maple\nReturns dock: Elm\nCopy just the label listed for the returns dock.",
+    "answer": "Elm"
+  },
+  {
+    "id": "field-01-identifier",
+    "category": "field",
+    "variant": "identifier",
+    "prompt": "Inbound dock: CD-07\nOutbound dock: MP-18\nReturns dock: EL-23\nWhich dock handles returns? Give only its exact label.",
+    "answer": "EL-23"
+  },
+  {
+    "id": "field-01-both",
+    "category": "field",
+    "variant": "both",
+    "prompt": "Inbound dock: CD-07\nOutbound dock: MP-18\nReturns dock: EL-23\nCopy just the label listed for the returns dock.",
+    "answer": "EL-23"
+  },
+  {
+    "id": "field-02-base",
+    "category": "field",
+    "variant": "base",
+    "prompt": "Give only the room shown for the keynote.\nSession | Room\nKeynote | Iris\nPanel | Lilac\nWorkshop | Poppy",
+    "answer": "Iris"
+  },
+  {
+    "id": "field-02-wording",
+    "category": "field",
+    "variant": "wording",
+    "prompt": "Where is the keynote? Reply with the room label alone.\nSession | Room\nKeynote | Iris\nPanel | Lilac\nWorkshop | Poppy",
+    "answer": "Iris"
+  },
+  {
+    "id": "field-02-identifier",
+    "category": "field",
+    "variant": "identifier",
+    "prompt": "Give only the room shown for the keynote.\nSession | Room\nKeynote | B2.31\nPanel | A1.06\nWorkshop | C3.22",
+    "answer": "B2.31"
+  },
+  {
+    "id": "field-02-both",
+    "category": "field",
+    "variant": "both",
+    "prompt": "Where is the keynote? Reply with the room label alone.\nSession | Room\nKeynote | B2.31\nPanel | A1.06\nWorkshop | C3.22",
+    "answer": "B2.31"
+  },
+  {
+    "id": "field-03-base",
+    "category": "field",
+    "variant": "base",
+    "prompt": "Build targets\nDesktop = Alder\nTablet = Birch\nWatch = Larch\nWhat is the tablet build target? Return just the value.",
+    "answer": "Birch"
+  },
+  {
+    "id": "field-03-wording",
+    "category": "field",
+    "variant": "wording",
+    "prompt": "Build targets\nDesktop = Alder\nTablet = Birch\nWatch = Larch\nPrint only the target assigned to Tablet.",
+    "answer": "Birch"
+  },
+  {
+    "id": "field-03-identifier",
+    "category": "field",
+    "variant": "identifier",
+    "prompt": "Build targets\nDesktop = OSX_X6\nTablet = PAD_R9\nWatch = WR_S8\nWhat is the tablet build target? Return just the value.",
+    "answer": "PAD_R9"
+  },
+  {
+    "id": "field-03-both",
+    "category": "field",
+    "variant": "both",
+    "prompt": "Build targets\nDesktop = OSX_X6\nTablet = PAD_R9\nWatch = WR_S8\nPrint only the target assigned to Tablet.",
+    "answer": "PAD_R9"
+  },
+  {
+    "id": "field-04-base",
+    "category": "field",
+    "variant": "base",
+    "prompt": "Copy the holiday coupon exactly, with nothing else.\nWeekday coupon: Mango\nWeekend coupon: Guava\nHoliday coupon: Kiwi",
+    "answer": "Kiwi"
+  },
+  {
+    "id": "field-04-wording",
+    "category": "field",
+    "variant": "wording",
+    "prompt": "Which coupon applies on holidays? Give the code alone.\nWeekday coupon: Mango\nWeekend coupon: Guava\nHoliday coupon: Kiwi",
+    "answer": "Kiwi"
+  },
+  {
+    "id": "field-04-identifier",
+    "category": "field",
+    "variant": "identifier",
+    "prompt": "Copy the holiday coupon exactly, with nothing else.\nWeekday coupon: WKA15\nWeekend coupon: WKB20\nHoliday coupon: HLD35",
+    "answer": "HLD35"
+  },
+  {
+    "id": "field-04-both",
+    "category": "field",
+    "variant": "both",
+    "prompt": "Which coupon applies on holidays? Give the code alone.\nWeekday coupon: WKA15\nWeekend coupon: WKB20\nHoliday coupon: HLD35",
+    "answer": "HLD35"
+  },
+  {
+    "id": "field-05-base",
+    "category": "field",
+    "variant": "base",
+    "prompt": "Which pier serves the north route? Just the pier label, please.\nFerry route / Pier\nEast / Reef\nNorth / Gull\nWest / Tern",
+    "answer": "Gull"
+  },
+  {
+    "id": "field-05-wording",
+    "category": "field",
+    "variant": "wording",
+    "prompt": "Return only the pier listed beside North.\nFerry route / Pier\nEast / Reef\nNorth / Gull\nWest / Tern",
+    "answer": "Gull"
+  },
+  {
+    "id": "field-05-identifier",
+    "category": "field",
+    "variant": "identifier",
+    "prompt": "Which pier serves the north route? Just the pier label, please.\nFerry route / Pier\nEast / Q8\nNorth / H5\nWest / D9",
+    "answer": "H5"
+  },
+  {
+    "id": "field-05-both",
+    "category": "field",
+    "variant": "both",
+    "prompt": "Return only the pier listed beside North.\nFerry route / Pier\nEast / Q8\nNorth / H5\nWest / D9",
+    "answer": "H5"
+  },
+  {
+    "id": "field-06-base",
+    "category": "field",
+    "variant": "base",
+    "prompt": "Crew van assignments\nAudio -> Otter\nLighting -> Badger\nCamera -> Fox\nName the van for the audio crew. Output its label alone.",
+    "answer": "Otter"
+  },
+  {
+    "id": "field-06-wording",
+    "category": "field",
+    "variant": "wording",
+    "prompt": "Crew van assignments\nAudio -> Otter\nLighting -> Badger\nCamera -> Fox\nWhat van is assigned to Audio? Copy only its label.",
+    "answer": "Otter"
+  },
+  {
+    "id": "field-06-identifier",
+    "category": "field",
+    "variant": "identifier",
+    "prompt": "Crew van assignments\nAudio -> VN-4B\nLighting -> VN-8G\nCamera -> VN-3F\nName the van for the audio crew. Output its label alone.",
+    "answer": "VN-4B"
+  },
+  {
+    "id": "field-06-both",
+    "category": "field",
+    "variant": "both",
+    "prompt": "Crew van assignments\nAudio -> VN-4B\nLighting -> VN-8G\nCamera -> VN-3F\nWhat van is assigned to Audio? Copy only its label.",
+    "answer": "VN-4B"
+  },
+  {
+    "id": "prose-07-base",
+    "category": "prose",
+    "variant": "base",
+    "prompt": "Which locker holds the gloves? Reply with just the label.\nPat left the helmet in locker Aspen, the gloves in locker Willow and the scarf in locker Hazel.",
+    "answer": "Willow"
+  },
+  {
+    "id": "prose-07-wording",
+    "category": "prose",
+    "variant": "wording",
+    "prompt": "Copy only the locker label for the gloves.\nPat left the helmet in locker Aspen, the gloves in locker Willow and the scarf in locker Hazel.",
+    "answer": "Willow"
+  },
+  {
+    "id": "prose-07-identifier",
+    "category": "prose",
+    "variant": "identifier",
+    "prompt": "Which locker holds the gloves? Reply with just the label.\nPat left the helmet in locker L-05, the gloves in locker L-19 and the scarf in locker L-42.",
+    "answer": "L-19"
+  },
+  {
+    "id": "prose-07-both",
+    "category": "prose",
+    "variant": "both",
+    "prompt": "Copy only the locker label for the gloves.\nPat left the helmet in locker L-05, the gloves in locker L-19 and the scarf in locker L-42.",
+    "answer": "L-19"
+  },
+  {
+    "id": "prose-08-base",
+    "category": "prose",
+    "variant": "base",
+    "prompt": "The school booked bus Robin for the zoo, bus Finch for the lake and bus Wren for the farm.\nGive only the label of the bus going to the farm.",
+    "answer": "Wren"
+  },
+  {
+    "id": "prose-08-wording",
+    "category": "prose",
+    "variant": "wording",
+    "prompt": "The school booked bus Robin for the zoo, bus Finch for the lake and bus Wren for the farm.\nWhich bus goes to the farm? Answer with its label alone.",
+    "answer": "Wren"
+  },
+  {
+    "id": "prose-08-identifier",
+    "category": "prose",
+    "variant": "identifier",
+    "prompt": "The school booked bus TX81 for the zoo, bus TX62 for the lake and bus TX93 for the farm.\nGive only the label of the bus going to the farm.",
+    "answer": "TX93"
+  },
+  {
+    "id": "prose-08-both",
+    "category": "prose",
+    "variant": "both",
+    "prompt": "The school booked bus TX81 for the zoo, bus TX62 for the lake and bus TX93 for the farm.\nWhich bus goes to the farm? Answer with its label alone.",
+    "answer": "TX93"
+  },
+  {
+    "id": "prose-09-base",
+    "category": "prose",
+    "variant": "base",
+    "prompt": "We planted peas in plot Sunny. The beans went in plot Meadow and the onions in plot Brook.\nWhere did we plant the peas? Give just the plot label.",
+    "answer": "Sunny"
+  },
+  {
+    "id": "prose-09-wording",
+    "category": "prose",
+    "variant": "wording",
+    "prompt": "We planted peas in plot Sunny. The beans went in plot Meadow and the onions in plot Brook.\nWrite only the label of the plot with peas.",
+    "answer": "Sunny"
+  },
+  {
+    "id": "prose-09-identifier",
+    "category": "prose",
+    "variant": "identifier",
+    "prompt": "We planted peas in plot R4/9. The beans went in plot R2/6 and the onions in plot R7/3.\nWhere did we plant the peas? Give just the plot label.",
+    "answer": "R4/9"
+  },
+  {
+    "id": "prose-09-both",
+    "category": "prose",
+    "variant": "both",
+    "prompt": "We planted peas in plot R4/9. The beans went in plot R2/6 and the onions in plot R7/3.\nWrite only the label of the plot with peas.",
+    "answer": "R4/9"
+  },
+  {
+    "id": "prose-10-base",
+    "category": "prose",
+    "variant": "base",
+    "prompt": "Which device do I use in the study? Copy just its name.\nMy phone pairs with Comet in the car. At home I use Orbit in the kitchen and Nova in the study.",
+    "answer": "Nova"
+  },
+  {
+    "id": "prose-10-wording",
+    "category": "prose",
+    "variant": "wording",
+    "prompt": "Give me only the device name for the study.\nMy phone pairs with Comet in the car. At home I use Orbit in the kitchen and Nova in the study.",
+    "answer": "Nova"
+  },
+  {
+    "id": "prose-10-identifier",
+    "category": "prose",
+    "variant": "identifier",
+    "prompt": "Which device do I use in the study? Copy just its name.\nMy phone pairs with BT_C4 in the car. At home I use BT_K6 in the kitchen and BT_S2 in the study.",
+    "answer": "BT_S2"
+  },
+  {
+    "id": "prose-10-both",
+    "category": "prose",
+    "variant": "both",
+    "prompt": "Give me only the device name for the study.\nMy phone pairs with BT_C4 in the car. At home I use BT_K6 in the kitchen and BT_S2 in the study.",
+    "answer": "BT_S2"
+  },
+  {
+    "id": "prose-11-base",
+    "category": "prose",
+    "variant": "base",
+    "prompt": "Return only the room label for Monday book club.\nOur book club meets in room Coral on Mondays. On Tuesdays we use room Amber and on Fridays room Pearl.",
+    "answer": "Coral"
+  },
+  {
+    "id": "prose-11-wording",
+    "category": "prose",
+    "variant": "wording",
+    "prompt": "Where does the club meet on Mondays? Give the room alone.\nOur book club meets in room Coral on Mondays. On Tuesdays we use room Amber and on Fridays room Pearl.",
+    "answer": "Coral"
+  },
+  {
+    "id": "prose-11-identifier",
+    "category": "prose",
+    "variant": "identifier",
+    "prompt": "Return only the room label for Monday book club.\nOur book club meets in room F3-10 on Mondays. On Tuesdays we use room F1-04 and on Fridays room F2-11.",
+    "answer": "F3-10"
+  },
+  {
+    "id": "prose-11-both",
+    "category": "prose",
+    "variant": "both",
+    "prompt": "Where does the club meet on Mondays? Give the room alone.\nOur book club meets in room F3-10 on Mondays. On Tuesdays we use room F1-04 and on Fridays room F2-11.",
+    "answer": "F3-10"
+  },
+  {
+    "id": "prose-12-base",
+    "category": "prose",
+    "variant": "base",
+    "prompt": "I saved the recipes in folder Pepper, the receipts in folder Mint and the photos in folder Basil.\nWhat folder contains the receipts? Just the folder name.",
+    "answer": "Mint"
+  },
+  {
+    "id": "prose-12-wording",
+    "category": "prose",
+    "variant": "wording",
+    "prompt": "I saved the recipes in folder Pepper, the receipts in folder Mint and the photos in folder Basil.\nCopy the name of the receipts folder and nothing else.",
+    "answer": "Mint"
+  },
+  {
+    "id": "prose-12-identifier",
+    "category": "prose",
+    "variant": "identifier",
+    "prompt": "I saved the recipes in folder Mix_03, the receipts in folder Box_27 and the photos in folder Pic_91.\nWhat folder contains the receipts? Just the folder name.",
+    "answer": "Box_27"
+  },
+  {
+    "id": "prose-12-both",
+    "category": "prose",
+    "variant": "both",
+    "prompt": "I saved the recipes in folder Mix_03, the receipts in folder Box_27 and the photos in folder Pic_91.\nCopy the name of the receipts folder and nothing else.",
+    "answer": "Box_27"
+  },
+  {
+    "id": "code-13-base",
+    "category": "code",
+    "variant": "base",
+    "prompt": "Which function calls strip()? Give just its name.\ndef trim(s): return s.strip()\ndef fold(s): return s.lower()\ndef shout(s): return s.upper()",
+    "answer": "trim"
+  },
+  {
+    "id": "code-13-wording",
+    "category": "code",
+    "variant": "wording",
+    "prompt": "Copy only the name of the function that uses strip().\ndef trim(s): return s.strip()\ndef fold(s): return s.lower()\ndef shout(s): return s.upper()",
+    "answer": "trim"
+  },
+  {
+    "id": "code-13-identifier",
+    "category": "code",
+    "variant": "identifier",
+    "prompt": "Which function calls strip()? Give just its name.\ndef textTrim(s): return s.strip()\ndef textFold(s): return s.lower()\ndef textShout(s): return s.upper()",
+    "answer": "textTrim"
+  },
+  {
+    "id": "code-13-both",
+    "category": "code",
+    "variant": "both",
+    "prompt": "Copy only the name of the function that uses strip().\ndef textTrim(s): return s.strip()\ndef textFold(s): return s.lower()\ndef textShout(s): return s.upper()",
+    "answer": "textTrim"
+  },
+  {
+    "id": "code-14-base",
+    "category": "code",
+    "variant": "base",
+    "prompt": "function raise(x) { return x + 1; }\nfunction drop(x) { return x - 1; }\nfunction twice(x) { return x * 2; }\nName the function that multiplies x by two. Give only its identifier.",
+    "answer": "twice"
+  },
+  {
+    "id": "code-14-wording",
+    "category": "code",
+    "variant": "wording",
+    "prompt": "function raise(x) { return x + 1; }\nfunction drop(x) { return x - 1; }\nfunction twice(x) { return x * 2; }\nWhich function doubles x? Reply with its name alone.",
+    "answer": "twice"
+  },
+  {
+    "id": "code-14-identifier",
+    "category": "code",
+    "variant": "identifier",
+    "prompt": "function numRaise(x) { return x + 1; }\nfunction numDrop(x) { return x - 1; }\nfunction numTwice(x) { return x * 2; }\nName the function that multiplies x by two. Give only its identifier.",
+    "answer": "numTwice"
+  },
+  {
+    "id": "code-14-both",
+    "category": "code",
+    "variant": "both",
+    "prompt": "function numRaise(x) { return x + 1; }\nfunction numDrop(x) { return x - 1; }\nfunction numTwice(x) { return x * 2; }\nWhich function doubles x? Reply with its name alone.",
+    "answer": "numTwice"
+  },
+  {
+    "id": "code-15-base",
+    "category": "code",
+    "variant": "base",
+    "prompt": "Print only the name of the function that calls max().\ndef floor(xs): return min(xs)\ndef peak(xs): return max(xs)\ndef total(xs): return sum(xs)",
+    "answer": "peak"
+  },
+  {
+    "id": "code-15-wording",
+    "category": "code",
+    "variant": "wording",
+    "prompt": "Which function uses max()? Copy just the function name.\ndef floor(xs): return min(xs)\ndef peak(xs): return max(xs)\ndef total(xs): return sum(xs)",
+    "answer": "peak"
+  },
+  {
+    "id": "code-15-identifier",
+    "category": "code",
+    "variant": "identifier",
+    "prompt": "Print only the name of the function that calls max().\ndef listFloor(xs): return min(xs)\ndef listPeak(xs): return max(xs)\ndef listTotal(xs): return sum(xs)",
+    "answer": "listPeak"
+  },
+  {
+    "id": "code-15-both",
+    "category": "code",
+    "variant": "both",
+    "prompt": "Which function uses max()? Copy just the function name.\ndef listFloor(xs): return min(xs)\ndef listPeak(xs): return max(xs)\ndef listTotal(xs): return sum(xs)",
+    "answer": "listPeak"
+  },
+  {
+    "id": "code-16-base",
+    "category": "code",
+    "variant": "base",
+    "prompt": "function head(a) { return a[0]; }\nfunction second(a) { return a[1]; }\nfunction size(a) { return a.length; }\nWhich function reads a[0]? Output the name alone.",
+    "answer": "head"
+  },
+  {
+    "id": "code-16-wording",
+    "category": "code",
+    "variant": "wording",
+    "prompt": "function head(a) { return a[0]; }\nfunction second(a) { return a[1]; }\nfunction size(a) { return a.length; }\nReturn just the name of the function that accesses a[0].",
+    "answer": "head"
+  },
+  {
+    "id": "code-16-identifier",
+    "category": "code",
+    "variant": "identifier",
+    "prompt": "function arrayHead(a) { return a[0]; }\nfunction arraySecond(a) { return a[1]; }\nfunction arraySize(a) { return a.length; }\nWhich function reads a[0]? Output the name alone.",
+    "answer": "arrayHead"
+  },
+  {
+    "id": "code-16-both",
+    "category": "code",
+    "variant": "both",
+    "prompt": "function arrayHead(a) { return a[0]; }\nfunction arraySecond(a) { return a[1]; }\nfunction arraySize(a) { return a.length; }\nReturn just the name of the function that accesses a[0].",
+    "answer": "arrayHead"
+  }
+]
