@@ -62,7 +62,12 @@ def render(query,tool,first,fields,sep,join,quote,omit,wrapper):
         else:
             emit(query)
 
-    if first:
+    inline = wrapper==("(",")")
+    if inline:
+        left,right = query.split("@")
+        emit(left)
+        emit(tool,v.TOOL)
+    elif first:
         instruction()
         emit("\n")
     emit(wrapper[0])
@@ -77,7 +82,9 @@ def render(query,tool,first,fields,sep,join,quote,omit,wrapper):
         emit(text,role if keep else v.SKIP)
         emit(edge)
     emit(wrapper[1])
-    if not first:
+    if inline:
+        emit(right)
+    elif not first:
         emit("\n")
         instruction()
     prompt = "".join(parts)
@@ -130,6 +137,13 @@ def records(seed):
         sep = pick((", ","\n","; "," | ",", ","\n- "))
         join = pick((": ","=",":"," = "," is "," -> "))
         wrapper = pick([("",""),("",""),("Data: ",""),("Record:\n",""),("Fields: ",".")])
+        if tool and not omit and rng.randrange(4)==0:
+            # A compact call can also be the source. These are data, never executable inputs.
+            query = pick(("Encode @ as a JSON call using name and arguments.",
+                          "Tool call: @. Return just the JSON with name and arguments.",
+                          "Convert @ to JSON. Use keys name and arguments."))
+            first = True
+            sep,join,quote,wrapper = ", ","=",'"',("(",")")
         make = lambda:render(query,tool,first,fields,sep,join,quote,omit,wrapper)
         a = make()
         change = pick([k for k in keys if k not in omit])

@@ -1,0 +1,31 @@
+{
+  "context": 2048,
+  "max_tokens": 384,
+  "params": 65910431,
+  "spec": {
+    "batch": 96,
+    "curriculum": "821d3480559672fc7f73e5c445dfcdbad37d13f2225d1461e9912d7509ad2ff9",
+    "epochs": 1,
+    "files": {
+      "nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "nano/config.json": "5f0de342c83d0426963170a7dcc48b1088959e8210e248370a9cd586b6b77187",
+      "nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+      "nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+      "nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+      "nano12/pointer.py": "a71d9cf2814c8d2959c79ce8929043fa0082dc73debb3ad00a09060f14871a23",
+      "nano12/runtime.py": "9467ca8568af0ccc4bd680c6c05c9cfa04b2b465e5e40e2174f0a2689701fccd",
+      "nano12/spans.py": "76f2eeb18377d94679d1003d59b46965a33606ce94074e18a2679e7ba984f41c",
+      "nano13/__main__.py": "962df0f1c427db384c3106d257de9ad9b57bbcca28627fbda5d9ff081f896795",
+      "nano13/head.py": "79309fec29d43a49684bae01723b4c71aec2f61c56f59e549761dc03afca800b",
+      "nano13/runtime.py": "8a381db6d450bb223533e24f97df573d3847e2d2ff144d92b56401875c7422d6",
+      "nano13/values.py": "7932cef420e4e88760092264500f27d71a254491b063514da3e16e988408757d"
+    },
+    "mlx": "0.33.0",
+    "parent": "041178dbcc65c6cd49709514493656b12ef16958d8ffa01998c765d6d57af682",
+    "total": 1440,
+    "trainer": "5df8d7a0812ed3bdaf44b12b5758d16cf8c182fbc2bd728dbec9c83cb4b5e4b5"
+  },
+  "step": 1440,
+  "weights": "d3ac0e566d3a239631986445330796be62dccbdaf5418e7967f2cfb401d4068a",
+  "worker": "cd2585898ae5d6a96e16197f5324626a85df4bedcd6ff35bda995a642d5af4a2"
+}

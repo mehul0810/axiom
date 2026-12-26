@@ -70,6 +70,7 @@ def _pair(rng):
     before = bool(rng.getrandbits(1))
     join = rng.choice((" ", "\n"))
     left = right = label_sep = ""
+    suffix = ""
     row_sep = rng.choice((" | ", " ; ", "\n"))
     labels = _POSITIONS[:count]
     if style < 4:
@@ -79,10 +80,17 @@ def _pair(rng):
             query += ":"
     elif count == 1:
         left, right, name = rng.choice(_MARKS)
-        query = rng.choice((
-            "Copy the text inside the {}.", "What is between the {}?",
-            "Repeat only the text inside the {}.", "Return the contents without the {}.",
-        )).format(name)
+        if rng.getrandbits(1):
+            query = rng.choice((
+                "Copy the text inside the {}.", "What is between the {}?",
+                "Repeat only the text inside the {}.", "Return the contents without the {}.",
+            )).format(name)
+        else:
+            before = True
+            query = rng.choice(("Write", "Copy", "Repeat", "Echo", "Type", "Return", "Transcribe"))
+            suffix = rng.choice((" exactly.", " verbatim.", " without the {}.", " as is.",
+                                 " without any other words.", " and nothing else.")).format(name)
+            query += " the contents of"
     elif style == 7:
         query = rng.choice(("Copy the {} item.", "Return only the {} entry.", "What is the {} item?"))
     else:
@@ -100,9 +108,9 @@ def _pair(rng):
                 for key, value in zip(labels, values)]
         evidence = row_sep.join(rows)
         question = query.format(labels[index])
-        prompt = join.join((question, evidence) if before else (evidence, question))
+        prompt = join.join((question, evidence) if before else (evidence, question)) + suffix
         # Recover the selected span from the displayed text, including any punctuation.
-        body = prompt.removeprefix(question + join) if before else prompt.removesuffix(join + question)
+        body = prompt.removeprefix(question + join).removesuffix(suffix) if before else prompt.removesuffix(join + question)
         cells = body.split(row_sep)
         if label_sep:
             recovered = dict(cell.split(label_sep, 1) for cell in cells)
