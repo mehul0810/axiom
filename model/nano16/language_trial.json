@@ -1,0 +1,53 @@
+{
+  "data": {
+    "counts": {
+      "call": 384,
+      "function": 128,
+      "json": 384,
+      "note": 128,
+      "record": 128,
+      "request": 384,
+      "short": 128,
+      "tool": 384
+    },
+    "seed": 1617,
+    "sha256": "afd1a716cf6a25fcb4cc391a7de41ee9a23928754c6afa95aefa5fe05bb90628",
+    "targets": 64299,
+    "tokens": 168975
+  },
+  "development": {
+    "after": 32,
+    "before": 32,
+    "cap": 96,
+    "gained": {},
+    "gains": 0,
+    "losses": 0,
+    "lost": {},
+    "total": 64
+  },
+  "familiar_proxy": {
+    "after": 681,
+    "before": 879,
+    "gains": 24,
+    "losses": 222,
+    "total": 1792
+  },
+  "mlx": "0.33.0",
+  "parent": "1590ff4117c32c6b955dabfb3fef5c84931ddb258abe39de9b77098e09513c0a",
+  "seconds": 6.781208041997161,
+  "sha256": "9a6fd1e0ebe2a4743c78fb8b39311622b6f0e1691a627a4f85d07c1af5316a88",
+  "sources": {
+    "model/nano15/protection.py": "6e5aac7bf578af83e526d4e262af2d06c67c5d368d319fff50ac76c047286a7c",
+    "model/nano16/language.py": "c3afc8104fb5f494ba75a8048af5bb4dd8a4db75dacfa3f69fb899b55f85f01f",
+    "model/nano16/language_data.py": "d009c59b4542dff74c2c11d006bd7b928ed2ea2aed83742c7a1f71288e2d7b67",
+    "model/nano16/prepare.py": "f7c7cb618bb89dedc3299ec0238b2fb4c2a71d7bf788a652d8ac46023051679d"
+  },
+  "training": {
+    "changed_tensors": 6,
+    "first_loss": 6.115285396575928,
+    "last_loss": 1.4740008115768433,
+    "lr": 0.00015,
+    "parameters": 4547840,
+    "updates": 128
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "anchor_sha256": "72ef4f68ce00ee3e38563b9a3c025895fa4dba50e5f349b8e5cd976a9814a41d",
+  "anchors": 2048,
+  "excluded": 4254,
+  "familiar": 1792,
+  "files": {
+    "0-adaptive.json": "e7a4dab20316d84450d1931c171f947b8b6f3caab745fa7222667ffe2e950242",
+    "0-fixed.json": "e521c82eaaf8f01c9e3232a42b309be42605e7fde3e3f7919370ecf352045de0",
+    "1-adaptive.json": "2bbf3492eb16ed3954ee816846db4e8505bb2ffa4d602ebd5125ba893daae0ef",
+    "1-fixed.json": "4dc40c28aab0481ce76b953eba31a31dd356d253ed8c6b6f9e6856c0e6ef397c",
+    "2-adaptive.json": "d2436125d1f9024412a3a02329250219d39c771643888d30b3cb2c2e2842bdd3",
+    "2-fixed.json": "f174a75113593dce44409b0ea6afda01992dc187d5ac94a54e383fda50e684f2",
+    "adaptive.npy": "c1bd5f5f83a5d8ed15094ed1fce4f2962fe74d14b5031b5076eae06fda10b3d3",
+    "fixed.npy": "b8460b17908e08e28bd6fcb65b26a91cf906913dc379e210f537e532a5974954",
+    "rules.json": "a0dc0264f152f3a74c886ddebaf1efabac5d3e6217a7940422eb3dc4fe2e7847"
+  },
+  "initial": {
+    "defer": 160,
+    "score": 0
+  },
+  "reductions": {
+    "digest": "49649335233441a2b3e7a28f8ceab3a40102f173f802665c729c779e81b8008e",
+    "examples": 784
+  },
+  "rounds": [
+    {
+      "adaptive": {
+        "dev": {
+          "correct": 20,
+          "defer": 140,
+          "score": 20
+        },
+        "pool_misses": 1340,
+        "quantities": 2634,
+        "selected_misses": 256,
+        "selected_sha256": "0e619fe8f4dfa22bb11557a6de4e5fa777b0a20a97594d520c00d323acc4da32",
+        "updates": 2304
+      },
+      "fixed": {
+        "dev": {
+          "correct": 20,
+          "defer": 140,
+          "score": 20
+        },
+        "pool_misses": 1340,
+        "quantities": 2636,
+        "selected_misses": 163,
+        "selected_sha256": "059c9cfcbe1c2e66109f21a59ebe49804f31e896c6bc8e98cccbb0ba29bef0a5",
+        "updates": 2304
+      },
+      "pairs": 2048,
+      "pool_sha256": "07c4e540f49811e5552994fd23a213812666ed7cb5cb16c1d63c76e93dc7d504",
+      "replay": 256
+    },
+    {
+      "adaptive": {
+        "dev": {
+          "correct": 20,
+          "defer": 140,
+          "score": 20
+        },
+        "pool_misses": 933,
+        "quantities": 3012,
+        "selected_misses": 256,
+        "selected_sha256": "130a164fe697f7d23c8c6c2a3f04558d6517647f22ec4090444df05f6ee44f9b",
+        "updates": 2304
+      },
+      "fixed": {
+        "dev": {
+          "correct": 20,
+          "defer": 140,
+          "score": 20
+        },
+        "pool_misses": 931,
+        "quantities": 2850,
+        "selected_misses": 117,
+        "selected_sha256": "51fb72dd49e4b3b3ce6fd98178dab0833c920b29a7aafc23c8a239063d27e04b",
+        "updates": 2304
+      },
+      "pairs": 2048,
+      "pool_sha256": "005c8df9dfb3099f53b3a1ffee18e2599da9e848425fe69856e092ed4c6272b9",
+      "replay": 256
+    },
+    {
+      "adaptive": {
+        "dev": {
+          "defer": 160,
+          "score": 0
+        },
+        "pool_misses": 1025,
+        "quantities": 3055,
+        "selected_misses": 256,
+        "selected_sha256": "cf02035d551d8775d89e2f28621b615396f16b9206bb311dd4f8a5c08261235e",
+        "updates": 2304
+      },
+      "fixed": {
+        "dev": {
+          "correct": 40,
+          "defer": 120,
+          "score": 40
+        },
+        "pool_misses": 1025,
+        "quantities": 3151,
+        "selected_misses": 121,
+        "selected_sha256": "f57de7dc7e1af17b86c7d20bfdbe4ff396c8bf26912cc6eed0741f7ab7c541b9",
+        "updates": 2304
+      },
+      "pairs": 2048,
+      "pool_sha256": "8f04baa2d7c8f379feea50f39156c6fbffd6c696a44f52d014b6cf73613b134f",
+      "replay": 256
+    }
+  ],
+  "seed": 1607,
+  "selected": "fixed",
+  "sources": {
+    "induce.py": "156706194da7c67e15ca6777b388f0f8d0cf3dd1fd1ce361b2131707c6823450",
+    "lessons.py": "8f27a208ee5af7f2b96891818941df07ae92a6b60e6094b85a59178a951e83fb",
+    "prepare.py": "f7c7cb618bb89dedc3299ec0238b2fb4c2a71d7bf788a652d8ac46023051679d",
+    "program.py": "98b382e6e02d6c457562641ddf2c6c92fcaa5d48b27c54f23f801bf479f11827",
+    "story.py": "e62f5ae9b48ceb1477f1ece63be49656ab0ec13eae49d8c5e2e35f485017badd",
+    "train.py": "e53d6d28631097b9b532e357e068a35ad59523799ccb66ef011a8390bc21f1af"
+  },
+  "unique_planner_forms": 14336,
+  "updates_per_arm": 13056
+}
