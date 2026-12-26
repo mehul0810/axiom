@@ -22,7 +22,7 @@ PYTHON="$AXIOM_DIR/local/qwen-env/bin/python"
 AXIOM_PYTHON="$PYTHON" ./axiom doctor
 
 echo "=== 3. Python bytecode compile check ==="
-"$PYTHON" -B -m compileall -q src evals tuning model/nano model/nano11 model/nano12 model/nano13 model/nano14 model/nano15 model/nano16 model/nano17 model/nano17_bridge model/nano18 model/nano19 model/nano20 model/nano21 model/nano22 model/nano_lab model/qwen_eval axiom_*.py test_*.py
+"$PYTHON" -B -m compileall -q src evals tuning model/nano model/nano11 model/nano12 model/nano13 model/nano14 model/nano15 model/nano16 model/nano17 model/nano17_bridge model/nano18 model/nano19 model/nano20 model/nano21 model/nano22 model/nano23 model/nano_lab model/qwen_eval axiom_*.py test_*.py
 
 echo "=== 4. Unit & regression tests ==="
 if [ "$RUN_BENCH" -eq 1 ]; then

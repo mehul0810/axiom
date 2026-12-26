@@ -1,0 +1,138 @@
+{
+  "identity": {
+    "parent": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+    "mapping": "c4c18ceb003d5bff6396c6256a2e8a0cdef2bc21580719dcc29414c161900a7c",
+    "mlx": "0.33.0",
+    "sources": {
+      "model/nano23/programs.py": "5edad38fecae53c30130a7c4a5481882518b7eee4b143a6a60e0b6187b3ef4f3",
+      "model/nano23/reading.py": "e0b79034f3f5508687e0fdfce6aa42e50c1d29886b1c7b71b19b014551d672f5",
+      "model/nano23/writing.py": "f4ced0a087a9a0f2e467cf7888186432c332f6564dd959211003106213e9cb1c",
+      "model/nano23/transform.py": "53e262bd11c3c14dfd1fd1afb9b4c86e24690d207a432896786367ea30b14a77",
+      "model/nano23/router.py": "87680b92158965ef6abad2db4472f93083377dbbf283fdef01f6e1698099fd22",
+      "model/nano22/preserved.py": "25b964037f7a57567738a87ed37cf4512d03c4f654babaac36144f68a1105072",
+      "model/nano22/balanced_runtime.py": "048ce8e346aa91da5815172539d6a0b481229324bb02003eb0ae819eb0ad132d",
+      "model/nano22/phrases.py": "cd3bb2bba7af01b12d201421abd0308a70ec0b6c8a521aaba854025e79ef785a",
+      "model/nano23/runtime.py": "74f279c69301f3a09a7ed99f75933c5824f0163a9dd51c1280a3db4fd6d885e1",
+      "model/nano23/__main__.py": "ae8011976634faaf61287f68dfa5e1510ba57463d6e5f70654f7d057b4ab74dd",
+      "model/nano21/candidate.json": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b",
+      "model/nano22/balanced_fits.json": "5dcc5a76f2159fe7452e0660484905581d27f58d2f680fd4ba3ca52fb84ced4b"
+    }
+  },
+  "trainer": "4c1b3938a6fc9e7d73e5bbdb4144797d11862d71dd99dd4cb339022a8edf3624",
+  "data": {
+    "sources": {
+      "model/nano23/reading_data.py": "aec42321ab7ee36709b08f3c753eedd33cb35540595c86e6aa87d31f426ff5ee",
+      "model/nano23/program_data.py": "17da020ba93af5df803cd193cc7a1e9788603d15b8b643f638bb3bc985665e66",
+      "model/nano23/transform_data.py": "0c0a24f80cbe2e4f97135dd8b2f1c4010899f919dea5c67f108979af3e4eb1ba",
+      "model/nano23/writing_data.py": "efcec0b3c9a6329b63c068ae98a828365a2b7aeafc36452bf68fcfca5bce11eb",
+      "evals/nano23_controls.py": "d89dda02448a40d92b55e2925ae62688888fd888ca1c7455179188720e4dfcee",
+      "evals/nano23_everyday.py": "1b427348d11ad3edd0b89e005a64b01b7ebcd79a5d0b047ef92f4681ea65a3c4",
+      "model/nano22/balanced_data.py": "81121b0e439e8286d8bc12d8b9c29d3d001603c15191ad51132666bf63df124d",
+      "model/nano20/verify_code.py": "e2547f53777c5d2c975ca45d0c6f6a871988db1c17358b3f4161a803d5a5f819",
+      "model/nano23/prepare.py": "1dd7c15fc3756ee48191b6e9b286ce030627349f62ed87c71507322289780751",
+      "evals/nano23_controls.json": "d8410b61d53288b2d8c028fd70ea288d126e7bad5adcb05909649af34ba2057d",
+      "local/nano/experiment22b/data/manifest.json": "5ff38c4fd3b10de0034ebe1ce0857d4b432c5aa37a24096784041cf16ff0455b"
+    },
+    "records": "11d45449b60b4ad77eca2c7713cd537b36e54f4293df5319d96e7ee8021995fc",
+    "inventory": {
+      "rows": {
+        "train": {
+          "reading": 1944,
+          "program": 1786,
+          "transform": 1224,
+          "writing": 990,
+          "inherit": 1350
+        },
+        "dev": {
+          "reading": 216,
+          "program": 198,
+          "transform": 136,
+          "writing": 110,
+          "inherit": 150
+        }
+      },
+      "lesson_tokens": 443435
+    },
+    "oracle": {
+      "functions": 1984,
+      "checks": 19840,
+      "reference": "94de7a091dbefa77545745dfe2b499f8af351a445ab1eeadae256a8f86349ac8"
+    },
+    "protected": 6136,
+    "removed_pairs": {}
+  },
+  "files": {
+    "router.safetensors": "b071bf9d79feba5abc4f4c92f8893009cae475bd8226dadecca2a873485e5c28",
+    "decoders.json": "46c5c938634cb52a4d527499e73a7d6396659102327b99df60f752d2771008a9"
+  },
+  "router": {
+    "train": 7294,
+    "dev": 810,
+    "correct": 810,
+    "confusion": {
+      "inherit": {
+        "inherit": 150,
+        "reading": 0,
+        "program": 0,
+        "transform": 0,
+        "writing": 0
+      },
+      "reading": {
+        "inherit": 0,
+        "reading": 216,
+        "program": 0,
+        "transform": 0,
+        "writing": 0
+      },
+      "program": {
+        "inherit": 0,
+        "reading": 0,
+        "program": 198,
+        "transform": 0,
+        "writing": 0
+      },
+      "transform": {
+        "inherit": 0,
+        "reading": 0,
+        "program": 0,
+        "transform": 136,
+        "writing": 0
+      },
+      "writing": {
+        "inherit": 0,
+        "reading": 0,
+        "program": 0,
+        "transform": 0,
+        "writing": 110
+      }
+    },
+    "params": 82309,
+    "seed": 230317,
+    "epochs": 16,
+    "batch": 128,
+    "initial_loss": 1.6187962293624878,
+    "final_loss": 1.4394132449524477e-05
+  },
+  "specialists": {
+    "program": {
+      "keys": 173,
+      "correct": 198,
+      "total": 198
+    },
+    "reading": {
+      "keys": 70,
+      "correct": 216,
+      "total": 216
+    },
+    "writing": {
+      "keys": 2,
+      "correct": 110,
+      "total": 110
+    },
+    "transform": {
+      "keys": 92,
+      "correct": 136,
+      "total": 136
+    }
+  }
+}
