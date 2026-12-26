@@ -72,4 +72,11 @@ def read(name,rows):
 
 
 if __name__=="__main__":
+    from evals import holdout18_code
     collect("holdout",holdout18.cases())
+    collect("code",holdout18_code.cases())
+    frozen = {name:pins(name) for name in ("holdout","code")}
+    if not PINS.exists():
+        base.save(PINS,frozen)
+    if frozen!=json.loads(PINS.read_text()):
+        raise ValueError("Controls differ from pinned first responses")
