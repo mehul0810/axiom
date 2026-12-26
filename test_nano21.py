@@ -26,7 +26,10 @@ class Nano21Training(unittest.TestCase):
                      "The river otter lives in a place we know.",
                      "The river otter is the subject of an album.",
                      "The river otter is a small mammal. The river otter is a mammal.",
-                     "The river otter is “small. It lives beside the stream."):
+                     "The river otter is “small. It lives beside the stream.",
+                     "The river otter is a animal. It is small.",
+                     "The river otter is an small mammal. It swims.",
+                     "The final was at the river. The otter came first."):
             with self.subTest(text=text):
                 self.assertFalse(prepare.quality.eligible(url,text))
 
