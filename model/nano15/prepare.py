@@ -29,7 +29,8 @@ QUOTAS = {**dict.fromkeys(NUMERIC,48000),**dict.fromkeys(RELATIONS,24000),
 
 
 def sources():
-    files = [HERE/f for f in ("prepare.py","problems.py","links.py","development.py","features.py")]
+    files = [HERE/f for f in ("prepare.py","problems.py","links.py","development.py","features.py",
+                              "contexts.py","bridges.py")]
     files += [ROOT/p for p in ("model/nano/tokenizer.py","model/nano/vocab.json","model/nano/audit.py",
               "model/nano/corpus.json","model/nano11/prepare.py","model/nano11/sources.py",
               "model/nano12/spans.py","model/nano13/prepare.py","model/nano13/curriculum.json",
@@ -74,8 +75,10 @@ def replay(kind,tok):
             yield [row]
 
 
-def groups(kind,tok):
-    from . import links,problems
+def groups(kind,tok,*,additional=False):
+    from . import bridges,contexts,links,problems
+    if additional:
+        return {"stories":contexts,"reading":bridges}[kind].groups(SEED+100+list(QUOTAS).index(kind))
     if kind in NUMERIC+RELATIONS:
         module = problems if kind in NUMERIC else links
         return module.groups(kind,SEED+list(QUOTAS).index(kind))
@@ -116,11 +119,20 @@ def check(kind,q,a,*labels):
         raise ValueError("Unexpected rehearsal label")
 
 
+def portions():
+    for kind,n in QUOTAS.items():
+        if kind in ("stories","reading"):
+            yield kind,n//3,False
+            yield kind,2*n//3,True
+        else:
+            yield kind,n,False
+
+
 def collect(file,tok,screen,seen):
     stats = {}
-    for kind,quota in QUOTAS.items():
+    for kind,quota,additional in portions():
         counts = Counter()
-        source = islice(groups(kind,tok),quota*4)
+        source = islice(groups(kind,tok,additional=additional),quota*4)
         while counts["examples"]<quota and (batch:=list(islice(source,128))):
             encoded = encode_pairs(tok,((r[0],r[1]) for r in chain.from_iterable(batch)))
             for group in batch:
@@ -148,8 +160,10 @@ def collect(file,tok,screen,seen):
                     break
         if counts["examples"]!=quota:
             raise ValueError(f"Insufficient {kind} data")
-        stats[kind] = dict(counts)
-        print(kind,stats[kind],flush=True)
+        if additional:
+            counts["additional"] = quota
+        stats[kind] = dict(counts+Counter(stats.get(kind,{})))
+        print(kind,dict(counts),flush=True)
     return stats
 
 
