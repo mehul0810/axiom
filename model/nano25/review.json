@@ -1,0 +1,8 @@
+{
+  "accepted": true,
+  "passages": "29517c5bdc95fe7456ad754f1784dae6be3f926c33910ba0bea259a61874481c",
+  "review": "Independent agent reviewed one rendered pair per template and six restored details after wording fixes. Programmatic validation covered every row.",
+  "templates": 48,
+  "rows": 4032,
+  "limitations": "All 84 unanswerable questions omit a final detail in one of six templates. No claim of broad abstention."
+}
