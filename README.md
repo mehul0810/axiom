@@ -122,6 +122,11 @@ earlier successes. Both language updates remain isolated. See the
 [comparison with 2.4 and raw Qwen](model/nano25/RESULTS.md) and the
 [opt-in extraction tool](model/nano25/README.md#explicit-extraction).
 
+The [post-2.5 research review](model/nano_lab/STRATEGY.md) separates
+standalone language performance from routing and measures transfer to
+unfamiliar wording. The [shared Nano workflow](model/nano_lab/STORAGE.md)
+documents training budgets, two-version caching and checkpoint reuse.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
