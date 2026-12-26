@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "files": {
+      "evals/nano24_worker.py": "f43f645d06560aa4f751864a6265d9d6b28f1c1acbc2caeac26c8e47f437cbde",
+      "evals/nano21_results.json": "345520a137412804a4eb4c4c8542ecc2ba72b69189ea6f8c8e51975f67032161",
+      "evals/nano24_first.json": "9f9ae79b2015384f762793c673c33471800ac9106017b7a403bfbc0242ba6086",
+      "evals/nano21_sandbox.json": "cd9f2df8abf29f0805501c455c5beaf99388e4b593d4e032fe584fa80827ba6d",
+      "evals/nano24_raw.py": "6c141d5dbd2ce8d858f48e8febe640bd3e5c76b40703241e4677e864e3477e9e",
+      "evals/holdout18_code.py": "5d9fef50b211711275ea42652ab1c977bdad76d92dd8d3add01e520e3edcbbfc",
+      "model/nano23/candidate.json": "7e51dede32470d4eea2218e957dae30c9c585775aeb9d7d1dbbc1b22014b23fe",
+      "evals/nano18.py": "eabf9bf481996f8770db87980bbb3cb0f8edd3999b6397c758ed69d7023b8923",
+      "evals/public_code.py": "cd58266e7ce48670ae4c59180c87668bc3328ff430e7771c800a060e6b0e55ad",
+      "evals/nano18_controls.py": "5af84647862f0985f0fade446de503ee26147a08e0e87f80b0f7062b3dcc898f",
+      "evals/nano21_first.json": "8c4e4d209e03ee131a8024d993bab998b07228bdcafae33569eb596c8d66de10",
+      "evals/nano21.py": "ba34262d30cec9c67d197f5e8cf71312c7fbeec594b73e243c37bff836d6dab2",
+      "evals/nano21_routes.json": "784b02cfad5f3c0ddc88c91ab3109d399fbfb392dd5c229ee695250f68f096ff",
+      "model/nano24/candidate.json": "77dc7523ee00ea46291a17648277c83f73e374cc360863dc3c943f57cd8809bc",
+      "evals/nano24_collect.py": "177574d69798f2b9d10e99356c00f70f15dcc416adbeb62792cc0822666378e9",
+      "evals/holdout18.py": "3c84a2bb06ac71af9b6bfa94a0e74e432c7189629794fd8c5131d1498359aeb0",
+      "evals/nano19.py": "903978ce54ca5a72b7286eaab4e75da2b421b6dc31077cf322af2b93d3d4529f",
+      "evals/public_tasks.py": "2c7db77588f95dd8416872c9fd22146db2400f237b98c2a4e297923ee3725bfa",
+      "evals/public.py": "aa21b32610298a19670ee7d71eabbaef1781b756eb4ec774ea0b36beedfb37e6",
+      "evals/nano23_grades.py": "832902640132b92625e4c13f4c74b60ff6e60996468005c459e102dbc20ee021",
+      "evals/public_repoqa.py": "d95ae960138bf8997640031e300fec6352a8ae0a2c1b7e3e1dbe9f98c134f3dd"
+    },
+    "parent": "db497e3e6e4823a007e989439199183a49e74800365b6f647a8e906770ae2882",
+    "groups": "0f538717a1243e70c492afb1c7b74474b47bd79da8630ad3d7c7898a074611a5"
+  },
+  "sha256": "f58a279823b0b8161db831c7d7c9f41ecdd914d0b6f943ab0afdfebdbd60e1f6"
+}
