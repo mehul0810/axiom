@@ -1,0 +1,529 @@
+{
+  "files": {
+    "code-grades.json": "7d1457d70c5d8071b9a67cee92321a450a902f06f3a359f515080ad3ee7792d5",
+    "nano18_sandbox.json": "3323b9ce3d3b608d66392ac792c50ea87c08fec63be1f0daa2c6043324ab3691",
+    "nano18_familiar.json": "1265b399be4ab549e0dee5c60875364991ea86e4ff4216be35f53e9d287db6d4",
+    "nano18_first.json": "a4943177e0c3b44407d4e15b480a91ccaec7c2b79adf618d0649cb5266118769",
+    "nano18_pins.json": "c018332d3e33cc4cb2b0f947cf5c63632aa8189d54954f899a35941ff393b32f",
+    "nano17_bridge_results.json": "bb3708460dca54e566dfc9137a3079ca90f7f494fb0b54e61db7e398648058d6",
+    "candidate.json": "b2b161c0ca3ca6eda724fa50f2a4be6489ae47585dadd8d699c68d54d0264f87",
+    "holdout18_manifest.json": "50f3104c90489f440869231107d676d93da382fa581466b467a61116686f0ee9",
+    "holdout18_code_manifest.json": "ae94156ecc0d08e63a9d915ee2c316a33932bbe8692fade050c2b46ae4385510"
+  },
+  "summary": {
+    "familiar": {
+      "total": 1792,
+      "affected": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    "holdout": {
+      "total": 57,
+      "sizes": {
+        "repoqa": 15,
+        "ifeval": 16,
+        "bfcl": 10,
+        "gsm8k": 16
+      },
+      "models": {
+        "axiom65": {
+          "passed": 0,
+          "scores": {
+            "repoqa": 0,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 5
+        },
+        "axiom156": {
+          "passed": 0,
+          "scores": {
+            "repoqa": 0,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 6
+        },
+        "qwen35-4b": {
+          "passed": 40,
+          "scores": {
+            "repoqa": 15,
+            "ifeval": 16,
+            "bfcl": 7,
+            "gsm8k": 2
+          },
+          "empty": 0,
+          "capped": 1
+        },
+        "axiom-nano-1.1": {
+          "passed": 0,
+          "scores": {
+            "repoqa": 0,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 1,
+          "capped": 6
+        },
+        "axiom-nano-1.7-bridge": {
+          "passed": 1,
+          "scores": {
+            "repoqa": 0,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 1
+          },
+          "empty": 0,
+          "capped": 5
+        },
+        "axiom-nano-1.8-lm": {
+          "passed": 1,
+          "scores": {
+            "repoqa": 0,
+            "ifeval": 1,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 1
+        },
+        "axiom-nano-1.8": {
+          "passed": 17,
+          "scores": {
+            "repoqa": 12,
+            "ifeval": 0,
+            "bfcl": 4,
+            "gsm8k": 1
+          },
+          "empty": 0,
+          "capped": 4
+        }
+      },
+      "routes": {
+        "lookup": {
+          "total": 14,
+          "correct": 12,
+          "wins": 12,
+          "losses": 0
+        },
+        "parent": {
+          "total": 35,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "calls": {
+          "total": 8,
+          "correct": 4,
+          "wins": 4,
+          "losses": 0
+        }
+      },
+      "failures": {
+        "axiom-nano-1.8-lm": {
+          "repoqa": {
+            "other_identifier": 6,
+            "not_identifier": 9
+          },
+          "ifeval": {
+            "failed_frequency": 3,
+            "failed_number_bullet_lists": 4,
+            "failed_quotation": 8
+          },
+          "bfcl": {
+            "missing_function_name": 10
+          },
+          "gsm8k": {
+            "not_bare_integer": 12,
+            "wrong_integer": 4
+          }
+        },
+        "axiom-nano-1.8": {
+          "repoqa": {
+            "wrong_listed_name": 2,
+            "not_identifier": 1
+          },
+          "ifeval": {
+            "failed_frequency": 3,
+            "failed_number_bullet_lists": 4,
+            "failed_quotation": 9
+          },
+          "bfcl": {
+            "wrong_argument_values": 4,
+            "missing_function_name": 2
+          },
+          "gsm8k": {
+            "not_bare_integer": 7,
+            "wrong_integer": 8
+          }
+        }
+      },
+      "generator": {
+        "wins": 1,
+        "losses": 0,
+        "improved_categories": 1,
+        "p": 1.0
+      },
+      "paired": {
+        "wins": 16,
+        "losses": 0,
+        "improved_categories": 2,
+        "p": 3.0517578125e-05
+      }
+    },
+    "code": {
+      "total": 16,
+      "sizes": {
+        "humanevalplus": 8,
+        "mbppplus": 8
+      },
+      "models": {
+        "axiom65": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0
+          },
+          "empty": 0,
+          "capped": 0
+        },
+        "axiom156": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0
+          },
+          "empty": 0,
+          "capped": 0
+        },
+        "qwen35-4b": {
+          "passed": 13,
+          "scores": {
+            "humanevalplus": 7,
+            "mbppplus": 6
+          },
+          "empty": 0,
+          "capped": 1
+        },
+        "axiom-nano-1.1": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0
+          },
+          "empty": 0,
+          "capped": 0
+        },
+        "axiom-nano-1.7-bridge": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0
+          },
+          "empty": 0,
+          "capped": 0
+        },
+        "axiom-nano-1.8-lm": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0
+          },
+          "empty": 0,
+          "capped": 2
+        },
+        "axiom-nano-1.8": {
+          "passed": 2,
+          "scores": {
+            "humanevalplus": 1,
+            "mbppplus": 1
+          },
+          "empty": 0,
+          "capped": 1
+        }
+      },
+      "routes": {
+        "programs": {
+          "total": 14,
+          "correct": 2,
+          "wins": 2,
+          "losses": 0
+        },
+        "language": {
+          "total": 2,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "failures": {
+        "axiom-nano-1.8-lm": {
+          "humanevalplus": {
+            "missing_definition": 5,
+            "parse_failed": 3
+          },
+          "mbppplus": {
+            "parse_failed": 5,
+            "missing_definition": 3
+          }
+        },
+        "axiom-nano-1.8": {
+          "humanevalplus": {
+            "definitions_present": 7
+          },
+          "mbppplus": {
+            "definitions_present": 5,
+            "missing_definition": 1,
+            "parse_failed": 1
+          }
+        }
+      },
+      "generator": {
+        "wins": 0,
+        "losses": 0,
+        "improved_categories": 0,
+        "p": 1.0
+      },
+      "paired": {
+        "wins": 2,
+        "losses": 0,
+        "improved_categories": 2,
+        "p": 0.5
+      }
+    },
+    "expanded": {
+      "total": 70,
+      "sizes": {
+        "humanevalplus": 10,
+        "mbppplus": 10,
+        "polyglot": 10,
+        "repoqa": 10,
+        "ifeval": 10,
+        "bfcl": 10,
+        "gsm8k": 10
+      },
+      "models": {
+        "axiom65": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0,
+            "polyglot": 0,
+            "repoqa": 0,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 7
+        },
+        "axiom156": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0,
+            "polyglot": 0,
+            "repoqa": 0,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 2
+        },
+        "qwen35-4b": {
+          "passed": 38,
+          "scores": {
+            "humanevalplus": 6,
+            "mbppplus": 9,
+            "polyglot": 0,
+            "repoqa": 10,
+            "ifeval": 6,
+            "bfcl": 6,
+            "gsm8k": 1
+          },
+          "empty": 0,
+          "capped": 11
+        },
+        "axiom-nano-1.1": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0,
+            "polyglot": 0,
+            "repoqa": 0,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 5
+        },
+        "axiom-nano-1.7-bridge": {
+          "passed": 1,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0,
+            "polyglot": 0,
+            "repoqa": 1,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 3
+        },
+        "axiom-nano-1.8-lm": {
+          "passed": 0,
+          "scores": {
+            "humanevalplus": 0,
+            "mbppplus": 0,
+            "polyglot": 0,
+            "repoqa": 0,
+            "ifeval": 0,
+            "bfcl": 0,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 3
+        },
+        "axiom-nano-1.8": {
+          "passed": 27,
+          "scores": {
+            "humanevalplus": 4,
+            "mbppplus": 5,
+            "polyglot": 0,
+            "repoqa": 10,
+            "ifeval": 0,
+            "bfcl": 8,
+            "gsm8k": 0
+          },
+          "empty": 0,
+          "capped": 1
+        }
+      },
+      "routes": {
+        "programs": {
+          "total": 19,
+          "correct": 9,
+          "wins": 9,
+          "losses": 0
+        },
+        "language": {
+          "total": 7,
+          "correct": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "parent": {
+          "total": 25,
+          "correct": 1,
+          "wins": 0,
+          "losses": 0
+        },
+        "lookup": {
+          "total": 9,
+          "correct": 9,
+          "wins": 9,
+          "losses": 0
+        },
+        "calls": {
+          "total": 10,
+          "correct": 8,
+          "wins": 8,
+          "losses": 0
+        }
+      },
+      "failures": {
+        "axiom-nano-1.8-lm": {
+          "humanevalplus": {
+            "missing_definition": 8,
+            "parse_failed": 2
+          },
+          "mbppplus": {
+            "missing_definition": 2,
+            "parse_failed": 8
+          },
+          "polyglot": {
+            "missing_definition": 7,
+            "parse_failed": 3
+          },
+          "repoqa": {
+            "not_identifier": 5,
+            "other_identifier": 5
+          },
+          "ifeval": {
+            "failed_quotation": 3,
+            "failed_number_bullet_lists": 4,
+            "failed_frequency": 3
+          },
+          "bfcl": {
+            "missing_function_name": 10
+          },
+          "gsm8k": {
+            "wrong_integer": 2,
+            "not_bare_integer": 8
+          }
+        },
+        "axiom-nano-1.8": {
+          "humanevalplus": {
+            "definitions_present": 4,
+            "missing_definition": 2
+          },
+          "mbppplus": {
+            "missing_definition": 1,
+            "parse_failed": 1,
+            "definitions_present": 3
+          },
+          "polyglot": {
+            "missing_definition": 7,
+            "definitions_present": 2,
+            "parse_failed": 1
+          },
+          "ifeval": {
+            "failed_quotation": 3,
+            "failed_number_bullet_lists": 4,
+            "failed_frequency": 3
+          },
+          "bfcl": {
+            "wrong_argument_values": 2
+          },
+          "gsm8k": {
+            "wrong_integer": 7,
+            "not_bare_integer": 3
+          }
+        }
+      },
+      "generator": {
+        "wins": 0,
+        "losses": 0,
+        "improved_categories": 0,
+        "p": 1.0
+      },
+      "paired": {
+        "wins": 26,
+        "losses": 0,
+        "improved_categories": 4,
+        "p": 2.9802322387695312e-08
+      }
+    },
+    "history": {
+      "total": 2246,
+      "before": 303,
+      "after": 314,
+      "affected": 81,
+      "wins": 28,
+      "losses": 17
+    },
+    "gates": {
+      "transfer": true,
+      "expanded": true,
+      "retention": false
+    }
+  }
+}

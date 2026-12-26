@@ -1,6 +1,10 @@
 """Fail closed on incomplete or inconsistent Nano 1.8 evaluations."""
 from copy import deepcopy
+from pathlib import Path
+import sys
 import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parent/"src"))
 
 from evals import nano18 as metric,nano18_collect as collect,nano18_worker as worker
 
