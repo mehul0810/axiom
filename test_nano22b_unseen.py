@@ -1,7 +1,10 @@
 """Independent controls for the second Nano 2.2 evaluation only."""
 import json
+from pathlib import Path
+import sys
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parent/"src"))
 from evals.unseen22b import cases, grade
 from model.nano11.sources import normal
 

@@ -1,0 +1,257 @@
+{
+  "source": "3240e56b052e508a2d96ee0d7474941bb7ab47051a52757dd019deb907d3dd50",
+  "fits": "5dcc5a76f2159fe7452e0660484905581d27f58d2f680fd4ba3ca52fb84ced4b",
+  "evidence": {
+    "nano22_retention.py": "a5c5e2243a3e01d9e74dd134cbebb5866b45e5365f6e80aa692d37a2314e5156",
+    "balanced_runtime.py": "048ce8e346aa91da5815172539d6a0b481229324bb02003eb0ae819eb0ad132d",
+    "nano21_worker.py": "f747aba19f2e28ec05f7dc943634b266d2822ea8a5031a36d9918136529f60d9",
+    "nano21_collect.py": "4a389676e66d5ccc35f2e8243cbe60fa5cd615a481d165fef6c23c789fbfb195",
+    "public_transfer.py": "4d7ec2f92d3677337c6c2a632c238b9649d2c8abcdd2628a26bff95be46794cf",
+    "nano13_retention.py": "34e61038b28e041ea8a23fe4d8c61fd6208225214f412de0ac83084642f60568",
+    "nano21_first.json": "8c4e4d209e03ee131a8024d993bab998b07228bdcafae33569eb596c8d66de10",
+    "nano21_routes.json": "784b02cfad5f3c0ddc88c91ab3109d399fbfb392dd5c229ee695250f68f096ff"
+  },
+  "totals": {
+    "familiar": 1792,
+    "earlier": 384
+  },
+  "retention": {
+    "repeat": {
+      "familiar": {
+        "before": 787,
+        "after": 789,
+        "gains": 32,
+        "losses": 30
+      },
+      "earlier": {
+        "before": 271,
+        "after": 274,
+        "gains": 7,
+        "losses": 4
+      }
+    },
+    "balanced": {
+      "familiar": {
+        "before": 787,
+        "after": 767,
+        "gains": 34,
+        "losses": 54
+      },
+      "earlier": {
+        "before": 271,
+        "after": 270,
+        "gains": 6,
+        "losses": 7
+      }
+    }
+  },
+  "development": {
+    "axiom-nano-2.1-lm": {
+      "instruction": {
+        "exact": {
+          "copyedit": 0,
+          "total": 0,
+          "choice": 0,
+          "schedule": 0,
+          "update": 0,
+          "redact": 0,
+          "custody": 0,
+          "exception": 0,
+          "invitation": 0,
+          "roster": 0
+        },
+        "total": {
+          "copyedit": 12,
+          "total": 12,
+          "choice": 12,
+          "schedule": 12,
+          "update": 12,
+          "redact": 12,
+          "custody": 12,
+          "exception": 12,
+          "invitation": 12,
+          "roster": 12
+        },
+        "loss": 6.098509647059099,
+        "tokens": 3344
+      },
+      "program": {
+        "exact": {
+          "adjustment": 0,
+          "arithmetic": 0,
+          "case": 0,
+          "extrema": 0,
+          "ordering": 0,
+          "parity": 0,
+          "sequence": 0,
+          "scaling": 1,
+          "sign": 0,
+          "membership": 0,
+          "characters": 0,
+          "boundary": 0
+        },
+        "total": {
+          "adjustment": 10,
+          "arithmetic": 10,
+          "case": 10,
+          "extrema": 10,
+          "ordering": 10,
+          "parity": 10,
+          "sequence": 10,
+          "scaling": 10,
+          "sign": 10,
+          "membership": 10,
+          "characters": 10,
+          "boundary": 10
+        },
+        "loss": 0.5042566974475865,
+        "tokens": 7256
+      }
+    },
+    "repeat": {
+      "instruction": {
+        "exact": {
+          "copyedit": 0,
+          "total": 0,
+          "choice": 0,
+          "schedule": 0,
+          "update": 0,
+          "redact": 0,
+          "custody": 0,
+          "exception": 0,
+          "invitation": 0,
+          "roster": 0
+        },
+        "total": {
+          "copyedit": 12,
+          "total": 12,
+          "choice": 12,
+          "schedule": 12,
+          "update": 12,
+          "redact": 12,
+          "custody": 12,
+          "exception": 12,
+          "invitation": 12,
+          "roster": 12
+        },
+        "loss": 6.261951683811024,
+        "tokens": 3344
+      },
+      "program": {
+        "exact": {
+          "adjustment": 0,
+          "arithmetic": 0,
+          "case": 0,
+          "extrema": 0,
+          "ordering": 0,
+          "parity": 0,
+          "sequence": 0,
+          "scaling": 0,
+          "sign": 0,
+          "membership": 0,
+          "characters": 0,
+          "boundary": 0
+        },
+        "total": {
+          "adjustment": 10,
+          "arithmetic": 10,
+          "case": 10,
+          "extrema": 10,
+          "ordering": 10,
+          "parity": 10,
+          "sequence": 10,
+          "scaling": 10,
+          "sign": 10,
+          "membership": 10,
+          "characters": 10,
+          "boundary": 10
+        },
+        "loss": 0.48393469056588945,
+        "tokens": 7256
+      }
+    },
+    "balanced": {
+      "instruction": {
+        "exact": {
+          "copyedit": 0,
+          "total": 0,
+          "choice": 0,
+          "schedule": 0,
+          "update": 0,
+          "redact": 0,
+          "custody": 0,
+          "exception": 0,
+          "invitation": 0,
+          "roster": 0
+        },
+        "total": {
+          "copyedit": 12,
+          "total": 12,
+          "choice": 12,
+          "schedule": 12,
+          "update": 12,
+          "redact": 12,
+          "custody": 12,
+          "exception": 12,
+          "invitation": 12,
+          "roster": 12
+        },
+        "loss": 2.7554163773094067,
+        "tokens": 3344
+      },
+      "program": {
+        "exact": {
+          "adjustment": 0,
+          "arithmetic": 0,
+          "case": 0,
+          "extrema": 0,
+          "ordering": 0,
+          "parity": 0,
+          "sequence": 1,
+          "scaling": 2,
+          "sign": 2,
+          "membership": 1,
+          "characters": 0,
+          "boundary": 0
+        },
+        "total": {
+          "adjustment": 10,
+          "arithmetic": 10,
+          "case": 10,
+          "extrema": 10,
+          "ordering": 10,
+          "parity": 10,
+          "sequence": 10,
+          "scaling": 10,
+          "sign": 10,
+          "membership": 10,
+          "characters": 10,
+          "boundary": 10
+        },
+        "loss": 0.2130189315223904,
+        "tokens": 7256
+      }
+    }
+  },
+  "integrated": {
+    "reading": {
+      "total": 24,
+      "rerun": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "history_excluding_expanded": {
+      "total": 2176,
+      "rerun": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "familiar": {
+      "total": 1792,
+      "rerun": 0,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "header_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+}
