@@ -1,0 +1,69 @@
+{
+  "counts": {
+    "code": {
+      "2-step": 36338,
+      "3-step": 11662,
+      "examples": 48000,
+      "tokens": 1975382
+    },
+    "expressions": {
+      "2-step": 36052,
+      "3-step": 11948,
+      "duplicates": 9,
+      "examples": 48000,
+      "tokens": 1175442
+    },
+    "order": {
+      "examples": 24000,
+      "tokens": 885201
+    },
+    "original": {
+      "examples": 12000,
+      "tokens": 567949
+    },
+    "prior": {
+      "duplicates": 1,
+      "examples": 36000,
+      "tokens": 2435960
+    },
+    "reading": {
+      "examples": 24000,
+      "tokens": 1547282
+    },
+    "state": {
+      "examples": 24000,
+      "tokens": 1422489
+    },
+    "stories": {
+      "2-step": 34040,
+      "3-step": 13960,
+      "examples": 48000,
+      "tokens": 2215384
+    }
+  },
+  "examples": 264000,
+  "reserved": 2222,
+  "seed": 1507,
+  "sha256": "801d4a9946ee82d36134f03cfa55683d9e47d7d03219b68be79abf6dc57e8f60",
+  "sources": {
+    "model/nano/audit.py": "d490edddbf1c00e238487b73384e5d53fbad4ddb71f616f5b3a766375645a9b4",
+    "model/nano/corpus.json": "b1aac6bf8b18b62b574f4d8da6359e94ca71339dd7dc4fe913cd467c4bcd84de",
+    "model/nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "model/nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "model/nano11/prepare.py": "cb09e2392b9967fea42362b0e6f87f2bd4785162307136aea88029ecde2918f5",
+    "model/nano11/sources.py": "f6a97f9f42a2b75fd5034b390122bc7adc653ace335b78574b3ca79b19e324e3",
+    "model/nano12/spans.py": "76f2eeb18377d94679d1003d59b46965a33606ce94074e18a2679e7ba984f41c",
+    "model/nano13/curriculum.json": "821d3480559672fc7f73e5c445dfcdbad37d13f2225d1461e9912d7509ad2ff9",
+    "model/nano13/prepare.py": "32bd62dcb33299b6392dca1a6aa0cd9b9642ee524b23588ccf18d392dfdbc3cf",
+    "model/nano14/batches.py": "b2e7fdd329a682493f28fd6a8d5a6a7931f8567ce5e9000d28b55290433a8aa0",
+    "model/nano14/development.py": "3ca8f413fd5ec6c0ff3d2e5fa00fed6a28a0fdb6b97ee1033e1b30a08497fb21",
+    "model/nano14/digits.py": "f854109bc1c443a9088241e021861e2f37cb4bcaf85fc2015e5b2c1d50cf3b98",
+    "model/nano15/development.py": "64e88a21b2f2f15ecf65ab6905d7e5fd2b7871d9cc21ab0d7b0a72cdf5ca912b",
+    "model/nano15/features.py": "8297339967715b6f2719da2175fa47604287791b2f866d2c2f35015cf6481528",
+    "model/nano15/links.py": "d11660922304b0d5e63b859b073c5708690079a24ae4d3274213947fbc0e850d",
+    "model/nano15/prepare.py": "7564fc948c649079c3573408c877a51be0f38149a867ebd864a6feaff0c86946",
+    "model/nano15/problems.py": "1f0fe90335fa63d2f8e7860485b45e719260a22782bc8751310cb6f5ec493af0",
+    "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab"
+  },
+  "tokens": 12225089
+}
