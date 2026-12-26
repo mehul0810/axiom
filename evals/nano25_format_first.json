@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "original": "4b651def42c2f40c78ed895f8b873b586a66a4c6df5a49be143d898a519e76c5",
+    "previous": "91d0ccc56cbae58ffb1afac53da904c77921de3a12806519f423b508684c37a0",
+    "source": "be7abc6f684325598f31b956fdfbc47f3249c9020314d1a5cf92fee69c96932e",
+    "procedure": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "fde9529d9db1997eb715d242758350944b2b0a441c77523df68cf588494a500d",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tasks": "a9c09595f19891c4be24cb475a0859eab741c4c77ee74a8790d024521229416a",
+    "direction": "Copy only the exact answer from the passage. No explanation or formatting."
+  },
+  "runs": {
+    "models": "9d8c7865b8c7f0bd64bc2fbdbe6e401efcbdaad473066add17ae11a3ba6b8ea9",
+    "qwen35-4b": "7dc97dfd8f115fecc66dae62561d9402a7492215194174c7de9ff9a5d39e5a47"
+  }
+}
