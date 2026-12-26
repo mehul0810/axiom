@@ -91,6 +91,11 @@ generator lost earlier skills. See the [public comparison with 2.0
 and raw Qwen, retention and M1 Max timings](model/nano21/RESULTS.md).
 Verify locally with `./axiom nano --version 2.1 --check`.
 
+The [post-2.1 curriculum pilot](model/nano22/RESULTS.md) compared
+two small training runs at the same target count. New lessons improved
+next-token prediction but neither run solved any of 40 new tasks.
+Both lost earlier successes. The checkpoints remain isolated.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

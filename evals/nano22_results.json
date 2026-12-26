@@ -1,0 +1,421 @@
+{
+  "files": {
+    "nano22.py": "b2c02c489ab28955da175d3ce040cdf636f02513c0315628221813c90b68f0e8",
+    "fits.json": "b99736677c6312957411804f18a2c5140cc57da060954bc21cc9981f2a6902cc",
+    "nano22_first.json": "eea27e5877e69f61f10328f954e502f444ab144182264f488e3b8c508d70450c",
+    "nano22_controls.json": "dba506dca89007d0bb244bab2190af712b411c4fcbb3b96ef3df73d6b329b34f",
+    "nano22_sandbox.json": "3f95194394e957ed6f4d33c672b2a464c8e1942d3a96f872481df844073fe29b",
+    "nano22_retention.json": "e72b0272ceccb574d012d67327bbdbcabda0a3fe0f74a13e216e74857f258a8d",
+    "nano21_results.json": "345520a137412804a4eb4c4c8542ecc2ba72b69189ea6f8c8e51975f67032161"
+  },
+  "dev-instruction": {
+    "total": 120,
+    "counts": {
+      "axiom-nano-2.1-lm": 0,
+      "repeat": 0,
+      "diverse": 0
+    },
+    "suites": {
+      "axiom-nano-2.1-lm": {
+        "dev-instruction": 0
+      },
+      "repeat": {
+        "dev-instruction": 0
+      },
+      "diverse": {
+        "dev-instruction": 0
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 0,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "complete": {
+      "axiom-nano-2.1-lm": 0,
+      "repeat": 0,
+      "diverse": 0
+    },
+    "paired_vs_parent": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "dev-program": {
+    "total": 120,
+    "counts": {
+      "axiom-nano-2.1-lm": 0,
+      "repeat": 0,
+      "diverse": 0
+    },
+    "suites": {
+      "axiom-nano-2.1-lm": {
+        "dev-program": 0
+      },
+      "repeat": {
+        "dev-program": 0
+      },
+      "diverse": {
+        "dev-program": 0
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 0,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "complete": {
+      "axiom-nano-2.1-lm": 0,
+      "repeat": 0,
+      "diverse": 0
+    },
+    "paired_vs_parent": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    },
+    "function_names": {
+      "axiom-nano-2.1-lm": 0,
+      "repeat": 0,
+      "diverse": 0
+    }
+  },
+  "blind": {
+    "total": 40,
+    "counts": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1": 0,
+      "axiom-nano-2.1-lm": 0,
+      "qwen35-4b": 29
+    },
+    "suites": {
+      "repeat": {
+        "instruction": 0,
+        "implementation": 0
+      },
+      "diverse": {
+        "instruction": 0,
+        "implementation": 0
+      },
+      "axiom-nano-2.1": {
+        "instruction": 0,
+        "implementation": 0
+      },
+      "axiom-nano-2.1-lm": {
+        "instruction": 0,
+        "implementation": 0
+      },
+      "qwen35-4b": {
+        "instruction": 14,
+        "implementation": 15
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 0,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "complete": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1": 0,
+      "axiom-nano-2.1-lm": 0,
+      "qwen35-4b": 11
+    },
+    "paired_vs_parent": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "new": {
+    "total": 40,
+    "counts": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1-lm": 0
+    },
+    "suites": {
+      "repeat": {
+        "instruction": 0,
+        "implementation": 0
+      },
+      "diverse": {
+        "instruction": 0,
+        "implementation": 0
+      },
+      "axiom-nano-2.1-lm": {
+        "instruction": 0,
+        "implementation": 0
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 0,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "complete": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1-lm": 0
+    },
+    "paired_vs_parent": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "fresh": {
+    "total": 60,
+    "counts": {
+      "repeat": 2,
+      "diverse": 0,
+      "axiom-nano-2.1-lm": 1
+    },
+    "suites": {
+      "repeat": {
+        "comprehension": 2,
+        "instruction": 0,
+        "implementation": 0
+      },
+      "diverse": {
+        "comprehension": 0,
+        "instruction": 0,
+        "implementation": 0
+      },
+      "axiom-nano-2.1-lm": {
+        "comprehension": 1,
+        "instruction": 0,
+        "implementation": 0
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 1,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 0,
+        "losses": 1
+      }
+    },
+    "complete": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1-lm": 0
+    },
+    "paired_vs_parent": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "unseen": {
+    "total": 48,
+    "counts": {
+      "repeat": 8,
+      "diverse": 8,
+      "axiom-nano-2.1-lm": 8
+    },
+    "suites": {
+      "repeat": {
+        "sequence": 0,
+        "reading": 8,
+        "implementation": 0
+      },
+      "diverse": {
+        "sequence": 0,
+        "reading": 8,
+        "implementation": 0
+      },
+      "axiom-nano-2.1-lm": {
+        "sequence": 0,
+        "reading": 8,
+        "implementation": 0
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 0,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 1,
+        "losses": 1
+      }
+    },
+    "complete": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1-lm": 0
+    },
+    "paired_vs_parent": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "holdout": {
+    "total": 57,
+    "counts": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1-lm": 0
+    },
+    "suites": {
+      "repeat": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "diverse": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-2.1-lm": {
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 0,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "code": {
+    "total": 16,
+    "counts": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1-lm": 0
+    },
+    "suites": {
+      "repeat": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      },
+      "diverse": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      },
+      "axiom-nano-2.1-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 0,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "expanded": {
+    "total": 70,
+    "counts": {
+      "repeat": 0,
+      "diverse": 0,
+      "axiom-nano-2.1-lm": 0
+    },
+    "suites": {
+      "repeat": {
+        "humanevalplus": 0,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "diverse": {
+        "humanevalplus": 0,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      },
+      "axiom-nano-2.1-lm": {
+        "humanevalplus": 0,
+        "mbppplus": 0,
+        "polyglot": 0,
+        "repoqa": 0,
+        "ifeval": 0,
+        "bfcl": 0,
+        "gsm8k": 0
+      }
+    },
+    "versus_parent": {
+      "repeat": {
+        "gains": 0,
+        "losses": 0
+      },
+      "diverse": {
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "decision": {
+    "improved": {
+      "instruction": false,
+      "implementation": false,
+      "pairs": false
+    },
+    "lost": {
+      "holdout": 0,
+      "code": 0,
+      "expanded": 0,
+      "unseen": 1,
+      "fresh": 1,
+      "new": 0,
+      "familiar": 48,
+      "earlier": 10
+    },
+    "eligible_to_repeat": false
+  }
+}
