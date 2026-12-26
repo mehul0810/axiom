@@ -47,3 +47,20 @@ class Integration(TestCase):
         a = [dict(suite="instruction",id=k,passed=v) for k,v in zip("ab",(True,False))]
         b = [dict(r,passed=not r["passed"]) for r in a]
         self.assertEqual(grade.delta(a,b),dict(lost_ids=["a"],gains=1,losses=1))
+
+    def test_independent_decisions(self):
+        from evals.nano25_decision import decide
+        history = dict(total=5869,losses=0,pending=0,public={BASE:1,KEY:1})
+        tied = {k:1 for k in (BASE,KEEP,KEY,OLD,RAW)}
+        better = {**tied,KEY:2,RAW:2}
+        broad = dict(total=40,counts=tied,complete=tied)
+        reading = dict(total=40,counts=better,complete=better)
+        report = dict(history=history,criteria=grade.criteria(history,broad,reading),
+                      integrated_pass=True,fresh={"new-reading":reading,"new-broad":broad})
+        standalone = dict(retention={"selected":dict(total=2176,losses=1)},public=tied)
+        result = decide(report,standalone)
+        self.assertTrue(result["integrated_pass"])
+        self.assertFalse(result["raw_pass"])
+        history["total"] -= 1
+        with self.assertRaises(ValueError):
+            decide(report,standalone)
