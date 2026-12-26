@@ -96,6 +96,13 @@ two small training runs at the same target count. New lessons improved
 next-token prediction but neither run solved any of 40 new tasks.
 Both lost earlier successes. The checkpoints remain isolated.
 
+The [Nano 2.2 experiment](model/nano22/BALANCED_RESULTS.md) matched
+optimizer steps and checked every Python reference against the existing
+validator. A trained Python decoder improved a controlled development
+set from 21 to 118 of 120. Public and independent scores stayed flat.
+The local experiment can preview that decoder with the unchanged 2.1
+generator. The new generator lost earlier successes and remains uninstalled.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

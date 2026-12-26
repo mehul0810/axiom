@@ -1,0 +1,119 @@
+{
+  "files": {
+    "nano22b_preserved.py": "f9468fa384aff346ceea898a8ed8bd943c44f20515fdf44484bd40e13b3f4453",
+    "preserved.py": "25b964037f7a57567738a87ed37cf4512d03c4f654babaac36144f68a1105072",
+    "balanced_runtime.py": "048ce8e346aa91da5815172539d6a0b481229324bb02003eb0ae819eb0ad132d",
+    "__main__.py": "13d9766281d5e27b238ac4ec6e5d43318523a7590fafdbd836cdf5e9b644db54",
+    "nano22b_decision.json": "7f3048612134f6a303971c1bea82dba4f7030aebdefba9d81959948edf6a7b41",
+    "candidate.json": "612a43a56ad23eac44f861c9b08d42206a62fddd9aa6d13641aaa84be030fc7b"
+  },
+  "inherited": {
+    "retention": 3992,
+    "rephrased": 58,
+    "previous_dev": 768,
+    "pilot_dev": 240
+  },
+  "groups": {
+    "dev-instruction": {
+      "total": 120,
+      "specialist": 0,
+      "headers": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": "axiom-nano-2.1",
+      "passed": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "dev-program": {
+      "total": 120,
+      "specialist": 118,
+      "headers": 118,
+      "digest": "071f7501cd6b356d7220ea48f5cea73beb15c9edf632e194db596a62987ccaee",
+      "matches": "axiom-nano-2.2",
+      "passed": 118,
+      "gains": 97,
+      "losses": 0
+    },
+    "blind": {
+      "total": 40,
+      "specialist": 0,
+      "headers": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": "axiom-nano-2.1",
+      "passed": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "pilot": {
+      "total": 40,
+      "specialist": 0,
+      "headers": 4,
+      "digest": "ffd8fed790ec17f39b7c5ef13733620510216b01fc3c394243a2746cf332a471",
+      "matches": "axiom-nano-2.1",
+      "passed": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "new": {
+      "total": 40,
+      "specialist": 0,
+      "headers": 4,
+      "digest": "7daa298ee117afe584d79fb3a068c6a4d5b6ca46f04e4c65ab73380c9b772072",
+      "matches": "axiom-nano-2.1",
+      "passed": 1,
+      "gains": 0,
+      "losses": 0
+    },
+    "fresh": {
+      "total": 60,
+      "specialist": 0,
+      "headers": 11,
+      "digest": "79a86cbf88fe33743c12580b27ad27117c15dbafd04a1d9062a2a54fead13442",
+      "matches": "axiom-nano-2.1",
+      "passed": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "unseen": {
+      "total": 48,
+      "specialist": 0,
+      "headers": 11,
+      "digest": "9f6515c5b1030509fa9c07d30ce8e1a500aea6d9793d1e44d70a9bc15efe8612",
+      "matches": "axiom-nano-2.1",
+      "passed": 12,
+      "gains": 0,
+      "losses": 0
+    },
+    "holdout": {
+      "total": 57,
+      "specialist": 0,
+      "headers": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": "axiom-nano-2.1",
+      "passed": 17,
+      "gains": 0,
+      "losses": 0
+    },
+    "code": {
+      "total": 16,
+      "specialist": 0,
+      "headers": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": "axiom-nano-2.1",
+      "passed": 2,
+      "gains": 0,
+      "losses": 0
+    },
+    "expanded": {
+      "total": 70,
+      "specialist": 0,
+      "headers": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": "axiom-nano-2.1",
+      "passed": 29,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "losses": 0
+}

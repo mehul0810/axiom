@@ -1,5 +1,9 @@
 # Nano curriculum pilot after 2.1
 
+For the later matched-update experiment, see the
+[Nano 2.2 results, retention checks and local preview](BALANCED_RESULTS.md).
+This page describes the original pilot.
+
 This experiment tests whether replacing part of Nano's earlier training
 material improves unassisted language generation. Both trial checkpoints
 are local research outputs. The trained [2.1 decoder](../nano21/README.md),
