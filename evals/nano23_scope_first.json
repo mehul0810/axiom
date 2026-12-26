@@ -1,0 +1,27 @@
+{
+  "identity": {
+    "packet": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "0489fc64630f5c0a024d8e9d4cb48df788cd66bfbbdba9f0b9dc0be483d02ab8",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "cases": "8bc93485c7575d7de1f6d856a6f1e9071943516dab3b31bf66508c8d5221f599",
+    "files": {
+      "nano23_scope.py": "230262c56191e75849d376f51ff7cef24e4c6d979b62aae6f1e5ac581c96b158",
+      "nano23_transfer.py": "522b8248e825395e7560b3b4e58c53641fdc58da26428c490356207a75b1d8f7",
+      "nano23_supplement.py": "c8b35a74a29670b7e38d66e47a57adf73bf6d449b1b5664837adda741902e777",
+      "candidate.json": "7e51dede32470d4eea2218e957dae30c9c585775aeb9d7d1dbbc1b22014b23fe",
+      "nano23_supplement_first.json": "ebf8f684abf95ae6fa26bdf80f9db9a382680fa9631ccd7afcac123eddb832f9",
+      "nano23_supplement.json": "5e66878c263ee6d6c6b0da0890eff23594461706efe17b68a4ae3a872d692dbf",
+      "nano23_first.json": "fed71553022b4d46acc0067f71c92f6d1a3504a101662064bc444cee167b9b43"
+    }
+  },
+  "first": "e0368925fdde428cfcc2879c809778127f8681af95f6f5b529a0708aa25c78c4",
+  "anonymous": "67ee6a05ed3601c0e503273d558702383e89d146e74b1175ac6b5753140b5c4a"
+}
