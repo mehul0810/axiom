@@ -14,7 +14,7 @@ PIN = HERE/"candidate.json"
 EXPORT = prior.EXPORT.with_name("1.9")
 WEIGHTS = "model.safetensors"
 FILES = (WEIGHTS,"composer.json","trace.json")
-ROUTES = ("fallback","language","sequence","trace","composition","example")
+ROUTES = ("fallback","language","sequence","trace","execution","composition","example")
 WRITE = re.compile(r"\b(?:implement|write|create|complete|define|finish|provide)\b",re.I)
 CALL = re.compile(r"\b(?:invoke|invocation|call|keyword arguments)\b",re.I)
 
@@ -62,6 +62,9 @@ class Decoder:
         declarations = prior.lookup.DECL.findall(text)
         if len(declarations)>=2:
             if len(declarations)==2:
+                answer = requests.nested(text)
+                if answer is not None:
+                    return "execution",answer
                 answer = reading(self.reader,text)
                 if answer is not None:
                     return "trace",answer

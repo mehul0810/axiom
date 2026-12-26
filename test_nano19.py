@@ -89,6 +89,30 @@ class Nano19Tests(unittest.TestCase):
         self.assertIsNone(runtime.generate_counted(None,net,tok,ids,1,changes=True))
         net.previous.decide.assert_not_called()
 
+    def test_nested_calls_are_bounded(self):
+        base = ("What will the following program print?\n"
+                "def scale(x, y): return x * y\ndef dec(n): return n-1\n")
+        self.assertEqual(requests.nested(base+"print(scale(dec(-2),4))"),"-12")
+        self.assertEqual(requests.nested(base+"print(dec(scale(-2,4)))"),"-9")
+        for call in ("print(scale(dec(2),foo()))","print(scale(3,4))","print(dec(scale(10,100001)))",
+                     "print(dec(scale(2,3)),end='')","print(dec(scale(1,2)))\nprint(1)",
+                     "print(dec(scale(1,2.0)))","print(dec(scale([1],4)))"):
+            self.assertIsNone(requests.nested(base+call),call)
+        self.assertIsNone(requests.nested(base.replace("def dec","@foo\ndef dec")+"print(dec(scale(1,2)))"))
+
+        mixed = ("What does this code print?\ndef f(x): return x if x>1 else True\n"
+                 "def g(y): return y\nprint(g(f(0)))")
+        self.assertIsNone(requests.nested(mixed))
+
+    def test_keep_signature_constraints(self):
+        p = "Write a Python function with the signature def strips(nums): "
+        q = p+"that removes duplicate entries, then sorts in descending order. Return a list."
+        self.assertEqual(requests.function_text(q),
+                         "def strips(nums) -> list: that deduplicate in order, then sort in descending order")
+        self.assertEqual(requests.function_text(q.replace("nums):","nums) -> str:")),"")
+        example = '\nassert strips("strips") == "strips"'
+        self.assertTrue(requests.function_text(q+example).endswith(example))
+
     def test_pins(self):
         from evals import nano19_worker
         pin = json.loads(runtime.PIN.read_text())
@@ -99,7 +123,17 @@ class Nano19Tests(unittest.TestCase):
         info = pin["training"]["training"]
         self.assertEqual(len(info["epochs"]),4)
         self.assertEqual(info["tensors"],80)
+        from model.nano19 import recover
+        initial = json.loads(recover.INITIAL.read_text())
+        self.assertEqual(initial["training"],pin["training"])
         self.assertEqual(min(info["epochs"],key=lambda e:e["dev"]["loss"])["sha256"],
+                         initial["package"]["files"][runtime.WEIGHTS])
+        recovery = pin["recovery"]
+        self.assertEqual(recovery["trial"],digest(recover.INITIAL))
+        self.assertEqual(recovery["sources"]["nano19/recover.py"],digest(runtime.HERE/"recover.py"))
+        self.assertEqual(recovery["data"]["groups"],recover.QUOTAS)
+        self.assertEqual(len(recovery["training"]["epochs"]),2)
+        self.assertEqual(min(recovery["training"]["epochs"],key=lambda e:e["dev"]["loss"])["sha256"],
                          pin["package"]["files"][runtime.WEIGHTS])
 
     @unittest.skipUnless(os.getenv("AXIOM_TEST_NANO_GPU")=="1","MLX and local weights required")

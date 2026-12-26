@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from model.nano19 import code_data, composer, constraints
+from model.nano19 import code_data, composer, constraints, requests
 
 
 class Exclusions:
@@ -66,6 +66,8 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(self.stats['dev_correct'], len(self.dev))
         for prompt, expected in self.train + self.dev:
             self.assertEqual(constraints.predict(self.weights, prompt), expected, prompt)
+            normalized = requests.function_text(prompt)
+            self.assertEqual(constraints.predict(self.weights, normalized), expected, prompt)
 
     def test_reference_detects_bad_implementation(self):
         with patch.object(composer.Rules, 'double', ('int', 'int', lambda x: x + 2)):

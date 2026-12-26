@@ -1,0 +1,59 @@
+{
+  "weights": "ac910a482938da26de363a8e6b2f1e8e8a9651e08f3354cbe72bc75fef7a41e8",
+  "counts": {
+    "execution": {
+      "total": 128,
+      "before": 77,
+      "after": 29,
+      "gains": 1,
+      "losses": 49
+    },
+    "format": {
+      "total": 128,
+      "before": 95,
+      "after": 62,
+      "gains": 2,
+      "losses": 35
+    },
+    "implementation": {
+      "total": 128,
+      "before": 8,
+      "after": 7,
+      "gains": 7,
+      "losses": 8
+    },
+    "logic": {
+      "total": 128,
+      "before": 97,
+      "after": 53,
+      "gains": 4,
+      "losses": 48
+    },
+    "math": {
+      "total": 128,
+      "before": 68,
+      "after": 56,
+      "gains": 11,
+      "losses": 23
+    },
+    "original": {
+      "total": 1024,
+      "before": 229,
+      "after": 150,
+      "gains": 24,
+      "losses": 103
+    },
+    "schema": {
+      "total": 128,
+      "before": 43,
+      "after": 26,
+      "gains": 10,
+      "losses": 27
+    }
+  },
+  "total": 1792,
+  "before": 617,
+  "after": 383,
+  "gains": 59,
+  "losses": 293
+}
