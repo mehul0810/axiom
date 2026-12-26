@@ -15,6 +15,21 @@ from model.nano21 import __main__ as cli, export, measure, prepare, runtime, tra
 
 
 class Nano21Training(unittest.TestCase):
+    def test_prose_has_subject_and_context(self):
+        url = "https://simple.wikipedia.org/wiki/River_otter"
+        paragraph = "The river otter is a mammal. It often lives beside a stream."
+        self.assertTrue(prepare.quality.eligible(url,paragraph))
+        for text in ("His family lives beside a stream. He feeds an otter.",
+                     "A mammal lives beside a stream. The otter likes water.",
+                     "The river otter (, also known as a mammal) is small.",
+                     "The river otter is native to (North America.",
+                     "The river otter lives in a place we know.",
+                     "The river otter is the subject of an album.",
+                     "The river otter is a small mammal. The river otter is a mammal.",
+                     "The river otter is “small. It lives beside the stream."):
+            with self.subTest(text=text):
+                self.assertFalse(prepare.quality.eligible(url,text))
+
     def test_intact_units_and_exact_fill(self):
         pool = prepare.units(list("abcd"),2)
         self.assertEqual(prepare.select(pool,3,len),["c","d"])
@@ -31,6 +46,11 @@ class Nano21Training(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare.fill(pool,180,sizes)
         self.assertEqual(sum(train.BUDGET),1_988_826)
+        pool = list(range(9))
+        self.assertEqual(sorted(prepare.fill(pool,480,[60]*9)),list(range(1,9)))
+        self.assertEqual(pool,[0])
+        with self.assertRaises(ValueError):
+            prepare.fill([],1000,[])
 
     def test_same_relative_schedule(self):
         for stage,steps in enumerate((692,1067)):

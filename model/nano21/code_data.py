@@ -247,6 +247,11 @@ def _pair(chain, alternatives, rng, dev):
     lessons = []
     for i, (ops, checks) in enumerate(((chain, first), (other, last))):
         steps = [words[label].replace("operand", params[-1]) for label in ops]
+        if not dev:
+            # The initial input has not been filtered yet.
+            steps[0] = (steps[0].replace("how many characters remain","the number of characters")
+                        .replace("how many remain","the number of values")
+                        .replace("each remaining value","each value"))
         # Avoid issuing an imperative return before the final operation.
         steps[:-1] = [s.replace("return ", "compute ") for s in steps[:-1]]
         request = intro.format(x=params[0], t=old._ANNOT[kind]) + connector.join(steps)

@@ -34,7 +34,21 @@ except for overlap screening.
   and the 60 new-to-2.0 tasks. Reuse verified identical fallback decisions,
   compare affected outputs and replay decisions on device. Never select
   weights or adapt the decoder from final public or sealed verdicts.
+- Check 384 additional earlier-skill examples for both paths, independently
+  of the historical totals. Reject replication on either loss.
 - Measure MLX matrix precasting against original precision with alternating
   warm timings and matched token IDs. Validate the isolated loader,
   changed dependencies and cold-start hashing separately. Do not alter
   existing exports or weaken verification.
+
+## Data correction before candidate assessment
+
+A sample of the first revised curriculum contained a broken parenthesis
+and passages whose meaning depended on earlier text. Quarantine the
+initial revised fit without scoring it. Keep the existing 2.0 replication
+as the historical control. Apply [additional prose checks](prose.py)
+to the revised arm, clarify count wording in the training prompts and
+restart from 1.9. Recheck the complete data, the same held-out prompts,
+the same supervised answers and both target budgets. Keep the decoder
+and evaluation criteria fixed. Report this as one evaluated revised run,
+not an independent replication.

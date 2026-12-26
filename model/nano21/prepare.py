@@ -11,9 +11,9 @@ from model.nano12 import prepare as replay
 from model.nano17.prepare import Exclusions
 from model.nano20 import corpus, prepare as old, verify_code
 from model.nano_lab.encoding import encode_pairs
-from . import code_data, instructions, reserve, train
+from . import code_data, instructions, prose as quality, reserve, train
 
-DATA = train.RUN/"data"
+DATA = train.RUN/"curated"
 GROUPS = dict(program=25, instruction=20, tool=5, reasoning=5, earlier=15)
 
 
@@ -23,7 +23,7 @@ class Filter(Exclusions):
 
 
 def sources():
-    scripts = [Path(mod.__file__) for mod in (code_data, instructions, reserve, verify_code, replay)]
+    scripts = [Path(mod.__file__) for mod in (code_data, instructions, quality, reserve, verify_code, replay)]
     scripts.extend([Path(__file__), corpus.HERE/"code_data.py", corpus.HERE/"programs.py",
                     corpus.HERE/"candidate.json", train.HERE.parents[1]/"axiom_tools.py"])
     return {**old.sources(), **{str(f.relative_to(train.HERE.parents[1])): digest(f) for f in scripts}}
@@ -100,21 +100,20 @@ def select(pool, budget, cost):
 
 
 def fill(pool, budget, sizes):
-    by_size = {}
-    for i in pool:
-        by_size.setdefault(sizes[i], i)
     result = []
-    while budget > 500:
+    while budget > 500 and pool:
         i = pool.pop()
         result.append(i)
         budget -= sizes[i]
-    # Finish an exact target count using at most four whole paragraphs.
+    if budget < 0 or budget > 500:
+        raise ValueError("Not enough suitable prose for a whole-paragraph fill")
+    # Solve only the last 500 tokens, using each remaining paragraph once.
+    # A 4-paragraph limit can reject reachable totals on the stricter pool.
     choices = {0: ()}
-    available = set(pool)
-    for i in [j for j in by_size.values() if j in available] + pool[-100:]:
+    for i in reversed(pool):
         for used, ids in list(choices.items()):
             total = used+sizes[i]
-            if i not in ids and total <= budget and len(ids)<4:
+            if total <= budget:
                 choices.setdefault(total, ids+(i,))
         if budget in choices:
             for k in choices[budget]:
@@ -150,6 +149,13 @@ def assemble():
         seen.add(normal(q))
     rng = Random(21931)
     rng.shuffle(pool)
+    # Filter after shuffling to keep the supervised draw independent of
+    # how many articles pass the extra quality check.
+    accepted = set(quality.approved(tok))
+    pool = [i for i in pool if i in accepted]
+    provenance = dict(passages=len(pool),targets=sum(sizes[i] for i in pool))
+    if provenance["targets"] < sum(train.BUDGET)*.30:
+        raise ValueError("Insufficient independent prose")
     lengths = {q:len(tok.encode(a))+1 for _,q,a in prepared}
     subgroups = {}
     for kind in GROUPS:
@@ -167,16 +173,19 @@ def assemble():
         indices = fill(pool,counts["prose"],sizes)
         stages.append([indices,chosen])
         summary.append(dict(targets=dict(counts), turns=len(chosen), passages=len(indices)))
-    return dict(stages=stages,dev=validation), dict(stages=summary, checks=proof,
+    return dict(stages=stages,dev=validation), dict(stages=summary, checks=proof, prose_pool=provenance,
         reserved=len(held.exact), corpus=spec["files"], validation=dict(Counter(k for k,q,a in validation)))
 
 
 def decode(records, prose):
     tok = Tokenizer()
     seen, indices, stages = set(), set(), []
+    approved = set(quality.approved(tok))
     for (ids, turns), budget in zip(records["stages"], train.BUDGET, strict=True):
         if any(type(i)!=int or not 0<=i<len(prose) for i in ids) or len(set(ids))!=len(ids) or indices.intersection(ids):
             raise ValueError("Invalid article assignment")
+        if not approved.issuperset(ids):
+            raise ValueError("Unapproved prose")
         indices.update(ids)
         prompts = {normal(q) for _,q,_ in turns}
         if len(prompts)!=len(turns) or seen & prompts:
