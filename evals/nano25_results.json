@@ -1,0 +1,378 @@
+{
+  "first": "accfe7eee5c2f84f21474ae2f78b8814fd6fed317ea62852ad0bab69b2ab11fa",
+  "ratings": null,
+  "verdicts": "eb6f44763bbddc65f343f1b8c81dc2bded2fb39b637894201be72450f521eefb",
+  "sandbox": 120,
+  "history": {
+    "total": 5869,
+    "rerouted": 106,
+    "gains": 9,
+    "losses": 11,
+    "pending": 0,
+    "groups": {
+      "holdout": {
+        "total": 57,
+        "rerouted": 2,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "code": {
+        "total": 16,
+        "rerouted": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "expanded": {
+        "total": 70,
+        "rerouted": 2,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "unseen": {
+        "total": 48,
+        "rerouted": 1,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "fresh": {
+        "total": 60,
+        "rerouted": 3,
+        "gains": 1,
+        "losses": 0,
+        "pending": 0
+      },
+      "new": {
+        "total": 40,
+        "rerouted": 2,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "dev-instruction": {
+        "total": 120,
+        "rerouted": 6,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "dev-program": {
+        "total": 120,
+        "rerouted": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "blind": {
+        "total": 40,
+        "rerouted": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "pilot": {
+        "total": 40,
+        "rerouted": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "independent": {
+        "total": 40,
+        "rerouted": 2,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "broad": {
+        "total": 40,
+        "rerouted": 2,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "reading": {
+        "total": 40,
+        "rerouted": 5,
+        "gains": 2,
+        "losses": 0,
+        "pending": 0
+      },
+      "confirmation": {
+        "total": 40,
+        "rerouted": 2,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "retention": {
+        "total": 3992,
+        "rerouted": 50,
+        "gains": 6,
+        "losses": 6,
+        "pending": 0
+      },
+      "rephrased": {
+        "total": 58,
+        "rerouted": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "previous_dev": {
+        "total": 768,
+        "rerouted": 23,
+        "gains": 0,
+        "losses": 5,
+        "pending": 0
+      },
+      "pilot_dev": {
+        "total": 240,
+        "rerouted": 6,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "daily": {
+        "total": 12,
+        "rerouted": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      },
+      "scope": {
+        "total": 28,
+        "rerouted": 0,
+        "gains": 0,
+        "losses": 0,
+        "pending": 0
+      }
+    },
+    "public": {
+      "axiom-nano-2.4": 48,
+      "axiom-nano-2.5": 48,
+      "qwen35-4b": 91
+    },
+    "suites": {
+      "axiom-nano-2.4": {
+        "repoqa": 22,
+        "ifeval": 0,
+        "bfcl": 12,
+        "gsm8k": 1,
+        "humanevalplus": 6,
+        "mbppplus": 7,
+        "polyglot": 0
+      },
+      "axiom-nano-2.5": {
+        "repoqa": 22,
+        "ifeval": 0,
+        "bfcl": 12,
+        "gsm8k": 1,
+        "humanevalplus": 6,
+        "mbppplus": 7,
+        "polyglot": 0
+      },
+      "qwen35-4b": {
+        "repoqa": 25,
+        "ifeval": 22,
+        "bfcl": 13,
+        "gsm8k": 3,
+        "humanevalplus": 13,
+        "mbppplus": 15,
+        "polyglot": 0
+      }
+    },
+    "lost_ids": [
+      [
+        "retention",
+        "retention-3759"
+      ],
+      [
+        "retention",
+        "retention-3816"
+      ],
+      [
+        "retention",
+        "retention-3818"
+      ],
+      [
+        "retention",
+        "retention-3831"
+      ],
+      [
+        "retention",
+        "retention-3842"
+      ],
+      [
+        "retention",
+        "retention-3862"
+      ],
+      [
+        "previous_dev",
+        "previous_dev-592"
+      ],
+      [
+        "previous_dev",
+        "previous_dev-656"
+      ],
+      [
+        "previous_dev",
+        "previous_dev-738"
+      ],
+      [
+        "previous_dev",
+        "previous_dev-760"
+      ],
+      [
+        "previous_dev",
+        "previous_dev-763"
+      ]
+    ]
+  },
+  "fresh": {
+    "new-broad": {
+      "total": 40,
+      "counts": {
+        "axiom-nano-2.4": 0,
+        "axiom-nano-2.4-lm": 1,
+        "axiom-nano-2.4-preserved": 0,
+        "axiom-nano-2.3-lm": 0,
+        "qwen35-4b": 32,
+        "axiom-nano-2.5-lm": 0,
+        "axiom-nano-2.5": 0
+      },
+      "suites": {
+        "axiom-nano-2.4": {
+          "instruction": 0,
+          "implementation": 0
+        },
+        "axiom-nano-2.4-lm": {
+          "instruction": 1,
+          "implementation": 0
+        },
+        "axiom-nano-2.4-preserved": {
+          "instruction": 0,
+          "implementation": 0
+        },
+        "axiom-nano-2.3-lm": {
+          "instruction": 0,
+          "implementation": 0
+        },
+        "qwen35-4b": {
+          "instruction": 12,
+          "implementation": 20
+        },
+        "axiom-nano-2.5-lm": {
+          "instruction": 0,
+          "implementation": 0
+        },
+        "axiom-nano-2.5": {
+          "instruction": 0,
+          "implementation": 0
+        }
+      },
+      "complete": {
+        "axiom-nano-2.4": 0,
+        "axiom-nano-2.4-lm": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "axiom-nano-2.3-lm": 0,
+        "qwen35-4b": 14,
+        "axiom-nano-2.5-lm": 0,
+        "axiom-nano-2.5": 0
+      },
+      "integrated": {
+        "lost_ids": [],
+        "gains": 0,
+        "losses": 0
+      },
+      "vs_primary": {
+        "lost_ids": [],
+        "gains": 0,
+        "losses": 0
+      },
+      "raw": {
+        "lost_ids": [],
+        "gains": 0,
+        "losses": 0
+      },
+      "routes": {
+        "inherit": 40
+      }
+    },
+    "new-reading": {
+      "total": 40,
+      "counts": {
+        "axiom-nano-2.4": 6,
+        "axiom-nano-2.4-lm": 3,
+        "axiom-nano-2.4-preserved": 7,
+        "axiom-nano-2.3-lm": 0,
+        "qwen35-4b": 39,
+        "axiom-nano-2.5-lm": 0,
+        "axiom-nano-2.5": 8
+      },
+      "suites": {
+        "axiom-nano-2.4": {
+          "instruction": 6
+        },
+        "axiom-nano-2.4-lm": {
+          "instruction": 3
+        },
+        "axiom-nano-2.4-preserved": {
+          "instruction": 7
+        },
+        "axiom-nano-2.3-lm": {
+          "instruction": 0
+        },
+        "qwen35-4b": {
+          "instruction": 39
+        },
+        "axiom-nano-2.5-lm": {
+          "instruction": 0
+        },
+        "axiom-nano-2.5": {
+          "instruction": 8
+        }
+      },
+      "complete": {
+        "axiom-nano-2.4": 0,
+        "axiom-nano-2.4-lm": 0,
+        "axiom-nano-2.4-preserved": 0,
+        "axiom-nano-2.3-lm": 0,
+        "qwen35-4b": 19,
+        "axiom-nano-2.5-lm": 0,
+        "axiom-nano-2.5": 0
+      },
+      "integrated": {
+        "lost_ids": [],
+        "gains": 1,
+        "losses": 0
+      },
+      "vs_primary": {
+        "lost_ids": [],
+        "gains": 2,
+        "losses": 0
+      },
+      "raw": {
+        "lost_ids": [],
+        "gains": 0,
+        "losses": 0
+      },
+      "routes": {
+        "inherit": 38,
+        "grounded": 2
+      }
+    }
+  },
+  "criteria": {
+    "integrated_retention": false,
+    "integrated_public": true,
+    "integrated_reading": false,
+    "integrated_broad": true,
+    "raw_reading": false,
+    "raw_broad": true
+  },
+  "integrated_pass": false
+}

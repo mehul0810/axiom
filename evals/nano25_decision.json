@@ -1,0 +1,37 @@
+{
+  "files": {
+    "nano25_decision.py": "40287179b28c1a6c1ce45c41797651cc5135397839ed8a8e607bbadd6e4bd655",
+    "nano25_results.json": "b560e6ba1ece3d144b5e9314cb9fad13cbebbf690ef66a9f090a92787b302084",
+    "nano25_first.json": "accfe7eee5c2f84f21474ae2f78b8814fd6fed317ea62852ad0bab69b2ab11fa",
+    "nano25_raw.json": "00b4277aebd7697145c52c7eef573ef3481fe859716e28fba8a3a4d852b6f052",
+    "nano25_raw_first.json": "3586a7986aec21893c9b3ae2ff985754d473683a04bfe4ce26df9de42c98d450",
+    "fits.json": "53c7a4473eeaac673f63fb05f7a2f9705a50e7d3c3bdaeb302f7e2ca0e04598c",
+    "candidate.json": "db9c1448992f2e647b5f46c34b5b97f2933841cdd97c49b796a4bd5c0cfaaf86"
+  },
+  "reading_pairs": {
+    "axiom-nano-2.4": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    },
+    "axiom-nano-2.4-preserved": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "criteria": {
+    "integrated_retention": false,
+    "integrated_public": true,
+    "integrated_reading": false,
+    "integrated_broad": true,
+    "raw_reading": false,
+    "raw_broad": true,
+    "raw_retention": false,
+    "raw_public": true
+  },
+  "integrated_pass": false,
+  "raw_pass": false
+}
