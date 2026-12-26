@@ -1,0 +1,13 @@
+{
+  "data": "668262e9c8afcc630bb78d7bf97a39364311c040c2290663e94ece808a65206d",
+  "rows": 4032,
+  "source": "b5f8940a55453ffd2e100c60fa412d1e1b5c6462ae579d6ed5e8831b6a856f70",
+  "procedure": "b92284fc4b7f8a801a826221edb68c9ec230c0bf4540d8d48bd8b60998ccfe99",
+  "params": "2947fd6112c9ec7f675963d76886cbfe28c427f9e322043cf20b69d527ac1386",
+  "development": {
+    "total": 60,
+    "proposed": 50,
+    "correct": 37,
+    "pairs": 11
+  }
+}
