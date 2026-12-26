@@ -17,6 +17,9 @@ a 100M-target training curriculum. Select the local research checkpoint
 explicitly with `./axiom nano --version 1.1`. See its
 [evaluation and limitations](model/nano11/RESULTS.md).
 
+The [Nano supervised training study](model/nano_lab/README.md) compares
+two ways of training on verified answers and measures transfer to new tasks.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
