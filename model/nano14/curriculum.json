@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "logic": {
+      "duplicates": 5,
+      "examples": 68052,
+      "span": 68052,
+      "tokens": 5000059
+    },
+    "math": {
+      "examples": 216060,
+      "number": 216060,
+      "tokens": 5000004
+    },
+    "output": {
+      "duplicates": 2,
+      "examples": 96026,
+      "number": 96026,
+      "tokens": 3750006
+    },
+    "reading": {
+      "examples": 33814,
+      "span": 33814,
+      "tokens": 2500004
+    },
+    "rehearsal": {
+      "defer": 5919,
+      "examples": 64845,
+      "span": 29396,
+      "tokens": 5000106,
+      "typed": 29530
+    },
+    "structured": {
+      "duplicates": 39,
+      "examples": 36706,
+      "tokens": 3750228,
+      "typed": 36706
+    }
+  },
+  "examples": 515503,
+  "reserved": 1782,
+  "seed": 1401,
+  "sha256": "7d123f45d446e85ba31ef772a730f903321963d98ef0830129c9a67274bdc9b5",
+  "sources": {
+    "model/nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "model/nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "model/nano12/spans.py": "76f2eeb18377d94679d1003d59b46965a33606ce94074e18a2679e7ba984f41c",
+    "model/nano13/curriculum.json": "821d3480559672fc7f73e5c445dfcdbad37d13f2225d1461e9912d7509ad2ff9",
+    "model/nano13/prepare.py": "32bd62dcb33299b6392dca1a6aa0cd9b9642ee524b23588ccf18d392dfdbc3cf",
+    "model/nano13/structured.py": "ab97e925de8dd8c0f7d4db9f9e1448231bb5c4e79dbcb9d0471f9b7aa53fd7c7",
+    "model/nano13/values.py": "7932cef420e4e88760092264500f27d71a254491b063514da3e16e988408757d",
+    "model/nano14/development.py": "3ca8f413fd5ec6c0ff3d2e5fa00fed6a28a0fdb6b97ee1033e1b30a08497fb21",
+    "model/nano14/layout.py": "25a105df552d3613683178d5cb130c05924bda933ae02b2d8759d3f067e97b49",
+    "model/nano14/prepare.py": "f82b0387a54be1f2bbbd446c6c2fbe40353a4bfb8818e817b1fa513dded2b26b",
+    "model/nano14/quantities.py": "99a96117c59f31221287f2b9a868547da7d9f96b9f88677b6b4dca58d181299b",
+    "model/nano14/relations.py": "9dcc9976f01fecb4aa68f2ea68034c8a89660d67c636f52b10603b9a41fbb837",
+    "model/nano14/structured.py": "5f93ad88e64ab79792db3ee27be65bb1d2b115ddadb2ad0d8001bfbd16dca133",
+    "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab"
+  },
+  "tokens": 25000407
+}
