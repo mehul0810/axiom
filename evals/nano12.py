@@ -74,18 +74,33 @@ def output(which):
     return public.CACHE/f"nano12-{which}.json"
 
 
+def raw(which,cases):
+    """Persist the first completed inference even if downstream grading fails."""
+    pin = worker.checked()
+    packet = controls.protocol(cases)
+    path = output(which).with_suffix(".raw.json")
+    if not path.exists():
+        child = subprocess.run([sys.executable,"-IB",worker.__file__],text=True,
+                               input=json.dumps(controls.prompts(cases)),stdout=subprocess.PIPE,
+                               timeout=max(1200,20*len(cases)),check=True)
+        controls.save(path,dict(packet=packet,candidate=json.loads(child.stdout)))
+    snapshot = json.loads(path.read_text())
+    candidate = snapshot["candidate"]
+    if (snapshot["packet"]!=packet or candidate["model"]!=worker.KEY
+            or candidate["provenance"]!=pin or candidate["parent_tensors"]!=80
+            or [r["id"] for r in candidate["cases"]]!=[c["id"] for c in cases]):
+        raise ValueError("First inference differs from the frozen run")
+    return candidate
+
+
 def run(which):
     if output(which).exists():
         raise FileExistsError(output(which))
-    worker.checked()
     cases = PACKETS[which]()
-    print("Running",which,len(cases),flush=True)
-    child = subprocess.run([sys.executable,"-IB",worker.__file__],text=True,
-                           input=json.dumps(controls.prompts(cases)),stdout=subprocess.PIPE,
-                           timeout=max(1200,20*len(cases)),check=True)
-    candidate = json.loads(child.stdout)
-    grades(cases,candidate,which=="expanded")
     baselines,sha = historical(which,cases)
+    print("Running",which,len(cases),flush=True)
+    candidate = raw(which,cases)
+    grades(cases,candidate,which=="expanded")
     report = dict(**controls.protocol(cases),suite=which,controls=sha,models=[*baselines,candidate])
     counts = check(which,cases,report)
     controls.save(output(which),report)
