@@ -1,0 +1,107 @@
+{
+  "identity": {
+    "worker": "6c5a0ffca8c7fc919826ff3d6000ca5f9e78fb9d4f3d1cbc35c1a5a61fd0bb08",
+    "policy": "c6b66b7f802eae03154e18b9a84de15eee3c376a673bf9ef0144b58a9b7d3b99"
+  },
+  "trial": "3e537e8251416759c6f6d9257620f7508f4330e57cc44521aed6df4696949600",
+  "first": "30da98435be1e857f3e596a613475d0b921e52c72ffb50c6ecbfbf9278a57e5f",
+  "fresh": {
+    "counts": {
+      "axiom65": {
+        "passed": 0,
+        "pairs": 0
+      },
+      "axiom156": {
+        "passed": 0,
+        "pairs": 0
+      },
+      "qwen35-4b": {
+        "passed": 20,
+        "pairs": 8
+      },
+      "axiom-nano-1.1": {
+        "passed": 0,
+        "pairs": 0
+      },
+      "axiom-nano-1.7-bridge": {
+        "passed": 13,
+        "pairs": 1
+      },
+      "axiom-nano-1.8": {
+        "passed": 13,
+        "pairs": 1
+      },
+      "axiom-nano-1.8-guarded": {
+        "passed": 13,
+        "pairs": 1
+      }
+    },
+    "paired": {
+      "wins": 0,
+      "losses": 0,
+      "improved_categories": 0,
+      "p": 1.0
+    }
+  },
+  "holdout": {
+    "passed": 17,
+    "scores": {
+      "repoqa": 12,
+      "ifeval": 0,
+      "bfcl": 4,
+      "gsm8k": 1
+    },
+    "paired": {
+      "wins": 16,
+      "losses": 0,
+      "improved_categories": 2,
+      "p": 3.0517578125e-05
+    },
+    "same": 57,
+    "vetoes": 0
+  },
+  "code": {
+    "passed": 2,
+    "scores": {
+      "humanevalplus": 1,
+      "mbppplus": 1
+    },
+    "paired": {
+      "wins": 2,
+      "losses": 0,
+      "improved_categories": 2,
+      "p": 0.5
+    },
+    "same": 16,
+    "vetoes": 0
+  },
+  "expanded": {
+    "passed": 27,
+    "scores": {
+      "humanevalplus": 4,
+      "mbppplus": 5,
+      "polyglot": 0,
+      "repoqa": 10,
+      "ifeval": 0,
+      "bfcl": 8,
+      "gsm8k": 0
+    },
+    "paired": {
+      "wins": 26,
+      "losses": 0,
+      "improved_categories": 4,
+      "p": 2.9802322387695312e-08
+    },
+    "same": 69,
+    "vetoes": 1
+  },
+  "familiar_unchanged": 1792,
+  "history": {
+    "vetoes": 35,
+    "total": 2246,
+    "passed": 331,
+    "wins": 28,
+    "losses": 0
+  },
+  "retained": true
+}

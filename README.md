@@ -59,6 +59,14 @@ and missed the [transfer targets](model/nano17/RESULTS.md). The
 Check the opt-in models with `./axiom nano --version 1.7 --check` or
 `./axiom nano --version 1.7-bridge --check`.
 
+[Axiom Nano 1.8](model/nano18/README.md) adds trained readers for code
+lookup, typed calls and short Python functions. Use the opt-in
+`./axiom nano --version 1.8-guarded --check` to verify the corrected
+policy. It scored 17/57 on a new public sample and 27/70 on the original
+one, versus 1 on each for 1.7-bridge. The [comparison](model/nano18/RESULTS.md)
+separates the reader gains, the failed first trial and the weak language
+model results. The default stays at 1.0.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
