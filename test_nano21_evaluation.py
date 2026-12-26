@@ -21,6 +21,22 @@ class Nano21EvaluationTests(unittest.TestCase):
                          finish_reason="stop",generation_tokens=2) for c,ok in zip(self.cases,passes,strict=True)]
             self.arms.append(dict(model=key,cases=rows,passed=sum(passes),scores=dict(instruction=sum(passes))))
 
+    def test_rephrase_fixture_bound_to_review_and_original_answers(self):
+        from unittest.mock import patch
+        from evals import nano21_rephrase as probe
+        data = [("program",f"Define f{i}(x). Increment the number.",f"def f{i}(x): return x+1")
+                for i in range(29)]
+        with self.assertRaises(ValueError):
+            probe.pairs(data)
+        with patch.object(probe.reserve,"reviewed",return_value=True):
+            pairs = probe.pairs(data)
+            self.assertEqual(pairs[0],(data[0][1],"I need a Python implementation of f0(x). Increment the number.",
+                                       data[0][2]))
+            with self.assertRaises(ValueError):
+                probe.pairs(data[:-1])
+            with self.assertRaises(ValueError):
+                probe.pairs(data[:-1]+data[:1])
+
     def test_comparison(self):
         result = report.summarize("new",self.cases,self.arms)
         self.assertEqual(result["pair_delta"]["wins"],1)
