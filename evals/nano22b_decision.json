@@ -1,0 +1,77 @@
+{
+  "files": {
+    "nano22b.py": "ef4037d55d6337154004ed7c450a29332a3fd4ca4aa2517ec68f3c1cada4789d",
+    "balanced_fits.json": "5dcc5a76f2159fe7452e0660484905581d27f58d2f680fd4ba3ca52fb84ced4b",
+    "nano22b_first.json": "c171e3dbb42f2eb8e972af96ba78b33a84a226be40145670d5c1334da7de4a38",
+    "nano22b_sandbox.json": "2a707d3ff0ddac8d4c4cee47ac8a2ff16d99183aeda77462872d60062b248c95",
+    "nano22b_results.json": "6dbed049148bca20105c137bb563f3a7b22fd5551e89ed44a90edaf9d41bff82",
+    "nano22b_grades.py": "5d4bdd20c84249ef7ed0798eb2c0c2d3292df653b8c0ea5fdc778343be79c04e",
+    "nano22b_collect.py": "9dc93e8fc6638a56ae15c168696153760eca1240aa087e261caa5fa2eb02b5b7",
+    "nano22b_controls.json": "c4a8c5b0ad83c2d260e6c134635ece1034520178edd15d1aefad9ea88f194675",
+    "nano22b_retention.json": "b01b02277d3adef7cd93e889fd380d3b3ca9ccf1144030fd3ae205365b8c5309",
+    "nano22b_prior.json": "01073d9a893102a9ff6635970f841bed1963234aa4873b1dbe08bcdca682f9f0",
+    "BALANCED.md": "9a43416ba94cae614a4cb1d001d538a3baf31a5fe88153da1ad86dcbcbd44189"
+  },
+  "public": {
+    "axiom-nano-2.1": 48,
+    "axiom-nano-2.2": 48,
+    "qwen35-4b": 91,
+    "axiom-nano-2.1-lm": 0,
+    "axiom-nano-2.2-lm": 0,
+    "repeat": 0
+  },
+  "lost": {
+    "axiom-nano-2.2-lm": {
+      "holdout": 0,
+      "code": 0,
+      "expanded": 0,
+      "unseen": 0,
+      "fresh": 0,
+      "new": 0,
+      "pilot": 0,
+      "familiar": 54,
+      "earlier": 7,
+      "instruction": 3,
+      "program": 0,
+      "reasoning": 0,
+      "tool": 0,
+      "original": 0,
+      "changed": 0
+    },
+    "axiom-nano-2.2": {
+      "holdout": 0,
+      "code": 0,
+      "expanded": 0,
+      "unseen": 1,
+      "fresh": 0,
+      "new": 0,
+      "pilot": 0,
+      "reading": 0,
+      "history_excluding_expanded": 0,
+      "familiar": 0,
+      "original": 0,
+      "changed": 0
+    }
+  },
+  "criteria": {
+    "axiom-nano-2.2": {
+      "public": false,
+      "unseen": false,
+      "execution": true,
+      "preserved": false,
+      "instructions": false,
+      "implementations": false,
+      "pairs": false
+    },
+    "axiom-nano-2.2-lm": {
+      "public": false,
+      "unseen": false,
+      "execution": false,
+      "preserved": false,
+      "instructions": false,
+      "implementations": false,
+      "pairs": false
+    }
+  },
+  "eligible_for_confirmation": false
+}
