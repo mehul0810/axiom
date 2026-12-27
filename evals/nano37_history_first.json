@@ -1,0 +1,85 @@
+{
+  "identity": {
+    "candidate": "nano-3.7",
+    "baseline": "nano-3.6",
+    "model": {
+      "weights": "c7df31aa02bc90f3a04eef8511a1eba951e9ea09ef66e91ab49a9b4bbbc75454",
+      "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f"
+    },
+    "models": {
+      "nano-3.6": {
+        "weights": "931325aad5792604fe08d55990463f43d9be4a31e0f02230375e43eb4b9819fb",
+        "parent": "9596312924052fdfdea990a5ed35f223fa1a6d717a49852b49ca01661eb48145",
+        "format": "roles"
+      },
+      "nano-3.7": {
+        "weights": "c7df31aa02bc90f3a04eef8511a1eba951e9ea09ef66e91ab49a9b4bbbc75454",
+        "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f",
+        "format": "roles"
+      },
+      "pythia-70m": {
+        "repo": "EleutherAI/pythia-70m",
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "smollm2-135m": {
+        "repo": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "qwen35-4b": {
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+        "precision": "4bit",
+        "format": "chat",
+        "enable_thinking": false
+      }
+    },
+    "packet": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "cfca1f8a00dfb95dec90fdc189aa947ed4420654523697af2ecdffcb11a1c154",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tasks": "d28bb77cc1d9e27b7d2e1a86a47569c37ffa6e91823e71f1adb10a1a9013c129",
+    "prompts": "483765525beedf2d5733e6f196ec87d2664a58afe0aa7763a392494577c76335",
+    "cap": 96,
+    "replay_cap": 384,
+    "decoding": "greedy",
+    "context": 2048,
+    "styles": [
+      "specification",
+      "email"
+    ],
+    "files": {
+      "evals/nano36_history.py": "3ba2b7d416b225c87afa4df127462e902ca3eee4c9fc040ef76db7397d51bd25",
+      "evals/nano37_generate.py": "d0f7972ef4387abccae946de6183fa4a8ddf4d327c203df6ff26f95d759a1eac",
+      "evals/nano32_replay.py": "6d3aa7622b39a615db4458a60b7fde300edcacedf21bda5318994612b8fb4695",
+      "model/nano37/runtime.py": "d7e4949994a8f2e6dc99cc60841f6cc3025b131043abae65c75d5fdebc47428a",
+      "evals/nano35_worker.py": "552f0e83d09ba067d928167173f21a33eec9826717cdeefc29fc64b494611cc5",
+      "evals/nano31_replay_worker.py": "ca680bff782a91f67ebcecdc4fd84fb365be2fb9241fee3ecdb8f0d8386e4193",
+      "evals/nano30_tasks.py": "4484bc908e7e20adb97e6c1c314b9b6e7d6f0b3a6a2d4673ccb43c8a1d04efa9",
+      "evals/nano37_history.py": "cdca40ec98639c55b90f595e64f9d2425394506e5e2908ecf99ac4b6cdebc4f3",
+      "model/nano37/PLAN.md": "a6a3ca454bf2fc54c6297fe64163a5439e9add894e0002630f9048d3a6334735",
+      "model/nano37/data.json": "eaa339885eebfceb07983b7e34a0ba8eb4b0bab011b973677a3459943dd48118",
+      "model/nano37/candidate.json": "30a53a62f9ef6de8d5800009dcb6004cbb346dfcb9ca245409f5b48cd2c67fb4",
+      "model/nano31/candidate.json": "dec71c28c31bef45a6e0b3a86a7a3f18113553e6444825c275d8cb81da236f98",
+      "evals/nano36_history_first.json": "cde723777db64d42e9a817c64d6ec295b9be220fc66bf8a12f2cb29d8a077f31",
+      "evals/nano36_history.json": "596586188630f35809c0e22f99cfed8d460cb3ed6ce56e41dd8592d0c5101f96"
+    }
+  },
+  "runs": {
+    "generation": "3bd402111ad81027f5c0a524b474acaee51a420e30bb598b01ddd0f2a91b77d5",
+    "retention": "43f93b41b298530bcda17925e3505d4ba1c8bd4b6bae9b154826cbcdae75944c",
+    "exercises": "9e012aa369614ef0919e86a52fe11e40dfc206dedd8acc059c86d4f9a5b5e2e4"
+  }
+}

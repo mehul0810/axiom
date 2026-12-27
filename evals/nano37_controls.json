@@ -1,0 +1,97 @@
+{
+  "identity": {
+    "files": {
+      "evals/nano37_controls.py": "7217b6e3af09c5b62084ea99053856f7e77cceecb8960c29344ab99f91be101a",
+      "evals/nano36_reading.json": "ce1088676d2c0176ce65d75df76d33ec184436e37f60042209e28f011cc396d1",
+      "evals/nano36_reading_first.json": "6ae69544c4be6c11959d7dd03781c248d3bc98d27035e6e75f86757db4a27b0b",
+      "model/nano36/candidate.json": "7ae3002d60092a273f26364431ffd9b5c35cef23ccce28751b5f82c822044cf1",
+      "evals/nano37_generate.py": "d0f7972ef4387abccae946de6183fa4a8ddf4d327c203df6ff26f95d759a1eac",
+      "evals/reading_worker.py": "2e9b543c0830b5d7bdab607ac198548f0c0518cab3aa804fad78365f4b7985a9",
+      "evals/nano36_generate.py": "8c21f41994c257d3cb4f855197ae73980ea00e858fe4bfe91f6c044d87433489",
+      "evals/reading_peers.py": "29fd883e365737fc414807792240aeea1d2a2dfe3888d975d785f365481c10aa",
+      "evals/nano37_panel.py": "a3568aad5205ff18bb7a34c1d280f2db95f4b4b6160f44fbee121c9267c38cae",
+      "evals/nano36_panel.py": "60cd7cf757a4a9e74c0e3b420a67df05a8ab3f07b7a2ccf89cb66d3e00c1e820",
+      "evals/reading_cases.py": "a86cfb434fbd666ec38e8c73abdae36da4a06a8f5e1c65ba483bb8a92d76ae4b",
+      "model/nano36/runtime.py": "91854fae088629902b9235d065857e4856e39ba95aa4debff07a388215a56559"
+    },
+    "models": {
+      "nano-3.6": {
+        "weights": "931325aad5792604fe08d55990463f43d9be4a31e0f02230375e43eb4b9819fb",
+        "parent": "9596312924052fdfdea990a5ed35f223fa1a6d717a49852b49ca01661eb48145"
+      },
+      "pythia-70m": {
+        "repo": "EleutherAI/pythia-70m",
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "params": 70426624,
+        "source_dtype": "float16",
+        "files": {
+          "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+          "model.safetensors": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+          "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+          "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+          "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+        },
+        "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "precision": "fp16",
+        "context": 2048,
+        "max_tokens": 32,
+        "device": "gpu",
+        "decoding": "greedy",
+        "format": "plain",
+        "mlx": "0.33.0",
+        "mlx_lm": "0.32.2",
+        "tokenizers": "0.23.3",
+        "choice_prefix": " "
+      },
+      "smollm2-135m": {
+        "repo": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "params": 134515008,
+        "source_dtype": "bfloat16",
+        "files": {
+          "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+          "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+          "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+          "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+        },
+        "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "precision": "fp16",
+        "context": 2048,
+        "max_tokens": 32,
+        "device": "gpu",
+        "decoding": "greedy",
+        "format": "plain",
+        "mlx": "0.33.0",
+        "mlx_lm": "0.32.2",
+        "tokenizers": "0.23.3",
+        "choice_prefix": " "
+      },
+      "qwen35-4b": {
+        "repo": "mlx-community/Qwen3.5-4B-4bit",
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+        "precision": "4bit",
+        "format": "chat",
+        "enable_thinking": false,
+        "transformers": "5.27.1",
+        "choice_prefix": "",
+        "context": 2048,
+        "max_tokens": 32,
+        "decoding": "greedy",
+        "mlx": "0.33.0",
+        "mlx_lm": "0.32.2",
+        "tokenizers": "0.23.3"
+      }
+    },
+    "questions": "61ce0497d2be834488b5b3dc962815e680fdaf994fbce55433b848511fa57a6f",
+    "cap": 32,
+    "decoding": "greedy"
+  },
+  "runs": {
+    "nano-3.6": "be83528d81428865c658164c76f6a3391befdf306ca6c0cca645f000e8225ba0",
+    "pythia-70m": "8557cd106a78e9c9076542c1b8a45b5717d3d5da5d6de72101ac41270d4ea24c",
+    "smollm2-135m": "4c2be710f4cc36994accc7303970bfd7cf2c988e2bbc4181916688a2e68cbf6e",
+    "qwen35-4b": "8520e51963938717e6d1f106992b26fb059929b09cbabc6e32ad093d7d8081ad"
+  }
+}

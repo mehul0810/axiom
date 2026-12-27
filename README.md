@@ -197,6 +197,14 @@ at 1/143. The [five-model comparison](model/nano36/RESULTS.md) shows
 gains on held-out Python combinations and losses on prior skills.
 The checkpoint remains experimental.
 
+[Nano 3.7](model/nano37/README.md) replaces five successive updates
+with one encoder on the frozen 3.1 language model. Two full training
+runs produced identical weights. It passed 11 of 48 Python prompts,
+up from four, but lost all four earlier successes. On new stories,
+free answers fell from 19 to 10 out of 80. Both versions scored 1/143
+on the public subsets. The [five-model comparison](model/nano37/RESULTS.md)
+documents the regressions. The installed model is unchanged.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
