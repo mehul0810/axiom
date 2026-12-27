@@ -151,6 +151,12 @@ model uses a passage to choose a word before generating it. Nano 2.9 ranked
 31 of 120 correctly with the passage and 30 without it. Neither training
 trial qualified to replace the current model.
 
+[Nano 3.0](model/nano30/README.md) adds learned copying to one standalone
+70.1M-parameter decoder. It passed 13 of 24 new Python list tasks, up from
+zero for 2.9. It missed the reading and retention requirements. See the
+[comparison and decision](model/nano30/RESULTS.md) before using the local
+research checkpoint. Installed models are unchanged.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

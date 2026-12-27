@@ -1,0 +1,51 @@
+{
+  "sources": {
+    "model/nano30/prepare.py": "906c922f89348e4ba6a21b8f63985823714d53764c7f703213944e969305954d",
+    "model/nano30/PLAN.md": "21cd7a122aa570ee58e00cbb3ced9aead119529a82a23fc5ac0e6f064232d9d9",
+    "model/nano29/data.json": "2eba6732d8ac5f35737e5dc19308cd7ba3b7b09ca12646c97843acf1a9f5e68f",
+    "evals/reading_samples.json": "e87e48bc0f6943c2b75f3dbbbb317fe6a7ad1948397e980e7cf3becae5870133",
+    "model/nano_lab/reading_pairs.py": "154ff80a72f653e8f259e4f6c3187d471b0c37d3b58d92f403d623b299f323f4",
+    "model/nano30/exercises.py": "cacfa3d50e5eb67e166e63132c9b6ccce1531ef5b36fba8463225fdfb204555e",
+    "evals/reading_cases.py": "a86cfb434fbd666ec38e8c73abdae36da4a06a8f5e1c65ba483bb8a92d76ae4b",
+    "model/nano20/verify_code.py": "e2547f53777c5d2c975ca45d0c6f6a871988db1c17358b3f4161a803d5a5f819",
+    "evals/nano30_blind.py": "37d30e452742b1b4e7f23eea6d70e6fe666538e5dfa69828bc6c1611aa1bb8aa",
+    "evals/reading_dev.py": "17a54130445150351ecbcd22d55f302bfa4a24e23f66a250439b6d1722fcfd16",
+    "evals/reading_blind.py": "e73161fe8b5661e34cc3312ccc3b021fa3b091d3271886921e0cc87df8680783",
+    "model/nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "model/nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "model/nano29/prepare.py": "6d57fca9d8aad2dfdf2a1d04c28e080342e529d0ec9414837f2ccbe011fad959"
+  },
+  "train": "cef1db57f3d14a6ae235865f67b48a10552efbf952108aa02c05412ac6e9782a",
+  "development": "18369a7d2909dd53355cbfd69091819ab34f3af97ecf06f70b618a5003ff9ed7",
+  "held": "e98bb82bb6b2cfa85695b8938f3ee888c6c89ecb1ad248a2da3445aea45a53b5",
+  "groups": {
+    "reading": 1024,
+    "code": 256,
+    "reason": 256,
+    "replay": 384,
+    "arithmetic": 128
+  },
+  "screens": {
+    "previous": "8af5ad5751c72c703da6a70c13a25e74e725efd878af6d55b9ef178bc4fd14ed",
+    "history": {
+      "previous": {
+        "digest": "61ac2fbe7b2d796ba811604cf5f38c9cdc7d0c29162ec40bfd8223b7d6f081dd",
+        "prior": {
+          "earlier": {
+            "count": 51120,
+            "digest": "228ff8aa51ea5d35c3b47a1ae7e0bbeb7a2041a5333216c4858bccdb61c298ef"
+          },
+          "count": 17046,
+          "sha256": "5bb37ac8da17a7e66fc550d22ff7cd36d2e440f40cd7dc9b26d74b5d35ab6800"
+        }
+      },
+      "protected": "c3c6dcd4bd66c2bfee178512b42fa33e6617f771bf6db4479313d211cdbe65a9",
+      "count": 32238
+    }
+  },
+  "checks": {
+    "functions": 280,
+    "checks": 2800,
+    "reference": "c14c11d16fa3a9cb9a1dfdadf4e8b786f549fc80d5fda8e14a4ccfa699137a17"
+  }
+}

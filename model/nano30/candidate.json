@@ -1,0 +1,25 @@
+{
+  "selected": "last_two",
+  "parent": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62",
+  "weights": "2f3eecf6db5e682be689b099038c84a395488fa66ebc2729372a2551b4c27575",
+  "counts": {
+    "total": 70102018,
+    "trained": 13808641,
+    "added": 4712961
+  },
+  "checkpoint_bytes": 55239308,
+  "shared_bytes": 261563588,
+  "files": {
+    "model/nano30/fit.json": "8b1361bc05f5b4cc0ca676223cb309f32fa1079c47dd7a618ae4cc94aaa0ea65",
+    "model/nano30/runtime.py": "6035f35d944744fb560e7b76da79aadaa9f1bd9c9a7951348211deadaee025a4",
+    "model/nano30/network.py": "386a02d5df6f48089b562a2c9a7df4a2641b1fc9f3fd25d3ff7ab21398f40be3",
+    "model/nano30/__main__.py": "c06a0e9714ed3cb0109071853bd12cebca85ec98bba23bb3f85295a8c1d7264c",
+    "model/nano30/data.json": "847e0c46252c3227784e7eab157f96bbf9fe21204762e13b78a1353d5a40949f",
+    "model/nano/model.py": "0a3379175a6c75939185b826d6a860d92f40ff8136ca121a5a4e6c58994b1434",
+    "model/nano/config.json": "5f0de342c83d0426963170a7dcc48b1088959e8210e248370a9cd586b6b77187",
+    "model/nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "model/nano/vocab.json": "5b563e5dd8cec4690ff9ef33830c5cc7040b57bac40666c9b8c62dcbe0820ab8",
+    "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+    "model/nano21/apple.py": "f295b708fb030ef0317e4eff7d0c3d24373b8e038e74774eefdddd934899144d"
+  }
+}

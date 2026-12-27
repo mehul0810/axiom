@@ -1,0 +1,115 @@
+{
+  "files": {
+    "evals/nano30_tasks_first.json": "6b70a66c201864382af7d53b33f5788c33be0326e3c70db4b2093d961e689204",
+    "evals/nano30_tasks.py": "4484bc908e7e20adb97e6c1c314b9b6e7d6f0b3a6a2d4673ccb43c8a1d04efa9",
+    "src/axiom/tools/checks.py": "8ab783f2325183ea637143dc646e39c420d745898628ca96a8701f1a683173d5",
+    "evals/nano26_grades.py": "b18727a35fa1c659948baba1a19126f50ac9ee0a05cc1b42dc1a84d687b65ed1",
+    "evals/nano11_gate.py": "cb3b4c69bf6bff39000f60c1f1ac13698f1964bd12ab74450cde8e20fdbe7491"
+  },
+  "verdicts": "71436cb41e68dacc943463692732dec5194c8db6a4cecfb5db498e724034e68a",
+  "positive_controls": 24,
+  "code_status": {
+    "nano-2.9": {
+      "rejected": 24
+    },
+    "nano-3.0": {
+      "failed": 11,
+      "passed": 13
+    },
+    "pythia-70m": {
+      "rejected": 24
+    },
+    "smollm2-135m": {
+      "rejected": 24
+    },
+    "qwen35-4b": {
+      "passed": 24
+    }
+  },
+  "scores": {
+    "code": {
+      "total": 24,
+      "counts": {
+        "nano-2.9": 0,
+        "nano-3.0": 13,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 24
+      },
+      "raw": {
+        "gains": 13,
+        "losses": 0,
+        "delta_pp": 54.1667,
+        "lost_ids": [],
+        "p": 0.000244140625,
+        "ci95_pp": [
+          33.3333,
+          75.0
+        ]
+      }
+    },
+    "reason": {
+      "total": 24,
+      "counts": {
+        "nano-2.9": 0,
+        "nano-3.0": 2,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 1
+      },
+      "raw": {
+        "gains": 2,
+        "losses": 0,
+        "delta_pp": 8.3333,
+        "lost_ids": [],
+        "p": 0.5,
+        "ci95_pp": [
+          0.0,
+          20.8333
+        ]
+      }
+    },
+    "arithmetic": {
+      "total": 12,
+      "counts": {
+        "nano-2.9": 0,
+        "nano-3.0": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 0
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "route": {
+      "total": 12,
+      "counts": {
+        "nano-2.9": 0,
+        "nano-3.0": 2,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 1
+      },
+      "raw": {
+        "gains": 2,
+        "losses": 0,
+        "delta_pp": 16.6667,
+        "lost_ids": [],
+        "p": 0.5,
+        "ci95_pp": [
+          0.0,
+          41.6667
+        ]
+      }
+    }
+  }
+}
