@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "files": {
+      "evals/reading_cases.py": "a86cfb434fbd666ec38e8c73abdae36da4a06a8f5e1c65ba483bb8a92d76ae4b",
+      "evals/reading_dev.py": "17a54130445150351ecbcd22d55f302bfa4a24e23f66a250439b6d1722fcfd16",
+      "evals/reading_blind.py": "e73161fe8b5661e34cc3312ccc3b021fa3b091d3271886921e0cc87df8680783",
+      "model/nano_lab/READING_PLAN.md": "5bd5ef86507fb2cf59468cacab24a99333e4098c693d50d719cfdbe87bdb4f7d",
+      "evals/nano29_transfer_sample.json": "defec679b49e976a9bb221fbc830ff8d8841d397daacbfb32e239ef8faf70d8f",
+      "model/nano29/data.json": "2eba6732d8ac5f35737e5dc19308cd7ba3b7b09ca12646c97843acf1a9f5e68f",
+      "model/nano29/separate.json": "e667d52b58aa7d344ce3484963042a775c6166be0b7616053616feef44288f88",
+      "model/nano29/candidate.json": "b979cb4e690dea9637f76bc2f0ff705d4039240e319d59ae63a1af2c8af00ce4"
+    },
+    "tasks": "29aea428a4530c90f9c15bb2f407627ea8db1990b957ae619815fb33ccaaa21f"
+  },
+  "screen": {
+    "previous": {
+      "digest": "61ac2fbe7b2d796ba811604cf5f38c9cdc7d0c29162ec40bfd8223b7d6f081dd",
+      "prior": {
+        "earlier": {
+          "count": 51120,
+          "digest": "228ff8aa51ea5d35c3b47a1ae7e0bbeb7a2041a5333216c4858bccdb61c298ef"
+        },
+        "count": 17046,
+        "sha256": "5bb37ac8da17a7e66fc550d22ff7cd36d2e440f40cd7dc9b26d74b5d35ab6800"
+      }
+    },
+    "protected": "9b573d47a91d1e81307a8773accb8461f4b48fe7597333ead925f425152f186e",
+    "count": 32328
+  }
+}

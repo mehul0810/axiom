@@ -1,0 +1,1281 @@
+{
+  "files": {
+    "evals/reading_samples.json": "e87e48bc0f6943c2b75f3dbbbb317fe6a7ad1948397e980e7cf3becae5870133",
+    "evals/reading_collect.py": "9e5997a62f0db7306d4e8ce319c084655cae31b8b2925c9694a2fa40eba9a772",
+    "evals/reading_cases.py": "a86cfb434fbd666ec38e8c73abdae36da4a06a8f5e1c65ba483bb8a92d76ae4b",
+    "evals/reading_worker.py": "2e9b543c0830b5d7bdab607ac198548f0c0518cab3aa804fad78365f4b7985a9",
+    "evals/reading_scores.py": "492c4bb8ab28d0fd69faaa1e26a1c3bd33ce19090d8f6c60321caed0475346d9",
+    "model/nano29/separate.json": "e667d52b58aa7d344ce3484963042a775c6166be0b7616053616feef44288f88",
+    "model/nano_lab/READING_PLAN.md": "5bd5ef86507fb2cf59468cacab24a99333e4098c693d50d719cfdbe87bdb4f7d"
+  },
+  "split": "dev",
+  "cap": 32,
+  "runs": {
+    "nano-2.9": "5e54596f9dd0c1d9523d3aec409deaf9598062c690550e03e13a7a717f2af503",
+    "nano-2.8": "63e49a98654f48a59369ac2fbe2853b19e18494023c0924765627b7a7d515946",
+    "nano-2.9-prose": "581db4aca3906ebad989add770032eaab1460d83c374b9666f564636d03e150a"
+  },
+  "models": {
+    "nano-2.9": {
+      "parent": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62",
+      "weights": "fa4317c6e53af1d168c930134a5e88622b5ae96336d63b9b3e91630cd17c206a",
+      "format": "roles",
+      "precision": "fp16",
+      "mlx": "0.33.0"
+    },
+    "nano-2.8": {
+      "parent": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62",
+      "weights": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62",
+      "format": "roles",
+      "precision": "fp16",
+      "mlx": "0.33.0"
+    },
+    "nano-2.9-prose": {
+      "parent": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62",
+      "weights": "0736a8c739bd108c4b503b4eee80c0fd01f5771366887f3f5a01cc163124a26f",
+      "format": "plain",
+      "precision": "fp16",
+      "mlx": "0.33.0"
+    }
+  },
+  "results": {
+    "nano-2.9": {
+      "total": 80,
+      "outside_options": 67,
+      "gold_first_rank_median": 23.0,
+      "gold_first_top1": 8,
+      "exact": {
+        "correct": 4,
+        "both": 0,
+        "unchanged": 26,
+        "ties": 0,
+        "ci95_pct": [
+          1.25,
+          10.0
+        ]
+      },
+      "ranked": {
+        "correct": 16,
+        "both": 0,
+        "unchanged": 39,
+        "ties": 0,
+        "ci95_pct": [
+          12.5,
+          27.5
+        ]
+      },
+      "no_passage": {
+        "correct": 17,
+        "both": 0,
+        "unchanged": 39,
+        "ties": 0,
+        "ci95_pct": [
+          13.75,
+          28.75
+        ]
+      },
+      "adjusted": {
+        "correct": 21,
+        "both": 1,
+        "unchanged": 37,
+        "ties": 0,
+        "ci95_pct": [
+          17.5,
+          35.0
+        ]
+      },
+      "passage": {
+        "gains": 6,
+        "losses": 7,
+        "delta_pp": -1.25,
+        "ci95_pp": [
+          -10.0,
+          7.5
+        ]
+      },
+      "skill": {
+        "inference": {
+          "total": 20,
+          "outside_options": 18,
+          "gold_first_rank_median": 57.5,
+          "gold_first_top1": 2,
+          "exact": {
+            "correct": 1,
+            "both": 0,
+            "unchanged": 6,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              15.0
+            ]
+          },
+          "ranked": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "no_passage": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "adjusted": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "passage": {
+            "gains": 2,
+            "losses": 1,
+            "delta_pp": 5.0,
+            "ci95_pp": [
+              -10.0,
+              20.0
+            ]
+          }
+        },
+        "literal": {
+          "total": 20,
+          "outside_options": 18,
+          "gold_first_rank_median": 25.0,
+          "gold_first_top1": 1,
+          "exact": {
+            "correct": 1,
+            "both": 0,
+            "unchanged": 7,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              15.0
+            ]
+          },
+          "ranked": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "no_passage": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "adjusted": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 2,
+            "delta_pp": -5.0,
+            "ci95_pp": [
+              -20.0,
+              10.0
+            ]
+          }
+        },
+        "relation": {
+          "total": 20,
+          "outside_options": 17,
+          "gold_first_rank_median": 70.5,
+          "gold_first_top1": 3,
+          "exact": {
+            "correct": 1,
+            "both": 0,
+            "unchanged": 6,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              15.0
+            ]
+          },
+          "ranked": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "no_passage": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "adjusted": {
+            "correct": 8,
+            "both": 1,
+            "unchanged": 8,
+            "ties": 0,
+            "ci95_pct": [
+              20.0,
+              60.0
+            ]
+          },
+          "passage": {
+            "gains": 2,
+            "losses": 1,
+            "delta_pp": 5.0,
+            "ci95_pp": [
+              -10.0,
+              20.0
+            ]
+          }
+        },
+        "temporal": {
+          "total": 20,
+          "outside_options": 14,
+          "gold_first_rank_median": 7.5,
+          "gold_first_top1": 2,
+          "exact": {
+            "correct": 1,
+            "both": 0,
+            "unchanged": 7,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              15.0
+            ]
+          },
+          "ranked": {
+            "correct": 2,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              25.0
+            ]
+          },
+          "no_passage": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "adjusted": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 3,
+            "delta_pp": -10.0,
+            "ci95_pp": [
+              -30.0,
+              10.0
+            ]
+          }
+        }
+      },
+      "change": {
+        "facts": {
+          "total": 40,
+          "outside_options": 34,
+          "gold_first_rank_median": 30.5,
+          "gold_first_top1": 5,
+          "exact": {
+            "correct": 2,
+            "both": 0,
+            "unchanged": 13,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              12.5
+            ]
+          },
+          "ranked": {
+            "correct": 8,
+            "both": 0,
+            "unchanged": 20,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              30.0
+            ]
+          },
+          "no_passage": {
+            "correct": 11,
+            "both": 0,
+            "unchanged": 20,
+            "ties": 0,
+            "ci95_pct": [
+              17.5,
+              37.5
+            ]
+          },
+          "adjusted": {
+            "correct": 10,
+            "both": 1,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              12.5,
+              37.5
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 4,
+            "delta_pp": -7.5,
+            "ci95_pp": [
+              -17.5,
+              2.5
+            ]
+          }
+        },
+        "question": {
+          "total": 40,
+          "outside_options": 33,
+          "gold_first_rank_median": 17.5,
+          "gold_first_top1": 3,
+          "exact": {
+            "correct": 2,
+            "both": 0,
+            "unchanged": 13,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              12.5
+            ]
+          },
+          "ranked": {
+            "correct": 8,
+            "both": 0,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              30.0
+            ]
+          },
+          "no_passage": {
+            "correct": 6,
+            "both": 0,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              25.0
+            ]
+          },
+          "adjusted": {
+            "correct": 11,
+            "both": 0,
+            "unchanged": 18,
+            "ties": 0,
+            "ci95_pct": [
+              17.5,
+              37.5
+            ]
+          },
+          "passage": {
+            "gains": 5,
+            "losses": 3,
+            "delta_pp": 5.0,
+            "ci95_pp": [
+              -7.5,
+              17.5
+            ]
+          }
+        }
+      },
+      "gold_by_mention": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "token_lengths": {
+        "1": 9,
+        "2": 49,
+        "3": 22
+      }
+    },
+    "nano-2.8": {
+      "total": 80,
+      "outside_options": 67,
+      "gold_first_rank_median": 23.0,
+      "gold_first_top1": 8,
+      "exact": {
+        "correct": 4,
+        "both": 0,
+        "unchanged": 26,
+        "ties": 0,
+        "ci95_pct": [
+          1.25,
+          10.0
+        ]
+      },
+      "ranked": {
+        "correct": 16,
+        "both": 0,
+        "unchanged": 39,
+        "ties": 0,
+        "ci95_pct": [
+          12.5,
+          27.5
+        ]
+      },
+      "no_passage": {
+        "correct": 17,
+        "both": 0,
+        "unchanged": 39,
+        "ties": 0,
+        "ci95_pct": [
+          13.75,
+          28.75
+        ]
+      },
+      "adjusted": {
+        "correct": 21,
+        "both": 1,
+        "unchanged": 37,
+        "ties": 0,
+        "ci95_pct": [
+          17.5,
+          35.0
+        ]
+      },
+      "passage": {
+        "gains": 6,
+        "losses": 7,
+        "delta_pp": -1.25,
+        "ci95_pp": [
+          -10.0,
+          7.5
+        ]
+      },
+      "skill": {
+        "inference": {
+          "total": 20,
+          "outside_options": 18,
+          "gold_first_rank_median": 57.5,
+          "gold_first_top1": 2,
+          "exact": {
+            "correct": 1,
+            "both": 0,
+            "unchanged": 6,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              15.0
+            ]
+          },
+          "ranked": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "no_passage": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "adjusted": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "passage": {
+            "gains": 2,
+            "losses": 1,
+            "delta_pp": 5.0,
+            "ci95_pp": [
+              -10.0,
+              20.0
+            ]
+          }
+        },
+        "literal": {
+          "total": 20,
+          "outside_options": 18,
+          "gold_first_rank_median": 25.0,
+          "gold_first_top1": 1,
+          "exact": {
+            "correct": 1,
+            "both": 0,
+            "unchanged": 7,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              15.0
+            ]
+          },
+          "ranked": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "no_passage": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "adjusted": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 2,
+            "delta_pp": -5.0,
+            "ci95_pp": [
+              -20.0,
+              10.0
+            ]
+          }
+        },
+        "relation": {
+          "total": 20,
+          "outside_options": 17,
+          "gold_first_rank_median": 70.5,
+          "gold_first_top1": 3,
+          "exact": {
+            "correct": 1,
+            "both": 0,
+            "unchanged": 6,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              15.0
+            ]
+          },
+          "ranked": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "no_passage": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "adjusted": {
+            "correct": 8,
+            "both": 1,
+            "unchanged": 8,
+            "ties": 0,
+            "ci95_pct": [
+              20.0,
+              60.0
+            ]
+          },
+          "passage": {
+            "gains": 2,
+            "losses": 1,
+            "delta_pp": 5.0,
+            "ci95_pp": [
+              -10.0,
+              20.0
+            ]
+          }
+        },
+        "temporal": {
+          "total": 20,
+          "outside_options": 14,
+          "gold_first_rank_median": 7.5,
+          "gold_first_top1": 2,
+          "exact": {
+            "correct": 1,
+            "both": 0,
+            "unchanged": 7,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              15.0
+            ]
+          },
+          "ranked": {
+            "correct": 2,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              25.0
+            ]
+          },
+          "no_passage": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "adjusted": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 3,
+            "delta_pp": -10.0,
+            "ci95_pp": [
+              -30.0,
+              10.0
+            ]
+          }
+        }
+      },
+      "change": {
+        "facts": {
+          "total": 40,
+          "outside_options": 34,
+          "gold_first_rank_median": 30.5,
+          "gold_first_top1": 5,
+          "exact": {
+            "correct": 2,
+            "both": 0,
+            "unchanged": 13,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              12.5
+            ]
+          },
+          "ranked": {
+            "correct": 8,
+            "both": 0,
+            "unchanged": 20,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              30.0
+            ]
+          },
+          "no_passage": {
+            "correct": 11,
+            "both": 0,
+            "unchanged": 20,
+            "ties": 0,
+            "ci95_pct": [
+              17.5,
+              37.5
+            ]
+          },
+          "adjusted": {
+            "correct": 10,
+            "both": 1,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              12.5,
+              37.5
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 4,
+            "delta_pp": -7.5,
+            "ci95_pp": [
+              -17.5,
+              2.5
+            ]
+          }
+        },
+        "question": {
+          "total": 40,
+          "outside_options": 33,
+          "gold_first_rank_median": 17.5,
+          "gold_first_top1": 3,
+          "exact": {
+            "correct": 2,
+            "both": 0,
+            "unchanged": 13,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              12.5
+            ]
+          },
+          "ranked": {
+            "correct": 8,
+            "both": 0,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              30.0
+            ]
+          },
+          "no_passage": {
+            "correct": 6,
+            "both": 0,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              25.0
+            ]
+          },
+          "adjusted": {
+            "correct": 11,
+            "both": 0,
+            "unchanged": 18,
+            "ties": 0,
+            "ci95_pct": [
+              17.5,
+              37.5
+            ]
+          },
+          "passage": {
+            "gains": 5,
+            "losses": 3,
+            "delta_pp": 5.0,
+            "ci95_pp": [
+              -7.5,
+              17.5
+            ]
+          }
+        }
+      },
+      "gold_by_mention": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "token_lengths": {
+        "1": 9,
+        "2": 49,
+        "3": 22
+      }
+    },
+    "nano-2.9-prose": {
+      "total": 80,
+      "outside_options": 80,
+      "gold_first_rank_median": 826.5,
+      "gold_first_top1": 1,
+      "exact": {
+        "correct": 0,
+        "both": 0,
+        "unchanged": 16,
+        "ties": 0,
+        "ci95_pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "ranked": {
+        "correct": 18,
+        "both": 0,
+        "unchanged": 38,
+        "ties": 0,
+        "ci95_pct": [
+          15.0,
+          30.0
+        ]
+      },
+      "no_passage": {
+        "correct": 18,
+        "both": 0,
+        "unchanged": 39,
+        "ties": 0,
+        "ci95_pct": [
+          15.0,
+          30.0
+        ]
+      },
+      "adjusted": {
+        "correct": 21,
+        "both": 0,
+        "unchanged": 33,
+        "ties": 0,
+        "ci95_pct": [
+          18.75,
+          33.75
+        ]
+      },
+      "passage": {
+        "gains": 4,
+        "losses": 4,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -6.25,
+          6.25
+        ]
+      },
+      "skill": {
+        "inference": {
+          "total": 20,
+          "outside_options": 20,
+          "gold_first_rank_median": 2333.5,
+          "gold_first_top1": 0,
+          "exact": {
+            "correct": 0,
+            "both": 0,
+            "unchanged": 5,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ranked": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "no_passage": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "adjusted": {
+            "correct": 6,
+            "both": 0,
+            "unchanged": 8,
+            "ties": 0,
+            "ci95_pct": [
+              15.0,
+              45.0
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 1,
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              -15.0,
+              15.0
+            ]
+          }
+        },
+        "literal": {
+          "total": 20,
+          "outside_options": 20,
+          "gold_first_rank_median": 630.0,
+          "gold_first_top1": 0,
+          "exact": {
+            "correct": 0,
+            "both": 0,
+            "unchanged": 3,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ranked": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "no_passage": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "adjusted": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 2,
+            "delta_pp": -5.0,
+            "ci95_pp": [
+              -20.0,
+              10.0
+            ]
+          }
+        },
+        "relation": {
+          "total": 20,
+          "outside_options": 20,
+          "gold_first_rank_median": 562.0,
+          "gold_first_top1": 0,
+          "exact": {
+            "correct": 0,
+            "both": 0,
+            "unchanged": 4,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ranked": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "no_passage": {
+            "correct": 4,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              5.0,
+              35.0
+            ]
+          },
+          "adjusted": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 8,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "passage": {
+            "gains": 2,
+            "losses": 1,
+            "delta_pp": 5.0,
+            "ci95_pp": [
+              0.0,
+              15.0
+            ]
+          }
+        },
+        "temporal": {
+          "total": 20,
+          "outside_options": 20,
+          "gold_first_rank_median": 459.5,
+          "gold_first_top1": 1,
+          "exact": {
+            "correct": 0,
+            "both": 0,
+            "unchanged": 4,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ranked": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 10,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "no_passage": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 9,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "adjusted": {
+            "correct": 5,
+            "both": 0,
+            "unchanged": 8,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              40.0
+            ]
+          },
+          "passage": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "change": {
+        "facts": {
+          "total": 40,
+          "outside_options": 40,
+          "gold_first_rank_median": 957.5,
+          "gold_first_top1": 0,
+          "exact": {
+            "correct": 0,
+            "both": 0,
+            "unchanged": 11,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ranked": {
+            "correct": 9,
+            "both": 0,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              12.5,
+              32.5
+            ]
+          },
+          "no_passage": {
+            "correct": 9,
+            "both": 0,
+            "unchanged": 20,
+            "ties": 0,
+            "ci95_pct": [
+              12.5,
+              32.5
+            ]
+          },
+          "adjusted": {
+            "correct": 8,
+            "both": 0,
+            "unchanged": 15,
+            "ties": 0,
+            "ci95_pct": [
+              10.0,
+              30.0
+            ]
+          },
+          "passage": {
+            "gains": 1,
+            "losses": 1,
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              -7.5,
+              7.5
+            ]
+          }
+        },
+        "question": {
+          "total": 40,
+          "outside_options": 40,
+          "gold_first_rank_median": 549.0,
+          "gold_first_top1": 1,
+          "exact": {
+            "correct": 0,
+            "both": 0,
+            "unchanged": 5,
+            "ties": 0,
+            "ci95_pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ranked": {
+            "correct": 9,
+            "both": 0,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              12.5,
+              32.5
+            ]
+          },
+          "no_passage": {
+            "correct": 9,
+            "both": 0,
+            "unchanged": 19,
+            "ties": 0,
+            "ci95_pct": [
+              12.5,
+              32.5
+            ]
+          },
+          "adjusted": {
+            "correct": 13,
+            "both": 0,
+            "unchanged": 18,
+            "ties": 0,
+            "ci95_pct": [
+              22.5,
+              42.5
+            ]
+          },
+          "passage": {
+            "gains": 3,
+            "losses": 3,
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              -10.0,
+              10.0
+            ]
+          }
+        }
+      },
+      "gold_by_mention": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "token_lengths": {
+        "1": 28,
+        "2": 46,
+        "3": 6
+      }
+    }
+  },
+  "changes": {
+    "nano-2.8 to nano-2.9": {
+      "ranked": {
+        "gains": 0,
+        "losses": 0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact": {
+        "gains": 0,
+        "losses": 0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "nano-2.9 to nano-2.9-prose": {
+      "ranked": {
+        "gains": 9,
+        "losses": 7,
+        "ci95_pp": [
+          -6.25,
+          11.25
+        ]
+      },
+      "exact": {
+        "gains": 0,
+        "losses": 4,
+        "ci95_pp": [
+          -10.0,
+          -1.25
+        ]
+      }
+    }
+  }
+}

@@ -146,6 +146,10 @@ new assessments and retention checks. Keep the installed version unchanged.
 arithmetic objectives, tokenizer changes and three model sizes. See the
 [matched comparison](model/nano29/RESULTS.md) with standalone Nano 2.8,
 Pythia 70M, SmolLM2 135M and raw Qwen.
+The [answer selection study](model/nano_lab/READING.md) tests whether the
+model uses a passage to choose a word before generating it. Nano 2.9 ranked
+31 of 120 correctly with the passage and 30 without it. Neither training
+trial qualified to replace the current model.
 
 ## Quick Start
 

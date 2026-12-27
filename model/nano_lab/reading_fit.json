@@ -1,0 +1,54 @@
+{
+  "identity": {
+    "parent": "858d6260e8be8a2961dbcc78bf1e664cc7875147fd2c782da3cf5ac99c5eac62",
+    "seed": 2941,
+    "batch": 8,
+    "peak_lr": 0.00035,
+    "mlx": "0.33.0",
+    "files": {
+      "model/nano_lab/budget.py": "16c77a1220f5c72fded81af8ea020a0ab2025505622658ece74232380dc31f5f",
+      "model/nano_lab/curriculum.py": "793539218801999c72c1434192a04002ca0e1d999764a85635498b8b1edbe317",
+      "model/nano_lab/encoding.py": "014220821211e96505f1156c6b98fb676000ed7415f6e036876e721cfd4a18ab",
+      "model/nano_lab/reading_pairs.py": "154ff80a72f653e8f259e4f6c3187d471b0c37d3b58d92f403d623b299f323f4",
+      "model/nano_lab/reading_fit.py": "f50ade2e31d43a98cfac2e90e582871df2772cb33c864fe8c3418644daa67b46",
+      "model/nano29/data.json": "2eba6732d8ac5f35737e5dc19308cd7ba3b7b09ca12646c97843acf1a9f5e68f",
+      "model/nano29/candidate.json": "b979cb4e690dea9637f76bc2f0ff705d4039240e319d59ae63a1af2c8af00ce4",
+      "evals/reading_baseline.json": "f478b7c5ebedc1cb4082b5137a8c1a6bcccaf60b7875af357bdd87720c1e15dc",
+      "evals/reading_samples.json": "e87e48bc0f6943c2b75f3dbbbb317fe6a7ad1948397e980e7cf3becae5870133",
+      "model/nano/engine.py": "d42a1a97ea466fc6ef205dc7ad9a4aba67b6b17c355525754dbcd910c2bd9c2a",
+      "model/nano_lab/READING_PLAN.md": "5bd5ef86507fb2cf59468cacab24a99333e4098c693d50d719cfdbe87bdb4f7d"
+    }
+  },
+  "objective": "contrast",
+  "groups": {
+    "entertainment": 136,
+    "shopping": 114,
+    "transit": 110,
+    "workshop": 96,
+    "local_news": 112,
+    "field_notes": 116,
+    "letters": 126,
+    "exhibition": 110,
+    "club": 124,
+    "office_mail": 100,
+    "sports": 126,
+    "short_story": 108,
+    "language": 510
+  },
+  "data": "1440ad8aa16db6455bd5d6021debee1a3652f4cd4b540ed34bf225d026f0ac08",
+  "schedule": "e3f4b289a942fbf63ce4a73a62d257b2e6cfa9ae3fdad0a7c7af246a1c960847",
+  "arms": {
+    "copy": {
+      "weights": "f391f27af7e568a2c471e29ae94649a52a2187a924aa1b08230afb4ad9200da3",
+      "steps": 236,
+      "targets": 14859,
+      "parameters": 69936897
+    },
+    "contrast": {
+      "weights": "317252cb5be7c50def08c78e3f0f98aefc198331001bc79702f3e9a6018891ff",
+      "steps": 236,
+      "targets": 14859,
+      "parameters": 69936897
+    }
+  }
+}

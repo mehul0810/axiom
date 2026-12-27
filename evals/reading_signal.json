@@ -1,0 +1,166 @@
+{
+  "comparison": "08b288a4e5137d6ffc1d76346abd256bc0bc49cd41f8b7f33fb704e033a4164d",
+  "code": "4c98f30b99f532f3bd3636bd2ef5e5256957ffdac3a473031948a7e71cc209c8",
+  "results": {
+    "nano-2.9": {
+      "facts": {
+        "positive": 15,
+        "negative": 15,
+        "tied": 0,
+        "p_two_sided": 1.0
+      },
+      "question": {
+        "positive": 22,
+        "negative": 8,
+        "tied": 0,
+        "p_two_sided": 0.016124801710247993
+      },
+      "total": {
+        "positive": 37,
+        "negative": 23,
+        "tied": 0,
+        "p_two_sided": 0.09246098107292373
+      }
+    },
+    "nano-2.8": {
+      "facts": {
+        "positive": 15,
+        "negative": 15,
+        "tied": 0,
+        "p_two_sided": 1.0
+      },
+      "question": {
+        "positive": 22,
+        "negative": 8,
+        "tied": 0,
+        "p_two_sided": 0.016124801710247993
+      },
+      "total": {
+        "positive": 37,
+        "negative": 23,
+        "tied": 0,
+        "p_two_sided": 0.09246098107292373
+      }
+    },
+    "nano-2.9-prose": {
+      "facts": {
+        "positive": 16,
+        "negative": 14,
+        "tied": 0,
+        "p_two_sided": 0.855535551905632
+      },
+      "question": {
+        "positive": 17,
+        "negative": 13,
+        "tied": 0,
+        "p_two_sided": 0.584664711728692
+      },
+      "total": {
+        "positive": 33,
+        "negative": 27,
+        "tied": 0,
+        "p_two_sided": 0.5189580031896518
+      }
+    },
+    "copy": {
+      "facts": {
+        "positive": 16,
+        "negative": 14,
+        "tied": 0,
+        "p_two_sided": 0.855535551905632
+      },
+      "question": {
+        "positive": 20,
+        "negative": 10,
+        "tied": 0,
+        "p_two_sided": 0.09873714670538902
+      },
+      "total": {
+        "positive": 36,
+        "negative": 24,
+        "tied": 0,
+        "p_two_sided": 0.1550019040032606
+      }
+    },
+    "contrast": {
+      "facts": {
+        "positive": 17,
+        "negative": 13,
+        "tied": 0,
+        "p_two_sided": 0.584664711728692
+      },
+      "question": {
+        "positive": 21,
+        "negative": 9,
+        "tied": 0,
+        "p_two_sided": 0.04277394525706768
+      },
+      "total": {
+        "positive": 38,
+        "negative": 22,
+        "tied": 0,
+        "p_two_sided": 0.051893895928921435
+      }
+    },
+    "pythia-70m": {
+      "facts": {
+        "positive": 12,
+        "negative": 10,
+        "tied": 8,
+        "p_two_sided": 0.8318119049072266
+      },
+      "question": {
+        "positive": 11,
+        "negative": 6,
+        "tied": 13,
+        "p_two_sided": 0.332305908203125
+      },
+      "total": {
+        "positive": 23,
+        "negative": 16,
+        "tied": 21,
+        "p_two_sided": 0.3367836351899314
+      }
+    },
+    "smollm2-135m": {
+      "facts": {
+        "positive": 16,
+        "negative": 14,
+        "tied": 0,
+        "p_two_sided": 0.855535551905632
+      },
+      "question": {
+        "positive": 20,
+        "negative": 10,
+        "tied": 0,
+        "p_two_sided": 0.09873714670538902
+      },
+      "total": {
+        "positive": 36,
+        "negative": 24,
+        "tied": 0,
+        "p_two_sided": 0.1550019040032606
+      }
+    },
+    "qwen35-4b": {
+      "facts": {
+        "positive": 30,
+        "negative": 0,
+        "tied": 0,
+        "p_two_sided": 1.862645149230957e-09
+      },
+      "question": {
+        "positive": 30,
+        "negative": 0,
+        "tied": 0,
+        "p_two_sided": 1.862645149230957e-09
+      },
+      "total": {
+        "positive": 60,
+        "negative": 0,
+        "tied": 0,
+        "p_two_sided": 1.734723475976807e-18
+      }
+    }
+  }
+}

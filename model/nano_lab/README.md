@@ -1,5 +1,9 @@
 # Nano supervised training study
 
+The later [standalone reading study](READING.md) uses the same encoding
+and scheduling tools to compare answer supervision with an additional
+loss for confusing two answers from the same passage.
+
 This experiment measures how much time Nano can save when only the answers
 and their end tokens receive direct loss. The [plan](PLAN.md) fixes the
 comparison, including the quality thresholds. The [results](RESULTS.md)

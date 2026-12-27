@@ -1,0 +1,31 @@
+{
+  "fit": "034050445dca35f63266824d375bd1bbf758375da8f7a5fac6ccc63bc1b9b03b",
+  "code": "8b2435686d4a38853ad933a1f8d6931dfb3a91a632c940b317d4ee131e16f601",
+  "audit": "0a49f4ba76a83eee5f53232db85685c7b883272ec17a4a02cc9fe07be5200529",
+  "results": {
+    "nano-2.8": {
+      "pairs": 1888,
+      "correct": 1899,
+      "ties": 0,
+      "both": 43,
+      "direction": 1040,
+      "mean_ranking_loss": 1.465447
+    },
+    "copy": {
+      "pairs": 1888,
+      "correct": 1916,
+      "ties": 0,
+      "both": 53,
+      "direction": 1079,
+      "mean_ranking_loss": 1.279997
+    },
+    "contrast": {
+      "pairs": 1888,
+      "correct": 1918,
+      "ties": 0,
+      "both": 70,
+      "direction": 1072,
+      "mean_ranking_loss": 1.130575
+    }
+  }
+}
