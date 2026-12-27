@@ -1,0 +1,122 @@
+{
+  "identity": {
+    "candidate": "nano-3.2r",
+    "score_key": "nano-3.2",
+    "files": {
+      "evals/nano32_confirm_read.py": "29373fefa60a1d44a9006a01dada242f0af7c73f3c941fcf8b9bca7fd9794583",
+      "evals/nano32_confirm_worker.py": "1a5082cff66a86bf4e9cfb96aa92c0fd61937681f5270082bb5704b7caf87b34",
+      "evals/nano32_reading.py": "6819f92b0c1fc0af3b589678b5f2406678b0f5874358114b81aa84051d6eb32a",
+      "evals/nano32_reader.py": "d4b52af8efa6ba6ac0fa0ec29ef109e0c15e8dffffb96cade5a6ee0a09a40dbf",
+      "evals/nano31_reading.py": "678b46e580c14f1ba307228082ef9c4bde050bd8296ec1a5d6e8d1d752820bd0",
+      "evals/nano31_reader.py": "7aa08baeb4687a0402889f34e96b630293ad8811e83b1dfb2aaf745ee9bade90",
+      "evals/nano30_reading.py": "b4dbed858df4c00d89b3c62ef7403a08038fed0713e5b6ec68d34766c4fa46c3",
+      "model/nano32/conservative.py": "93fd70595eb69fa19bc3a1a3bded8e0259f33951c3603ead686aaa8f30fdb1fe",
+      "evals/nano32_confirm_blind.py": "76b467db72d778c6cc5bd064bd08154fbcaffb2198fcb3d1833f962f8c4b463f",
+      "evals/reading_collect.py": "9e5997a62f0db7306d4e8ce319c084655cae31b8b2925c9694a2fa40eba9a772",
+      "evals/reading_cases.py": "a86cfb434fbd666ec38e8c73abdae36da4a06a8f5e1c65ba483bb8a92d76ae4b",
+      "evals/reading_worker.py": "2e9b543c0830b5d7bdab607ac198548f0c0518cab3aa804fad78365f4b7985a9",
+      "evals/reading_scores.py": "492c4bb8ab28d0fd69faaa1e26a1c3bd33ce19090d8f6c60321caed0475346d9",
+      "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "evals/public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+      "evals/public.py": "aa21b32610298a19670ee7d71eabbaef1781b756eb4ec774ea0b36beedfb37e6",
+      "model/nano32/retention_candidate.json": "2349c51eec99aa4d4feec9db51e4cb099f5cfc3cb81d63731ceeeb9d974839e4",
+      "evals/nano31_reading.json": "1ae57a8bc012d429b348560dcafc1863f85e1dae679e9004834943599f7bae9a",
+      "evals/nano31_reading_first.json": "6e2d7295f4bd8613e6566f270e3a778f7e998bd25837e829a67b0fe941430f9c",
+      "evals/reading_peers.py": "29fd883e365737fc414807792240aeea1d2a2dfe3888d975d785f365481c10aa",
+      "evals/nano29_peers.py": "d4131523695df92d33a83eed31b98f8891976f9c73ef9905951d3668e81f6a61",
+      "evals/nano29_peers.json": "af2c3d2ee3c236aef8ed0f8173759ae998bb4cf5b503903c38b3e638d613c65f",
+      "axiom_models.py": "d204f787230d986c8e0781808236b75e6be50a071cc691c62517b8c82ae15286"
+    },
+    "weights": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+    "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f",
+    "base": {
+      "parent": "2f3eecf6db5e682be689b099038c84a395488fa66ebc2729372a2551b4c27575",
+      "weights": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f"
+    },
+    "tasks": "f497a42dfb99933a989d6e0cba09cfa6a46d1b3844fd6c6f062021cd7a675333",
+    "cap": 32,
+    "context": 2048,
+    "decoding": "greedy"
+  },
+  "runs": {
+    "nano-3.2r": "290bd4c55db3649ba79da23e347af82f3ad7d9bf9ec3537b2e21a2dd549c5b83",
+    "nano-3.1": "02b6f0c31fd43ddf935a6db237839fbda30edb5c35c44d5059874f52f6901cac",
+    "pythia-70m": "56d25d53985239a9515aa1de175373606780faa11a95d8948eb4ef0109a1da66",
+    "smollm2-135m": "74ce1a623158da5b2fc152bb8cc66be6fabdc00db889bd88f14094f463df9d96",
+    "qwen35-4b": "b9acc7752704e730328aa70cb2a362b5df4cc8782dd03abf9d8047ef1ce5a2b6"
+  },
+  "models": {
+    "nano-3.2r": {
+      "weights": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+      "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f"
+    },
+    "nano-3.1": {
+      "weights": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f",
+      "parent": "2f3eecf6db5e682be689b099038c84a395488fa66ebc2729372a2551b4c27575"
+    },
+    "pythia-70m": {
+      "repo": "EleutherAI/pythia-70m",
+      "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+      "params": 70426624,
+      "source_dtype": "float16",
+      "files": {
+        "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+        "model.safetensors": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+        "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+        "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      },
+      "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "precision": "fp16",
+      "context": 2048,
+      "max_tokens": 32,
+      "device": "gpu",
+      "decoding": "greedy",
+      "format": "plain",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "choice_prefix": " "
+    },
+    "smollm2-135m": {
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "params": 134515008,
+      "source_dtype": "bfloat16",
+      "files": {
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+      },
+      "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "precision": "fp16",
+      "context": 2048,
+      "max_tokens": 32,
+      "device": "gpu",
+      "decoding": "greedy",
+      "format": "plain",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "choice_prefix": " "
+    },
+    "qwen35-4b": {
+      "repo": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+      "precision": "4bit",
+      "format": "chat",
+      "enable_thinking": false,
+      "transformers": "5.27.1",
+      "choice_prefix": "",
+      "context": 2048,
+      "max_tokens": 32,
+      "decoding": "greedy",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "tokenizers": "0.23.3"
+    }
+  }
+}

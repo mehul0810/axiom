@@ -1,0 +1,177 @@
+{
+  "files": {
+    "evals/nano32_report.py": "5a628cdc5fe96e9a4a24fade573db098e72d80fda94111494ed626779642e686",
+    "model/nano32/PLAN.md": "d857767cf7bb5a82cb85a05199c9d0464a05c70dcb3a19278a6e159835a8a4e1",
+    "model/nano32/data.json": "ada33eab6829c088212b1890c7a8a843cfc974480c5879870f449ec5fd801cce",
+    "model/nano32/RECOVERY.md": "617a4aee09178221c7eca384867cea4ca371ecddd9df92cd65e8dceca77f47b2",
+    "model/nano32/recovery_inputs.json": "64308182b2b3fba09c9bd06acc7ae9d7c375cd07a425caa53c8df62dc82e9ae4",
+    "model/nano32/retention_candidate.json": "2349c51eec99aa4d4feec9db51e4cb099f5cfc3cb81d63731ceeeb9d974839e4",
+    "evals/nano32_confirm_tasks_first.json": "34af7fc0691887702f8d8edc74a957f5a0ec0016d970d14397cea2024b18d625",
+    "evals/nano32_confirm_tasks.json": "c1707ebdf5bbacfb73b9d620c1f1549b76abb767630a481b6edd56d0e464afd7",
+    "evals/nano32_confirm_read_first.json": "25ebd364a8da1d227ec0e04cdbfaa8e017a6f412c7e4eeb659a8bd6490bd058e",
+    "evals/nano32_confirm_read.json": "c0cb64b215d6a9462e3c98c763a7283eec0a3596faf35ce3c8b5068baa5aac6b",
+    "evals/nano32_confirm_replay.json": "132a19791afe40b6a0cc020cbc84b713913a30deb7fe4c10968ef39542fdc764",
+    "evals/nano32_confirm_regression.json": "a130bfb3e4869f5d4daed3d5104b234605f7b8d7cf18ad6dfa3130d20e79152d"
+  },
+  "candidate": "nano-3.2r",
+  "weights": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+  "matrix": {
+    "nano-3.1": {
+      "public": 1,
+      "reading": 12,
+      "pairs": 2,
+      "ranked": 22,
+      "without": 19,
+      "specification": 0,
+      "email": 0,
+      "both": 0
+    },
+    "nano-3.2r": {
+      "public": 1,
+      "reading": 14,
+      "pairs": 3,
+      "ranked": 27,
+      "without": 12,
+      "specification": 0,
+      "email": 0,
+      "both": 0
+    },
+    "pythia-70m": {
+      "public": 0,
+      "reading": 0,
+      "pairs": 0,
+      "ranked": 16,
+      "without": 22,
+      "specification": 0,
+      "email": 0,
+      "both": 0
+    },
+    "smollm2-135m": {
+      "public": 4,
+      "reading": 0,
+      "pairs": 0,
+      "ranked": 27,
+      "without": 23,
+      "specification": 0,
+      "email": 0,
+      "both": 0
+    },
+    "qwen35-4b": {
+      "public": 91,
+      "reading": 60,
+      "pairs": 24,
+      "ranked": 63,
+      "without": 19,
+      "specification": 18,
+      "email": 24,
+      "both": 18
+    }
+  },
+  "repeated": {
+    "nano-3.1": 93,
+    "gains": 1,
+    "losses": 0,
+    "nano-3.2r": 94
+  },
+  "lost": {
+    "fresh_exact": 0,
+    "fresh_ranked": 0,
+    "original_boundary_exact": 0,
+    "original_boundary_ranked": 0,
+    "structured_exact": 0,
+    "structured_ranked": 0,
+    "structured_original_exact": 0,
+    "structured_original_ranked": 0,
+    "previous_exact": 0,
+    "previous_ranked": 0,
+    "previous_original_exact": 0,
+    "previous_original_ranked": 0,
+    "retention_exact": 0,
+    "retention_ranked": 0,
+    "code30": 0,
+    "reason30": 0,
+    "route30": 0,
+    "arithmetic30": 0,
+    "code31": 0,
+    "one31": 0,
+    "two31": 0,
+    "arithmetic31": 0,
+    "code31_extra": 0,
+    "familiar_operations": 0,
+    "familiar_prompt": 0,
+    "familiar_operations_extra": 0,
+    "familiar_prompt_extra": 0,
+    "generated": 0,
+    "sequences": 2
+  },
+  "checks": {
+    "reading": false,
+    "complete_pairs": true,
+    "reading_styles": true,
+    "coding": false,
+    "coding_styles": true,
+    "no_losses": false,
+    "prose": true
+  },
+  "eligible": false,
+  "reading": {
+    "passage_first": {
+      "counts": {
+        "nano-3.1": 5,
+        "nano-3.2r": 5
+      },
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "question_first": {
+      "counts": {
+        "nano-3.1": 7,
+        "nano-3.2r": 9
+      },
+      "interval": [
+        -5.0,
+        17.5
+      ]
+    },
+    "facts": {
+      "counts": {
+        "nano-3.1": 4,
+        "nano-3.2r": 6
+      },
+      "interval": [
+        0.0,
+        15.0
+      ]
+    },
+    "question": {
+      "counts": {
+        "nano-3.1": 8,
+        "nano-3.2r": 8
+      },
+      "interval": [
+        -7.5,
+        7.5
+      ]
+    }
+  },
+  "exact": {
+    "gains": 3,
+    "losses": 1,
+    "delta_pp": 2.5,
+    "ci95_pp": [
+      -2.5,
+      8.75
+    ],
+    "pairs": {
+      "gains": 1,
+      "losses": 0,
+      "delta_pp": 2.5,
+      "ci95_pp": [
+        0.0,
+        7.5
+      ]
+    }
+  }
+}

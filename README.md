@@ -163,6 +163,12 @@ correctly, up from 10. Both models missed all 24 new Python tasks under
 the primary wording. The [five-model comparison](model/nano31/RESULTS.md)
 records the lost prior successes that prevented adoption.
 
+[Nano 3.2](model/nano32/README.md) tests two independently trained updates
+to 3.1. On fresh stories the retention trial improved four-choice ranking
+from 22 to 27 out of 80. Free answers rose from 12 to 14 with an uncertain
+gain. It lost two previously correct logic sequences. Neither trial met
+the [adoption requirements](model/nano32/RESULTS.md).
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

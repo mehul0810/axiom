@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "candidate": "nano-3.2r",
+    "score_key": "nano-3.2",
+    "model": {
+      "weights": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+      "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f"
+    },
+    "files": {
+      "evals/nano32_confirm_replay.py": "0604248603936b5ebcdba2e3af648ae7f9150110edfd812246c54e33432a0332",
+      "evals/nano32_confirm_replay_worker.py": "4c7d763c2a70a71fb38424df632a7dcce6852b29cd00eed0165f853c6005f2a0",
+      "evals/nano32_replay.py": "6d3aa7622b39a615db4458a60b7fde300edcacedf21bda5318994612b8fb4695",
+      "model/nano32/conservative.py": "93fd70595eb69fa19bc3a1a3bded8e0259f33951c3603ead686aaa8f30fdb1fe",
+      "model/nano32/retention_candidate.json": "2349c51eec99aa4d4feec9db51e4cb099f5cfc3cb81d63731ceeeb9d974839e4",
+      "evals/nano31_replay.json": "9637b51e7c6b4c9e526f6b597015b4bcc0a66010de6c34697604671294c17fe5",
+      "evals/nano31_regression.json": "bf7ad5becd85728ddb8b054eca40c0763ad359cd7d347bfbcfe0e2372ef10cae"
+    },
+    "packet": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "cfca1f8a00dfb95dec90fdc189aa947ed4420654523697af2ecdffcb11a1c154",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tasks": "d28bb77cc1d9e27b7d2e1a86a47569c37ffa6e91823e71f1adb10a1a9013c129"
+  },
+  "runs": {
+    "generation": "90f6e6f0583c8612b1d9c28e0b39a9659e695120c29b70e8a1307b11b2dc618a",
+    "retention": "a45f73ef35326b961f5cec35827ed836a2b6d1e32d1ae540ae92e4f9973925bf"
+  }
+}

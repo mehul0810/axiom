@@ -1,0 +1,55 @@
+{
+  "files": {
+    "evals/nano32_phrasing.py": "28a8f7ce54bbfe182410ef3496dab1cdd4c99258e42f7dee4cb8c8641caa03d2",
+    "evals/nano32_confirm_activity.py": "8458663793a4deac8da399c9b0bd4d2e043b2de73dc104f0b7850851e75b592a",
+    "evals/nano32_confirm_read_first.json": "25ebd364a8da1d227ec0e04cdbfaa8e017a6f412c7e4eeb659a8bd6490bd058e",
+    "evals/nano32_confirm_read.json": "c0cb64b215d6a9462e3c98c763a7283eec0a3596faf35ce3c8b5068baa5aac6b",
+    "model/nano32/retention_candidate.json": "2349c51eec99aa4d4feec9db51e4cb099f5cfc3cb81d63731ceeeb9d974839e4",
+    "model/nano32/recovery_inputs.json": "64308182b2b3fba09c9bd06acc7ae9d7c375cd07a425caa53c8df62dc82e9ae4"
+  },
+  "prompts": "42e65f12080c4250ded1bb43dc043052a5a905f247e017094ff06f509059a7de",
+  "responses": "5a5a6f249be8a26e1a6a85167487d0c1a84df03f5efc7aacaee5bbbed5d35027",
+  "scores": {
+    "nano-3.1": {
+      "original": 12,
+      "familiar": 13,
+      "gains": 7,
+      "losses": 6,
+      "original_pairs": 2,
+      "familiar_pairs": 1,
+      "ci95_pp": [
+        -7.5,
+        11.25
+      ]
+    },
+    "nano-3.2r": {
+      "original": 14,
+      "familiar": 23,
+      "gains": 15,
+      "losses": 6,
+      "original_pairs": 3,
+      "familiar_pairs": 5,
+      "ci95_pp": [
+        -1.25,
+        23.75
+      ]
+    }
+  },
+  "transitions": {
+    "active_to_active": {
+      "total": 17,
+      "gains": 5,
+      "losses": 1
+    },
+    "inactive_to_inactive": {
+      "total": 34,
+      "gains": 1,
+      "losses": 3
+    },
+    "inactive_to_active": {
+      "total": 29,
+      "gains": 9,
+      "losses": 2
+    }
+  }
+}

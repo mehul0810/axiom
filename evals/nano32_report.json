@@ -1,0 +1,176 @@
+{
+  "files": {
+    "evals/nano32_report.py": "5a628cdc5fe96e9a4a24fade573db098e72d80fda94111494ed626779642e686",
+    "model/nano32/PLAN.md": "d857767cf7bb5a82cb85a05199c9d0464a05c70dcb3a19278a6e159835a8a4e1",
+    "model/nano32/data.json": "ada33eab6829c088212b1890c7a8a843cfc974480c5879870f449ec5fd801cce",
+    "model/nano32/candidate.json": "312bb677f35aad0b7114befb475fb3ab2fcf4cbbf3e56d6e7601577687d899c8",
+    "model/nano32/fit.json": "af86aa86e4549cbf19ff8bce8a18073ede6bb7e1ee4f86756d5c0e4de46dcaea",
+    "evals/nano32_tasks_first.json": "d48487b345a0bbd8d72af344e93258b0c5445fd53919da206c1628c6203f42a3",
+    "evals/nano32_tasks.json": "2bef0dd27eb6326d71396517354ca488ff7530d5bcb775d0df36d58862970687",
+    "evals/nano32_reading_first.json": "a62355bfffff67b1a7d6b601f82c9f2a0d2913822b4c7c7a98763fa79d91496b",
+    "evals/nano32_reading.json": "f37941a974864187a6892d420f19b637141e0eb80f8fbcb7047bd47380753186",
+    "evals/nano32_replay.json": "263ff0dc78beedb46325dbf487d49039672fe15fdd15ce61f86d2cf3d766aa63",
+    "evals/nano32_regression.json": "0502a3150bf26cbf0cda86e04095a2137be1e7a100df376f7a82f05c75bbcc9a"
+  },
+  "candidate": "nano-3.2",
+  "weights": "f2d84552d178919fc2f619f6abd43c4993cf889413b1b332ee6844bbe83a0351",
+  "matrix": {
+    "nano-3.1": {
+      "public": 1,
+      "reading": 14,
+      "pairs": 2,
+      "ranked": 25,
+      "without": 20,
+      "contract": 0,
+      "request": 0,
+      "both": 0
+    },
+    "nano-3.2": {
+      "public": 0,
+      "reading": 16,
+      "pairs": 3,
+      "ranked": 26,
+      "without": 20,
+      "contract": 0,
+      "request": 1,
+      "both": 0
+    },
+    "pythia-70m": {
+      "public": 0,
+      "reading": 0,
+      "pairs": 0,
+      "ranked": 20,
+      "without": 18,
+      "contract": 0,
+      "request": 0,
+      "both": 0
+    },
+    "smollm2-135m": {
+      "public": 4,
+      "reading": 0,
+      "pairs": 0,
+      "ranked": 20,
+      "without": 19,
+      "contract": 0,
+      "request": 0,
+      "both": 0
+    },
+    "qwen35-4b": {
+      "public": 91,
+      "reading": 58,
+      "pairs": 26,
+      "ranked": 62,
+      "without": 23,
+      "contract": 24,
+      "request": 24,
+      "both": 24
+    }
+  },
+  "repeated": {
+    "nano-3.1": 93,
+    "nano-3.2": 87,
+    "gains": 0,
+    "losses": 6
+  },
+  "lost": {
+    "fresh_exact": 0,
+    "fresh_ranked": 0,
+    "original_boundary_exact": 0,
+    "original_boundary_ranked": 0,
+    "structured_exact": 0,
+    "structured_ranked": 0,
+    "structured_original_exact": 0,
+    "structured_original_ranked": 0,
+    "previous_exact": 0,
+    "previous_ranked": 0,
+    "previous_original_exact": 0,
+    "previous_original_ranked": 0,
+    "retention_exact": 0,
+    "retention_ranked": 0,
+    "code30": 13,
+    "reason30": 0,
+    "route30": 0,
+    "arithmetic30": 0,
+    "code31": 0,
+    "one31": 0,
+    "two31": 0,
+    "arithmetic31": 0,
+    "code31_extra": 0,
+    "familiar_operations": 19,
+    "familiar_prompt": 21,
+    "familiar_operations_extra": 19,
+    "familiar_prompt_extra": 21,
+    "generated": 6,
+    "sequences": 34
+  },
+  "checks": {
+    "reading": false,
+    "complete_pairs": true,
+    "reading_styles": true,
+    "coding": false,
+    "coding_styles": true,
+    "no_losses": false,
+    "prose": true
+  },
+  "eligible": false,
+  "reading": {
+    "passage_first": {
+      "counts": {
+        "nano-3.1": 5,
+        "nano-3.2": 5
+      },
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "question_first": {
+      "counts": {
+        "nano-3.1": 9,
+        "nano-3.2": 11
+      },
+      "interval": [
+        0.0,
+        15.0
+      ]
+    },
+    "facts": {
+      "counts": {
+        "nano-3.1": 10,
+        "nano-3.2": 12
+      },
+      "interval": [
+        0.0,
+        15.0
+      ]
+    },
+    "question": {
+      "counts": {
+        "nano-3.1": 4,
+        "nano-3.2": 4
+      },
+      "interval": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "exact": {
+    "gains": 2,
+    "losses": 0,
+    "delta_pp": 2.5,
+    "ci95_pp": [
+      0.0,
+      7.5
+    ],
+    "pairs": {
+      "gains": 1,
+      "losses": 0,
+      "delta_pp": 2.5,
+      "ci95_pp": [
+        0.0,
+        7.5
+      ]
+    }
+  }
+}

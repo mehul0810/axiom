@@ -1,0 +1,357 @@
+{
+  "candidate": "nano-3.2r",
+  "score_key": "nano-3.2",
+  "style_slots": {
+    "contract": "specification",
+    "request": "email"
+  },
+  "first": "34af7fc0691887702f8d8edc74a957f5a0ec0016d970d14397cea2024b18d625",
+  "verdicts": "49e003a1777c688360968f0206c5eb26422a4cf8e512b91e3823f21a682d0460",
+  "positive_controls": 48,
+  "retention_controls": 168,
+  "scores": {
+    "contract": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 0,
+        "nano-3.2": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 18
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "request": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 0,
+        "nano-3.2": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 24
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "both": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 0,
+        "nano-3.2": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 18
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "code": {
+      "total": 48,
+      "counts": {
+        "nano-3.1": 0,
+        "nano-3.2": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 42
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "retention": {
+    "code30": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 13,
+        "nano-3.2": 13
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "reason30": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 2,
+        "nano-3.2": 2
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "route30": {
+      "total": 12,
+      "counts": {
+        "nano-3.1": 2,
+        "nano-3.2": 2
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "arithmetic30": {
+      "total": 12,
+      "counts": {
+        "nano-3.1": 0,
+        "nano-3.2": 0
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "code31": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 0,
+        "nano-3.2": 0
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "one31": {
+      "total": 12,
+      "counts": {
+        "nano-3.1": 10,
+        "nano-3.2": 10
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "two31": {
+      "total": 12,
+      "counts": {
+        "nano-3.1": 4,
+        "nano-3.2": 4
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "arithmetic31": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 14,
+        "nano-3.2": 14
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "familiar_operations": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 19,
+        "nano-3.2": 19
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "familiar_prompt": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 21,
+        "nano-3.2": 21
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "code31_extra": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 0,
+        "nano-3.2": 0
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "familiar_operations_extra": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 19,
+        "nano-3.2": 19
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "familiar_prompt_extra": {
+      "total": 24,
+      "counts": {
+        "nano-3.1": 21,
+        "nano-3.2": 21
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "code_status": {
+    "nano-3.1": {
+      "failed": 6,
+      "rejected": 42
+    },
+    "nano-3.2": {
+      "failed": 7,
+      "rejected": 41
+    },
+    "pythia-70m": {
+      "rejected": 48
+    },
+    "smollm2-135m": {
+      "rejected": 48
+    },
+    "qwen35-4b": {
+      "passed": 42,
+      "failed": 5,
+      "rejected": 1
+    }
+  }
+}

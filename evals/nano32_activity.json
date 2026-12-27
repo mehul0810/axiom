@@ -1,0 +1,127 @@
+{
+  "files": {
+    "evals/nano32_activity.py": "057eb26e521ca4def2606a636323e545c6d0a6d9a135541a2671295335e02a41",
+    "model/nano32/candidate.json": "312bb677f35aad0b7114befb475fb3ab2fcf4cbbf3e56d6e7601577687d899c8",
+    "evals/nano32_reading_first.json": "a62355bfffff67b1a7d6b601f82c9f2a0d2913822b4c7c7a98763fa79d91496b",
+    "evals/nano32_tasks_first.json": "d48487b345a0bbd8d72af344e93258b0c5445fd53919da206c1628c6203f42a3",
+    "evals/nano32_regression.json": "0502a3150bf26cbf0cda86e04095a2137be1e7a100df376f7a82f05c75bbcc9a"
+  },
+  "prompts": "51addd695ca8ba2ebcbef9101297715116c1b1fe1f0022d7e5f1a34cfd8549ad",
+  "checked": {
+    "length": 21,
+    "counts": {
+      "total": 75764907,
+      "trained": 778791
+    }
+  },
+  "results": {
+    "fresh": {
+      "total": 80,
+      "active": 0,
+      "strong": 0,
+      "long": 0
+    },
+    "structured": {
+      "total": 48,
+      "active": 0,
+      "strong": 0,
+      "long": 0
+    },
+    "previous": {
+      "total": 80,
+      "active": 0,
+      "strong": 0,
+      "long": 0
+    },
+    "retention": {
+      "total": 120,
+      "active": 0,
+      "strong": 0,
+      "long": 0
+    },
+    "question_first": {
+      "total": 40,
+      "active": 2,
+      "strong": 2,
+      "long": 0
+    },
+    "passage_first": {
+      "total": 40,
+      "active": 1,
+      "strong": 1,
+      "long": 0
+    },
+    "contract": {
+      "total": 24,
+      "active": 0,
+      "strong": 0,
+      "long": 0
+    },
+    "request": {
+      "total": 24,
+      "active": 24,
+      "strong": 24,
+      "long": 0
+    },
+    "familiar_operations": {
+      "total": 24,
+      "active": 24,
+      "strong": 24,
+      "long": 0
+    },
+    "familiar_prompt": {
+      "total": 24,
+      "active": 24,
+      "strong": 23,
+      "long": 0
+    },
+    "code31": {
+      "total": 24,
+      "active": 24,
+      "strong": 24,
+      "long": 0
+    },
+    "one31": {
+      "total": 12,
+      "active": 0,
+      "strong": 0,
+      "long": 0
+    },
+    "two31": {
+      "total": 12,
+      "active": 0,
+      "strong": 0,
+      "long": 0
+    },
+    "code30": {
+      "total": 24,
+      "active": 24,
+      "strong": 24,
+      "long": 0
+    },
+    "reason30": {
+      "total": 24,
+      "active": 0,
+      "strong": 0,
+      "long": 0
+    }
+  },
+  "sequences": {
+    "familiar": {
+      "total": 1792,
+      "active": 22,
+      "strong": 21,
+      "long": 0,
+      "losses": 22,
+      "active_losses": 22
+    },
+    "earlier": {
+      "total": 384,
+      "active": 12,
+      "strong": 12,
+      "long": 0,
+      "losses": 12,
+      "active_losses": 12
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "curve": [
+    {
+      "epoch": 1,
+      "steps": 486,
+      "loss": 1.0870257269837926,
+      "targets": 63316
+    },
+    {
+      "epoch": 2,
+      "steps": 972,
+      "loss": 0.25892914961705343,
+      "targets": 126632
+    },
+    {
+      "epoch": 3,
+      "steps": 1458,
+      "loss": 0.15075677845007796,
+      "targets": 189948
+    },
+    {
+      "epoch": 4,
+      "steps": 1944,
+      "loss": 0.10465879755340106,
+      "targets": 253264
+    },
+    {
+      "epoch": 5,
+      "steps": 2430,
+      "loss": 0.07228492212783649,
+      "targets": 316580
+    },
+    {
+      "epoch": 6,
+      "steps": 2916,
+      "loss": 0.05363319061355004,
+      "targets": 379896
+    },
+    {
+      "epoch": 7,
+      "steps": 3402,
+      "loss": 0.04159219401173007,
+      "targets": 443212
+    },
+    {
+      "epoch": 8,
+      "steps": 3888,
+      "loss": 0.03352785085827633,
+      "targets": 506528
+    }
+  ],
+  "order": "b88b0a7b06d277b603c9b06d7182082e18ae68774224c279c9af799158cba5bf",
+  "seconds": 51.08059504197445,
+  "peak_mlx_bytes": 1395201196,
+  "weights": "f2d84552d178919fc2f619f6abd43c4993cf889413b1b332ee6844bbe83a0351",
+  "bytes": 3118076,
+  "verified": {
+    "length": 21,
+    "counts": {
+      "total": 75764907,
+      "trained": 778791
+    }
+  },
+  "symbols": [
+    7,
+    8,
+    12,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    25,
+    58,
+    60,
+    198,
+    220,
+    257,
+    279,
+    290,
+    309,
+    315,
+    346,
+    393,
+    630,
+    725,
+    791,
+    1500,
+    1516,
+    1631,
+    2255,
+    2705,
+    2858,
+    3638,
+    4342,
+    6090,
+    7874,
+    9845,
+    9907,
+    15643
+  ],
+  "identity": {
+    "files": {
+      "model/nano32/train.py": "ca9f0dbde0beb3e62c00e3ce44c8e76533824bbb1855fe51b4112dafb87f142e",
+      "model/nano32/data.json": "ada33eab6829c088212b1890c7a8a843cfc974480c5879870f449ec5fd801cce",
+      "model/nano32/PLAN.md": "d857767cf7bb5a82cb85a05199c9d0464a05c70dcb3a19278a6e159835a8a4e1",
+      "model/nano31/candidate.json": "dec71c28c31bef45a6e0b3a86a7a3f18113553e6444825c275d8cb81da236f98",
+      "model/nano32/network.py": "e62dfb61474848b78dc648e36bf5866a6a6442bad51fda3abe4fabcec08790cb",
+      "model/nano31/train.py": "595f9d62dd58a27f85b6cf958aaebf2086c3e3b6854dd68451aab2255f773d53",
+      "model/nano_lab/budget.py": "16c77a1220f5c72fded81af8ea020a0ab2025505622658ece74232380dc31f5f",
+      "model/nano/engine.py": "d42a1a97ea466fc6ef205dc7ad9a4aba67b6b17c355525754dbcd910c2bd9c2a"
+    },
+    "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f",
+    "trunk": "2f3eecf6db5e682be689b099038c84a395488fa66ebc2729372a2551b4c27575",
+    "batch": 32,
+    "epochs": 8,
+    "peak": 0.001,
+    "seed": 3201,
+    "mlx": "0.33.0"
+  }
+}
