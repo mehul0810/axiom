@@ -182,6 +182,13 @@ but none under the alternate wording. Both lost prior successes.
 The [comparison and diagnostics](model/nano34/RESULTS.md) explain why
 the installed model stays unchanged.
 
+[Nano 3.5](model/nano35/README.md) adds masked word training on
+natural passages and a shared encoder for reading and Python. On
+new stories it answered 12/20 literal questions correctly, up from
+3/20 for 3.4. Reasoning fell from 11/60 to 9/60, public results
+stayed at 1/143 and some earlier successes were lost. The
+[five-model comparison](model/nano35/RESULTS.md) keeps 3.5 experimental.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "evals/nano35_tasks_first.json": "c5011358db3ac954c1a73db3f5fb4f7ab472ae141fda13a4e64bfcbf7634692a",
+    "evals/nano35_tasks.json": "bec1c738532c60ca8a1695c261830ecaf26b958b743fd03432f660cdc6a3547a",
+    "evals/nano35_replay.json": "8b225e6a6750d16d9922d33840333683f41cc74baf513896862e0cb6a2f5f1f5",
+    "evals/nano35_regression.json": "98801895cc3b7c5fa2670b121f68f7a96e65a2862ebb23e82b31d0571131f351",
+    "evals/nano35_report.json": "1613df6c6a7352e79c78ca19a0a8e52cf94e73fc2ec7ee5198e85a87122fca3b",
+    "evals/nano35_repeat.py": "ae628517e5ee4ac68681c035505565715e481bd1209b52d79c56d41c99a81e2a",
+    "evals/nano35_cli.py": "d517c750f00872fea060ee3aa8874792686e0bc8781a7445f1498e15098b9fef"
+  },
+  "original": {
+    "report": "9d142714b3a87486decf859e9e14f5b180cee49ce379b9526a96d75f35860d60",
+    "inputs": {
+      "nano35_tasks_first.json": "5a41905e0ae16cbce30cc8d19d3ebbfe405f7841b6a8bb6a69d588978af881b1",
+      "nano35_tasks.json": "d6d6277586d2eb9d97db4ebc3de149f31fe46d25b94e30c908789663bd716f8c",
+      "nano35_replay.json": "194c35f9f33c01f2afb4f70462b0597e2f08ed8e8678fe6e7b593cbe548e642a",
+      "nano35_regression.json": "46184d79423721b31e2e2696b62e30caac16a97ac601233e4cdac44414e72723",
+      "nano35_report.json": "9d142714b3a87486decf859e9e14f5b180cee49ce379b9526a96d75f35860d60"
+    }
+  },
+  "exercises": 192,
+  "generated": 743,
+  "prose": {
+    "rows": 331,
+    "changed": 1,
+    "max_absolute": 6.103515625e-05,
+    "first": 6.520839439320677,
+    "second": 6.520839437635415
+  },
+  "sequences": 2176,
+  "matched": false
+}

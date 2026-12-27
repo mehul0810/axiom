@@ -1,0 +1,48 @@
+{
+  "repeats": 6,
+  "embedding": {
+    "leaves": 1,
+    "changed": 1,
+    "distinct": 6
+  },
+  "other": {
+    "leaves": 40,
+    "changed": 0,
+    "distinct": 1
+  },
+  "gather": {
+    "repeated": {
+      "leaves": 1,
+      "changed": 1,
+      "distinct": 6
+    },
+    "unique": {
+      "leaves": 1,
+      "changed": 0,
+      "distinct": 1
+    }
+  },
+  "inputs": {
+    "initial": "b384a8edb50c3127cd134290f44c0c9be6f109da558381bd861ccd33cf499a17",
+    "batch": [
+      "5acf02832b6c60cad7a3c1f6f896ce967abe4501aeb329db0f03409c261db2cc",
+      "643c198f23e7d82b3072babf3267698c7eb6bb54519cfbe94686ab01bd559324",
+      "b4459427143f2f54717cbeafe7d68dcf1cccf997f2a880163d5a7b6406a40a32"
+    ],
+    "table": "111cea4d0f21f44bdae7a6f1411f07babfa45eab8cb3a8d4fe227fa37c395a49",
+    "upstream": "50229a373da7f2afc558828ca296d68e273133c342b88863a6b71e579cce2a6d",
+    "repeated": "60fadb98cec5d1e864d92313140fd43997478a024749d61cd86cad5559d7f159",
+    "unique": "86a7f3999d2e85d909aad3a2ac1c2b7204eefd5714e589591886fdfb8efda86c"
+  },
+  "files": {
+    "evals/nano35_stability.py": "0aac7caa2c040aeffac2b9e6254d62299b8c725c35913f20dfcfd3f092c5bc57",
+    "model/nano35/data.json": "3f31294add6a6add157909e8f689fdf8f0ffbb622179c8182c7fbd7bca975a07",
+    "model/nano35/fit.json": "40194254234c265af2baacacc6185b2a7a2318b23aee0f6c9cb861ee43057806",
+    "model/nano35/train.py": "17e1e4d73ab892b9a9a70b8418f86c50f46f607cb850fbf93c76ca178d17204d",
+    "model/nano35/network.py": "cd3e442eb1339441dd7185df1025fc65c6357f28125b5d7edb1305bb3f3dcdbd",
+    "model/nano32/network.py": "e62dfb61474848b78dc648e36bf5866a6a6442bad51fda3abe4fabcec08790cb",
+    "model/nano35/batches.py": "656ddd83f794cc1b564aacbc8b3da59085bae400871f31bb8948b7f14a831f82",
+    "model/nano35/features.py": "429a8f3e28f58f224fd5fbf89abafae1c645b7af9c215d096fe994d640c6d73a",
+    "model/nano_lab/budget.py": "16c77a1220f5c72fded81af8ea020a0ab2025505622658ece74232380dc31f5f"
+  }
+}

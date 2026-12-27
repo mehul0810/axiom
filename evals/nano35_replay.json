@@ -1,0 +1,42 @@
+{
+  "identity": {
+    "candidate": "nano-3.5",
+    "baseline": "nano-3.4",
+    "model": {
+      "weights": "9596312924052fdfdea990a5ed35f223fa1a6d717a49852b49ca01661eb48145",
+      "parent": "100d36b2ad46efd22a78fee989840b1900b1ae97077df5b8884fc37bd34d1324"
+    },
+    "packet": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "cfca1f8a00dfb95dec90fdc189aa947ed4420654523697af2ecdffcb11a1c154",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tasks": "d28bb77cc1d9e27b7d2e1a86a47569c37ffa6e91823e71f1adb10a1a9013c129",
+    "files": {
+      "evals/nano35_worker.py": "552f0e83d09ba067d928167173f21a33eec9826717cdeefc29fc64b494611cc5",
+      "evals/nano31_replay_worker.py": "ca680bff782a91f67ebcecdc4fd84fb365be2fb9241fee3ecdb8f0d8386e4193",
+      "evals/nano34_recovery_worker.py": "68c7b64a96e27c93a039f50c606b94cb293c60d55d1bf8d637e1a6c1a3c6368c",
+      "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "model/nano35/runtime.py": "e5a8dfa0e06faa4a947fc4af6293d175ec11ddeb256ba6a1b8b3a9888f27bded",
+      "model/nano35/candidate.json": "f3364d6bdb9359c6e9fb43669557bc630c1327bfa6dc584d0f0573eabf001454",
+      "model/nano35/data.json": "3f31294add6a6add157909e8f689fdf8f0ffbb622179c8182c7fbd7bca975a07",
+      "model/nano35/PLAN.md": "3a5de3c93b5cbab40d6f990c74615cb9266cdb05c7e60903e3bd31d54792f569",
+      "evals/nano35_replay.py": "04e4b2cada3f5f81b638f6317388886ad1dffc0f02f424ffe673a12d6d890347",
+      "evals/nano34_replay.json": "5c6846237128ebeaeab1f8daf532bed1711fdbb1f04c7e07ba00b5124dac4f4e",
+      "evals/nano34_regression.json": "b14b9280d9aa9b5a8c8db5e03450a2bf48889fb9e35846e00b46106a1956feeb",
+      "evals/nano34_replay.py": "98c2187488c4cc5c197de79b6ae35bde0ae7f2b316d98bbe292ab2c919c7a1a2",
+      "evals/nano32_replay.py": "6d3aa7622b39a615db4458a60b7fde300edcacedf21bda5318994612b8fb4695",
+      "evals/nano31_replay.py": "20ddd45d7af3fa00a2e1eac4415b7f20f869440185caaf9050511dc8d45056a1"
+    }
+  },
+  "runs": {
+    "generation": "e9a17ced8557b4ea04fd447b28c12b4844ec27dabe84cf435164aee942a2fda6",
+    "retention": "a2c8090ed2687a1e58788f75889824266a6099a62baf081f8955491257eca2b7"
+  }
+}

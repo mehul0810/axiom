@@ -1,0 +1,65 @@
+{
+  "identity": {
+    "candidate": "nano-3.5",
+    "baseline": "nano-3.4",
+    "models": {
+      "nano-3.4": {
+        "weights": "100d36b2ad46efd22a78fee989840b1900b1ae97077df5b8884fc37bd34d1324",
+        "parent": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+        "format": "roles"
+      },
+      "nano-3.5": {
+        "weights": "9596312924052fdfdea990a5ed35f223fa1a6d717a49852b49ca01661eb48145",
+        "parent": "100d36b2ad46efd22a78fee989840b1900b1ae97077df5b8884fc37bd34d1324",
+        "format": "roles"
+      },
+      "pythia-70m": {
+        "repo": "EleutherAI/pythia-70m",
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "smollm2-135m": {
+        "repo": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "qwen35-4b": {
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+        "precision": "4bit",
+        "format": "chat",
+        "enable_thinking": false
+      }
+    },
+    "cap": 96,
+    "context": 2048,
+    "decoding": "greedy",
+    "styles": [
+      "specification",
+      "email"
+    ],
+    "files": {
+      "evals/nano35_worker.py": "552f0e83d09ba067d928167173f21a33eec9826717cdeefc29fc64b494611cc5",
+      "evals/nano31_replay_worker.py": "ca680bff782a91f67ebcecdc4fd84fb365be2fb9241fee3ecdb8f0d8386e4193",
+      "evals/nano34_recovery_worker.py": "68c7b64a96e27c93a039f50c606b94cb293c60d55d1bf8d637e1a6c1a3c6368c",
+      "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "model/nano35/runtime.py": "e5a8dfa0e06faa4a947fc4af6293d175ec11ddeb256ba6a1b8b3a9888f27bded",
+      "model/nano35/candidate.json": "f3364d6bdb9359c6e9fb43669557bc630c1327bfa6dc584d0f0573eabf001454",
+      "model/nano35/data.json": "3f31294add6a6add157909e8f689fdf8f0ffbb622179c8182c7fbd7bca975a07",
+      "model/nano35/PLAN.md": "3a5de3c93b5cbab40d6f990c74615cb9266cdb05c7e60903e3bd31d54792f569",
+      "evals/nano35_tasks.py": "942d83dfe92d32228ad10046bdd1b1484bb2168233713dbd656bc6ead539c958",
+      "evals/nano34_tasks_first.json": "0fdb2f8f7b99b947a03d91ce42bf2c1193ad18092c9b172ee36832746ae713f5",
+      "evals/nano34_tasks.json": "b6f055cece5a47087b3c39e46430d23e7857e0ec4ff488ae5de6fa6e929b76bb",
+      "evals/nano34_tasks.py": "cb97f2ba549ff0a4e57c086d8f936fc388addb63137108092d84dd70c334a414",
+      "evals/nano33_tasks.py": "5587224f3dcc6a3814cba7db506f968aeeecb7c4031267665c3a0607032d6e18",
+      "evals/nano32_confirm_tasks.py": "4b4660aaba07dbc909fb77af61c9af07dc5206309813ea1d27a73c49aa5bbb4f",
+      "evals/nano30_tasks.py": "4484bc908e7e20adb97e6c1c314b9b6e7d6f0b3a6a2d4673ccb43c8a1d04efa9"
+    }
+  },
+  "prompts": "483765525beedf2d5733e6f196ec87d2664a58afe0aa7763a392494577c76335",
+  "answers": "95605de4c6d2a75a4978a143a0fb0667d0d42a17a5937f98f11c7d357d399f71"
+}

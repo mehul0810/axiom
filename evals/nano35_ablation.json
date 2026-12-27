@@ -1,0 +1,154 @@
+{
+  "files": {
+    "evals/nano35_ablation.py": "7d25fef2bbadf4341e5cb232efc0a9eaf23631447dc2d50b98e9d1b3aad08a2a",
+    "model/nano35/fit.json": "40194254234c265af2baacacc6185b2a7a2318b23aee0f6c9cb861ee43057806",
+    "model/nano35/candidate.json": "f3364d6bdb9359c6e9fb43669557bc630c1327bfa6dc584d0f0573eabf001454",
+    "model/nano35/data.json": "3f31294add6a6add157909e8f689fdf8f0ffbb622179c8182c7fbd7bca975a07",
+    "evals/nano35_reading_first.json": "382eaf85b402184609b3eebbc9ac1ac7034a78ade08ba673804bd7056a45e092",
+    "evals/nano35_reading.json": "9099a33e8cbddef5c28096b486a24e63db5937934331199fe4a9e1889cfbada8"
+  },
+  "titles": {
+    "train": 366,
+    "dev": 39
+  },
+  "supervised_schedule": {
+    "seconds": 161.90930379193742,
+    "order": "4def7855db163ce27a7552724dd10b9c09af233ef967b32c7acada3af3720f8f",
+    "curve": [
+      {
+        "epoch": 1,
+        "steps": 1071,
+        "loss": 1.276744699248653,
+        "positions": 3549796,
+        "token_targets": 404928,
+        "words": 30291,
+        "rehearsal": {
+          "total": 9400,
+          "errors": 17,
+          "positions": "d7d02ee1dd1b91cc9f6760709caa2fb06412bc5796fb191b28cfb099eb934e8b"
+        }
+      },
+      {
+        "epoch": 2,
+        "steps": 2142,
+        "loss": 0.38424091349058553,
+        "positions": 7099592,
+        "token_targets": 809856,
+        "words": 60582,
+        "rehearsal": {
+          "total": 9400,
+          "errors": 58,
+          "positions": "aa83b5d2c08b89294859ecf9d0738639b97b14baab927c7c29474c0081d93836"
+        }
+      },
+      {
+        "epoch": 3,
+        "steps": 3213,
+        "loss": 0.2533548682260344,
+        "positions": 10649388,
+        "token_targets": 1214784,
+        "words": 90873,
+        "rehearsal": {
+          "total": 9400,
+          "errors": 0,
+          "positions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      {
+        "epoch": 4,
+        "steps": 4284,
+        "loss": 0.13060523993061343,
+        "positions": 14199184,
+        "token_targets": 1619712,
+        "words": 121164,
+        "rehearsal": {
+          "total": 9400,
+          "errors": 1,
+          "positions": "54f4c1800edae43340e8d1a2fd020f471dbf950cc35f6e4d1e5060b55175062d"
+        }
+      },
+      {
+        "epoch": 5,
+        "steps": 5355,
+        "loss": 0.0589813446575298,
+        "positions": 17748980,
+        "token_targets": 2024640,
+        "words": 151455,
+        "rehearsal": {
+          "total": 9400,
+          "errors": 0,
+          "positions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      {
+        "epoch": 6,
+        "steps": 6426,
+        "loss": 0.03216996463334445,
+        "positions": 21298776,
+        "token_targets": 2429568,
+        "words": 181746,
+        "rehearsal": {
+          "total": 9400,
+          "errors": 0,
+          "positions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    ]
+  },
+  "selection": {
+    "articles": {
+      "supervised_only": {
+        "total": 128,
+        "available": 128,
+        "preferred": 53,
+        "confident": 92,
+        "confident_correct": 43
+      },
+      "pretrained": {
+        "total": 128,
+        "available": 128,
+        "preferred": 56,
+        "confident": 78,
+        "confident_correct": 43
+      },
+      "gains": 21,
+      "losses": 18
+    },
+    "primary": {
+      "supervised_only": {
+        "total": 80,
+        "available": 80,
+        "preferred": 20,
+        "confident": 63,
+        "confident_correct": 16
+      },
+      "pretrained": {
+        "total": 80,
+        "available": 80,
+        "preferred": 27,
+        "confident": 55,
+        "confident_correct": 20
+      },
+      "gains": 12,
+      "losses": 5
+    },
+    "crossover": {
+      "supervised_only": {
+        "total": 80,
+        "available": 80,
+        "preferred": 19,
+        "confident": 56,
+        "confident_correct": 16
+      },
+      "pretrained": {
+        "total": 80,
+        "available": 80,
+        "preferred": 30,
+        "confident": 50,
+        "confident_correct": 20
+      },
+      "gains": 17,
+      "losses": 6
+    }
+  }
+}

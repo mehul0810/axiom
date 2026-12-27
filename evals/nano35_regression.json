@@ -1,0 +1,2132 @@
+{
+  "candidate": "nano-3.5",
+  "baseline": "nano-3.4",
+  "files": {
+    "evals/nano35_replay.json": "8b225e6a6750d16d9922d33840333683f41cc74baf513896862e0cb6a2f5f1f5",
+    "evals/nano34_replay.json": "5c6846237128ebeaeab1f8daf532bed1711fdbb1f04c7e07ba00b5124dac4f4e",
+    "evals/nano34_regression.json": "b14b9280d9aa9b5a8c8db5e03450a2bf48889fb9e35846e00b46106a1956feeb",
+    "evals/nano35_replay.py": "04e4b2cada3f5f81b638f6317388886ad1dffc0f02f424ffe673a12d6d890347",
+    "evals/nano34_replay.py": "98c2187488c4cc5c197de79b6ae35bde0ae7f2b316d98bbe292ab2c919c7a1a2",
+    "evals/nano32_replay.py": "6d3aa7622b39a615db4458a60b7fde300edcacedf21bda5318994612b8fb4695"
+  },
+  "metrics": {
+    "generation_seconds": 86.33593041694257,
+    "peak_mlx_bytes": 1073812349,
+    "tokens_including_stops": 3843
+  },
+  "verdicts": "2b42bf00b13e896320623412f4e9c99c9feaa8d7d6fd6b44d70539e23e9b79bd",
+  "reused": 230,
+  "graded": 0,
+  "distinct": 0,
+  "scores": {
+    "public": {
+      "total": 143,
+      "counts": {
+        "nano-3.4": 1,
+        "nano-3.5": 1,
+        "pythia-70m": 0,
+        "smollm2-135m": 4,
+        "qwen35-4b": 91
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs": {
+        "pythia-70m": {
+          "gains": 1,
+          "losses": 0,
+          "delta_pp": 0.6993,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            2.0979
+          ]
+        },
+        "smollm2-135m": {
+          "gains": 0,
+          "losses": 3,
+          "delta_pp": -2.0979,
+          "p": 0.25,
+          "ci95_pp": [
+            -4.8951,
+            0.0
+          ]
+        },
+        "qwen35-4b": {
+          "gains": 0,
+          "losses": 90,
+          "delta_pp": -62.9371,
+          "p": 1.6155871338926322e-27,
+          "ci95_pp": [
+            -70.6294,
+            -55.2448
+          ]
+        }
+      }
+    },
+    "categories": {
+      "humanevalplus": {
+        "total": 18,
+        "counts": {
+          "nano-3.4": 0,
+          "nano-3.5": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 13
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 13,
+            "delta_pp": -72.2222,
+            "p": 0.000244140625,
+            "ci95_pp": [
+              -88.8889,
+              -50.0
+            ]
+          }
+        }
+      },
+      "mbppplus": {
+        "total": 18,
+        "counts": {
+          "nano-3.4": 0,
+          "nano-3.5": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 1,
+          "qwen35-4b": 15
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 1,
+            "delta_pp": -5.5556,
+            "p": 1.0,
+            "ci95_pp": [
+              -16.6667,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 15,
+            "delta_pp": -83.3333,
+            "p": 6.103515625e-05,
+            "ci95_pp": [
+              -100.0,
+              -66.6667
+            ]
+          }
+        }
+      },
+      "polyglot": {
+        "total": 10,
+        "counts": {
+          "nano-3.4": 0,
+          "nano-3.5": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 0
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "repoqa": {
+        "total": 25,
+        "counts": {
+          "nano-3.4": 0,
+          "nano-3.5": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 25
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 25,
+            "delta_pp": -100.0,
+            "p": 5.960464477539063e-08,
+            "ci95_pp": [
+              -100.0,
+              -100.0
+            ]
+          }
+        }
+      },
+      "ifeval": {
+        "total": 26,
+        "counts": {
+          "nano-3.4": 1,
+          "nano-3.5": 1,
+          "pythia-70m": 0,
+          "smollm2-135m": 3,
+          "qwen35-4b": 22
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 1,
+            "losses": 0,
+            "delta_pp": 3.8462,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              11.5385
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 2,
+            "delta_pp": -7.6923,
+            "p": 0.5,
+            "ci95_pp": [
+              -19.2308,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 21,
+            "delta_pp": -80.7692,
+            "p": 9.5367431640625e-07,
+            "ci95_pp": [
+              -96.1538,
+              -65.3846
+            ]
+          }
+        }
+      },
+      "bfcl": {
+        "total": 20,
+        "counts": {
+          "nano-3.4": 0,
+          "nano-3.5": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 13
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 13,
+            "delta_pp": -65.0,
+            "p": 0.000244140625,
+            "ci95_pp": [
+              -85.0,
+              -45.0
+            ]
+          }
+        }
+      },
+      "gsm8k": {
+        "total": 26,
+        "counts": {
+          "nano-3.4": 0,
+          "nano-3.5": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 3
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "smollm2-135m": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 3,
+            "delta_pp": -11.5385,
+            "p": 0.25,
+            "ci95_pp": [
+              -23.0769,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "fresh": {
+      "total": 80,
+      "counts": {
+        "nano-3.4": 14,
+        "nano-3.5": 12,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 55
+      },
+      "pairs": 40,
+      "complete": {
+        "nano-3.4": 0,
+        "nano-3.5": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 23
+      },
+      "raw": {
+        "gains": 1,
+        "losses": 3,
+        "delta_pp": -2.5,
+        "lost_ids": [
+          "fresh-05a",
+          "fresh-13a",
+          "fresh-20a"
+        ],
+        "unit_gains": 1,
+        "unit_losses": 3,
+        "p": 0.625,
+        "ci95_pp": [
+          -7.5,
+          2.5
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {
+        "pythia-70m": {
+          "gains": 12,
+          "losses": 0,
+          "delta_pp": 15.0,
+          "unit_gains": 12,
+          "unit_losses": 0,
+          "p": 0.00048828125,
+          "ci95_pp": [
+            8.75,
+            22.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "smollm2-135m": {
+          "gains": 12,
+          "losses": 0,
+          "delta_pp": 15.0,
+          "unit_gains": 12,
+          "unit_losses": 0,
+          "p": 0.00048828125,
+          "ci95_pp": [
+            8.75,
+            22.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "qwen35-4b": {
+          "gains": 1,
+          "losses": 44,
+          "delta_pp": -53.75,
+          "unit_gains": 1,
+          "unit_losses": 28,
+          "p": 1.1175870895385742e-07,
+          "ci95_pp": [
+            -67.5,
+            -40.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 23,
+            "delta_pp": -57.5,
+            "p": 2.384185791015625e-07,
+            "ci95_pp": [
+              -72.5,
+              -42.5
+            ]
+          }
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 12,
+          "counts": {
+            "nano-3.4": 1,
+            "nano-3.5": 1,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 12
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 1,
+              "losses": 0,
+              "delta_pp": 8.3333,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                25.0
+              ]
+            },
+            "smollm2-135m": {
+              "gains": 1,
+              "losses": 0,
+              "delta_pp": 8.3333,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                25.0
+              ]
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 11,
+              "delta_pp": -91.6667,
+              "p": 0.0009765625,
+              "ci95_pp": [
+                -100.0,
+                -75.0
+              ]
+            }
+          }
+        },
+        "code": {
+          "total": 16,
+          "counts": {
+            "nano-3.4": 1,
+            "nano-3.5": 1,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 11
+          },
+          "pairs": 8,
+          "complete": {
+            "nano-3.4": 0,
+            "nano-3.5": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 5
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 1,
+              "losses": 0,
+              "delta_pp": 6.25,
+              "unit_gains": 1,
+              "unit_losses": 0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                18.75
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "smollm2-135m": {
+              "gains": 1,
+              "losses": 0,
+              "delta_pp": 6.25,
+              "unit_gains": 1,
+              "unit_losses": 0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                18.75
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 10,
+              "delta_pp": -62.5,
+              "unit_gains": 0,
+              "unit_losses": 6,
+              "p": 0.03125,
+              "ci95_pp": [
+                -87.5,
+                -31.25
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 5,
+                "delta_pp": -62.5,
+                "p": 0.0625,
+                "ci95_pp": [
+                  -87.5,
+                  -25.0
+                ]
+              }
+            }
+          }
+        },
+        "extraction": {
+          "total": 12,
+          "counts": {
+            "nano-3.4": 2,
+            "nano-3.5": 2,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 11
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 2,
+              "losses": 0,
+              "delta_pp": 16.6667,
+              "p": 0.5,
+              "ci95_pp": [
+                0.0,
+                41.6667
+              ]
+            },
+            "smollm2-135m": {
+              "gains": 2,
+              "losses": 0,
+              "delta_pp": 16.6667,
+              "p": 0.5,
+              "ci95_pp": [
+                0.0,
+                41.6667
+              ]
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 9,
+              "delta_pp": -75.0,
+              "p": 0.00390625,
+              "ci95_pp": [
+                -100.0,
+                -50.0
+              ]
+            }
+          }
+        },
+        "language": {
+          "total": 40,
+          "counts": {
+            "nano-3.4": 10,
+            "nano-3.5": 8,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 21
+          },
+          "pairs": 20,
+          "complete": {
+            "nano-3.4": 0,
+            "nano-3.5": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 7
+          },
+          "raw": {
+            "gains": 1,
+            "losses": 3,
+            "delta_pp": -5.0,
+            "lost_ids": [
+              "fresh-05a",
+              "fresh-13a",
+              "fresh-20a"
+            ],
+            "unit_gains": 1,
+            "unit_losses": 3,
+            "p": 0.625,
+            "ci95_pp": [
+              -15.0,
+              5.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 8,
+              "losses": 0,
+              "delta_pp": 20.0,
+              "unit_gains": 8,
+              "unit_losses": 0,
+              "p": 0.0078125,
+              "ci95_pp": [
+                10.0,
+                30.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "smollm2-135m": {
+              "gains": 8,
+              "losses": 0,
+              "delta_pp": 20.0,
+              "unit_gains": 8,
+              "unit_losses": 0,
+              "p": 0.0078125,
+              "ci95_pp": [
+                10.0,
+                30.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "qwen35-4b": {
+              "gains": 1,
+              "losses": 14,
+              "delta_pp": -32.5,
+              "unit_gains": 1,
+              "unit_losses": 11,
+              "p": 0.00634765625,
+              "ci95_pp": [
+                -50.0,
+                -15.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 7,
+                "delta_pp": -35.0,
+                "p": 0.015625,
+                "ci95_pp": [
+                  -55.0,
+                  -15.0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "mixed": {
+        "total": 24,
+        "counts": {
+          "nano-3.4": 3,
+          "nano-3.5": 3,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 23
+        },
+        "pairs": 12,
+        "complete": {
+          "nano-3.4": 0,
+          "nano-3.5": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 11
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "unit_gains": 0,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 3,
+            "losses": 0,
+            "delta_pp": 12.5,
+            "unit_gains": 3,
+            "unit_losses": 0,
+            "p": 0.25,
+            "ci95_pp": [
+              0.0,
+              25.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "smollm2-135m": {
+            "gains": 3,
+            "losses": 0,
+            "delta_pp": 12.5,
+            "unit_gains": 3,
+            "unit_losses": 0,
+            "p": 0.25,
+            "ci95_pp": [
+              0.0,
+              25.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 20,
+            "delta_pp": -83.3333,
+            "unit_gains": 0,
+            "unit_losses": 11,
+            "p": 0.0009765625,
+            "ci95_pp": [
+              -100.0,
+              -62.5
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 11,
+              "delta_pp": -91.6667,
+              "p": 0.0009765625,
+              "ci95_pp": [
+                -100.0,
+                -75.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "confirm": {
+      "total": 80,
+      "counts": {
+        "nano-3.4": 10,
+        "nano-3.5": 9,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 40
+      },
+      "pairs": 40,
+      "complete": {
+        "nano-3.4": 0,
+        "nano-3.5": 0,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 13
+      },
+      "raw": {
+        "gains": 1,
+        "losses": 2,
+        "delta_pp": -1.25,
+        "lost_ids": [
+          "confirm-01b",
+          "confirm-09a"
+        ],
+        "unit_gains": 0,
+        "unit_losses": 1,
+        "p": 1.0,
+        "ci95_pp": [
+          -3.75,
+          0.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {
+        "pythia-70m": {
+          "gains": 9,
+          "losses": 0,
+          "delta_pp": 11.25,
+          "unit_gains": 9,
+          "unit_losses": 0,
+          "p": 0.00390625,
+          "ci95_pp": [
+            5.0,
+            17.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "smollm2-135m": {
+          "gains": 9,
+          "losses": 0,
+          "delta_pp": 11.25,
+          "unit_gains": 9,
+          "unit_losses": 0,
+          "p": 0.00390625,
+          "ci95_pp": [
+            5.0,
+            17.5
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "qwen35-4b": {
+          "gains": 5,
+          "losses": 36,
+          "delta_pp": -38.75,
+          "unit_gains": 4,
+          "unit_losses": 26,
+          "p": 5.947612226009369e-05,
+          "ci95_pp": [
+            -52.5,
+            -25.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 13,
+            "delta_pp": -32.5,
+            "p": 0.000244140625,
+            "ci95_pp": [
+              -47.5,
+              -17.5
+            ]
+          }
+        }
+      },
+      "tasks": {
+        "calculation": {
+          "total": 12,
+          "counts": {
+            "nano-3.4": 0,
+            "nano-3.5": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 9
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "smollm2-135m": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 9,
+              "delta_pp": -75.0,
+              "p": 0.00390625,
+              "ci95_pp": [
+                -100.0,
+                -50.0
+              ]
+            }
+          }
+        },
+        "code": {
+          "total": 16,
+          "counts": {
+            "nano-3.4": 0,
+            "nano-3.5": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 11
+          },
+          "pairs": 8,
+          "complete": {
+            "nano-3.4": 0,
+            "nano-3.5": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 3
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "unit_gains": 0,
+              "unit_losses": 0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "smollm2-135m": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "unit_gains": 0,
+              "unit_losses": 0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 11,
+              "delta_pp": -68.75,
+              "unit_gains": 0,
+              "unit_losses": 8,
+              "p": 0.0078125,
+              "ci95_pp": [
+                -87.5,
+                -56.25
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 3,
+                "delta_pp": -37.5,
+                "p": 0.25,
+                "ci95_pp": [
+                  -75.0,
+                  -12.5
+                ]
+              }
+            }
+          }
+        },
+        "extraction": {
+          "total": 12,
+          "counts": {
+            "nano-3.4": 2,
+            "nano-3.5": 2,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 7
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 2,
+              "losses": 0,
+              "delta_pp": 16.6667,
+              "p": 0.5,
+              "ci95_pp": [
+                0.0,
+                41.6667
+              ]
+            },
+            "smollm2-135m": {
+              "gains": 2,
+              "losses": 0,
+              "delta_pp": 16.6667,
+              "p": 0.5,
+              "ci95_pp": [
+                0.0,
+                41.6667
+              ]
+            },
+            "qwen35-4b": {
+              "gains": 0,
+              "losses": 5,
+              "delta_pp": -41.6667,
+              "p": 0.0625,
+              "ci95_pp": [
+                -66.6667,
+                -16.6667
+              ]
+            }
+          }
+        },
+        "language": {
+          "total": 40,
+          "counts": {
+            "nano-3.4": 8,
+            "nano-3.5": 7,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 13
+          },
+          "pairs": 20,
+          "complete": {
+            "nano-3.4": 0,
+            "nano-3.5": 0,
+            "pythia-70m": 0,
+            "smollm2-135m": 0,
+            "qwen35-4b": 4
+          },
+          "raw": {
+            "gains": 1,
+            "losses": 2,
+            "delta_pp": -2.5,
+            "lost_ids": [
+              "confirm-01b",
+              "confirm-09a"
+            ],
+            "unit_gains": 0,
+            "unit_losses": 1,
+            "p": 1.0,
+            "ci95_pp": [
+              -7.5,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {
+            "pythia-70m": {
+              "gains": 7,
+              "losses": 0,
+              "delta_pp": 17.5,
+              "unit_gains": 7,
+              "unit_losses": 0,
+              "p": 0.015625,
+              "ci95_pp": [
+                7.5,
+                27.5
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "smollm2-135m": {
+              "gains": 7,
+              "losses": 0,
+              "delta_pp": 17.5,
+              "unit_gains": 7,
+              "unit_losses": 0,
+              "p": 0.015625,
+              "ci95_pp": [
+                7.5,
+                27.5
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 0,
+                "delta_pp": 0.0,
+                "p": 1.0,
+                "ci95_pp": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "qwen35-4b": {
+              "gains": 5,
+              "losses": 11,
+              "delta_pp": -15.0,
+              "unit_gains": 4,
+              "unit_losses": 8,
+              "p": 0.3876953125,
+              "ci95_pp": [
+                -35.0,
+                5.0
+              ],
+              "paired": {
+                "gains": 0,
+                "losses": 4,
+                "delta_pp": -20.0,
+                "p": 0.125,
+                "ci95_pp": [
+                  -40.0,
+                  -5.0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "mixed": {
+        "total": 24,
+        "counts": {
+          "nano-3.4": 2,
+          "nano-3.5": 2,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 16
+        },
+        "pairs": 12,
+        "complete": {
+          "nano-3.4": 0,
+          "nano-3.5": 0,
+          "pythia-70m": 0,
+          "smollm2-135m": 0,
+          "qwen35-4b": 6
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "unit_gains": 0,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {
+          "pythia-70m": {
+            "gains": 2,
+            "losses": 0,
+            "delta_pp": 8.3333,
+            "unit_gains": 2,
+            "unit_losses": 0,
+            "p": 0.5,
+            "ci95_pp": [
+              0.0,
+              20.8333
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "smollm2-135m": {
+            "gains": 2,
+            "losses": 0,
+            "delta_pp": 8.3333,
+            "unit_gains": 2,
+            "unit_losses": 0,
+            "p": 0.5,
+            "ci95_pp": [
+              0.0,
+              20.8333
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "qwen35-4b": {
+            "gains": 0,
+            "losses": 14,
+            "delta_pp": -58.3333,
+            "unit_gains": 0,
+            "unit_losses": 10,
+            "p": 0.001953125,
+            "ci95_pp": [
+              -79.1667,
+              -37.5
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 6,
+              "delta_pp": -50.0,
+              "p": 0.03125,
+              "ci95_pp": [
+                -75.0,
+                -25.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "old_fresh": {
+      "total": 160,
+      "counts": {
+        "nano-3.4": 24,
+        "nano-3.5": 24
+      },
+      "pairs": 80,
+      "complete": {
+        "nano-3.4": 0,
+        "nano-3.5": 0
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {},
+      "tasks": {
+        "calculation": {
+          "total": 60,
+          "counts": {
+            "nano-3.4": 0,
+            "nano-3.5": 0
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        },
+        "extraction": {
+          "total": 60,
+          "counts": {
+            "nano-3.4": 17,
+            "nano-3.5": 17
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        },
+        "language": {
+          "total": 40,
+          "counts": {
+            "nano-3.4": 7,
+            "nano-3.5": 7
+          },
+          "pairs": 20,
+          "complete": {
+            "nano-3.4": 0,
+            "nano-3.5": 0
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "unit_gains": 0,
+            "unit_losses": 0,
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "paired": {
+              "gains": 0,
+              "losses": 0,
+              "delta_pp": 0.0,
+              "lost_ids": [],
+              "p": 1.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "vs": {}
+        }
+      },
+      "mixed": {
+        "total": 120,
+        "counts": {
+          "nano-3.4": 17,
+          "nano-3.5": 17
+        },
+        "pairs": 60,
+        "complete": {
+          "nano-3.4": 0,
+          "nano-3.5": 0
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "unit_gains": 0,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {}
+      }
+    },
+    "old_confirm": {
+      "total": 80,
+      "counts": {
+        "nano-3.4": 12,
+        "nano-3.5": 12
+      },
+      "pairs": 40,
+      "complete": {
+        "nano-3.4": 0,
+        "nano-3.5": 0
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {},
+      "tasks": {
+        "calculation": {
+          "total": 40,
+          "counts": {
+            "nano-3.4": 0,
+            "nano-3.5": 0
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        },
+        "extraction": {
+          "total": 40,
+          "counts": {
+            "nano-3.4": 12,
+            "nano-3.5": 12
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        }
+      },
+      "mixed": {
+        "total": 80,
+        "counts": {
+          "nano-3.4": 12,
+          "nano-3.5": 12
+        },
+        "pairs": 40,
+        "complete": {
+          "nano-3.4": 0,
+          "nano-3.5": 0
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "unit_gains": 0,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {}
+      }
+    },
+    "old_transfer": {
+      "total": 120,
+      "counts": {
+        "nano-3.4": 14,
+        "nano-3.5": 14
+      },
+      "pairs": 60,
+      "complete": {
+        "nano-3.4": 0,
+        "nano-3.5": 0
+      },
+      "raw": {
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "lost_ids": [],
+        "unit_gains": 0,
+        "unit_losses": 0,
+        "p": 1.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "vs": {},
+      "tasks": {
+        "calculation": {
+          "total": 60,
+          "counts": {
+            "nano-3.4": 0,
+            "nano-3.5": 0
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        },
+        "extraction": {
+          "total": 60,
+          "counts": {
+            "nano-3.4": 14,
+            "nano-3.5": 14
+          },
+          "raw": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs": {}
+        }
+      },
+      "mixed": {
+        "total": 120,
+        "counts": {
+          "nano-3.4": 14,
+          "nano-3.5": 14
+        },
+        "pairs": 60,
+        "complete": {
+          "nano-3.4": 0,
+          "nano-3.5": 0
+        },
+        "raw": {
+          "gains": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "lost_ids": [],
+          "unit_gains": 0,
+          "unit_losses": 0,
+          "p": 1.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "gains": 0,
+            "losses": 0,
+            "delta_pp": 0.0,
+            "lost_ids": [],
+            "p": 1.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vs": {}
+      }
+    },
+    "transfer": {
+      "total": 80,
+      "counts": {
+        "nano-3.4": 23,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 71,
+        "nano-3.5": 25
+      },
+      "pairs": 40,
+      "complete": {
+        "nano-3.4": 1,
+        "pythia-70m": 0,
+        "smollm2-135m": 0,
+        "qwen35-4b": 32,
+        "nano-3.5": 4
+      },
+      "raw": {
+        "gains": 12,
+        "losses": 10,
+        "delta_pp": 2.5,
+        "lost_ids": [
+          "x29-p06-a",
+          "x29-p14-a",
+          "x29-p14-b",
+          "x29-p21-b",
+          "x29-p24-b",
+          "x29-p25-a",
+          "x29-p31-b",
+          "x29-p32-b",
+          "x29-p38-a",
+          "x29-p39-b"
+        ],
+        "unit_gains": 10,
+        "unit_losses": 8,
+        "p": 0.8145294189453125,
+        "ci95_pp": [
+          -10.0,
+          15.0
+        ],
+        "paired": {
+          "gains": 4,
+          "losses": 1,
+          "delta_pp": 7.5,
+          "lost_ids": [
+            "x29-p14"
+          ],
+          "p": 0.375,
+          "ci95_pp": [
+            -2.5,
+            17.5
+          ]
+        }
+      },
+      "vs": {
+        "pythia-70m": {
+          "gains": 25,
+          "losses": 0,
+          "delta_pp": 31.25,
+          "unit_gains": 21,
+          "unit_losses": 0,
+          "p": 9.5367431640625e-07,
+          "ci95_pp": [
+            21.25,
+            41.25
+          ],
+          "paired": {
+            "gains": 4,
+            "losses": 0,
+            "delta_pp": 10.0,
+            "p": 0.125,
+            "ci95_pp": [
+              2.5,
+              20.0
+            ]
+          }
+        },
+        "smollm2-135m": {
+          "gains": 25,
+          "losses": 0,
+          "delta_pp": 31.25,
+          "unit_gains": 21,
+          "unit_losses": 0,
+          "p": 9.5367431640625e-07,
+          "ci95_pp": [
+            21.25,
+            41.25
+          ],
+          "paired": {
+            "gains": 4,
+            "losses": 0,
+            "delta_pp": 10.0,
+            "p": 0.125,
+            "ci95_pp": [
+              2.5,
+              20.0
+            ]
+          }
+        },
+        "qwen35-4b": {
+          "gains": 3,
+          "losses": 49,
+          "delta_pp": -57.5,
+          "unit_gains": 1,
+          "unit_losses": 30,
+          "p": 2.9802322387695312e-08,
+          "ci95_pp": [
+            -70.0,
+            -43.75
+          ],
+          "paired": {
+            "gains": 1,
+            "losses": 29,
+            "delta_pp": -70.0,
+            "p": 5.774199962615967e-08,
+            "ci95_pp": [
+              -85.0,
+              -52.5
+            ]
+          }
+        }
+      }
+    }
+  },
+  "retention": {
+    "groups": {
+      "familiar": {
+        "total": 1792,
+        "before": 754,
+        "after": 750,
+        "gains": 0,
+        "losses": 4,
+        "lost_ids": [
+          1420,
+          1471,
+          1501,
+          1507
+        ]
+      },
+      "earlier": {
+        "total": 384,
+        "before": 262,
+        "after": 258,
+        "gains": 0,
+        "losses": 4,
+        "lost_ids": [
+          49,
+          111,
+          115,
+          131
+        ]
+      }
+    },
+    "prose": {
+      "rows": 331,
+      "targets": 36217,
+      "before": 6.520839439320677,
+      "after": 6.520839437635415
+    },
+    "total": 2176,
+    "before": 1016,
+    "after": 1008,
+    "gains": 0,
+    "losses": 8
+  },
+  "checks": {
+    "public_gain": false,
+    "replicated_gain": false,
+    "no_lost_successes": false,
+    "retention": false,
+    "prose_preserved": true
+  },
+  "legacy": {
+    "generated": {
+      "previous_losses": 0,
+      "recovered": 0,
+      "missing": 0
+    },
+    "sequences": {
+      "previous_losses": 1,
+      "recovered": 0,
+      "missing": 1
+    },
+    "logic": {
+      "lost_ids": [
+        1453,
+        1505
+      ],
+      "recovered_ids": [],
+      "missing_ids": [
+        1453,
+        1505
+      ]
+    }
+  }
+}

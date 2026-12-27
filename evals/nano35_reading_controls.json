@@ -1,0 +1,165 @@
+{
+  "identity": {
+    "candidate": "nano-3.5",
+    "base": {
+      "weights": "100d36b2ad46efd22a78fee989840b1900b1ae97077df5b8884fc37bd34d1324",
+      "parent": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc"
+    },
+    "files": {
+      "evals/nano35_reader.py": "576f62e02c91c7a6735be76f5b527ccfe5454b26d1abdf33d0119a8d4cb36b00",
+      "evals/nano35_blind.py": "d352b2c72fe0c031af17243ddbc950d589db40b1435f5ac95f4788fd3af9eed0",
+      "evals/nano34_reading.py": "da19cf179dba949631ee09e6f0a5ccfd5af34506be002c9c451b3271c399ff13",
+      "evals/reading_collect.py": "9e5997a62f0db7306d4e8ce319c084655cae31b8b2925c9694a2fa40eba9a772",
+      "evals/reading_worker.py": "2e9b543c0830b5d7bdab607ac198548f0c0518cab3aa804fad78365f4b7985a9",
+      "evals/public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+      "evals/nano34_reading_first.json": "86e5bff483477064ff605d809d95f4f93ace112a9e52e3df398851d6ad980c32",
+      "evals/nano34_reading.json": "1c16208de822c1b0b9fc98bd82b358936ce260e4009bc3b58504c582d8566146"
+    },
+    "peers": {
+      "pythia-70m": {
+        "repo": "EleutherAI/pythia-70m",
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "params": 70426624,
+        "source_dtype": "float16",
+        "files": {
+          "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+          "model.safetensors": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+          "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+          "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+          "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+        },
+        "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "precision": "fp16",
+        "context": 2048,
+        "max_tokens": 32,
+        "device": "gpu",
+        "decoding": "greedy",
+        "format": "plain",
+        "mlx": "0.33.0",
+        "mlx_lm": "0.32.2",
+        "tokenizers": "0.23.3",
+        "choice_prefix": " "
+      },
+      "smollm2-135m": {
+        "repo": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "params": 134515008,
+        "source_dtype": "bfloat16",
+        "files": {
+          "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+          "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+          "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+          "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+        },
+        "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "precision": "fp16",
+        "context": 2048,
+        "max_tokens": 32,
+        "device": "gpu",
+        "decoding": "greedy",
+        "format": "plain",
+        "mlx": "0.33.0",
+        "mlx_lm": "0.32.2",
+        "tokenizers": "0.23.3",
+        "choice_prefix": " "
+      },
+      "qwen35-4b": {
+        "repo": "mlx-community/Qwen3.5-4B-4bit",
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+        "precision": "4bit",
+        "format": "chat",
+        "enable_thinking": false,
+        "transformers": "5.27.1",
+        "choice_prefix": "",
+        "context": 2048,
+        "max_tokens": 32,
+        "decoding": "greedy",
+        "mlx": "0.33.0",
+        "mlx_lm": "0.32.2",
+        "tokenizers": "0.23.3"
+      }
+    },
+    "cap": 32,
+    "tasks": "7b5e09712684936393a0ec36dc70ce5b33ccaf8ee65129aece92d5c2da5d1acb",
+    "context": 2048,
+    "decoding": "greedy"
+  },
+  "runs": {
+    "nano-3.4": "5e93afc13d8d5f4f56b6ff7ca0a6307a0815e4fdc071c5a6940368ea2d780ba3",
+    "pythia-70m": "a5a48829b6d01357b50619cfd6f10e48ce6424d470c7d3d020ea9dc5671a88ce",
+    "smollm2-135m": "04f52cf9c7b9e2de212f210f89bc839f64edfa836f3c2138080a6f648b7b82a1",
+    "qwen35-4b": "bc402d829b004765acd1279aeab22ffab42c140c88f65dd68203af6143b79b59"
+  },
+  "models": {
+    "nano-3.4": {
+      "weights": "100d36b2ad46efd22a78fee989840b1900b1ae97077df5b8884fc37bd34d1324",
+      "parent": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc"
+    },
+    "pythia-70m": {
+      "repo": "EleutherAI/pythia-70m",
+      "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+      "params": 70426624,
+      "source_dtype": "float16",
+      "files": {
+        "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+        "model.safetensors": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+        "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+        "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      },
+      "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "precision": "fp16",
+      "context": 2048,
+      "max_tokens": 32,
+      "device": "gpu",
+      "decoding": "greedy",
+      "format": "plain",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "choice_prefix": " "
+    },
+    "smollm2-135m": {
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "params": 134515008,
+      "source_dtype": "bfloat16",
+      "files": {
+        "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+        "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+      },
+      "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "precision": "fp16",
+      "context": 2048,
+      "max_tokens": 32,
+      "device": "gpu",
+      "decoding": "greedy",
+      "format": "plain",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "choice_prefix": " "
+    },
+    "qwen35-4b": {
+      "repo": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+      "precision": "4bit",
+      "format": "chat",
+      "enable_thinking": false,
+      "transformers": "5.27.1",
+      "choice_prefix": "",
+      "context": 2048,
+      "max_tokens": 32,
+      "decoding": "greedy",
+      "mlx": "0.33.0",
+      "mlx_lm": "0.32.2",
+      "tokenizers": "0.23.3"
+    }
+  }
+}

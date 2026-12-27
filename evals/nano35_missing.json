@@ -1,0 +1,16 @@
+{
+  "files": {
+    "evals/nano35_missing.py": "87d43b77e6867b82a7ee4a44c190558508608c54aaa633d0f94ebf981b450d10",
+    "evals/nano35_development.py": "dc60d3c27f2944454f6b2fad1face19aeabd88761a1fa1eb71dfb96a8b2f638d",
+    "evals/nano34_development_first.json": "23d72d13a96d68e70e240875b9bd4eb07eb7070211836876dc459c0d492040c5",
+    "evals/nano35_development_first.json": "39870ac75cad40ac84b66dcda23efe97390157909e9d88ae310a57516b6aeaf6",
+    "evals/nano35_development.json": "41ef07542652cb990fdc4f5dfcb0de11e3d6ba0229714e16cdec1f35347c7e9d"
+  },
+  "counts": {
+    "lost": 81,
+    "stopped": 81,
+    "empty": 0,
+    "alphabetic": 81,
+    "prompt_word": 81
+  }
+}
