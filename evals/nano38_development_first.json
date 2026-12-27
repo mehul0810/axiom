@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "files": {
+      "evals/nano38_development.py": "9c8cc1328cdee3acd834cddd6c8ae5e0ff198f76684f445a9d4f116cef229dfb",
+      "evals/nano37_development.json": "583c1dc2414b061436161164446be333b3c23b53bd0ea2894ff957a229f1ac7e",
+      "evals/nano37_development_first.json": "a1eddca2fdc416d5f59ef8e1778937aae056d751a5f140fb97b617deb895404b",
+      "evals/nano37_development.py": "9936b7c3f9dbc65f80438da95da1f53294c34b67c009fb1cf441fb5920752cff",
+      "evals/nano35_development.py": "dc60d3c27f2944454f6b2fad1face19aeabd88761a1fa1eb71dfb96a8b2f638d",
+      "evals/nano38_controls.py": "6299fbbe77392a28dd68ca7262b7b5e159d97b236034727fd92ac85e2bd03c3a",
+      "evals/nano38_generate.py": "8aca7081221e5ae24571f745bf09e9772c4c866ec3e9d6d03b031f35e3b43178",
+      "model/nano38/candidate.json": "130bea2af008de0720e02f465c733ac670f147c9764b8c82b95167fca1d42986",
+      "model/nano38/runtime.py": "d24373d3485bbebb9e5b1c43729ffb1ff8e920db48a929efee63b3dfc56a1eb8"
+    },
+    "model": {
+      "weights": "2bc7f1dfc1bbb8cc196dd66c0f11ee98fc6b7dd44a862791f74f9d1cd9391672",
+      "parent": "c7df31aa02bc90f3a04eef8511a1eba951e9ea09ef66e91ab49a9b4bbbc75454"
+    },
+    "inputs": "b9d278320bc67f9aad346c9137222d0078130f70b27721ce5d8f319fac46f7b7",
+    "cases": "e1117e3901ce7151d390605aa4ab8b581228c0799ecc6052bae49db1a829150b",
+    "baseline": {
+      "weights": "c7df31aa02bc90f3a04eef8511a1eba951e9ea09ef66e91ab49a9b4bbbc75454",
+      "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f"
+    },
+    "cap": 32,
+    "decoding": "greedy"
+  },
+  "answers": "ab2f2472164a736d613bf618bffcde30e173edbe0706fd7d6d59bcee8460c63c"
+}

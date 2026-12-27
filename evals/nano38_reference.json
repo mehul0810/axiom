@@ -1,0 +1,55 @@
+{
+  "files": {
+    "evals/nano38_reference.py": "75e8778d857e01777e36275e67c711aaa004334cb7ec6724ddd7fd2efdd21043",
+    "evals/nano37_reference.json": "612d1959b6102d0cee8f2397d33826bdf7ca47fc9ea459fe5ae2ba971b8db308",
+    "evals/nano38_history_first.json": "1b67c231f95dc2b62b6b2781b894b6627a11d2f9814b4cb9276ddb9ee41fe169",
+    "model/nano38/candidate.json": "130bea2af008de0720e02f465c733ac670f147c9764b8c82b95167fca1d42986",
+    "evals/nano37_reference.py": "1f61a209d1e59010f94afbae9afc8e49aa526e32f44963b6dd3c43994f937250",
+    "evals/nano36_reference.json": "766846cf5190b9cf367a894d5ee7bfd607f029756b4fc3c7ffd5e05b32678559",
+    "evals/nano37_history_first.json": "47ec1cb695f28a4d13bbf97e3cfb455dc56a652b09d5989f069b82b7e5076869",
+    "model/nano37/candidate.json": "30a53a62f9ef6de8d5800009dcb6004cbb346dfcb9ca245409f5b48cd2c67fb4",
+    "evals/nano36_reference.py": "08f1802976d06e814a70f86cbeb36733ed479d2882e9ca9af08f1bdeb0cac4db",
+    "evals/nano36_prose.json": "d15ce8bfbed82ac7121b9f5afaa6b6ac27b20baab0e96042d2c690f17c93f863",
+    "evals/nano36_prose.py": "e4c2c96c9ad3a0dee99627edd37d41a2c8d9e0c32e7182b1ad89a4abae9676ca",
+    "model/nano29/data.json": "2eba6732d8ac5f35737e5dc19308cd7ba3b7b09ca12646c97843acf1a9f5e68f",
+    "evals/nano36_history_first.json": "cde723777db64d42e9a817c64d6ec295b9be220fc66bf8a12f2cb29d8a077f31",
+    "evals/nano36_history.json": "596586188630f35809c0e22f99cfed8d460cb3ed6ce56e41dd8592d0c5101f96",
+    "model/nano35/candidate.json": "f3364d6bdb9359c6e9fb43669557bc630c1327bfa6dc584d0f0573eabf001454",
+    "model/nano36/candidate.json": "7ae3002d60092a273f26364431ffd9b5c35cef23ccce28751b5f82c822044cf1",
+    "model/nano29/prepare.py": "6d57fca9d8aad2dfdf2a1d04c28e080342e529d0ec9414837f2ccbe011fad959",
+    "model/nano28/prepare.py": "4daabd9204631ec00f721bd8f684d063c19f10f31043f7fe4202c46339ab2de5"
+  },
+  "device": "cpu",
+  "runs": [
+    {
+      "model": "nano-3.7",
+      "host": {
+        "targets": 36217,
+        "loss": 6.520818753406287,
+        "token_digest": "e1c37835e3388fccf9aa1c81f44209306b2d4bfe79505d80651af22d7ce1f2bb"
+      },
+      "mlx_digest": "621755182441f2cdab4b857a696dbe936724986e3495ba71deda4078c676ea25"
+    },
+    {
+      "model": "nano-3.8",
+      "host": {
+        "targets": 36217,
+        "loss": 5.548406840913556,
+        "token_digest": "10735581410d4f95e35dd9879dccffa0e52c2a2087871db510e49bd972714b6b"
+      },
+      "mlx_digest": "561946c3ef33c4d7975618651a34b21ac4253a0f32a85a095389e6a9c42581ff"
+    },
+    {
+      "model": "nano-3.8",
+      "host": {
+        "targets": 36217,
+        "loss": 5.548406840913556,
+        "token_digest": "10735581410d4f95e35dd9879dccffa0e52c2a2087871db510e49bd972714b6b"
+      },
+      "mlx_digest": "561946c3ef33c4d7975618651a34b21ac4253a0f32a85a095389e6a9c42581ff"
+    }
+  ],
+  "matched": true,
+  "unchanged": false,
+  "nonincreasing": true
+}

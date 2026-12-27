@@ -1,0 +1,113 @@
+{
+  "first": "6f8d83cbd5e4194385681421a4ae49148f4ccb94d9a3a1387ea700ae0e19c1fc",
+  "baseline": "nano-3.7",
+  "candidate": "nano-3.8",
+  "scores": {
+    "nano-3.7": {
+      "article": 49,
+      "correct": 288,
+      "without": 0,
+      "pairs": 129,
+      "missing": 109,
+      "direct": 121,
+      "join": 167,
+      "advantage_ci95": [
+        69.53,
+        80.21
+      ]
+    },
+    "nano-3.8": {
+      "article": 50,
+      "correct": 286,
+      "without": 0,
+      "pairs": 130,
+      "missing": 128,
+      "direct": 129,
+      "join": 157,
+      "advantage_ci95": [
+        68.75,
+        79.95
+      ]
+    }
+  },
+  "changes": {
+    "article": {
+      "gains": 1,
+      "losses": 0,
+      "lost_indices": []
+    },
+    "correct": {
+      "gains": 16,
+      "losses": 18,
+      "lost_indices": [
+        21,
+        28,
+        50,
+        52,
+        53,
+        58,
+        60,
+        82,
+        83,
+        85,
+        90,
+        93,
+        244,
+        343,
+        370,
+        372,
+        376,
+        381
+      ]
+    },
+    "without": {
+      "gains": 0,
+      "losses": 0,
+      "lost_indices": []
+    },
+    "pairs": {
+      "gains": 4,
+      "losses": 3,
+      "lost_indices": [
+        11,
+        41,
+        43
+      ]
+    },
+    "missing": {
+      "gains": 19,
+      "losses": 0,
+      "lost_indices": []
+    },
+    "direct": {
+      "gains": 14,
+      "losses": 6,
+      "lost_indices": [
+        52,
+        151,
+        178,
+        180,
+        184,
+        189
+      ]
+    },
+    "join": {
+      "gains": 2,
+      "losses": 12,
+      "lost_indices": [
+        21,
+        28,
+        50,
+        52,
+        53,
+        58,
+        60,
+        82,
+        83,
+        85,
+        90,
+        93
+      ]
+    }
+  }
+}

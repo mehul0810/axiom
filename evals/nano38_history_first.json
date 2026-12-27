@@ -1,0 +1,86 @@
+{
+  "identity": {
+    "candidate": "nano-3.8",
+    "baseline": "nano-3.7",
+    "model": {
+      "weights": "2bc7f1dfc1bbb8cc196dd66c0f11ee98fc6b7dd44a862791f74f9d1cd9391672",
+      "parent": "c7df31aa02bc90f3a04eef8511a1eba951e9ea09ef66e91ab49a9b4bbbc75454"
+    },
+    "models": {
+      "nano-3.7": {
+        "weights": "c7df31aa02bc90f3a04eef8511a1eba951e9ea09ef66e91ab49a9b4bbbc75454",
+        "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f",
+        "format": "roles"
+      },
+      "nano-3.8": {
+        "weights": "2bc7f1dfc1bbb8cc196dd66c0f11ee98fc6b7dd44a862791f74f9d1cd9391672",
+        "parent": "c7df31aa02bc90f3a04eef8511a1eba951e9ea09ef66e91ab49a9b4bbbc75454",
+        "format": "roles"
+      },
+      "pythia-70m": {
+        "repo": "EleutherAI/pythia-70m",
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "smollm2-135m": {
+        "repo": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "qwen35-4b": {
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+        "precision": "4bit",
+        "format": "chat",
+        "enable_thinking": false
+      }
+    },
+    "packet": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "cfca1f8a00dfb95dec90fdc189aa947ed4420654523697af2ecdffcb11a1c154",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tasks": "d28bb77cc1d9e27b7d2e1a86a47569c37ffa6e91823e71f1adb10a1a9013c129",
+    "prompts": "483765525beedf2d5733e6f196ec87d2664a58afe0aa7763a392494577c76335",
+    "cap": 96,
+    "replay_cap": 384,
+    "decoding": "greedy",
+    "context": 2048,
+    "styles": [
+      "specification",
+      "email"
+    ],
+    "files": {
+      "evals/nano37_history.py": "cdca40ec98639c55b90f595e64f9d2425394506e5e2908ecf99ac4b6cdebc4f3",
+      "evals/nano38_generate.py": "8aca7081221e5ae24571f745bf09e9772c4c866ec3e9d6d03b031f35e3b43178",
+      "evals/nano32_replay.py": "6d3aa7622b39a615db4458a60b7fde300edcacedf21bda5318994612b8fb4695",
+      "model/nano38/runtime.py": "d24373d3485bbebb9e5b1c43729ffb1ff8e920db48a929efee63b3dfc56a1eb8",
+      "evals/nano35_worker.py": "552f0e83d09ba067d928167173f21a33eec9826717cdeefc29fc64b494611cc5",
+      "evals/nano31_replay_worker.py": "ca680bff782a91f67ebcecdc4fd84fb365be2fb9241fee3ecdb8f0d8386e4193",
+      "evals/nano34_recovery_worker.py": "68c7b64a96e27c93a039f50c606b94cb293c60d55d1bf8d637e1a6c1a3c6368c",
+      "evals/nano30_tasks.py": "4484bc908e7e20adb97e6c1c314b9b6e7d6f0b3a6a2d4673ccb43c8a1d04efa9",
+      "evals/nano38_history.py": "2850139ea58424eee8c327296a053aea4cd8eace7042b729d5bfc1fb5b255f87",
+      "model/nano38/PLAN.md": "b2dacb5ac931723a59037e9c23203a7de3af63efe1cb0c318f3f777420a7b92c",
+      "model/nano38/data.json": "6ae88278a333007553cd49be400dc92590db3f4eb6c9b0eb78b5a08db36183ed",
+      "model/nano38/candidate.json": "130bea2af008de0720e02f465c733ac670f147c9764b8c82b95167fca1d42986",
+      "evals/nano37_history_first.json": "47ec1cb695f28a4d13bbf97e3cfb455dc56a652b09d5989f069b82b7e5076869",
+      "evals/nano37_history.json": "1b2affd00bc3689c2b6555295276df838cd60a0dcf090eadb82e6d84b40022a1",
+      "evals/nano31_replay.json": "9637b51e7c6b4c9e526f6b597015b4bcc0a66010de6c34697604671294c17fe5"
+    }
+  },
+  "runs": {
+    "generation": "7ff718a999e6eb45276b40fb1405d7df5a3ea4210f0bc77c9a1b43ede97dc269",
+    "retention": "9f79a408a6cf671ca46070df6784acec03e98909e8b83a462be5de63c651c9c7",
+    "exercises": "185c5c70b97e4bf06793ad93060f2fe37a7fc178ca805fbea2f039ee255180fa"
+  }
+}

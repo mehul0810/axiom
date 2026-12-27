@@ -205,6 +205,14 @@ free answers fell from 19 to 10 out of 80. Both versions scored 1/143
 on the public subsets. The [five-model comparison](model/nano37/RESULTS.md)
 documents the regressions. The installed model is unchanged.
 
+[Nano 3.8](model/nano38/README.md) trains the underlying language
+model on five million next-token targets. The selected full update
+reproduced exactly. Prose loss fell, and Python passes rose from
+11 to 17 of 48. In the [five-model comparison](model/nano38/RESULTS.md),
+3.7 and 3.8 both scored 15/80 on a new set of stories, including
+7/60 on reasoning. Both scored 1/143 on the public subsets. Earlier
+skills regressed. The installed model is unchanged.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

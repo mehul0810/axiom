@@ -1,0 +1,210 @@
+{
+  "baseline": "nano-3.7",
+  "candidate": "nano-3.8",
+  "first": "1e3891f79aa4af048fd56c7f4fa0248a762f400fbf0066976ec190449d65c380",
+  "predicate": {
+    "scores": {
+      "specification": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 8,
+          "nano-3.8": 8
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      },
+      "email": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 7,
+          "nano-3.8": 7
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      },
+      "both": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 6,
+          "nano-3.8": 6
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      },
+      "overall": {
+        "total": 48,
+        "counts": {
+          "nano-3.7": 15,
+          "nano-3.8": 15
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      }
+    },
+    "code_status": {
+      "nano-3.7": {
+        "passed": 15,
+        "failed": 24,
+        "rejected": 9
+      },
+      "nano-3.8": {
+        "passed": 15,
+        "failed": 25,
+        "rejected": 8
+      }
+    },
+    "positive_controls": 48
+  },
+  "composition": {
+    "scores": {
+      "specification": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 9,
+          "nano-3.8": 9
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      },
+      "email": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 6,
+          "nano-3.8": 14
+        },
+        "gains": 8,
+        "losses": 0,
+        "gained_ids": [
+          "nano36-dev-001",
+          "nano36-dev-003",
+          "nano36-dev-019",
+          "nano36-dev-023",
+          "nano36-dev-033",
+          "nano36-dev-035",
+          "nano36-dev-039",
+          "nano36-dev-041"
+        ],
+        "lost_ids": []
+      },
+      "both": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 3,
+          "nano-3.8": 5
+        },
+        "gains": 2,
+        "losses": 0,
+        "gained_ids": [
+          "nano36-dev-000",
+          "nano36-dev-032"
+        ],
+        "lost_ids": []
+      },
+      "overall": {
+        "total": 48,
+        "counts": {
+          "nano-3.7": 15,
+          "nano-3.8": 23
+        },
+        "gains": 8,
+        "losses": 0,
+        "gained_ids": [
+          "nano36-dev-001",
+          "nano36-dev-003",
+          "nano36-dev-019",
+          "nano36-dev-023",
+          "nano36-dev-033",
+          "nano36-dev-035",
+          "nano36-dev-039",
+          "nano36-dev-041"
+        ],
+        "lost_ids": []
+      }
+    },
+    "code_status": {
+      "nano-3.7": {
+        "passed": 15,
+        "failed": 28,
+        "rejected": 5
+      },
+      "nano-3.8": {
+        "passed": 23,
+        "failed": 25
+      }
+    },
+    "positive_controls": 48
+  },
+  "conditional": {
+    "scores": {
+      "specification": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 18,
+          "nano-3.8": 18
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      },
+      "email": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 2,
+          "nano-3.8": 2
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      },
+      "both": {
+        "total": 24,
+        "counts": {
+          "nano-3.7": 2,
+          "nano-3.8": 2
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      },
+      "overall": {
+        "total": 48,
+        "counts": {
+          "nano-3.7": 20,
+          "nano-3.8": 20
+        },
+        "gains": 0,
+        "losses": 0,
+        "gained_ids": [],
+        "lost_ids": []
+      }
+    },
+    "code_status": {
+      "nano-3.7": {
+        "passed": 20,
+        "failed": 11,
+        "rejected": 17
+      },
+      "nano-3.8": {
+        "passed": 20,
+        "failed": 28
+      }
+    },
+    "positive_controls": 48
+  },
+  "verdicts": "89aab34b6b3ea6062f283b8cc8dc10e6a58d67641fe695aba6d8908535f75044",
+  "graded": 48,
+  "reused": 96
+}

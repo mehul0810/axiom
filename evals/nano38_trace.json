@@ -1,0 +1,26 @@
+{
+  "files": {
+    "evals/nano38_trace.py": "3879285994f716d807004d8999bcb65e7abb9c38328b25aef305bbc38471cd51",
+    "evals/nano38_reading_first.json": "e8ee7f50a13dffad9a59b6fda042ddc4d66e0d355d32d28d62a4937cb485a3cc",
+    "evals/nano38_reading.json": "b48f81d83d67fd4d93d0d5e842e8ba534d3b6e23443200e2564c3e3a9841454d",
+    "evals/nano38_controls.json": "ac53fda0b79eca8cd488455690725acb7d231d78416f9a3bdc438f51b9a3ca3e",
+    "model/nano38/candidate.json": "130bea2af008de0720e02f465c733ac670f147c9764b8c82b95167fca1d42986",
+    "evals/nano37_trace.py": "86febee71946839315967f8bc6df1af6abff8bc4b22057c1385356f9c12c8d58",
+    "model/nano37/decoder.py": "b468fde861c4c60e34ad834e800d87ebec0de8e5ba389f132a119826eaf704e0",
+    "model/nano35/decoder.py": "439e2bc5224c7f27bebd3e2385e57ff1f63cd1aac62e2527f84fc02228b591c0"
+  },
+  "fresh": {
+    "total": 73,
+    "right": 15,
+    "overruled_correct": 9,
+    "rescued": 12,
+    "ceiling": 22
+  },
+  "crossover": {
+    "total": 72,
+    "right": 13,
+    "overruled_correct": 7,
+    "rescued": 11,
+    "ceiling": 21
+  }
+}
