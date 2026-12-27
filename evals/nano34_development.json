@@ -1,0 +1,29 @@
+{
+  "first": "23d72d13a96d68e70e240875b9bd4eb07eb7070211836876dc459c0d492040c5",
+  "scores": {
+    "nano-3.3": {
+      "correct": 75,
+      "without": 0,
+      "pairs": 4,
+      "missing": 0,
+      "advantage_ci95": [
+        15.89,
+        23.44
+      ],
+      "direct": 49,
+      "join": 26
+    },
+    "nano-3.4": {
+      "correct": 50,
+      "without": 0,
+      "pairs": 3,
+      "missing": 176,
+      "advantage_ci95": [
+        9.64,
+        16.41
+      ],
+      "direct": 49,
+      "join": 1
+    }
+  }
+}

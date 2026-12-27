@@ -1,0 +1,42 @@
+{
+  "identity": {
+    "files": {
+      "evals/nano34_recovery_worker.py": "68c7b64a96e27c93a039f50c606b94cb293c60d55d1bf8d637e1a6c1a3c6368c",
+      "evals/nano31_replay_worker.py": "ca680bff782a91f67ebcecdc4fd84fb365be2fb9241fee3ecdb8f0d8386e4193",
+      "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "model/nano34/recovery.py": "e5becc8e62ce22fa03d65f8d97ca4ca68b211ca04c7726982e8bd1382093427e",
+      "model/nano34/recovery.json": "7bf5b8c392ab178a91e9b2be6d06c9ae549569e3b58b145c0f78b0e1bbb505dd",
+      "model/nano34/RECOVERY.md": "9b8f9a5f483393130b1f368ffd81f274a6a8617ac57df6696ee312db7bfe3763",
+      "model/nano34/data.json": "6d1dd4dd477f78b659ec0f903b33fb54f076e8895096f8e35c2f0d19ba7c1c0c",
+      "model/nano34/PLAN.md": "f0ede74367d881ef8c29cad1e5f22b8ebf5ea6645110e93108fdd8fedec4cf0c",
+      "evals/nano34_recovery_code_dev.py": "d04092975dc31c9a547bcf5d5788c6c082f6782e496b12d34310e141664ea488",
+      "evals/nano34_code_dev.py": "1b88cf1089b2c8df32d33f214a541ae7c911fb5796619da25d5e00882e1ba058",
+      "evals/nano30_tasks.py": "4484bc908e7e20adb97e6c1c314b9b6e7d6f0b3a6a2d4673ccb43c8a1d04efa9",
+      "src/axiom/tools/checks.py": "8ab783f2325183ea637143dc646e39c420d745898628ca96a8701f1a683173d5",
+      "model/nano34/coding.py": "88da8cb98d93c0a7d17aa8f0d37c93ec981f54a7b02ef5bb890082aa7c4ee82e",
+      "model/nano32/coding.py": "61e857f712bf45d262bb470c7da539c872bc147bf6b75db1c5de9360ca284538",
+      "model/nano33/runtime.py": "ce74c0990ff9ee2dd663f7cb920b28006b72d9cee35f5e973bb3a2e9607815c5",
+      "model/nano33/candidate.json": "501c517b3fe094c0e0e2779752eb2f6a790cb481484cbfe07042e1ad0850bdd3"
+    },
+    "cases": "1b626892db0ce34d1b3be5a2a00fc44e3a4afcb912723d29ca49c740bdd54928",
+    "models": {
+      "nano-3.3": {
+        "weights": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+        "parent": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+        "format": "roles"
+      },
+      "nano-3.4r": {
+        "weights": "ef566cf443790e1e91897d263c3b633baf5b98e73c6255172fb8e10cd782172d",
+        "parent": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+        "format": "roles"
+      }
+    },
+    "cap": 96,
+    "context": 2048,
+    "decoding": "greedy"
+  },
+  "runs": {
+    "nano-3.3": "50e4a185129177c47e301ddf756d7670ad2a3a42878e89c41d20869518d11916",
+    "nano-3.4r": "ee7047c02994f7e756f76209d5e453eda50c7cefc4acf50737ac6099a46bb5c0"
+  }
+}

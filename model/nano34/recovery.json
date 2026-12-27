@@ -1,0 +1,27 @@
+{
+  "weights": "ef566cf443790e1e91897d263c3b633baf5b98e73c6255172fb8e10cd782172d",
+  "residual": "8977ab6f3ed934cbf63bc50f588755ea38d8a74f32dee9655f310f303dc67457",
+  "parent": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+  "calibration": {
+    "rows": 512,
+    "parent": 79,
+    "reader": 512,
+    "decisive": 433,
+    "floor": 0.8593315
+  },
+  "files": {
+    "model/nano34/recovery.py": "e5becc8e62ce22fa03d65f8d97ca4ca68b211ca04c7726982e8bd1382093427e",
+    "model/nano34/RECOVERY.md": "9b8f9a5f483393130b1f368ffd81f274a6a8617ac57df6696ee312db7bfe3763",
+    "model/nano34/data.json": "6d1dd4dd477f78b659ec0f903b33fb54f076e8895096f8e35c2f0d19ba7c1c0c",
+    "model/nano34/refit.json": "b551a23dfcf053d603d68cc9b509a0c14e8a5f2ac8257b9d9cc353a14b726c6c",
+    "model/nano33/candidate.json": "501c517b3fe094c0e0e2779752eb2f6a790cb481484cbfe07042e1ad0850bdd3",
+    "model/nano34/refit.py": "c7bd384a9d76bc8a9696d9f69ba499ffd4608b9a3f0ef076b5aa663ceee3ef6f",
+    "model/nano34/evidence.py": "ad159376edec2e5c3bc863988df691bda4ee77b5c7d4ded5f6f665b09b770fa5"
+  },
+  "counts": {
+    "total": 76584671,
+    "trained": 44722
+  },
+  "checkpoint_bytes": 394383,
+  "shared_bytes": 344659300
+}

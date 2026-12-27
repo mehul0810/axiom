@@ -1,0 +1,66 @@
+{
+  "files": {
+    "evals/nano34_recovery_diagnostic.py": "7f05bd3d4fa54f2832bd08d8d118aa841b0db4ed9d8fa1e1b755c35a2a9ce801",
+    "evals/nano34_recovery_report.json": "376b1da8459504ce687a23d037915ed4d9b54fea2664da708c94b84f263ef8fd",
+    "model/nano34/recovery.json": "7bf5b8c392ab178a91e9b2be6d06c9ae549569e3b58b145c0f78b0e1bbb505dd",
+    "evals/nano34_recovery_reading.json": "9bd1681b27d2f25b1fb9a8bbf9c14bcee4a22fda6b0d4a7a8dd7960bda8018de",
+    "evals/nano34_recovery_tasks.json": "25cd5b686f8adf5e44af7bffdf5d9975b47d009e934cf1c0fc9954bd6444d430",
+    "evals/nano34_recovery_development.json": "92c5f3e148e903ca8bc43de6ec71627f146b951d31384d8e7b1347fa89325759",
+    "evals/nano34_development_first.json": "23d72d13a96d68e70e240875b9bd4eb07eb7070211836876dc459c0d492040c5",
+    "evals/nano34_recovery_development_first.json": "777fa822339ff9bcdca227bbbb1fa7013a42922454cb02a83b591c3b94f01226",
+    "evals/nano34_recovery_reading_first.json": "6289df5b6c9f9af7d04459294541d0903806e4357c97e8cad58b85f11f08f508",
+    "evals/nano34_recovery_tasks_first.json": "f788905cc75c2d9f242312ceef28ae84ca69e90771fbb7f0731dde4fbd531c7c"
+  },
+  "results": {
+    "false_abstentions": {
+      "nano-3.3": {
+        "join": 0,
+        "direct": 0
+      },
+      "nano-3.4": {
+        "join": 188,
+        "direct": 0
+      },
+      "nano-3.4r": {
+        "join": 0,
+        "direct": 0
+      }
+    },
+    "development": {
+      "total": 96,
+      "reference_in_layout": 96,
+      "proposed_program": 96,
+      "proposed_reference": 44
+    },
+    "fresh": {
+      "total": 80,
+      "available": 80,
+      "proposed_correct": 6,
+      "confident_correct": 0,
+      "active": 0,
+      "active_correct": 0,
+      "correct": 12
+    },
+    "crossover": {
+      "total": 80,
+      "available": 80,
+      "proposed_correct": 7,
+      "confident_correct": 0,
+      "active": 1,
+      "active_correct": 0,
+      "correct": 11
+    },
+    "specification": {
+      "total": 24,
+      "reference_in_layout": 0,
+      "proposed_program": 24,
+      "proposed_reference": 0
+    },
+    "email": {
+      "total": 24,
+      "reference_in_layout": 0,
+      "proposed_program": 0,
+      "proposed_reference": 0
+    }
+  }
+}

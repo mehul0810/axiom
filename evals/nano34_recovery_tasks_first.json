@@ -1,0 +1,63 @@
+{
+  "identity": {
+    "candidate": "nano-3.4r",
+    "baseline": "nano-3.3",
+    "models": {
+      "nano-3.3": {
+        "weights": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+        "parent": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+        "format": "roles"
+      },
+      "nano-3.4r": {
+        "weights": "ef566cf443790e1e91897d263c3b633baf5b98e73c6255172fb8e10cd782172d",
+        "parent": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+        "format": "roles"
+      },
+      "pythia-70m": {
+        "repo": "EleutherAI/pythia-70m",
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "smollm2-135m": {
+        "repo": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "qwen35-4b": {
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+        "precision": "4bit",
+        "format": "chat",
+        "enable_thinking": false
+      }
+    },
+    "files": {
+      "evals/nano34_recovery_worker.py": "68c7b64a96e27c93a039f50c606b94cb293c60d55d1bf8d637e1a6c1a3c6368c",
+      "evals/nano31_replay_worker.py": "ca680bff782a91f67ebcecdc4fd84fb365be2fb9241fee3ecdb8f0d8386e4193",
+      "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "model/nano34/recovery.py": "e5becc8e62ce22fa03d65f8d97ca4ca68b211ca04c7726982e8bd1382093427e",
+      "model/nano34/recovery.json": "7bf5b8c392ab178a91e9b2be6d06c9ae549569e3b58b145c0f78b0e1bbb505dd",
+      "model/nano34/RECOVERY.md": "9b8f9a5f483393130b1f368ffd81f274a6a8617ac57df6696ee312db7bfe3763",
+      "model/nano34/data.json": "6d1dd4dd477f78b659ec0f903b33fb54f076e8895096f8e35c2f0d19ba7c1c0c",
+      "model/nano34/PLAN.md": "f0ede74367d881ef8c29cad1e5f22b8ebf5ea6645110e93108fdd8fedec4cf0c",
+      "evals/nano34_recovery_tasks.py": "4130cfa805647ca4b315d2855ff907fe00588227db83d92b4d0e60af4c9e2807",
+      "evals/nano34_tasks.py": "cb97f2ba549ff0a4e57c086d8f936fc388addb63137108092d84dd70c334a414",
+      "evals/nano33_tasks.py": "5587224f3dcc6a3814cba7db506f968aeeecb7c4031267665c3a0607032d6e18",
+      "evals/nano33_tasks_first.json": "a4919fbd26e18316335e9a08ed963c3824b2eba569630144a887c6ff8ec31d08",
+      "evals/nano33_tasks.json": "7c3c1061d2d44f26ee839ab8f2cd6535900b35c2c53497b98d5160f89378777a"
+    },
+    "cap": 96,
+    "context": 2048,
+    "decoding": "greedy",
+    "styles": [
+      "specification",
+      "email"
+    ]
+  },
+  "prompts": "483765525beedf2d5733e6f196ec87d2664a58afe0aa7763a392494577c76335",
+  "answers": "e7abe2587500ba9fb7fa3328492fdaa36f389e56a7759ac4fe8bba8715c41f3c"
+}

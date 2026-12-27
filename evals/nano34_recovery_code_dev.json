@@ -1,0 +1,62 @@
+{
+  "first": "36f28de20605fef23fe75261d3797612cee8114e766e46c69aee9c36a324cf8b",
+  "verdicts": "70ee3f5573b1a09a30d1714ad0cdc4d7aa2b6f1906e83dce962c50571dccaba7",
+  "scores": {
+    "style_0": {
+      "total": 32,
+      "counts": {
+        "nano-3.3": 0,
+        "nano-3.4r": 24
+      },
+      "gains": 24,
+      "losses": 0
+    },
+    "style_1": {
+      "total": 32,
+      "counts": {
+        "nano-3.3": 0,
+        "nano-3.4r": 12
+      },
+      "gains": 12,
+      "losses": 0
+    },
+    "style_2": {
+      "total": 32,
+      "counts": {
+        "nano-3.3": 0,
+        "nano-3.4r": 8
+      },
+      "gains": 8,
+      "losses": 0
+    },
+    "overall": {
+      "total": 96,
+      "counts": {
+        "nano-3.3": 0,
+        "nano-3.4r": 44
+      },
+      "gains": 44,
+      "losses": 0
+    },
+    "complete": {
+      "total": 32,
+      "counts": {
+        "nano-3.3": 0,
+        "nano-3.4r": 8
+      },
+      "gains": 8,
+      "losses": 0
+    }
+  },
+  "code_status": {
+    "nano-3.3": {
+      "rejected": 64,
+      "failed": 32
+    },
+    "nano-3.4r": {
+      "passed": 44,
+      "failed": 52
+    }
+  },
+  "positive_controls": 96
+}

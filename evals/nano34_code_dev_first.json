@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "files": {
+      "evals/nano34_code_dev.py": "1b88cf1089b2c8df32d33f214a541ae7c911fb5796619da25d5e00882e1ba058",
+      "evals/nano30_tasks.py": "4484bc908e7e20adb97e6c1c314b9b6e7d6f0b3a6a2d4673ccb43c8a1d04efa9",
+      "src/axiom/tools/checks.py": "8ab783f2325183ea637143dc646e39c420d745898628ca96a8701f1a683173d5",
+      "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f",
+      "model/nano34/coding.py": "88da8cb98d93c0a7d17aa8f0d37c93ec981f54a7b02ef5bb890082aa7c4ee82e",
+      "model/nano32/coding.py": "61e857f712bf45d262bb470c7da539c872bc147bf6b75db1c5de9360ca284538",
+      "model/nano34/PLAN.md": "f0ede74367d881ef8c29cad1e5f22b8ebf5ea6645110e93108fdd8fedec4cf0c",
+      "model/nano34/data.json": "6d1dd4dd477f78b659ec0f903b33fb54f076e8895096f8e35c2f0d19ba7c1c0c",
+      "model/nano33/runtime.py": "ce74c0990ff9ee2dd663f7cb920b28006b72d9cee35f5e973bb3a2e9607815c5",
+      "model/nano33/candidate.json": "501c517b3fe094c0e0e2779752eb2f6a790cb481484cbfe07042e1ad0850bdd3",
+      "model/nano34/runtime.py": "fa039516bab1658ac15e6e74f340ed2823f67a759fe3a462993694ef56f6147d",
+      "model/nano34/candidate.json": "c2726a48a100ed8c799506ca70c52328244d527f091d5f6c683b7e3b5d2edeba"
+    },
+    "cases": "1b626892db0ce34d1b3be5a2a00fc44e3a4afcb912723d29ca49c740bdd54928",
+    "models": {
+      "nano-3.3": {
+        "weights": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+        "parent": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+        "format": "roles"
+      },
+      "nano-3.4": {
+        "weights": "100d36b2ad46efd22a78fee989840b1900b1ae97077df5b8884fc37bd34d1324",
+        "parent": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+        "format": "roles"
+      }
+    },
+    "cap": 96,
+    "context": 2048,
+    "decoding": "greedy"
+  },
+  "runs": {
+    "nano-3.3": "1c0b67d858bfbefcf6f5d53baea07d1a33c77c74bd4059bb6d57170d6959f3fd",
+    "nano-3.4": "b0dae432c5d096b29041a04bf7a80cd41abd20a3c6593c0fcadb081224bff689"
+  }
+}

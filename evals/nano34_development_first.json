@@ -1,0 +1,16 @@
+{
+  "identity": {
+    "files": {
+      "evals/nano34_development.py": "61d810f696ba035767ed849987f6b4b3b08e36cd4ad3cd0914e06dcef2868b6d",
+      "model/nano34/data.json": "6d1dd4dd477f78b659ec0f903b33fb54f076e8895096f8e35c2f0d19ba7c1c0c",
+      "model/nano34/candidate.json": "c2726a48a100ed8c799506ca70c52328244d527f091d5f6c683b7e3b5d2edeba",
+      "model/nano34/PLAN.md": "f0ede74367d881ef8c29cad1e5f22b8ebf5ea6645110e93108fdd8fedec4cf0c"
+    },
+    "inputs": "342c486cae23a3951c6158c5153781e0a682009dc2d7a24f709c979f5778da6c",
+    "model": "100d36b2ad46efd22a78fee989840b1900b1ae97077df5b8884fc37bd34d1324",
+    "parent": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+    "limit": 32,
+    "decoding": "greedy"
+  },
+  "answers": "3338b8a5adf90e068e76c34196a6994b08877fb9969886433b99496f0c695ab6"
+}

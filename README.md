@@ -175,6 +175,13 @@ from 7 to 9 versus 3.2r. Both solved one complete story out of 40.
 The [five-model comparison](model/nano33/RESULTS.md) shows no public
 gain and losses on earlier tasks. The checkpoint remains experimental.
 
+[Nano 3.4](model/nano34/README.md) tests two updates over 3.3. Both
+matched 3.3 on unseen reading (12/80), reasoning (7/60) and public
+subsets (1/143). The corrective trial solved seven Python specifications
+but none under the alternate wording. Both lost prior successes.
+The [comparison and diagnostics](model/nano34/RESULTS.md) explain why
+the installed model stays unchanged.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
