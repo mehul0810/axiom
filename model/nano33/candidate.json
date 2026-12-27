@@ -1,0 +1,20 @@
+{
+  "weights": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+  "parent": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+  "support": "ef4859721a82eb787108d25da81f4aedee33ba7fa4a6a35be781baad09dba260",
+  "counts": {
+    "total": 76539949,
+    "trained": 775042
+  },
+  "checkpoint_bytes": 3103080,
+  "shared_bytes": 341556220,
+  "files": {
+    "model/nano33/runtime.py": "ce74c0990ff9ee2dd663f7cb920b28006b72d9cee35f5e973bb3a2e9607815c5",
+    "model/nano33/fit.json": "01a427e8c41c920db7b5e8191d72eec5a8acf0e88f93ab024be467640188780d",
+    "model/nano32/retention_candidate.json": "2349c51eec99aa4d4feec9db51e4cb099f5cfc3cb81d63731ceeeb9d974839e4",
+    "model/nano33/data.json": "5d4c48730d725cba9626a405c0c815621e5c38087c55888127e07b92dec45907",
+    "model/nano33/__main__.py": "9a05254ce0360d21bdb5d681388ebc47d9cc506a45af4e28b96c3c376a70a0be",
+    "model/nano/tokenizer.py": "3e4ec54dd662b3cd2f3ef7e952de6726ddf4d8ae2d0bec6680008ab587797615",
+    "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f"
+  }
+}

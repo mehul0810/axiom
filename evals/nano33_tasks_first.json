@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "candidate": "nano-3.3",
+    "baseline": "nano-3.2r",
+    "models": {
+      "nano-3.2r": {
+        "weights": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+        "parent": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f",
+        "format": "roles"
+      },
+      "nano-3.3": {
+        "weights": "f6c8e30d75e7c3bc3c65a8218ca366809d273889bec5fc7d4a4a33595a9cf3cc",
+        "parent": "9f375b5031375638627287d002cafaa7572729aed76998b9f9326443858d903a",
+        "format": "roles"
+      },
+      "pythia-70m": {
+        "repo": "EleutherAI/pythia-70m",
+        "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+        "weights": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "smollm2-135m": {
+        "repo": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "weights": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+        "precision": "fp16",
+        "format": "plain"
+      },
+      "qwen35-4b": {
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "snapshot_sha256": "8712dfed9726b61d1f270fe6da284ccadc76dc8bdfce02ea2ba40a13a4133831",
+        "precision": "4bit",
+        "format": "chat",
+        "enable_thinking": false
+      }
+    },
+    "files": {
+      "evals/nano33_tasks.py": "5587224f3dcc6a3814cba7db506f968aeeecb7c4031267665c3a0607032d6e18",
+      "model/nano33/runtime.py": "ce74c0990ff9ee2dd663f7cb920b28006b72d9cee35f5e973bb3a2e9607815c5",
+      "model/nano33/candidate.json": "501c517b3fe094c0e0e2779752eb2f6a790cb481484cbfe07042e1ad0850bdd3",
+      "model/nano33/data.json": "5d4c48730d725cba9626a405c0c815621e5c38087c55888127e07b92dec45907",
+      "model/nano33/PLAN.md": "c00d5f1761134d31db8093c0f3dafd71cd45c74f77aabe3a1ed397262d181b2b",
+      "evals/nano32_confirm_tasks.py": "4b4660aaba07dbc909fb77af61c9af07dc5206309813ea1d27a73c49aa5bbb4f",
+      "evals/nano32_confirm_tasks_first.json": "34af7fc0691887702f8d8edc74a957f5a0ec0016d970d14397cea2024b18d625",
+      "evals/nano32_confirm_tasks.json": "c1707ebdf5bbacfb73b9d620c1f1549b76abb767630a481b6edd56d0e464afd7"
+    },
+    "cap": 96,
+    "context": 2048,
+    "decoding": "greedy",
+    "styles": [
+      "specification",
+      "email"
+    ]
+  },
+  "prompts": "483765525beedf2d5733e6f196ec87d2664a58afe0aa7763a392494577c76335",
+  "answers": "90e419e2e481401b2ebaefb9e5f157a352f3df15ab31ad5ce9640b2b6b94dc49"
+}

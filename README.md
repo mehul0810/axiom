@@ -169,6 +169,12 @@ from 22 to 27 out of 80. Free answers rose from 12 to 14 with an uncertain
 gain. It lost two previously correct logic sequences. Neither trial met
 the [adoption requirements](model/nano32/RESULTS.md).
 
+[Nano 3.3](model/nano33/README.md) trains a contrastive reader on
+changes to questions and facts. On 80 unseen items, free answers rose
+from 7 to 9 versus 3.2r. Both solved one complete story out of 40.
+The [five-model comparison](model/nano33/RESULTS.md) shows no public
+gain and losses on earlier tasks. The checkpoint remains experimental.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
