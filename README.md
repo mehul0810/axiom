@@ -157,6 +157,12 @@ zero for 2.9. It missed the reading and retention requirements. See the
 [comparison and decision](model/nano30/RESULTS.md) before using the local
 research checkpoint. Installed models are unchanged.
 
+[Nano 3.1](model/nano31/README.md) trains a 4.88M-parameter update over
+the frozen 3.0 decoder. It answered 14 of 24 small arithmetic questions
+correctly, up from 10. Both models missed all 24 new Python tasks under
+the primary wording. The [five-model comparison](model/nano31/RESULTS.md)
+records the lost prior successes that prevented adoption.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

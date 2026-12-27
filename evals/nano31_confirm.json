@@ -1,0 +1,109 @@
+{
+  "source": "44121af9b3adc63d0a474c12ec53426100575c1902f0c7ac74f0623840c78b0e",
+  "primary": "f81c53167416b7e7aa17b1393993b4394386b8ef299f22f9daa22709112735b6",
+  "first": "ccae6ff8207280753606caabd41568526ea101e8deeff7c99c0946549d2c5820",
+  "verdicts": "533fc0e9915668c5d20fa4f41b5e530bf586d350f735abd18a808be2540ac512",
+  "inputs": 64,
+  "input_digest": "aa9492b428b2deb2a749544426dcb2a25155e631170f2018cd48be8e7b7f83cc",
+  "additional": "d97f9ce27abc6eba273a0c0305f94d8342e9e596b2d84d1c64dab2028d0a8c21",
+  "controls": 24,
+  "compositions": [
+    "square_prefix",
+    "negate_suffix",
+    "differences",
+    "pair_products",
+    "square_negatives",
+    "increment_evens"
+  ],
+  "results": {
+    "nano-3.0": {
+      "code": {
+        "failed": 23,
+        "rejected": 1
+      },
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "both": 0,
+      "per_composition": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "nano-3.1": {
+      "code": {
+        "failed": 22,
+        "rejected": 2
+      },
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "both": 0,
+      "per_composition": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "pythia-70m": {
+      "code": {
+        "rejected": 24
+      },
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "both": 0,
+      "per_composition": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "smollm2-135m": {
+      "code": {
+        "rejected": 24
+      },
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "both": 0,
+      "per_composition": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "qwen35-4b": {
+      "code": {
+        "rejected": 14,
+        "passed": 8,
+        "failed": 2
+      },
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "both": 8,
+      "per_composition": [
+        1,
+        0,
+        0,
+        0,
+        4,
+        3
+      ]
+    }
+  }
+}

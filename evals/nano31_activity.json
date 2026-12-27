@@ -1,0 +1,93 @@
+{
+  "files": {
+    "evals/nano31_activity.py": "211ab9d0de97c7383be10d85952a2c3288ed4b81336637bf407124016d08a242",
+    "model/nano31/candidate.json": "dec71c28c31bef45a6e0b3a86a7a3f18113553e6444825c275d8cb81da236f98",
+    "evals/nano31_reading_first.json": "6e2d7295f4bd8613e6566f270e3a778f7e998bd25837e829a67b0fe941430f9c",
+    "evals/nano31_tasks_first.json": "ccae6ff8207280753606caabd41568526ea101e8deeff7c99c0946549d2c5820",
+    "evals/nano31_regression.json": "bf7ad5becd85728ddb8b054eca40c0763ad359cd7d347bfbcfe0e2372ef10cae"
+  },
+  "prompts": "ee9956361e3c76a101160b0d1e4ff67cef5e7288e8ece8620e5bc85b8fb31f1b",
+  "smoke": {
+    "length": 21,
+    "counts": {
+      "total": 74986116,
+      "trained": 4884098
+    }
+  },
+  "results": {
+    "fresh": {
+      "total": 80,
+      "active": 0,
+      "high": 0,
+      "changed_first_token": 0
+    },
+    "structured": {
+      "total": 48,
+      "active": 45,
+      "high": 28,
+      "changed_first_token": 34
+    },
+    "previous": {
+      "total": 80,
+      "active": 1,
+      "high": 0,
+      "changed_first_token": 0
+    },
+    "retention": {
+      "total": 120,
+      "active": 4,
+      "high": 2,
+      "changed_first_token": 3
+    },
+    "fresh_code": {
+      "total": 24,
+      "active": 16,
+      "high": 11,
+      "changed_first_token": 0
+    },
+    "fresh_one": {
+      "total": 12,
+      "active": 12,
+      "high": 12,
+      "changed_first_token": 2
+    },
+    "fresh_two": {
+      "total": 12,
+      "active": 12,
+      "high": 12,
+      "changed_first_token": 10
+    },
+    "old_code": {
+      "total": 24,
+      "active": 0,
+      "high": 0,
+      "changed_first_token": 0
+    },
+    "old_reason": {
+      "total": 24,
+      "active": 0,
+      "high": 0,
+      "changed_first_token": 0
+    },
+    "historical_passages": {
+      "total": 80,
+      "active": 1,
+      "high": 0,
+      "changed_first_token": 1
+    }
+  },
+  "sequences": {
+    "familiar": {
+      "total": 1792,
+      "active": 39,
+      "losses": 5,
+      "active_losses": 5
+    },
+    "earlier": {
+      "total": 384,
+      "active": 7,
+      "losses": 0,
+      "active_losses": 0
+    }
+  }
+}

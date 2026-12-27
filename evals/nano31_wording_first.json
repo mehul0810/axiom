@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "primary": "f81c53167416b7e7aa17b1393993b4394386b8ef299f22f9daa22709112735b6",
+    "first": "ccae6ff8207280753606caabd41568526ea101e8deeff7c99c0946549d2c5820",
+    "tasks": "6ac4ca56f877ceb3b2150cd272a86b9a78e97d1944a2caa768ec8f7abe7f0828",
+    "files": {
+      "evals/nano31_wording.py": "85c6e257089d38da8a7d00d35448c395568bc99155658907aa8358b04396ceab",
+      "evals/nano31_confirm.py": "44121af9b3adc63d0a474c12ec53426100575c1902f0c7ac74f0623840c78b0e",
+      "model/nano31/coding.py": "10a0e903b78723ab6f87c0976a180ff4db9195cd5ae771994e3931d30c8a0f9d"
+    }
+  },
+  "runs": {
+    "nano-3.0": "2db201d752af7b941154bee90716e3387dcca41d9a2d6d0584b05fc8687288be",
+    "nano-3.1": "5a112d69c0ff93b2fe371f5936ea9edced279d584e95acdbbc36c3626a029a83",
+    "pythia-70m": "2b78ccb279da6053778c406ccc60b2895b98d2e0bbc3afede2c8daf398465616",
+    "smollm2-135m": "7e20a689e1a39d2aab8435b39f54323395974b937558d8786e71f07cca2e200f",
+    "qwen35-4b": "12853398efa49f70cd25438fa22df5c50d7adf8e2f8f827e1ffe3b3aae9f14f9"
+  }
+}

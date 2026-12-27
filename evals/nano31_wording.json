@@ -1,0 +1,187 @@
+{
+  "first": "68e8b6a686b08ea6102e1243126ca758fe53195672dee464a3cafb36ad7a2bf3",
+  "verdicts": "e868a85d828e8d83c0a579d237f288f9a764079d0a29d98d9b17d155efc6a15f",
+  "results": {
+    "familiar_operations": {
+      "nano-3.0": {
+        "code": {
+          "failed": 23,
+          "rejected": 1
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 0,
+        "per_composition": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nano-3.1": {
+        "code": {
+          "passed": 19,
+          "failed": 5
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 19,
+        "per_composition": [
+          4,
+          4,
+          3,
+          4,
+          0,
+          4
+        ]
+      },
+      "pythia-70m": {
+        "code": {
+          "rejected": 24
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 0,
+        "per_composition": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smollm2-135m": {
+        "code": {
+          "rejected": 24
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 0,
+        "per_composition": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "qwen35-4b": {
+        "code": {
+          "rejected": 14,
+          "passed": 10
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 10,
+        "per_composition": [
+          2,
+          4,
+          0,
+          0,
+          3,
+          1
+        ]
+      }
+    },
+    "familiar_prompt": {
+      "nano-3.0": {
+        "code": {
+          "failed": 19,
+          "rejected": 5
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 0,
+        "per_composition": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nano-3.1": {
+        "code": {
+          "passed": 21,
+          "failed": 3
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 21,
+        "per_composition": [
+          4,
+          4,
+          4,
+          4,
+          1,
+          4
+        ]
+      },
+      "pythia-70m": {
+        "code": {
+          "rejected": 24
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 0,
+        "per_composition": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smollm2-135m": {
+        "code": {
+          "rejected": 24
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 0,
+        "per_composition": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "qwen35-4b": {
+        "code": {
+          "rejected": 14,
+          "passed": 9,
+          "failed": 1
+        },
+        "changed": 0,
+        "lost": 0,
+        "gained": 0,
+        "both": 9,
+        "per_composition": [
+          3,
+          3,
+          0,
+          0,
+          2,
+          1
+        ]
+      }
+    }
+  }
+}

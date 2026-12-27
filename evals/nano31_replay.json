@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "model": {
+      "weights": "0ce47cebcd832b426a4d20d767e89c51522f2a22b3e6bfce34e2f021956ae97f",
+      "parent": "2f3eecf6db5e682be689b099038c84a395488fa66ebc2729372a2551b4c27575"
+    },
+    "files": {
+      "evals/nano31_replay.py": "20ddd45d7af3fa00a2e1eac4415b7f20f869440185caaf9050511dc8d45056a1",
+      "evals/nano31_replay_worker.py": "ca680bff782a91f67ebcecdc4fd84fb365be2fb9241fee3ecdb8f0d8386e4193",
+      "model/nano31/runtime.py": "ef248ce9a7f9947746ef31effb9557a1fd79df9961926cd544f7bedff4d949d3",
+      "model/nano31/candidate.json": "dec71c28c31bef45a6e0b3a86a7a3f18113553e6444825c275d8cb81da236f98",
+      "model/nano31/PLAN.md": "030b6bc78765c1d1ec1624bcebb56d468d352e9fab639b8fb8c3a24e9a3d8c4d",
+      "evals/nano30_regression.json": "d481b72cb5c575683c9c127883f5c85fa767c1b3c5b521441ccb36dac9d81c44",
+      "evals/nano30_replay.json": "a874ea15b9bdf5542c50444b2304d93d8bc95a9698b0333c177592369e8824f6"
+    },
+    "packet": {
+      "context": 2048,
+      "max_tokens": 384,
+      "device": "gpu",
+      "decoding": "greedy",
+      "packet_sha256": "cfca1f8a00dfb95dec90fdc189aa947ed4420654523697af2ecdffcb11a1c154",
+      "worker": {
+        "public_worker.py": "c5356f21d2f0c2f01213e0c243c6c37bcf8754a370c967961a559df682265acc",
+        "run.py": "63bce45689d5fa09f37669539d5539f87a86c94fa9de524c744a78b71864b1c5"
+      }
+    },
+    "tasks": "d28bb77cc1d9e27b7d2e1a86a47569c37ffa6e91823e71f1adb10a1a9013c129"
+  },
+  "runs": {
+    "generation": "7d319c8df400738b3ced8550be4da2908c7ec60a64238b072d4f3828f581e9a9",
+    "retention": "a3d4d3e03bfda5aec526482114194da9dd1d0dc1ea5bb01dc26482b2353ba42f"
+  }
+}
