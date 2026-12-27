@@ -189,6 +189,14 @@ new stories it answered 12/20 literal questions correctly, up from
 stayed at 1/143 and some earlier successes were lost. The
 [five-model comparison](model/nano35/RESULTS.md) keeps 3.5 experimental.
 
+[Nano 3.6](model/nano36/README.md) reproduced the exact weights, batch
+order and training losses on the same Mac. Correct abstentions rose
+from 5 to 9 out of 40 new missing facts. Both Nano versions solved just
+one pair with and without the fact. Reasoning stayed at 5/60 and public results
+at 1/143. The [five-model comparison](model/nano36/RESULTS.md) shows
+gains on held-out Python combinations and losses on prior skills.
+The checkpoint remains experimental.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

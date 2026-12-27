@@ -1,0 +1,22 @@
+{
+  "weights": "931325aad5792604fe08d55990463f43d9be4a31e0f02230375e43eb4b9819fb",
+  "parent": "9596312924052fdfdea990a5ed35f223fa1a6d717a49852b49ca01661eb48145",
+  "lexicon": "0d380e8b9b9e2843bb2ab219ba150b05e23a093e56cf5f5a86080f0471d7991d",
+  "files": {
+    "model/nano36/runtime.py": "91854fae088629902b9235d065857e4856e39ba95aa4debff07a388215a56559",
+    "model/nano36/decoder.py": "0d44c8fc6b8ab90d21680c9f17139c14000a46c02b0dc728ca4b984c195e4b8f",
+    "model/nano36/__main__.py": "5fc4f3edb70ec8bdd067c19649e32d039d119aad58810ab521497228f3634585",
+    "model/nano35/candidate.json": "f3364d6bdb9359c6e9fb43669557bc630c1327bfa6dc584d0f0573eabf001454",
+    "model/nano36/fit.json": "47a030866107360ee87b76a971d0a31e0a9041e517c8d2e29214e22edd55ad24",
+    "model/nano36/reproduction.json": "453ee28247c822d9504995d2eb73bce69dcef414675c4fb959db748bcba67be8",
+    "model/nano36/data.json": "59fd906066ba5434fb42bc3fbd8430aff7ce3c091b93423ffb6b203bfebb87a9",
+    "model/nano/__main__.py": "13416cb69fa4cf3c9002f022d86d0eb4fcd42099e4a1749b8ce0336dc3226f6f"
+  },
+  "checkpoint_bytes": 3342937,
+  "shared_bytes": 355817351,
+  "counts": {
+    "trained": 829994,
+    "total": 80115380
+  },
+  "replay": "2dc93c5cb9af8159ea4158824732f380d769f321275c58ac2725fff3be9bd450"
+}

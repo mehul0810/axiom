@@ -1,0 +1,287 @@
+{
+  "baseline": "nano-3.5",
+  "candidate": "nano-3.6",
+  "first": "07a6adbb2ba5dc0c429028bf5e07004c760c89ad4cbaadc828318d8401bd4447",
+  "verdicts": "9b40f459761985ca1e67401835ec38b7da94e7321bf86b9b6a13261fbccff110",
+  "predicate": {
+    "scores": {
+      "specification": {
+        "total": 24,
+        "counts": {
+          "nano-3.5": 0,
+          "nano-3.6": 18
+        },
+        "gains": 18,
+        "losses": 0,
+        "gained_ids": [
+          "nano35-dev-000",
+          "nano35-dev-002",
+          "nano35-dev-006",
+          "nano35-dev-008",
+          "nano35-dev-010",
+          "nano35-dev-014",
+          "nano35-dev-016",
+          "nano35-dev-018",
+          "nano35-dev-022",
+          "nano35-dev-024",
+          "nano35-dev-026",
+          "nano35-dev-030",
+          "nano35-dev-032",
+          "nano35-dev-034",
+          "nano35-dev-038",
+          "nano35-dev-040",
+          "nano35-dev-042",
+          "nano35-dev-046"
+        ],
+        "lost_ids": []
+      },
+      "email": {
+        "total": 24,
+        "counts": {
+          "nano-3.5": 0,
+          "nano-3.6": 15
+        },
+        "gains": 15,
+        "losses": 0,
+        "gained_ids": [
+          "nano35-dev-001",
+          "nano35-dev-003",
+          "nano35-dev-007",
+          "nano35-dev-009",
+          "nano35-dev-015",
+          "nano35-dev-017",
+          "nano35-dev-023",
+          "nano35-dev-025",
+          "nano35-dev-027",
+          "nano35-dev-031",
+          "nano35-dev-033",
+          "nano35-dev-035",
+          "nano35-dev-039",
+          "nano35-dev-041",
+          "nano35-dev-047"
+        ],
+        "lost_ids": []
+      },
+      "both": {
+        "total": 24,
+        "counts": {
+          "nano-3.5": 0,
+          "nano-3.6": 15
+        },
+        "gains": 15,
+        "losses": 0,
+        "gained_ids": [
+          "nano35-dev-000",
+          "nano35-dev-002",
+          "nano35-dev-006",
+          "nano35-dev-008",
+          "nano35-dev-014",
+          "nano35-dev-016",
+          "nano35-dev-022",
+          "nano35-dev-024",
+          "nano35-dev-026",
+          "nano35-dev-030",
+          "nano35-dev-032",
+          "nano35-dev-034",
+          "nano35-dev-038",
+          "nano35-dev-040",
+          "nano35-dev-046"
+        ],
+        "lost_ids": []
+      },
+      "overall": {
+        "total": 48,
+        "counts": {
+          "nano-3.5": 0,
+          "nano-3.6": 33
+        },
+        "gains": 33,
+        "losses": 0,
+        "gained_ids": [
+          "nano35-dev-000",
+          "nano35-dev-001",
+          "nano35-dev-002",
+          "nano35-dev-003",
+          "nano35-dev-006",
+          "nano35-dev-007",
+          "nano35-dev-008",
+          "nano35-dev-009",
+          "nano35-dev-010",
+          "nano35-dev-014",
+          "nano35-dev-015",
+          "nano35-dev-016",
+          "nano35-dev-017",
+          "nano35-dev-018",
+          "nano35-dev-022",
+          "nano35-dev-023",
+          "nano35-dev-024",
+          "nano35-dev-025",
+          "nano35-dev-026",
+          "nano35-dev-027",
+          "nano35-dev-030",
+          "nano35-dev-031",
+          "nano35-dev-032",
+          "nano35-dev-033",
+          "nano35-dev-034",
+          "nano35-dev-035",
+          "nano35-dev-038",
+          "nano35-dev-039",
+          "nano35-dev-040",
+          "nano35-dev-041",
+          "nano35-dev-042",
+          "nano35-dev-046",
+          "nano35-dev-047"
+        ],
+        "lost_ids": []
+      }
+    },
+    "code_status": {
+      "nano-3.5": {
+        "failed": 46,
+        "rejected": 2
+      },
+      "nano-3.6": {
+        "passed": 33,
+        "failed": 15
+      }
+    },
+    "positive_controls": 48
+  },
+  "composition": {
+    "scores": {
+      "specification": {
+        "total": 24,
+        "counts": {
+          "nano-3.5": 0,
+          "nano-3.6": 11
+        },
+        "gains": 11,
+        "losses": 0,
+        "gained_ids": [
+          "nano36-dev-000",
+          "nano36-dev-004",
+          "nano36-dev-008",
+          "nano36-dev-012",
+          "nano36-dev-016",
+          "nano36-dev-020",
+          "nano36-dev-028",
+          "nano36-dev-032",
+          "nano36-dev-036",
+          "nano36-dev-040",
+          "nano36-dev-044"
+        ],
+        "lost_ids": []
+      },
+      "email": {
+        "total": 24,
+        "counts": {
+          "nano-3.5": 0,
+          "nano-3.6": 21
+        },
+        "gains": 21,
+        "losses": 0,
+        "gained_ids": [
+          "nano36-dev-001",
+          "nano36-dev-003",
+          "nano36-dev-005",
+          "nano36-dev-007",
+          "nano36-dev-009",
+          "nano36-dev-011",
+          "nano36-dev-017",
+          "nano36-dev-019",
+          "nano36-dev-021",
+          "nano36-dev-023",
+          "nano36-dev-025",
+          "nano36-dev-027",
+          "nano36-dev-029",
+          "nano36-dev-031",
+          "nano36-dev-033",
+          "nano36-dev-035",
+          "nano36-dev-037",
+          "nano36-dev-039",
+          "nano36-dev-041",
+          "nano36-dev-043",
+          "nano36-dev-045"
+        ],
+        "lost_ids": []
+      },
+      "both": {
+        "total": 24,
+        "counts": {
+          "nano-3.5": 0,
+          "nano-3.6": 10
+        },
+        "gains": 10,
+        "losses": 0,
+        "gained_ids": [
+          "nano36-dev-000",
+          "nano36-dev-004",
+          "nano36-dev-008",
+          "nano36-dev-016",
+          "nano36-dev-020",
+          "nano36-dev-028",
+          "nano36-dev-032",
+          "nano36-dev-036",
+          "nano36-dev-040",
+          "nano36-dev-044"
+        ],
+        "lost_ids": []
+      },
+      "overall": {
+        "total": 48,
+        "counts": {
+          "nano-3.5": 0,
+          "nano-3.6": 32
+        },
+        "gains": 32,
+        "losses": 0,
+        "gained_ids": [
+          "nano36-dev-000",
+          "nano36-dev-001",
+          "nano36-dev-003",
+          "nano36-dev-004",
+          "nano36-dev-005",
+          "nano36-dev-007",
+          "nano36-dev-008",
+          "nano36-dev-009",
+          "nano36-dev-011",
+          "nano36-dev-012",
+          "nano36-dev-016",
+          "nano36-dev-017",
+          "nano36-dev-019",
+          "nano36-dev-020",
+          "nano36-dev-021",
+          "nano36-dev-023",
+          "nano36-dev-025",
+          "nano36-dev-027",
+          "nano36-dev-028",
+          "nano36-dev-029",
+          "nano36-dev-031",
+          "nano36-dev-032",
+          "nano36-dev-033",
+          "nano36-dev-035",
+          "nano36-dev-036",
+          "nano36-dev-037",
+          "nano36-dev-039",
+          "nano36-dev-040",
+          "nano36-dev-041",
+          "nano36-dev-043",
+          "nano36-dev-044",
+          "nano36-dev-045"
+        ],
+        "lost_ids": []
+      }
+    },
+    "code_status": {
+      "nano-3.5": {
+        "failed": 37,
+        "rejected": 11
+      },
+      "nano-3.6": {
+        "passed": 32,
+        "failed": 16
+      }
+    },
+    "positive_controls": 48
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "files": {
+    "evals/nano36_predicate.py": "0fbf15969b36c333d25e78228f2959d62da81b2e4da3c3b7d4983cc897edba06",
+    "evals/nano35_code_analysis.py": "21fbeed2199d21e21784e12569baa3b2fcc5b46e2d530a2ada7a4d89d7d39dd1",
+    "evals/nano36_code_dev.py": "546be0d5282d8c2beb1d94f0bfdcd2011e04ba4fc8ccb9ef7dbace9d3657af54",
+    "evals/nano35_code_analysis.json": "9032ccb2ce3a0e27337ecad2f9d1a1c7febca5724d65f0de9a1a4ddc97f31fda",
+    "evals/nano36_code_dev.json": "3e62a22cb0df2aeb6bddaed28d8b82654f6256a29733f1608da433a0a10a06ed",
+    "evals/nano36_code_dev_first.json": "07a6adbb2ba5dc0c429028bf5e07004c760c89ad4cbaadc828318d8401bd4447"
+  },
+  "conditions": {
+    "nano-3.5": {
+      "specification": {
+        "other": 5,
+        "includes_multiples": 19
+      },
+      "email": {
+        "includes_multiples": 22,
+        "rejected": 2
+      }
+    },
+    "nano-3.6": {
+      "specification": {
+        "excludes_multiples": 18,
+        "includes_multiples": 5,
+        "other": 1
+      },
+      "email": {
+        "excludes_multiples": 15,
+        "includes_multiples": 9
+      }
+    }
+  }
+}
