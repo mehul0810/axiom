@@ -229,6 +229,10 @@ but public performance stayed at 1/143. The model remains experimental.
 integer function calls. Public passes rose from 1 to 5 of 143. It solved
 none of twelve hand-written requests and remains experimental.
 
+[Axiom 4.4](model/nano44/README.md) tests a trained integer matcher on
+top of frozen 4.2. It improved explicit binding but made no gains on
+independent paired requests. The installed default is unchanged.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

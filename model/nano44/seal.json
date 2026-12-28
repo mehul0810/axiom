@@ -1,0 +1,18 @@
+{
+  "identity": {
+    "parent": {
+      "parent": "7807a868219b30a543952dc17c4b730e18ca1ad5d90e5a5b6fb7e9f330b517f9",
+      "weights": "09f09b116b24a84ac24eca168bdc778846fbae5de6f42a4a81507f2570f67635",
+      "runtime": "e17d8ededd8ceaaabcb44101809858364f4f6e254e4c4d90b49537375294fb4e"
+    },
+    "examples": "505481bcf8901d741df4c006f5a15e651a72ed0a7e97140338875ae10c91584d",
+    "files": {
+      "model/nano44/binding.py": "7bbb718b44e1ca8015a6642ffaf54dda2cf782a806b5420caeb6addcd8c042a0",
+      "model/nano44/train.py": "80f285a72aedfc936b592e1768ccdc86bbb7433699ea64d81ab8192b0eacb765",
+      "evals/nano44.py": "7924ed430e30c09318b83ab18791b1007767bd8895585e98acc3126e845b5e29"
+    }
+  },
+  "prior": "e9bee444c212e3a0a90a90df1d8cd7a4f03eeb0d81a7375d13fdd38f1465d2bc",
+  "blind": "6b47d4980c43402a9dc9b5ea44c1839c448b4199ddd7df21e7cf568594f5e8e3",
+  "43": "2fb8e92953f847786de861dfc35305fd07351fbce8e8e0a97a8d4cde47e71139"
+}

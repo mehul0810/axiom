@@ -1,0 +1,167 @@
+{
+  "fit": "dabebb0173af73a06a3426407bf75a236eea183afa51311cc86f828a0f182d4b",
+  "retention": {
+    "bfcl": {
+      "order": {
+        "total": 20,
+        "before": 4,
+        "after": 15,
+        "gains": 11,
+        "lost": [],
+        "digest": "f998e6fb21a12f9e973038520db4d94314d145a425a0ecdd698d2da9a7ff63d8"
+      },
+      "learned": {
+        "total": 20,
+        "before": 4,
+        "after": 7,
+        "gains": 3,
+        "lost": [],
+        "digest": "9e7efe085bc9ab35a035d062829eacea7beb65eda57ae6c14047fc92e923b448"
+      }
+    },
+    "transfer": {
+      "order": {
+        "total": 64,
+        "before": 14,
+        "after": 44,
+        "gains": 30,
+        "lost": [],
+        "digest": "a7aa94400712b1f2d644a3dd5923b86b9ae863e532b0178896b25ca52b715047"
+      },
+      "learned": {
+        "total": 64,
+        "before": 14,
+        "after": 53,
+        "gains": 39,
+        "lost": [],
+        "digest": "c95da8aa59459879a508d771ee939f26871f29f5e452d3c728a08c23e78b1cfc"
+      }
+    },
+    "nano42_manual": {
+      "order": {
+        "total": 12,
+        "before": 0,
+        "after": 2,
+        "gains": 2,
+        "lost": [],
+        "digest": "31aa529beb0027e9b586ab806a6a58d59a0d12d7bdda6ee002f0a188d4a7aaa2"
+      },
+      "learned": {
+        "total": 12,
+        "before": 0,
+        "after": 8,
+        "gains": 8,
+        "lost": [],
+        "digest": "f1edaafafc1c3e815cbdc1ff881caec02a7f0883a1e05fb118d7a058cd29b763"
+      }
+    }
+  },
+  "prior": {
+    "42": {
+      "total": 24,
+      "before": 1,
+      "after": 1,
+      "gains": 0,
+      "lost": [],
+      "calls": 0,
+      "pairs": 0,
+      "digest": "bfbc3155ea6be26cf52ed4786a739193b5123bfee00faf67b80c4a2855855cf1"
+    },
+    "43": {
+      "total": 24,
+      "before": 1,
+      "after": 4,
+      "gains": 3,
+      "lost": [],
+      "calls": 1,
+      "pairs": 0,
+      "digest": "7ff9dde5fd1589006983ea9677febd3db6338a1398f92bcd6f1d0f154ebb37a7"
+    },
+    "order": {
+      "total": 24,
+      "before": 1,
+      "after": 1,
+      "gains": 0,
+      "lost": [],
+      "calls": 0,
+      "pairs": 0,
+      "digest": "c731f6c58fd6d50205d1f782a317105227d7b26ae0df2fc0a27739f47eac34ce"
+    },
+    "learned": {
+      "total": 24,
+      "before": 1,
+      "after": 1,
+      "gains": 0,
+      "lost": [],
+      "calls": 0,
+      "pairs": 0,
+      "digest": "71a05d4a3e495098dce42ae680582b93ddac001513622f4b1359def36a070f89"
+    },
+    "from43": {
+      "total": 24,
+      "before": 4,
+      "after": 1,
+      "gains": 0,
+      "lost": [
+        13,
+        16,
+        19
+      ]
+    }
+  },
+  "blind": {
+    "42": {
+      "total": 24,
+      "before": 1,
+      "after": 1,
+      "gains": 0,
+      "lost": [],
+      "calls": 0,
+      "pairs": 0,
+      "digest": "4d2d0b0fdd1f15d293b1093558f227bd35a0a08fd0b69ad6011553ad4997e274"
+    },
+    "43": {
+      "total": 24,
+      "before": 1,
+      "after": 6,
+      "gains": 5,
+      "lost": [],
+      "calls": 1,
+      "pairs": 0,
+      "digest": "9efb18bfec9366425280c1984f838410fa9525b5a2753d1a35bcc4134ec39ccc"
+    },
+    "order": {
+      "total": 24,
+      "before": 1,
+      "after": 1,
+      "gains": 0,
+      "lost": [],
+      "calls": 0,
+      "pairs": 0,
+      "digest": "4d2d0b0fdd1f15d293b1093558f227bd35a0a08fd0b69ad6011553ad4997e274"
+    },
+    "learned": {
+      "total": 24,
+      "before": 1,
+      "after": 1,
+      "gains": 0,
+      "lost": [],
+      "calls": 0,
+      "pairs": 0,
+      "digest": "4d2d0b0fdd1f15d293b1093558f227bd35a0a08fd0b69ad6011553ad4997e274"
+    },
+    "from43": {
+      "total": 24,
+      "before": 6,
+      "after": 1,
+      "gains": 0,
+      "lost": [
+        4,
+        13,
+        15,
+        17,
+        23
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "source": "154666eaf792fa9ced5d3e4797ad16195c01ff62c0bc5526955f4f4172a9df24",
+  "runtime": "d046404dabf4633eb36da350115925340b6feb273898b2900d3dfa57a258b921",
+  "first": "6ba67df03a6357308a051b20d0ca66e7881bf7bab81bcebd1c85dcb232cd1bb4",
+  "packets": {
+    "42": "77b07bfedd096d40dfd437a265f752a4d7b770155b1308f8167728ea4f7551fa",
+    "43": "cc97672e8381a4903298616581ab8ce3241620262624361bc2fd01315f07ca24"
+  },
+  "bfcl": {
+    "total": 20,
+    "before": 4,
+    "after": 7,
+    "gains": 3,
+    "lost": []
+  },
+  "transfer": {
+    "total": 64,
+    "before": 14,
+    "after": 43,
+    "gains": 29,
+    "lost": []
+  },
+  "nano42_manual": {
+    "total": 12,
+    "before": 0,
+    "after": 7,
+    "gains": 7,
+    "lost": []
+  },
+  "prior": {
+    "total": 24,
+    "before": 1,
+    "after": 1,
+    "gains": 0,
+    "lost": []
+  },
+  "blind": {
+    "total": 24,
+    "before": 1,
+    "after": 1,
+    "gains": 0,
+    "lost": []
+  }
+}
