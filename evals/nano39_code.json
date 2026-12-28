@@ -1,0 +1,11 @@
+{
+  "identity": {
+    "weights": "ddad45dcadab39ec81c91909d666b6f398fba798161a3ebc2861745dbb22da89",
+    "parent": "2bc7f1dfc1bbb8cc196dd66c0f11ee98fc6b7dd44a862791f74f9d1cd9391672"
+  },
+  "answers": "eec39712e3ca5b627a3a2890a44848005965d4d3d3faad6aeaede12156094f60",
+  "packet": "4dbfae725e6f37fd8f99ef376f83a7cffef1ae7658d0b53fb51e843bcffa1a2a",
+  "specification": 18,
+  "email": 14,
+  "both": 8
+}

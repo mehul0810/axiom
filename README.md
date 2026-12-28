@@ -213,6 +213,10 @@ reproduced exactly. Prose loss fell, and Python passes rose from
 7/60 on reasoning. Both scored 1/143 on the public subsets. Earlier
 skills regressed. The installed model is unchanged.
 
+[Nano 3.9](model/nano39/README.md) improved fixed Python execution from
+17 to 32 of 48 but lost previous successes. The retention gate rejected
+the update. The installed model is unchanged.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
