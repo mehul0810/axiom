@@ -233,6 +233,10 @@ none of twelve hand-written requests and remains experimental.
 top of frozen 4.2. It improved explicit binding but made no gains on
 independent paired requests. The installed default is unchanged.
 
+[Axiom 4.5](model/nano45/README.md) tested direct numerical language
+training. It solved one of 32 independent questions and failed the
+retention check. The study remains experimental.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

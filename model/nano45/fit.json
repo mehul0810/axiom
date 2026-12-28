@@ -1,0 +1,14 @@
+{
+  "seal": "4e33bb0f81dc281743ca65f7d0418d2deb655f7d1864cf50802d5d21aeb3bc19",
+  "weights": "03054f17d5a0e586abdb2547d9943fc89944485e78e940cb49d689724131d1d5",
+  "steps": 354,
+  "parameters": 614400,
+  "records": 16384,
+  "tokens": 559551,
+  "answers": 37816,
+  "rehearsal": 19672,
+  "conflicts": 147,
+  "seconds": 82.46334450005088,
+  "peak": 3370023268,
+  "losses": "2c097a5c4050d6618a92880d8cb16de3369951e9e2aaf976e97a2e20395ee86f"
+}
