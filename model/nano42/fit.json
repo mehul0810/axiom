@@ -1,0 +1,23 @@
+{
+  "parent": {
+    "parent": "d537d8787457fa27cb140590709c80c432614367f640df600055c54b65724594",
+    "weights": "7807a868219b30a543952dc17c4b730e18ca1ad5d90e5a5b6fb7e9f330b517f9"
+  },
+  "weights": "09f09b116b24a84ac24eca168bdc778846fbae5de6f42a4a81507f2570f67635",
+  "parameters": 614400,
+  "data": "c6f3227565972ab51b536edaeda8dfbc5ffb19f3e7a9f5455a4bd83edbfcca26",
+  "records": 8192,
+  "answers": 144280,
+  "rehearsal": 13391,
+  "steps": 309,
+  "conflicts": 133,
+  "first": 2.226567268371582,
+  "last50": 0.02947177362628281,
+  "files": {
+    "model/nano42/network.py": "58a1084790540f247bbb7a67671a131d84abcb63c6b36da7969f9bb93844c925",
+    "model/nano42/train.py": "086b3cf16ed473d828e768c942557b20c72dd046faa6c98fbcde94dfbde0caa4",
+    "model/nano42/data.py": "71bcbf01c5b159ec6c7c59a3c04078cf46abab41eba751fae3b545642e2111a3",
+    "model/nano42/check.py": "7645daa27e4f06d561fd52088137c6445968a3b3498926394e92306411775d79",
+    "model/nano41/data.json": "a30b240fbde6a479e3d018070b89b551359209dbefebf52ebef22df1c6638e57"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "first": "72a971c279062b926601f53e3fbb1cb8b3f90957407dca217cd5c8a7c76a6a00",
+  "changes": {
+    "public": {
+      "total": 143,
+      "before": 1,
+      "after": 5,
+      "gains": 4,
+      "lost": []
+    },
+    "reading": {
+      "total": 80,
+      "before": 16,
+      "after": 16,
+      "gains": 0,
+      "lost": []
+    },
+    "code": {
+      "total": 48,
+      "before": 35,
+      "after": 35,
+      "gains": 0,
+      "lost": []
+    },
+    "transfer": {
+      "total": 64,
+      "before": 0,
+      "after": 14,
+      "gains": 14,
+      "lost": []
+    }
+  },
+  "formats": [
+    {
+      "definition": 12,
+      "other": 5,
+      "invalid": 2,
+      "call": 1
+    },
+    {
+      "call": 17,
+      "other": 2,
+      "invalid": 1
+    }
+  ],
+  "scores": {
+    "repoqa": 0,
+    "ifeval": 1,
+    "bfcl": 4,
+    "gsm8k": 0,
+    "humanevalplus": 0,
+    "mbppplus": 0,
+    "polyglot": 0
+  },
+  "skills": {
+    "literal": 8,
+    "relation": 2,
+    "temporal": 2,
+    "inference": 4
+  },
+  "programs": {
+    "specification": 18,
+    "email": 17,
+    "both": 11
+  }
+}

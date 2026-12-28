@@ -225,6 +225,10 @@ skills. Neither checkpoint was adopted.
 targets with individual retention checks. All measured 4.0 passes held,
 but public performance stayed at 1/143. The model remains experimental.
 
+[Axiom 4.2](model/nano42/README.md) added a frozen-base adapter for
+integer function calls. Public passes rose from 1 to 5 of 143. It solved
+none of twelve hand-written requests and remains experimental.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

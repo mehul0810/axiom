@@ -1,0 +1,36 @@
+{
+  "model": {
+    "parent": "7807a868219b30a543952dc17c4b730e18ca1ad5d90e5a5b6fb7e9f330b517f9",
+    "weights": "09f09b116b24a84ac24eca168bdc778846fbae5de6f42a4a81507f2570f67635",
+    "runtime": "e17d8ededd8ceaaabcb44101809858364f4f6e254e4c4d90b49537375294fb4e"
+  },
+  "files": {
+    "model/nano42/fit.json": "51bc5d97d69babf93a73f588dd815534dd8af1dda5a4f1b3c5c9c79a574f3185",
+    "evals/nano41.json": "84439523d2da9369011d63c4d3d6be51cf2bf5ac8e2148ac14363efa876484a1",
+    "evals/nano41_first.json": "63cd5cde97f9fbd124c375c4d400110f155de2f12027beb41a533fd54dc1a19b",
+    "evals/nano42.py": "04b6c3c4e00a2984c90f75f9acb0110af0a03a5c043216d072d38c66db0fefdb",
+    "evals/nano40.py": "3ea183611f2e1b70f07b7fdbbbdc3a70bc2d2198ba35b369ff3aa865ca5b9d6e",
+    "evals/nano41.py": "aafc677a6f507895b35136498e05cd8d5ca191d1014eb00311be3cdda729c0c3"
+  },
+  "answers": {
+    "public": "e012bebdf3e22d7f22c44194c8188b87440f67084b8d2180f45ffbc49366d5bc",
+    "reading": "4b55a902080b8c1159ff539a7786a76a637e9c242bb9f4e464945e809391063f",
+    "code": "10f2a175732075bc242483b92c950765cc4c42dc9455dd15477de1a17f600dd9",
+    "transfer": "4cdff4a64fdf76b96dafe86695329522cf78939de789f378dfe7f33d5784ef39"
+  },
+  "routing": {
+    "tasks": {
+      "total": 282,
+      "adapted": []
+    },
+    "guard": {
+      "total": 864,
+      "adapted": []
+    },
+    "article": {
+      "total": 128,
+      "adapted": []
+    }
+  },
+  "baseline_transfer": "cbaf4b7b35b3a47ad626afeab4dd8f256ec26763c813084b67a5f5279d9464ce"
+}
