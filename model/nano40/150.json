@@ -1,0 +1,57 @@
+{
+  "identity": {
+    "parent": "ddad45dcadab39ec81c91909d666b6f398fba798161a3ebc2861745dbb22da89",
+    "data": "4b761680ffedadb0a7a458556139283b8d542baac6b2ff7631724abeede4379b",
+    "files": {
+      "model/nano40/train.py": "eacdc1a703f51e22f1765291a67affb313b34984a95946de548c863a0f32dd91",
+      "model/nano40/PLAN.md": "484e99a84efe78aaf9ebfb83fe435c0cab69ee275fbe9cfae8f414e36937877e",
+      "model/nano39/pilot.json": "44ec9dc5b48ed297af4d484b3a9a75cd21e00d92f4d0c334b27ff9ed4e4ada05",
+      "evals/nano39.py": "f14466f821c9f832dca9afd883e7026af693606feddf8f9cb3a929e5ce2a3964",
+      "model/nano38/learning.py": "e6bd7025f99368e1ed2bf54a1efc11b7a83161d4de2667abbc23d3ceb8f68524",
+      "model/nano38/train.py": "a7370ef9f71c29172ded0ca016aec8050e66d520e7273f456b12cb0445f570b1",
+      "model/nano31/train.py": "595f9d62dd58a27f85b6cf958aaebf2086c3e3b6854dd68451aab2255f773d53",
+      "model/nano38/network.py": "5ac4519b06f5f432cef7928d2591ca4d794545a382c4fe45ca2d47cd759703f7",
+      "model/nano38/data.json": "6ae88278a333007553cd49be400dc92590db3f4eb6c9b0eb78b5a08db36183ed"
+    }
+  },
+  "parameters": 150188676,
+  "steps": 2755,
+  "targets": 5000382,
+  "answer_targets": 360604,
+  "order": "d4a259975f1172ee591ff471435e81014f7f3efb637e530650086020d8f09ac9",
+  "losses": "4a4a5da95ecb21defa385bd22c10bc55fe2ed80737ebade4172972b981823480",
+  "weights": "67c71ed42cad58c724f057712e1a50af55819f6d65ec20976107da7d24512e7f",
+  "seconds": 1361.0537505419925,
+  "peak": 5733432530,
+  "before": {
+    "article": 18,
+    "tasks": 39,
+    "guard": 304,
+    "lost": 0,
+    "gained": 0,
+    "digest": "a2a52dc0c256a14ad8fa2cabbb3978c51f236e9cf15b278976e3bfee6217c719",
+    "loss": 5.44330099942749
+  },
+  "after": {
+    "article": 15,
+    "tasks": 42,
+    "guard": 304,
+    "lost": 11,
+    "gained": 11,
+    "digest": "1da32cfc395be916f2791476af25aa8654b66eee1e97c7388b6645d6ddb7bf03",
+    "loss": 5.366305261254389
+  },
+  "lost": [
+    213,
+    224,
+    314,
+    321,
+    351,
+    361,
+    362,
+    473,
+    490,
+    552,
+    666
+  ]
+}

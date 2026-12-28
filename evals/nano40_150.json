@@ -1,0 +1,55 @@
+{
+  "identity": {
+    "parent": "ddad45dcadab39ec81c91909d666b6f398fba798161a3ebc2861745dbb22da89",
+    "weights": "67c71ed42cad58c724f057712e1a50af55819f6d65ec20976107da7d24512e7f"
+  },
+  "fit": "ae6d7f9726188339d30ae910fb4d60dba17b048575f614280f779ac8b51ddba4",
+  "responses": {
+    "public": "5a03e73739a824a970667ec2f42e5624eceb7d5c052ab4ae6bdd1a0a1c612e83",
+    "reading": "a27e04504b0e3d073cc586bd12db2834c52aa2e342c35bf28095bf21b2af3c59",
+    "code": "b5ccbb056a8d674bd7aa82f5414c373e8066fdeb24895f67e3a907436b684ad9"
+  },
+  "changes": {
+    "public": {
+      "total": 143,
+      "before": 1,
+      "after": 1,
+      "gains": 0,
+      "lost": []
+    },
+    "reading": {
+      "total": 80,
+      "before": 14,
+      "after": 16,
+      "gains": 2,
+      "lost": []
+    },
+    "code": {
+      "total": 48,
+      "before": 32,
+      "after": 35,
+      "gains": 3,
+      "lost": []
+    }
+  },
+  "scores": {
+    "repoqa": 0,
+    "ifeval": 1,
+    "bfcl": 0,
+    "gsm8k": 0,
+    "humanevalplus": 0,
+    "mbppplus": 0,
+    "polyglot": 0
+  },
+  "skills": {
+    "literal": 8,
+    "relation": 2,
+    "temporal": 2,
+    "inference": 4
+  },
+  "programs": {
+    "specification": 18,
+    "email": 17,
+    "both": 11
+  }
+}

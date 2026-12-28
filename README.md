@@ -217,6 +217,10 @@ skills regressed. The installed model is unchanged.
 17 to 32 of 48 but lost previous successes. The retention gate rejected
 the update. The installed model is unchanged.
 
+[Axiom 4.0](model/nano40/README.md) compares continued training at 75M and
+150M. Both improved repeated reading and Python results but lost prior
+skills. Neither checkpoint was adopted.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
