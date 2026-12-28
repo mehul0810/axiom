@@ -1,0 +1,20 @@
+{
+  "model": {
+    "parent": "d537d8787457fa27cb140590709c80c432614367f640df600055c54b65724594",
+    "weights": "7807a868219b30a543952dc17c4b730e18ca1ad5d90e5a5b6fb7e9f330b517f9"
+  },
+  "files": {
+    "model/nano41/fit.json": "37cd3751fb448f65f9d7d678a00d97cbaa84aeed5c0c844e0b41ae6a22f27b16",
+    "evals/nano40_75.json": "2d4572c808b5447a1056846c791cb0075af3956210dcdcda22291f0548a674d2",
+    "evals/nano39_code.json": "1c2fbc7f9af01d8d2fdf94cc579c725c165a9892836d2f0da58043796a330502",
+    "evals/nano41.py": "aafc677a6f507895b35136498e05cd8d5ca191d1014eb00311be3cdda729c0c3",
+    "evals/nano40.py": "3ea183611f2e1b70f07b7fdbbbdc3a70bc2d2198ba35b369ff3aa865ca5b9d6e",
+    "evals/nano40_report.py": "14dde0154e40c72699a56e6eb5d7f19dbcc2dbe779f121a0655ab6bbf89f1be1",
+    "model/nano41/data.json": "a30b240fbde6a479e3d018070b89b551359209dbefebf52ebef22df1c6638e57"
+  },
+  "answers": {
+    "public": "fee6c6e55bbb170f22fef15ff8aef66c2dc514654693a3f375a03f26821e49ad",
+    "reading": "b12c4d0bb04c64d5391865c8aa2c3938a43eaa410aba7f1f3d120e652a25929d",
+    "code": "b8c0c5004483b23bd25deb148d0f2a94501ad09bf645947a65d23e314824b570"
+  }
+}

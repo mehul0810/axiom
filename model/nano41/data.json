@@ -1,0 +1,21 @@
+{
+  "sha": "947782b413f0194a46ab99275f762cffb79a5c12ae2a869b21ee959f5ee1fb2b",
+  "files": {
+    "model/nano41/data.py": "21c3e563861f6a9fb83aa0e960dc022c53ea2a8b5a39521cb304f21190ac4e88",
+    "model/nano38/data.json": "6ae88278a333007553cd49be400dc92590db3f4eb6c9b0eb78b5a08db36183ed",
+    "model/nano35/data.json": "3f31294add6a6add157909e8f689fdf8f0ffbb622179c8182c7fbd7bca975a07",
+    "model/nano11/experiment.json": "de6be443ff4eb45dfa6ec20f3258c3d4a60dd8e3346397a310eefd229183419c",
+    "model/nano21/prepare.py": "b2dc222f4af23caa2f8c5a1a213daffd8cdfcdd6559d1ee98bb07c2e5a97b266",
+    "model/nano35/corpus.py": "e002bece376bc8cd0689f5138ae6b22d1be979131773f509ad2025a40fd9f8cc"
+  },
+  "unique": 288708,
+  "records": 304455,
+  "targets": 25000041,
+  "groups": {
+    "education": 12156846,
+    "rehearsal": 4662125,
+    "calls_and_math": 3303579,
+    "phrases": 2005657,
+    "instructions": 2871834
+  }
+}

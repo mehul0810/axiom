@@ -221,6 +221,10 @@ the update. The installed model is unchanged.
 150M. Both improved repeated reading and Python results but lost prior
 skills. Neither checkpoint was adopted.
 
+[Axiom 4.1](model/nano41/README.md) trained the 75M model on 25 million
+targets with individual retention checks. All measured 4.0 passes held,
+but public performance stayed at 1/143. The model remains experimental.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
