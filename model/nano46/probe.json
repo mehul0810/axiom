@@ -1,0 +1,16 @@
+{
+  "source": "c4cf1614168ae5dab35daa1da92db3c5f89ffc2a4962059a5605eb7e4b6c6412",
+  "parent": "8e578dd81dd446abafc29dd66ab9c8ba120c2c4746283566a7e6130b232188f5",
+  "plain": {
+    "wage": 0,
+    "feed": 0,
+    "repeated": 5,
+    "digest": "182960e7455c046105d1d94f3eff91a403e9f1cabd3d7e1f64a12533522adac3"
+  },
+  "contrast": {
+    "wage": 0,
+    "feed": 0,
+    "repeated": 10,
+    "digest": "2ba08301843b27800b7fee1ac9ed6738212b66883278e97d88e45918825a356c"
+  }
+}

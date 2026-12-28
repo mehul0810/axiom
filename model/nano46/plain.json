@@ -1,0 +1,13 @@
+{
+  "weights": "bf7202cb0a4515c744e26119791a0da495c461a1cc793b4db5b21b1284012b02",
+  "seal": "76da8c5b505e5e1f1b19787f0293031c0f61a050ffd80edb12205c5519173a2d",
+  "coefficient": 0.0,
+  "parameters": 614400,
+  "records": 8192,
+  "targets": 17213,
+  "processed": 520104,
+  "steps": 171,
+  "losses": "f506714b161c1507a18d49c04d47ab6765e4ee099ed918eba9946196e93a5289",
+  "seconds": 55.95278799999505,
+  "peak": 4804640326
+}

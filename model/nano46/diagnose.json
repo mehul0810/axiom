@@ -1,0 +1,30 @@
+{
+  "lengths": {
+    "words": {
+      "1": 16,
+      "2": 5
+    },
+    "small": {
+      "1": 21
+    },
+    "negative": {
+      "2": 20
+    },
+    "three": {
+      "1": 31,
+      "2": 869
+    }
+  },
+  "first_token": {
+    "absent": {
+      "count": 27,
+      "mean_probability": 0.00012702178262063372,
+      "mean_copy_mass": 0.0
+    },
+    "seen": {
+      "count": 5,
+      "mean_probability": 0.02097353091230616,
+      "mean_copy_mass": 0.02091741035692394
+    }
+  }
+}

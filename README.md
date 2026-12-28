@@ -237,6 +237,10 @@ independent paired requests. The installed default is unchanged.
 training. It solved one of 32 independent questions and failed the
 retention check. The study remains experimental.
 
+[Axiom 4.6](model/nano46/README.md) compared two training objectives.
+The higher public score did not survive arithmetic counterfactuals.
+Both candidates remain research experiments.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.

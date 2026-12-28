@@ -1,0 +1,18 @@
+{
+  "identity": {
+    "parent": {
+      "parent": "d537d8787457fa27cb140590709c80c432614367f640df600055c54b65724594",
+      "weights": "7807a868219b30a543952dc17c4b730e18ca1ad5d90e5a5b6fb7e9f330b517f9"
+    },
+    "records": "1faa124ceabe09383d0207a9423b10cca8a2fc3e1d217ebd7149bfc9fd2c728b",
+    "order": "a12c0666bc9e1a115a68c36fa93b10c382b5b8cb5a21ebc04a07bbad850f43a1",
+    "files": {
+      "model/nano46/fit.py": "91a7060131d5334b553a01cb7c750ce1a449357f37017fe57a41f5ed53864efb",
+      "model/nano46/data.py": "1d78f26ca38dcdb075cc8a12ac8061b0d96d8614eb672f075c30db051f15e6ef",
+      "evals/nano46.py": "fce61c07e89e4e87846b1f64da1d42983026ce59a3c2fd082ec1a1d3e90962b3",
+      "model/nano42/network.py": "58a1084790540f247bbb7a67671a131d84abcb63c6b36da7969f9bb93844c925",
+      "model/nano38/learning.py": "e6bd7025f99368e1ed2bf54a1efc11b7a83161d4de2667abbc23d3ceb8f68524"
+    }
+  },
+  "blind": "f87804ca0f3d7421eaee1a52d87473b16ac279811dea3ebc082a7475178f5fb1"
+}
