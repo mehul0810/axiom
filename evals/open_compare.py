@@ -49,13 +49,43 @@ def metal_observed(run):
             and schedule.get("metal_calls") == schedule["expert_calls"])
 
 
+def decode_steps(run):
+    return sum(max(0, row["generation_tokens"] - 1) for row in run.get("rows", ()))
+
+
+def recurrent_observed(run):
+    # The pinned hybrid has a full attention layer every fourth layer.
+    resident = 40 - run["mapped_layers"]
+    recurrent = resident - resident // 4
+    calls = run["schedule"].get("recurrent_calls")
+    return (type(calls) is int and calls >= recurrent * max(1, decode_steps(run))
+            and calls % recurrent == 0)
+
+
+def prefill_observed(run):
+    stats = run["schedule"]
+    calls = stats.get("prefill_calls")
+    if type(calls) is not int or calls <= 0 or calls + stats["direct_calls"] > stats["metal_calls"]:
+        return False
+    # The public packet uses a fresh cache and whole-chunk checkpoints.
+    # MLX holds the last prompt token for its first sampling step.
+    expected = 0
+    for row in run["rows"]:
+        step = row["step"]
+        if type(step) is not int or not 1 <= step <= 2048:
+            return False
+        blocks, tail = divmod(row["prompt_tokens"] - 1, step)
+        expected += blocks * (8 <= step < 128) + (8 <= tail < 128)
+    return calls == expected * run["mapped_layers"]
+
+
 def direct_observed(run):
     schedule = run.get("schedule", {})
     calls = schedule.get("direct_calls")
     layers = run.get("mapped_layers")
     # One mapped call per layer for each token after the first. Single-token
     # prefill tails can contribute more calls, so this is a lower bound.
-    steps = sum(max(0, row["generation_tokens"] - 1) for row in run.get("rows", ()))
+    steps = decode_steps(run)
     return (metal_observed(run) and layers in (7, 8)
             and type(calls) is int and layers * max(1, steps) <= calls <= schedule["metal_calls"]
             and calls % layers == 0
@@ -76,6 +106,14 @@ def meets_56_target(result):
             and minimum_span is not None and 0 < minimum_span <= swap.get("span_s", 0) + 3
             and swap.get("continuous") is True and swap.get("growth_mib") == 0
             and result["median_decode_tps"] >= 80 and result["peak_mlx_bytes"] < 16 * 2**30)
+
+
+def meets_57_target(result):
+    """Require the requested speed, memory and first-token gains together."""
+    return (meets_56_target(result) and result["median_decode_tps"] >= 85
+            and result.get("fused_prefill") is True and result.get("recurrent") is True
+            and 0 < result["first_token_s"] < result["reference_first_token_s"]
+            and result["generation_seconds"] < result["reference_generation_s"])
 
 
 def compare(reference, run):
@@ -114,6 +152,10 @@ def compare(reference, run):
         result.update(internal_seconds=elapsed, wall_seconds=sum(r["wall_seconds"] for r in rows))
     else:
         result.update(generation_seconds=elapsed, peak_mlx_bytes=max(r["peak_mlx_bytes"] for r in rows))
+        if all("ttft" in r for r in rows + base):
+            result.update(first_token_s=sum(r["ttft"] for r in rows),
+                          reference_first_token_s=sum(r["ttft"] for r in base),
+                          reference_generation_s=sum(r["seconds"] for r in base))
     if not gguf and all("peak_rss_bytes" in row for row in rows):
         result["peak_rss_bytes"] = max(row["peak_rss_bytes"] for row in rows)
     if metal_observed(run):
@@ -125,11 +167,14 @@ def compare(reference, run):
         result.update(direct=True, mapped_layers=run["mapped_layers"],
                       minimum_span_s=run["verification_s"] + run["load_s"] + elapsed,
                       utility_qos=run["utility_qos"], process_cpu_s=run["process_cpu_s"])
+        result["recurrent"] = recurrent_observed(run)
+        result["fused_prefill"] = prefill_observed(run)
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-57-target", action="store_true")
     parser.add_argument("--require-56-target", action="store_true")
     parser.add_argument("--require-direct", action="store_true")
     parser.add_argument("--require-55-target", action="store_true")
@@ -146,7 +191,14 @@ if __name__ == "__main__":
     if (args.require_direct or args.require_56_target) and (
             not metal_observed(baseline) or baseline["schedule"].get("direct_calls")):
         parser.error("Use a 5.5 Metal reference")
-    direct = target56 = False
+    if args.require_57_target:
+        if not direct_observed(baseline) or "prefill_calls" in baseline["schedule"]:
+            parser.error("Use the 5.6 direct reference")
+        samples = swap_summary(args.reference.with_suffix(".swap").read_text())
+        span = baseline["verification_s"] + baseline["load_s"] + sum(r["seconds"] for r in baseline["rows"])
+        if not samples["continuous"] or samples["span_s"] + 3 < span:
+            parser.error("Interrupted 5.6 reference")
+    direct = target56 = target57 = False
     failed = False
     found = adaptive = residency = target = False
     for path in args.reports:
@@ -171,8 +223,13 @@ if __name__ == "__main__":
         if comparison.get("direct"):
             comparison["meets_56_target"] = meets_56_target(comparison)
             target56 |= comparison["meets_56_target"]
+            if comparison["fused_prefill"]:
+                comparison["meets_57_target"] = meets_57_target(comparison)
+                target57 |= comparison["meets_57_target"]
         print(path.name, json.dumps(comparison))
         failed |= bool(comparison["changed_mlx_outputs"])
+    if args.require_57_target and not target57:
+        parser.error("No exact 70-case run reached 85 tok/s below 16 GiB with faster first tokens and generation, continuous sampling and zero swap growth")
     if args.require_56_target and not target56:
         parser.error("No matching 70-case direct run reached 80 tok/s below 16 GiB MLX with continuous sampling and zero swap growth")
     if args.require_direct and not direct:

@@ -83,9 +83,32 @@ def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
         from .scheduling import request_priority
         with request_priority() as raised:
             model.axiom_note_priority(raised)
-            yield from stream_generate(model, *args, **kwargs)
+            yield from buffered_decode(mx, stream_generate(model, *args, **kwargs))
 
     return load_backend, release_backend, scheduled_generate if adaptive else stream_generate
+
+
+def buffered_decode(mx, stream):
+    """Keep prompt evaluation and caller work outside the decode configuration."""
+    try:
+        first = next(stream, None)
+        if first is None:
+            return
+        yield first
+        # The Max defaults split 35B decode into many small command buffers.
+        # Let explicit MLX settings take precedence. Never change other threads.
+        keys = ("MLX_MAX_OPS_PER_BUFFER", "MLX_MAX_MB_PER_BUFFER")
+        # MLX caches its initial hardware defaults, including on config.get.
+        # Leave environment overrides and custom non-default values intact.
+        limits = {key: 1024 for key in keys if key not in os.environ and mx.config.get(key, 50) == 50}
+        while True:
+            with mx.config.scoped_update(**limits):
+                response = next(stream, None)
+            if response is None:
+                return
+            yield response
+    finally:
+        stream.close()
 
 
 def make_repetition_processors(penalty=1.08):

@@ -90,8 +90,11 @@ class MetalProjectionTests(unittest.TestCase):
                 mx.eval([layer.state for layer in cache])
             first = mx.contiguous(y[:, -1, :])
             followup = model(mx.array([[42]]), cache=cache)[:, -1, :]
-            mx.eval(first, followup)
-            return first.view(mx.uint8), followup.view(mx.uint8)
+            # A second generated token exercises reuse of the compiled recurrent
+            # step with updated state instead of just its initial invocation.
+            second = model(mx.array([[107]]), cache=cache)[:, -1, :]
+            mx.eval(first, followup, second)
+            return tuple(value.view(mx.uint8) for value in (first, followup, second))
 
         expected = {}
         with model_session("benchmark", planner=planner):
@@ -133,6 +136,9 @@ class MetalProjectionTests(unittest.TestCase):
                         else:
                             for a, b in zip(expected[length], pair, strict=True):
                                 self.assertTrue(mx.array_equal(a, b).item(), length)
+                    if profile and os.getenv("AXIOM_EXPERT_RESIDENCY") == "adaptive":
+                        self.assertGreater(model.axiom_stats()["prefill_calls"], 0)
+                        self.assertGreater(model.axiom_stats()["recurrent_calls"], 0)
                 finally:
                     del model, tokenizer
                     release()

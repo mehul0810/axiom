@@ -97,7 +97,7 @@ kernel void axiom_expert_rows(device const uint* ids [[buffer(0)]],
     }
 }
 
-// Single-token affine 4-bit matrix-vector products. Keep the same block
+// Routed affine 4-bit matrix-vector products. Keep the same block
 // and reduction order as the pinned MLX-LM projections (16 inputs/lane).
 inline float bf(device const uchar* a, uint index) {
     return as_type<float>((uint(a[index * 2]) << 16) | (uint(a[index * 2 + 1]) << 24));
@@ -117,6 +117,7 @@ kernel void axiom_direct(device const uint* ids [[buffer(0)]],
                          constant uint* offsets [[buffer(11)]],
                          constant uint& cols [[buffer(12)]],
                          device const bfloat* x [[buffer(13)]],
+                         constant uint& per_route [[buffer(14)]],
                          uint2 group [[threadgroup_position_in_grid]],
                          uint simd [[simdgroup_index_in_threadgroup]],
                          uint lane [[thread_index_in_simdgroup]]) {
@@ -133,7 +134,7 @@ kernel void axiom_direct(device const uint* ids [[buffer(0)]],
     float sums[4] = {};
     for (uint block = 0; block < cols; block += 512) {
         uint k = block + lane * 16;
-        device const bfloat* values = x + (down ? route * cols : 0) + k;
+        device const bfloat* values = x + (per_route ? route * cols : 0) + k;
         float a[16], total = 0;
         for (uint j = 0; j < 16; j += 4) {
             total += float(values[j]) + float(values[j+1]) + float(values[j+2]) + float(values[j+3]);
@@ -182,6 +183,8 @@ struct Gather final: mx::UnaryPrimitive {
             unsigned cols = inputs[1].shape(-1);
             enc.set_bytes(cols, 12);
             enc.set_input_array(inputs[1], 13);
+            unsigned per_route = inputs[1].size() != 2048;
+            enc.set_bytes(per_route, 14);
         } else {
             enc.set_bytes(count, 12);
         }
@@ -210,6 +213,17 @@ struct Rows {
             std::make_shared<Gather>(stream,bank),
             {mx::contiguous(ids,false,stream),mx::contiguous(x,false,stream)});
     }
+    mx::array prefill(const mx::array& ids, const mx::array& x) {
+        if (ids.dtype() != mx::uint32 || ids.ndim() != 1 || ids.size() < 64 ||
+            ids.size() >= 1024 || ids.size() % 8 || x.dtype() != mx::bfloat16 ||
+            x.ndim() != 3 || x.shape(0) != ids.size() || x.shape(1) != 1 ||
+            (x.shape(2) != 2048 && x.shape(2) != 512))
+            throw std::invalid_argument("Unexpected sorted 35B prefill projection");
+        auto stream = mx::default_stream(mx::Device::gpu);
+        return mx::array({int(ids.size()), 1, x.shape(-1) == 2048 ? 1024 : 2048}, mx::bfloat16,
+            std::make_shared<Gather>(stream,bank),
+            {mx::contiguous(ids,false,stream),mx::contiguous(x,false,stream)});
+    }
     mx::array gather(const mx::array& ids) {
         if (ids.dtype()!=mx::uint32 || ids.size()==0 || ids.size()>experts)
             throw std::invalid_argument("Expected 1-256 uint32 routes");
@@ -223,6 +237,7 @@ NB_MODULE(_axiom_gather,m) {
     nb::class_<Rows>(m, "Rows")
         .def(nb::init<int, const std::vector<size_t>&>())
         .def_prop_ro("mapped_bytes", [](const Rows& r) { return r.bank->mapped_bytes; })
+        .def("prefill", &Rows::prefill)
         .def("direct", &Rows::direct)
         .def("gather", &Rows::gather);
 }

@@ -18,28 +18,36 @@ def extension():
         raise RuntimeError("Build the compatible expert extension with sh build_metal.sh") from exc
 
 
+def direct_prefill(routes):
+    # At 4 routes per expert MLX switches from QMV to matrix products.
+    # Different accumulation orders change the pinned model's logits.
+    return 64 <= routes < 4 * 256 and routes % 8 == 0
+
+
 def metal_layer(store, offsets, counters):
     import mlx.core as mx
 
     bank = extension().Rows(store.file.fileno(), offsets)
-    if store.adaptive and not hasattr(bank, "direct"):
-        raise RuntimeError("Rebuild the 5.6 extension with sh build_metal.sh")
+    if store.adaptive and not hasattr(bank, "prefill"):
+        raise RuntimeError("Rebuild the 5.7 extension with sh build_metal.sh")
     store.mapped_bytes += bank.mapped_bytes
     counters["metal_calls"] = 0
 
     def select(indices, ordered):
         if identity(store.file) != store.initial:
             raise ValueError("Expert shard changed during inference")
-        # Sorted prefill needs all 256 rows to keep MLX's kernel selection.
-        # In decode stage one row per route, retaining repeats in order.
-        count = 256 if ordered else indices.size
-        if store.adaptive and not ordered and count == 8 and tuple(indices.shape) == (1, 1, 8):
-            counters["expert_calls"] += 1
-            counters["expert_rows"] += count
-            counters["metal_calls"] += 1
-            counters["direct_calls"] += 1
+        prefill = store.adaptive and ordered and direct_prefill(indices.size)
+        decode = store.adaptive and not ordered and tuple(indices.shape) == (1, 1, 8)
+        # Only wide sorted prefill materializes the full bank dimension.
+        count = 256 if ordered and not prefill else indices.size
+        counters["expert_calls"] += 1
+        counters["expert_rows"] += count
+        counters["metal_calls"] += 1
+        if prefill or decode:
+            counters["prefill_calls" if prefill else "direct_calls"] += 1
             ids = indices.astype(mx.uint32)
-            return lambda x, pair: bank.direct(ids, x)
+            multiply = bank.prefill if prefill else bank.direct
+            return lambda x, pair: multiply(ids, x)
 
         dense = mx.arange(count, dtype=mx.uint32)
         slots = indices if ordered else dense.reshape(indices.shape)
@@ -57,9 +65,6 @@ def metal_layer(store, offsets, counters):
         cuts = [count * n for n in (2 * weights, pair - 2 * params, pair,
                                     pair + weights, pair + weights + params)]
         groups = mx.split(data, cuts)
-        counters["expert_calls"] += 1
-        counters["expert_rows"] += count
-        counters["metal_calls"] += 1
 
         def project(x, pair):
             w, s, b = groups[:3] if pair else groups[3:]
