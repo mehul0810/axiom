@@ -16,6 +16,7 @@ _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
+from axiom.runtime.moe import chat_options
 from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend, make_repetition_processors, reserve_answer_tokens
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom.tools.safety import safe_target
@@ -611,7 +612,7 @@ def chat(
         if max_tokens >= ceiling:
             raise ValueError("Restart with a smaller --max-tokens for this model.")
         # Build closures only. Unload the old weights before acquiring a new set.
-        next_backend = make_mlx_backend(path, device=local_device)
+        next_backend = make_mlx_backend(path, device=local_device, **chat_options(spec))
         unload_model("Model change")
         if cache is not None:
             cache.clear()
@@ -1210,7 +1211,8 @@ def main():
                 )
             finally:
                 daemon_gen.reset_session()
-        load_backend, release_backend, stream_generate = make_mlx_backend(model_path, device=args.device)
+        load_backend, release_backend, stream_generate = make_mlx_backend(
+            model_path, device=args.device, **chat_options(model_spec))
         slot = ModelSlot()
         return chat(
             None, None,

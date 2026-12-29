@@ -20,24 +20,24 @@ from evals import public
 from evals.public_worker import CAP, CONTEXT
 
 
-def prompts_for(tokenizer, prompts):
+def prompts_for(tokenizer, prompts, cap=CAP):
     for row in prompts:
         messages = [{"role": "user", "content": row["prompt"]}]
         ids = encode_chat(tokenizer, messages)
-        if len(ids) + CAP > CONTEXT:
+        if len(ids) + cap > CONTEXT:
             raise ValueError("Prompt exceeds shared budget")
         yield dict(id=row["id"], messages=messages, ids=ids,
                    rendered=tokenizer.decode(ids, skip_special_tokens=False,
                                              clean_up_tokenization_spaces=False))
 
 
-def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class):
+def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class, cap=CAP):
     import mlx.core as mx
     processors = make_repetition_processors()
     # Both paths get the same greedy decoding, penalty and resource ceiling.
     # No answers, tool permissions or context can carry across public cases.
     for row in prompts:
-        plan = planner(CAP).check()
+        plan = planner(cap).check()
         step = plan.prefill_step_size
         ids = row["ids"]
         tokens, pieces, observed = [], [], []
@@ -57,14 +57,14 @@ def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class):
         times = []
         if worker_class:
             worker = worker_class(observe, processors, CONTEXT)
-            for piece, finish in worker(model, tokenizer, row["messages"], CAP,
+            for piece, finish in worker(model, tokenizer, row["messages"], cap,
                                         prefill_step_size=step, cache_token="new",
                                         context_limit=CONTEXT if plan.profile == "low" else None):
                 pieces.append(piece)
         else:
             if encode_chat(tokenizer, row["messages"]) != ids:
                 raise ValueError("Inconsistent native prompt")
-            for response in observe(model, tokenizer, prompt=ids, max_tokens=CAP,
+            for response in observe(model, tokenizer, prompt=ids, max_tokens=cap,
                                     logits_processors=processors, prefill_step_size=step):
                 pieces.append(response.text)
                 finish = response.finish_reason
@@ -81,7 +81,7 @@ def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class):
         del pending
         if prefix + list(suffix) != ids:
             raise ValueError("Unexpected model input")
-        if not 1 <= len(tokens) <= CAP:
+        if not 1 <= len(tokens) <= cap:
             raise ValueError("Generation count outside the packet budget")
         yield dict(id=row["id"], answer="".join(pieces), finish_reason=finish,
                    prompt_ids_sha256=public.digest(ids), prompt_tokens=len(ids),
@@ -96,7 +96,10 @@ def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class):
 
 def run(args):
     configure_offline_env()
-    cases = public.packet(public.CACHE, expanded=args.expanded)
+    cap = 1024 if args.long_code else CAP
+    cases = public.packet(public.CACHE, expanded=args.expanded or args.long_code)
+    if args.long_code:
+        cases = [case for case in cases if case["suite"] == "polyglot"]
     prompts = [dict(id=c["id"], prompt=c["prompt"]) for c in cases]
     started = time.perf_counter()
     key, path, spec = resolve_model_path(args.model, capability="chat")
@@ -105,11 +108,11 @@ def run(args):
         raise ValueError("Insufficient model context")
     planner = Planner("balanced")
     report = dict(engine=args.engine, model=key, revision=spec["revision"],
-                  packet=public.digest(prompts), cap=CAP, context=CONTEXT,
+                  packet=public.digest(prompts), cap=cap, context=CONTEXT,
                   os=platform.mac_ver()[0], verification_s=verified,
                   packages={p: version(p) for p in ("mlx", "mlx-lm", "transformers")})
     protocol = public.compare(cases, expanded=args.expanded, check_only=True)
-    report.update(protocol=protocol["protocol"], modules=protocol["modules"],
+    report.update(protocol="polyglot-1024-v1" if args.long_code else protocol["protocol"], modules=protocol["modules"],
                   decoding="greedy", thinking=False, repetition_penalty=1.08,
                   repetition_window=REPETITION_CONTEXT_SIZE)
     for module in (Path(__file__), Path(__file__).with_name("llama_compare.py")):
@@ -126,7 +129,7 @@ def run(args):
             if not args.bin_dir or not args.gguf or spec["revision"] != "1e20fd8d42056f870933bf98ca6211024744f7ec":
                 raise ValueError("Supply the pinned 35B MLX tokenizer, --bin-dir and --gguf")
             tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True, trust_remote_code=False)
-            prepared = list(prompts_for(tokenizer, prompts))
+            prepared = list(prompts_for(tokenizer, prompts, cap))
             results = llama_rows(args.bin_dir, args.gguf, prepared, CAP, CONTEXT)
         else:
             import mlx.core as mx
@@ -137,18 +140,26 @@ def run(args):
                 for module in (axiom_cache, axiom_daemon):
                     source = Path(module.__file__)
                     report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
-            load, release, generate = make_mlx_backend(path)
+            from axiom.runtime import backend, moe
+            for module in (backend, moe):
+                source = Path(module.__file__)
+                report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
+            options = moe.chat_options(spec) if args.engine == "axiom" and not args.unpacked else {}
+            revision = options.get("inference_revision")
+            report["packed"] = moe.supported(revision, "gpu", mx)
+            load, release, generate = make_mlx_backend(path, **options)
+            mx.reset_peak_memory()
             start = time.perf_counter()
             model, tokenizer = load()
             mx.synchronize()
             report.update(model_type=getattr(model, "model_type", None),
                           load_s=time.perf_counter()-start, device=mx.device_info()["device_name"],
-                          loaded_bytes=mx.get_active_memory())
-            prepared = list(prompts_for(tokenizer, prompts))
+                          loaded_bytes=mx.get_active_memory(), load_peak_bytes=mx.get_peak_memory())
+            prepared = list(prompts_for(tokenizer, prompts, cap))
             list(generate(model, tokenizer, prompt=encode_chat(tokenizer, [dict(role="user", content="Hi")]),
                           max_tokens=4))
             results = mlx_rows(model, tokenizer, generate, prepared, planner,
-                               None if args.engine == "native" else DaemonStream)
+                               None if args.engine == "native" else DaemonStream, cap)
         for item, expected in zip(results, prepared, strict=True):
             if item["prompt_ids_sha256"] != public.digest(expected["ids"]):
                 raise ValueError("Input token mismatch")
@@ -169,5 +180,13 @@ if __name__ == "__main__":
     parser.add_argument("--model", default="qwen35-35b-a3b")
     parser.add_argument("--bin-dir", type=Path)
     parser.add_argument("--gguf", type=Path)
-    parser.add_argument("--expanded", action="store_true")
-    print(json.dumps(run(parser.parse_args()), indent=2))
+    packet = parser.add_mutually_exclusive_group()
+    packet.add_argument("--expanded", action="store_true")
+    packet.add_argument("--long-code", action="store_true", help="Separate MLX Python test with 1024 output tokens")
+    parser.add_argument("--unpacked", action="store_true", help="Use original MLX projections in the Axiom arm")
+    args = parser.parse_args()
+    if args.long_code and args.engine == "llama":
+        parser.error("The pinned llama.cpp control is limited to 384 generated tokens.")
+    if args.unpacked and args.engine != "axiom":
+        parser.error("--unpacked requires the Axiom arm.")
+    print(json.dumps(run(args), indent=2))

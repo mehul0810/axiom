@@ -41,7 +41,7 @@ def _check_mlx_template(tokenizer):
         raise ValueError("This model needs a Transformers chat template with control-token sanitization.")
 
 
-def make_mlx_backend(model_path, device="gpu"):
+def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
     """Return (load_backend, release_backend) closures for one local MLX model."""
     configure_offline_env()
     import mlx.core as mx
@@ -50,14 +50,19 @@ def make_mlx_backend(model_path, device="gpu"):
     mx.set_default_device(getattr(mx, device))
     from mlx_lm import load, stream_generate
 
+    from . import moe
+    packed = moe.supported(inference_revision, device, mx)
+
     def load_backend():
         model, tokenizer = load(
             str(model_path),
-            lazy=False,
+            lazy=packed,
             trust_remote_code=False,
             tokenizer_config={"trust_remote_code": False, "local_files_only": True},
         )
         _check_mlx_template(tokenizer)
+        if packed:
+            moe.prepare(model)
         mx.eval(model.parameters())
         return model, tokenizer
 

@@ -683,6 +683,7 @@ def main():
     parser.add_argument("--socket", default=str(DEFAULT_SOCKET))
     args = parser.parse_args()
 
+    from axiom.runtime.moe import chat_options
     from axiom.runtime.backend import make_mlx_backend, make_repetition_processors
     from axiom_models import check_snapshot, guarded_loader, resolve_model_path
 
@@ -690,7 +691,8 @@ def main():
         key, model_path, spec = resolve_model_path(args.model, capability="chat")
         model_id = _model_identity(model_path)
         check_snapshot(model_path, spec)
-        loader, unloader, stream_generate = make_mlx_backend(model_path, device=args.device)
+        loader, unloader, stream_generate = make_mlx_backend(
+            model_path, device=args.device, **chat_options(spec))
         processors = make_repetition_processors(1.08)
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         parser.exit(2, f"Axiom daemon: {error}\n")

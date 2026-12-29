@@ -1,0 +1,116 @@
+"""Checks for pinned MLX scheduling and matched report comparison."""
+import os
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+from axiom.runtime import moe
+from evals.open_compare import GRADERS, compare, swap_summary
+
+
+class ReportTests(unittest.TestCase):
+    def setUp(self):
+        self.base = dict(os="test", packages={}, device="GPU", modules=dict.fromkeys(GRADERS, "sha"),
+                         engine="axiom", packet="test", protocol="axiom-public-pilot-v1",
+                         revision="pinned", cap=384, context=2048, decoding="greedy",
+                         thinking=False, repetition_penalty=1.08, repetition_window=20,
+                         rows=[dict(id=str(i), suite=str(i // 3), prompt_tokens=17,
+                                    prompt_ids_sha256=str(i), step=128, passed=i % 2 == 0,
+                                    answer="test", token_hash="a", generation_tokens=42,
+                                    finish_reason="stop", decode_tps=74, seconds=1,
+                                    peak_mlx_bytes=1024) for i in range(21)])
+        self.run = dict(self.base, rows=[r.copy() for r in self.base["rows"]])
+
+    def test_same_score_can_hide_losses_and_different_tokens(self):
+        self.run["rows"][0]["passed"] = False
+        self.run["rows"][1]["passed"] = True
+        self.run["rows"][2]["token_hash"] = "b"
+        result = compare(self.base, self.run)
+        self.assertEqual(result["changed_mlx_outputs"], ["0", "1", "2"])
+        self.assertEqual(result["lost"], ["0"])
+        self.assertEqual(result["gained"], ["1"])
+
+    def test_refuse_unmatched_inputs_and_timing(self):
+        for field, value in (("prompt_ids_sha256", "bad"), ("step", 256), ("id", "missing")):
+            with self.subTest(field=field), patch.dict(self.run["rows"][0], {field: value}):
+                with self.assertRaises(ValueError):
+                    compare(self.base, self.run)
+        for key, value in (("cap", 512), ("rows", []), ("packet", "unknown"),
+                           ("device", "CPU"), ("modules", dict.fromkeys(GRADERS, "other"))):
+            with self.assertRaises(ValueError):
+                compare(self.base, dict(self.run, **{key: value}))
+
+    def test_system_swap_counts_growth_from_start(self):
+        report = swap_summary("used = 500.00M\nused = 600.25M\nused = 430.0M")
+        self.assertEqual(report["growth_mib"], 100.25)
+        with self.assertRaises(ValueError):
+            swap_summary("used = 0M")
+
+
+class ProfileTests(unittest.TestCase):
+    def test_model_selection_requires_both_identity_fields(self):
+        spec = dict(repo="mlx-community/Qwen3.5-35B-A3B-4bit", revision=moe.REVISION)
+        self.assertEqual(moe.chat_options(spec), dict(inference_revision=moe.REVISION))
+        self.assertEqual(moe.chat_options(dict(spec, repo="local/test")), {})
+        self.assertEqual(moe.chat_options(dict(spec, revision="other")), {})
+        self.assertEqual(moe.chat_options({}), {})
+
+    def test_exact_runtime_only(self):
+        mx = Mock()
+        mx.device_info.return_value = {"device_name": "Apple M1 Max"}
+        with patch.object(moe, "version", side_effect={"mlx": "0.33.0", "mlx-lm": "0.32.2"}.__getitem__):
+            self.assertTrue(moe.supported(moe.REVISION, "gpu", mx))
+            self.assertFalse(moe.supported(None, "gpu", mx))
+            self.assertFalse(moe.supported(moe.REVISION, "cpu", mx))
+            mx.device_info.return_value = {}
+            self.assertFalse(moe.supported(moe.REVISION, "gpu", mx))
+        with patch.object(moe, "version", return_value="unknown"):
+            self.assertFalse(moe.supported(moe.REVISION, "gpu", mx))
+
+
+@unittest.skipUnless(os.environ.get("AXIOM_TEST_MOE_GPU") == "1", "requires pinned 35B on M1 Max")
+class MetalProjectionTests(unittest.TestCase):
+    def test_prefill_and_next_token_scores(self):
+        import mlx.core as mx
+        from axiom.runtime.backend import encode_chat, make_mlx_backend
+        from axiom_models import check_snapshot, resolve_model_path
+        from axiom_resources import Planner, model_session
+
+        _, path, spec = resolve_model_path("qwen35-35b-a3b", capability="chat")
+        options = moe.chat_options(spec)
+        self.assertTrue(moe.supported(options.get("inference_revision"), "gpu", mx))
+        planner = Planner("balanced")
+
+        def scores(model, ids, step):
+            cache = model.make_cache()
+            for start in range(0, len(ids), step):
+                y = model(mx.array([ids[start:start + step]]), cache=cache)
+                mx.eval([layer.state for layer in cache])
+            first = mx.contiguous(y[:, -1, :])
+            followup = model(mx.array([[42]]), cache=cache)[:, -1, :]
+            mx.eval(first, followup)
+            return first.view(mx.uint8), followup.view(mx.uint8)
+
+        expected = {}
+        with model_session("benchmark", planner=planner):
+            for profile in ({}, options):
+                planner.before_load()
+                check_snapshot(path, spec)
+                load, release, _ = make_mlx_backend(path, **profile)
+                model, tokenizer = load()
+                try:
+                    ids = encode_chat(tokenizer, [dict(role="user", content="Blue sky. " * 200)])
+                    for length in (1, 7, 8, 31, 32, 64, 95, 96, 97, 127, 128, 129, 512):
+                        self.assertGreaterEqual(len(ids), length)
+                        step = min(128, planner(2).check().prefill_step_size)
+                        pair = scores(model, ids[:length], step)
+                        if not profile:
+                            expected[length] = pair
+                        else:
+                            for a, b in zip(expected[length], pair, strict=True):
+                                self.assertTrue(mx.array_equal(a, b).item(), length)
+                finally:
+                    del model, tokenizer
+                    release()
