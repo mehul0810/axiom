@@ -280,14 +280,31 @@ unverified legacy 9B directories require manual inspection.
 Install the main environment first. Run each optional setup independently
 from the repository root to keep the runtime dependencies separate.
 
+Both runtimes temporarily build Pillow from a SHA-256 pinned source archive
+with the [ImageMath fix](https://github.com/python-pillow/Pillow/pull/10641).
+Install Xcode Command Line Tools and ensure zlib (macOS SDK), JPEG and WebP
+headers are available before building. On Apple Silicon with Homebrew, use
+`brew install jpeg-turbo webp` if missing. The input tests below check all
+three supported formats.
+
+The image runtime also builds an [unmerged MFLUX patch](https://github.com/mflux-community/mflux/pull/1078)
+for Hub 2.x and patched Transformers. The published 0.25.0 wheel has the
+same version number but requires Hub 1.x. Use the pinned archive below
+even for an existing environment. Return to release wheels once both
+fixes ship and the runtime checks pass.
+
 ### Generate a PNG
 
-If you already have `local/image-env`, run the pip command again to add
-the Diffusers dependencies. The 4-bit Klein model is the built-in default.
+The first pip command replaces any same-version MFLUX wheel that pip
+would otherwise keep. Run the full dependency install immediately after it.
+The 4-bit Klein model is the built-in default.
 
 ```sh
 python3.13 -m venv local/image-env
-local/image-env/bin/python -m pip install -r requirements-image.txt
+local/image-env/bin/python -m pip install --force-reinstall --no-deps "$(grep '^mflux @' requirements-image.txt)"
+local/image-env/bin/python -m pip install --upgrade -r requirements-image.txt
+local/image-env/bin/python -m pip check
+local/image-env/bin/python -m unittest -q test_image_inputs
 ./axiom models download flux2-klein-4b-q4
 ./axiom image 'A red canoe on a still lake at dawn' --model flux2-klein-4b-q4 --output canoe.png
 ```
@@ -445,7 +462,9 @@ on a busy Mac. Axiom checks live pressure again between images.
 
 ```sh
 python3.11 -m venv local/vision-env
-local/vision-env/bin/python -m pip install -r requirements-vision.txt
+local/vision-env/bin/python -m pip install --upgrade -r requirements-vision.txt
+local/vision-env/bin/python -m pip check
+local/vision-env/bin/python -m unittest -q test_image_inputs
 ./axiom vision /path/to/photo.png 'What is in the foreground?' --model qwen35-4b
 ```
 

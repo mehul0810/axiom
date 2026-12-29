@@ -5,5 +5,5 @@ mlx-metal==0.33.0
 transformers==5.27.1
 tokenizers==0.23.3
 huggingface-hub==2.8.0
-# GHSA-rr9w-vmjp-9cg9 affects ImageMath. Upgrade when a fixed Pillow is available.
-pillow==13.0.0
+# Pillow PR 10641 fixes GHSA-rr9w-vmjp-9cg9. Return to wheels after release.
+pillow @ https://github.com/python-pillow/Pillow/archive/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08.tar.gz#sha256=df52016021bf423b62e56a09d5feb303d3ff429c320df4b2dbe7dff6bff25e05
