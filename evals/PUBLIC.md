@@ -18,6 +18,10 @@ independently of the model selected by the worker.
 ./axiom bench --public --output local/public/comparison.json
 ```
 
+To check ten cases per suite (70 total) using the same datasets, run
+`./axiom bench --public --expanded --check`. Use `--expanded --output`
+with a new path to score the larger packet.
+
 Preparation downloads missing data into ignored `local/public/`. It checks
 SHA-256 pins before saving. Check and inference read only cached datasets.
 Check verifies the packet, not the availability of weights or Metal.
@@ -40,73 +44,6 @@ For the original training protocol, see
 `git show archive/scratch-experiments:model/pilot_evaluation/RESULTS.md`.
 The external reference uses the [pinned comparison model](../model/qwen_eval/RESULTS.md).
 There is no substitution if a pilot or reference is unavailable.
-
-## Evaluate a Nano 1.0 export
-
-Supply the expected lowercase SHA-256 from the completed training export.
-The evaluator stages the verified bytes from `local/nano/1.0/model.safetensors`
-and uses the same pinned architecture, tokenizer and FP16 decoding as the
-65M pilot. Adding Nano retains all three original comparison arms. A missing
-or mismatched file stops the run. `--check --nano` also checks the export digest.
-
-```sh
-./axiom bench --public --expanded --check
-./axiom bench --public --transfer --check
-./axiom bench --public --expanded --nano "$NANO_SHA256" --output local/public/nano-expanded.json
-./axiom bench --public --transfer --nano "$NANO_SHA256" --output local/public/nano-transfer.json
-```
-
-Keep the reports separate. The expanded public packet includes all 21
-original cases and seven additional cases per suite, for 70 total. Use
-case IDs to separate familiar tasks from additions. The same grading rules
-apply. Polyglot adds connect, forth, hangman, proverb, react, wordy and
-zipper. The expanded prompt and ID digest is
-`142829705629ce9090f39935ec955ddeef8a3f0cfee2a180b7ac9ed4b8cbcfda`.
-
-The independently authored [transfer packet](nano_transfer.json) has six
-tasks each for Python, PHP, JavaScript, math, reasoning, structured JSON,
-tool calls and instruction following. The [grader](public_transfer.py)
-checks 36 exact answers after trimming outer whitespace and 12 typed JSON
-objects with key order ignored. It rejects duplicate keys. No tool calls
-or code are executed. The prompt and ID digest is
-`0a12340f43f183f742aa5b177c920d713aaa4d5672b24e5dda45b61599682a5d`.
-Keep this packet out of training and checkpoint selection. Once inspected
-for improvements it becomes regression material. Use fresh independent
-tasks for subsequent claims of generalization.
-
-## Compare Nano 1.1 against all four baselines
-
-Set `NANO11_SHA256` to the SHA-256 of the final export selected on development
-data. The worker verifies `local/nano/1.1/model.safetensors` against that digest.
-`--nano11` includes both original pilots, the external Qwen reference and the
-original [Nano 1.0 checkpoint](../model/nano/RESULTS.md). Both Nano workers
-use the pinned `model/nano` runtime. Do not pass `--nano` with `--nano11`.
-
-```sh
-./axiom bench --public --blind11 --check
-./axiom bench --public --expanded --nano11 "$NANO11_SHA256" --output local/public/nano11-expanded.json
-./axiom bench --public --transfer --nano11 "$NANO11_SHA256" --output local/public/nano11-transfer.json
-./axiom bench --public --blind11 --nano11 "$NANO11_SHA256" --output local/public/nano11-blind.json
-```
-
-The 70 public and 48 previous transfer tasks are regression measures.
-The [blind packet](blind11.py) has 60 fresh cases per category, 480 in
-total. It always runs all five models from scratch. Each model receives
-only IDs and prompts. Record the first result separately and keep the blind
-packet out of training, prompt engineering and checkpoint selection. Its
-ordered prompt and ID digest is
-`1d0f71682aab3e05b9aaea349561eba6c668eda9420895bc6d30684f4e7c242e`.
-
-For `--expanded` and `--transfer` only, add `--reuse-nano10` to resume from
-the four completed baseline arms. This opt-in mode requires the exact private
-`local/public/nano-expanded.json` or `local/public/nano-transfer.json` pinned in
-[public.py](public.py). It checks the file digest, ordered prompts, decoding
-settings and grading modules, preserves the original answers and grades, and
-runs only Nano 1.1. The report's `reused` field records the previous model IDs,
-file, digest and original module hashes. Timings in reused rows belong to the
-earlier runs. To check the inputs without inference, replace `--output PATH`
-with `--check`. If the pinned reports are unavailable, omit `--reuse-nano10`
-to rerun all five arms.
 
 ## Local results for the original 21 cases
 
