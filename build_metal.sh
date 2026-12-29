@@ -23,5 +23,5 @@ clang++ -std=c++20 -O3 -DNDEBUG -DNB_DOMAIN=mlx -fvisibility=hidden -fPIC \
     -I"$nb/include" -I"$nb/ext/robin_map/include" \
     -bundle -undefined dynamic_lookup -framework Metal -framework Foundation \
     -L"$mlx/lib" -Wl,-rpath,"$mlx/lib" -lmlx "$nb/src/nb_combined.cpp" \
-    src/axiom/runtime/metal/gather.cpp -o "$tmp/_axiom_gather.so"
+    src/axiom/runtime/metal/gather.cpp src/axiom/runtime/metal/power.mm -o "$tmp/_axiom_gather.so"
 mv "$tmp/_axiom_gather.so" local/metal/

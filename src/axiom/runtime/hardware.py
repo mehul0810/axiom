@@ -1,10 +1,21 @@
 """Apple Silicon hardware discovery and adaptive resource budgets (stdlib only)."""
 
+import ctypes
+import os
 import platform
 import re
 import shutil
 import subprocess
 from pathlib import Path
+
+
+def footprint():
+    # Darwin sys/resource.h rusage_info_v0 has a UUID and ten uint64s.
+    # ri_phys_footprint is the eighth uint64 after the 16-byte UUID.
+    buf = (ctypes.c_uint64 * 12)()
+    if ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage(os.getpid(), 0, ctypes.byref(buf)):
+        raise RuntimeError("macOS process footprint unavailable")
+    return buf[9]
 
 
 def _sysctl(key):

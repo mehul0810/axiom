@@ -17,12 +17,13 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from axiom.runtime.moe import chat_options
+from axiom.runtime.routing import AdaptiveRouter, adaptive_device
 from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend, make_repetition_processors, reserve_answer_tokens
 from axiom.tools.checks import check_python_file, find_blender, run_blender_script
 from axiom.tools.safety import safe_target
 from axiom_models import check_snapshot, guarded_loader, list_models, resolve_model_path, validate_key
 from axiom_patch import MAX_FILE_BYTES, check_target, commit_edits, render_diff, safe_text, target_file, target_version
-from axiom_assist import add_model_selection, coding_request, reply_guidance, route_model
+from axiom_assist import add_model_selection, chat_workload, coding_request, reply_guidance, route_model
 from axiom_calculator import calculate
 from axiom_plans import solve
 from axiom_edits import replay_prompt
@@ -492,6 +493,7 @@ def chat(
     route=False,
     reason_run=None,
     reason3=False,
+    router=None,
 ):
     def activate(target_id, requested_root=None, initial_mode="ask"):
         nonlocal thread_id, thread_cwd, permission_mode, history, summary, last_answer, last_truncated, last_script
@@ -586,6 +588,8 @@ def chat(
         print(f"Experimental Reason: /reason QUESTION uses {reason_run} for one standalone question. Tools off for that turn.")
     if route:
         print("Local model routing on. /model KEY pins one model for this session.")
+    if router:
+        print(f"Adaptive local routing on · device={local_device}. /model KEY pins one model for this session.")
     reason_command = "/reason, " if reason_run or reason3 else ""
     print(f"{mem_label}. Commands: /calc, /solve, {reason_command}/lookup, /continue, /save, /check, /blender, /threads, "
           "/models, /status, /unload, /clear, /help, /quit")
@@ -636,7 +640,9 @@ def chat(
             slot.acquire()
         try:
             if isinstance(planner, Planner):
-                planner.before_load()
+                plan = planner.before_load()
+                if router:
+                    router.check_load(model_key, plan)
             model, tokenizer = loader()
         except BaseException:
             if slot is not None:
@@ -653,7 +659,18 @@ def chat(
     def prepare_generation(prompt_text, *, is_continue=False, tool_feedback=False):
         active_project()
         # Keep continuations and tool feedback on their originating model.
-        if route and not tool_feedback:
+        if router:
+            validate_message(prompt_text)
+            origin = model_key if tool_feedback else continuation_key if is_continue else None
+            workload = None if origin else chat_workload(prompt_text, history, tools=tools_enabled)
+            preferred, why = router.select(workload, planner.before_load(),
+                                           loaded=model_key if model is not None else None, origin=origin)
+            if preferred != model_key:
+                key, path, spec = resolve_model_path(preferred, capability="chat")
+                router.verify_identity(key, spec)
+                switch_backend(key, path, spec)
+            print(f"[Adaptive route · {model_key} · {local_device} · {why}]")
+        elif route and not tool_feedback:
             preferred = continuation_key if is_continue else route_model(
                 "chat", None, automatic=True, coding=not tools_enabled and coding_request(prompt_text, history))
             if preferred and preferred != model_key:
@@ -668,17 +685,23 @@ def chat(
         if reason3:
             from axiom_reason30 import choose, decide
 
+            def prepare_reason():
+                if router:
+                    prepare_generation(question)
+                else:
+                    ensure_model()
+
             def select(text, options):
                 if max_tokens < 8:
                     return ""
-                ensure_model()
+                prepare_reason()
                 return choose(model, tokenizer, generate, planner, text, options)
 
             def parse(text):
                 from axiom_semantic import LIMIT, propose
                 if max_tokens < LIMIT:
                     return ""
-                ensure_model()
+                prepare_reason()
                 return propose(model, tokenizer, generate, planner, text)
 
             value, label = decide(question, select, parse)
@@ -968,11 +991,13 @@ def chat(
                 key, path, spec = resolve_model_path(parts[1], capability="chat")
                 if key == model_key:
                     route = False
+                    router = None
                     print(f"Already using {key}.")
                     continue
                 if local_device is not None:
                     switch_backend(key, path, spec)
                     route = False
+                    router = None
                     continue
             except KeyboardInterrupt:
                 print("\nModel selection interrupted.")
@@ -1145,7 +1170,7 @@ def chat(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_power_option(parser)
-    parser.add_argument("--device", choices=("gpu", "cpu"), default="gpu")
+    parser.add_argument("--device", choices=("gpu", "cpu"), help="Default GPU, auto-detected with --adaptive-route")
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
     parser.add_argument("--thread", help="Resume an existing saved thread ID")
     parser.add_argument("--project", default=None, help="Active project directory for AGENTS.md scope (default: current directory)")
@@ -1173,8 +1198,9 @@ def main():
             validate_key(args.reason_run)
         except ValueError:
             parser.error("Choose a valid local training run name.")
-    if args.route and args.use_daemon:
-        parser.error("--route switches local models. Omit --use-daemon or select one fixed --model.")
+    if (args.route or args.adaptive_route) and args.use_daemon:
+        flag = "--route" if args.route else "--adaptive-route"
+        parser.error(f"{flag} switches local models. Omit --use-daemon or select one fixed --model.")
     if args.auto and args.thread:
         parser.error("--auto applies only to new threads. Use /mode auto to change a saved thread.")
 
@@ -1187,9 +1213,18 @@ def main():
 
         if args.project is not None:
             args.project = _project_directory(args.project)
-        model_key, model_path, model_spec = resolve_model_path(
-            route_model("chat", args.model, automatic=args.route), capability="chat")
-        model_max_ctx = int(model_spec.get("max_context", CONTEXT))
+        router = None
+        if args.adaptive_route:
+            args.device = adaptive_device(args.device)
+            router = AdaptiveRouter(list_models(), args.device)
+            # Defer verification until we know the first request's model.
+            # switch_backend installs its real context ceiling before any load.
+            model_key, model_max_ctx = "(adaptive)", CONTEXT
+        else:
+            args.device = args.device or "gpu"
+            model_key, model_path, model_spec = resolve_model_path(
+                route_model("chat", args.model, automatic=args.route), capability="chat")
+            model_max_ctx = int(model_spec.get("max_context", CONTEXT))
         ceiling = session_ceiling(args.profile, args.power, model_max_ctx)
         if args.max_tokens >= ceiling:
             parser.error("Reduce --max-tokens to leave space for the prompt in this profile.")
@@ -1216,8 +1251,11 @@ def main():
                 )
             finally:
                 daemon_gen.reset_session()
-        load_backend, release_backend, stream_generate = make_mlx_backend(
-            model_path, device=args.device, **chat_options(model_spec))
+        load_backend = release_backend = stream_generate = None
+        if not router:
+            load_backend, release_backend, stream_generate = make_mlx_backend(
+                model_path, device=args.device, **chat_options(model_spec))
+            load_backend = guarded_loader(load_backend, model_path, model_spec)
         slot = ModelSlot()
         return chat(
             None, None,
@@ -1230,11 +1268,12 @@ def main():
             store=store,
             thread_id=args.thread,
             auto_continue=not args.no_auto_continue,
-            loader=guarded_loader(load_backend, model_path, model_spec),
+            loader=load_backend,
             local_device=args.device,
             reason_run=args.reason_run,
             reason3=args.reason3,
             route=args.route,
+            router=router,
             unloader=release_backend,
             idle_timeout=max(0, args.idle_timeout),
             profile_mode=args.profile,

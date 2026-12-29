@@ -5,7 +5,7 @@ import re
 from axiom_knowledge import infer_domains, retrieve, without_source_paths
 from axiom_models import list_models
 from axiom_patch import safe_text
-from axiom_reasoning import reasoning_guidance
+from axiom_reasoning import choose_thinking, quantitative, reasoning_guidance
 
 _LANGUAGE = re.compile(
     r"\b(?:python\d*|javascript|typescript|js|php|bpy|bmesh|blender|sql|swift|rust|wordpress|"
@@ -46,6 +46,9 @@ def add_model_selection(parser, purpose):
     selection.add_argument("--model", metavar="KEY", help=f"Use an installed model instead of the saved {purpose} model")
     selection.add_argument("--route", action="store_true",
                            help="Choose local models by task for this invocation. Leave saved defaults unchanged.")
+    if purpose == "chat":
+        selection.add_argument("--adaptive-route", action="store_true",
+                               help="Choose installed Qwen3.5 models by task and live resource limits. Local chat only.")
 
 
 def _coding_query(text, history):
@@ -78,6 +81,15 @@ def _coding_query(text, history):
 
 def coding_request(text, history=()):
     return bool(_coding_query(text, history))
+
+
+def chat_workload(text, history=(), *, tools=False):
+    """Classify locally using existing cues. Only a fixed label reaches the router."""
+    if len(text) >= 4096 or choose_thinking(text[:8192], "auto"):
+        return "complex"
+    if tools or len(text) >= 1024 or quantitative(text) or coding_request(text, history):
+        return "structured"
+    return "short"
 
 
 def route_model(purpose, requested, *, automatic=False, coding=False, retry=False):

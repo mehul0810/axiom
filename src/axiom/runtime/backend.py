@@ -41,6 +41,12 @@ def _check_mlx_template(tokenizer):
         raise ValueError("This model needs a Transformers chat template with control-token sanitization.")
 
 
+def allow_lookup(step):
+    from .scheduling import policy
+    return (os.getenv("AXIOM_SPECULATION") == "lookup" and policy.get() == (7, True)
+            and type(step) is int and step > 128)
+
+
 def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
     """Return (load_backend, release_backend) closures for one local MLX model."""
     configure_offline_env()
@@ -83,7 +89,14 @@ def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
         from .scheduling import request_priority
         with request_priority() as raised:
             model.axiom_note_priority(raised)
-            yield from buffered_decode(mx, stream_generate(model, *args, **kwargs))
+            if allow_lookup(kwargs.get("prefill_step_size", 2048)):
+                from .speculation import lookup_stream
+                stream = lookup_stream(stream_generate, model, *args, **kwargs)
+            else:
+                if hasattr(model, "axiom_lookup_stats"):
+                    object.__setattr__(model, "axiom_lookup_stats", {})
+                stream = stream_generate(model, *args, **kwargs)
+            yield from buffered_decode(mx, stream)
 
     return load_backend, release_backend, scheduled_generate if adaptive else stream_generate
 

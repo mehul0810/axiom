@@ -72,12 +72,38 @@ class ProfileTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("AXIOM_TEST_MOE_GPU") == "1", "requires pinned 35B on M1 Max")
 class MetalProjectionTests(unittest.TestCase):
+    def check_lookup(self, model, tokenizer, planner):
+        # Compare the isolated verifier directly, even on a host where the
+        # scheduler declines live drafting. No user prompt or saved cache.
+        import mlx.core as mx
+        from mlx_lm import stream_generate
+        from axiom.runtime.speculation import lookup_stream
+        ids = tokenizer.encode("A B C D E F G H I J K L M N O P Q R S T U V W X Y Z\nA B C D E F G")
+
+        def force_other(tokens, logits):
+            return mx.where(mx.arange(logits.shape[-1]) == ids[0], 0., -float("inf"))[None, :]
+
+        def output(stream):
+            return [(r.token, r.text, r.finish_reason) for r in stream]
+
+        for processor in (None, [force_other]):
+            opts = dict(prefill_step_size=planner(8).check().prefill_step_size, max_tokens=8, logits_processors=processor)
+            expected = output(stream_generate(model, tokenizer, ids, **opts))
+            actual = output(lookup_stream(stream_generate, model, tokenizer, ids, **opts))
+            self.assertEqual(expected, actual)
+            stats = model.axiom_lookup_stats
+            self.assertGreater(stats["rejected" if processor else "accepted"], 0)
+            self.assertEqual(stats["proposed"], stats["accepted"] + stats["rejected"] + stats["discarded"])
+
     def test_prefill_and_next_token_scores(self):
         import mlx.core as mx
+        import numpy as np
         from axiom.runtime.backend import encode_chat, make_mlx_backend
+        from axiom.runtime.scheduling import policy
         from axiom_models import check_snapshot, resolve_model_path
         from axiom_resources import Planner, model_session
 
+        self.addCleanup(policy.reset, policy.set(policy.get()))
         _, path, spec = resolve_model_path("qwen35-35b-a3b", capability="chat")
         options = moe.chat_options(spec)
         self.assertTrue(moe.supported(options.get("inference_revision"), "gpu", mx))
@@ -94,7 +120,10 @@ class MetalProjectionTests(unittest.TestCase):
             # step with updated state instead of just its initial invocation.
             second = model(mx.array([[107]]), cache=cache)[:, -1, :]
             mx.eval(first, followup, second)
-            return tuple(value.view(mx.uint8) for value in (first, followup, second))
+            # Keep just the bytes being compared. An MLX slice can otherwise
+            # keep a full sequence of vocabulary logits alive across loads.
+            return tuple((value.shape, value.dtype, np.asarray(value.view(mx.uint8)).tobytes())
+                         for value in (first, followup, second))
 
         expected = {}
         with model_session("benchmark", planner=planner):
@@ -130,15 +159,22 @@ class MetalProjectionTests(unittest.TestCase):
                     for length in (1, 7, 8, 31, 32, 64, 95, 96, 97, 127, 128, 129, 512):
                         self.assertGreaterEqual(len(ids), length)
                         step = min(128, planner(2).check().prefill_step_size)
+                        # Exercise the conservative schedule at least once
+                        # even if ample headroom permits the faster path.
+                        if profile and length == 128:
+                            policy.set((8, False))
                         pair = scores(model, ids[:length], step)
                         if not profile:
                             expected[length] = pair
                         else:
-                            for a, b in zip(expected[length], pair, strict=True):
-                                self.assertTrue(mx.array_equal(a, b).item(), length)
+                            for a, b in zip(expected.pop(length), pair, strict=True):
+                                self.assertTrue(a == b, length)
+                        mx.clear_cache()
                     if profile and os.getenv("AXIOM_EXPERT_RESIDENCY") == "adaptive":
                         self.assertGreater(model.axiom_stats()["prefill_calls"], 0)
                         self.assertGreater(model.axiom_stats()["recurrent_calls"], 0)
+                        self.assertGreater(model.axiom_stats()["compact_calls"], 0)
+                        self.check_lookup(model, tokenizer, planner)
                 finally:
                     del model, tokenizer
                     release()

@@ -3,7 +3,8 @@ from functools import lru_cache
 import importlib.util
 from pathlib import Path
 
-from .residency import identity
+from .residency import identity, routes
+from .scheduling import policy
 
 
 @lru_cache(maxsize=1)
@@ -24,21 +25,33 @@ def direct_prefill(routes):
     return 64 <= routes < 4 * 256 and routes % 8 == 0
 
 
+def compact_prefill(route_count):
+    # The matrix kernel already applies at 4 routes/expert, even for the
+    # full bank. Remapping a smaller batch could cross that threshold.
+    # Compaction requires a CPU synchronization. Use it only on the
+    # constrained, non-interactive policy. Stable historical swap alone
+    # still permits GPU-only staging.
+    return (4 * 256 <= route_count <= 512 * 8 and route_count % 8 == 0
+            and policy.get() == (8, False))
+
+
 def metal_layer(store, offsets, counters):
     import mlx.core as mx
 
     bank = extension().Rows(store.file.fileno(), offsets)
     if store.adaptive and not hasattr(bank, "prefill"):
-        raise RuntimeError("Rebuild the 5.7 extension with sh build_metal.sh")
+        raise RuntimeError("Rebuild the extension with sh build_metal.sh")
     store.mapped_bytes += bank.mapped_bytes
     counters["metal_calls"] = 0
+    if store.adaptive:
+        counters.update(compact_calls=0, staged_rows_saved=0)
 
     def select(indices, ordered):
         if identity(store.file) != store.initial:
             raise ValueError("Expert shard changed during inference")
         prefill = store.adaptive and ordered and direct_prefill(indices.size)
         decode = store.adaptive and not ordered and tuple(indices.shape) == (1, 1, 8)
-        # Only wide sorted prefill materializes the full bank dimension.
+        # A full bank is the upper bound for sorted matrix products.
         count = 256 if ordered and not prefill else indices.size
         counters["expert_calls"] += 1
         counters["expert_rows"] += count
@@ -52,8 +65,18 @@ def metal_layer(store, offsets, counters):
         dense = mx.arange(count, dtype=mx.uint32)
         slots = indices if ordered else dense.reshape(indices.shape)
         ids = dense if ordered else indices.astype(mx.uint32)
-        if store.adaptive and ordered:
-            # Retain the 256-row dimension for identical kernel selection.
+        if store.adaptive and ordered and compact_prefill(indices.size):
+            # Only read the sorted route numbers, never the weights, onto
+            # the CPU. The next layer's read also bounds the staged lifetime.
+            selected, mapped = routes(indices.tolist())
+            ids = mx.array(selected, dtype=mx.uint32)
+            slots = mx.array(mapped, dtype=mx.uint32)
+            counters["compact_calls"] += 1
+            counters["staged_rows_saved"] += count - len(selected)
+            counters["expert_rows"] -= count - len(selected)
+            count = len(selected)
+        elif store.adaptive and ordered:
+            # Avoid CPU waits on interactive turns and unusually wide prompts.
             # The sentinel skips reads for experts absent from this block.
             used = mx.zeros((count,), dtype=mx.uint32).at[indices].add(1)
             ids = mx.where(used > 0, dense, mx.array(256, dtype=mx.uint32))

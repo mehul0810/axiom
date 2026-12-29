@@ -9,6 +9,7 @@
 #include <mlx/utils.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
+#include <sys/sysctl.h>
 #include <unistd.h>
 
 namespace nb = nanobind;
@@ -233,7 +234,24 @@ struct Rows {
     }
 };
 }
+int axiom_power(bool& low);
 NB_MODULE(_axiom_gather,m) {
+    m.def("memory", [] {
+        int level = -1;
+        xsw_usage swap{};
+        size_t n = sizeof(level), bytes = sizeof(swap);
+        if (sysctlbyname("kern.memorystatus_level", &level, &n, nullptr, 0)
+            || n != sizeof(level) || level < 0 || level > 100
+            || sysctlbyname("vm.swapusage", &swap, &bytes, nullptr, 0)
+            || bytes != sizeof(swap) || swap.xsu_used > swap.xsu_total)
+            throw std::runtime_error("Unavailable memory reading");
+        return nb::make_tuple(level, swap.xsu_used);
+    });
+    m.def("power", [] {
+        bool low = false;
+        int thermal = axiom_power(low);
+        return nb::make_tuple(thermal, low);
+    });
     nb::class_<Rows>(m, "Rows")
         .def(nb::init<int, const std::vector<size_t>&>())
         .def_prop_ro("mapped_bytes", [](const Rows& r) { return r.bank->mapped_bytes; })

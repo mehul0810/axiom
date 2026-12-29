@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from axiom.runtime.hardware import memory_sample, memory_warning, model_budget_gib, unified_memory_gb
+from axiom.runtime.hardware import memory_sample as _shell_memory_sample
+from axiom.runtime.hardware import memory_warning, model_budget_gib, unified_memory_gb
 from axiom_profiles import preferred_profile
 
 MODES = ("eco", "balanced", "performance")
@@ -36,6 +37,7 @@ class Plan:
     profile: str = "normal"
     blocked: str = ""
     power_known: bool = False
+    signals_known: bool = False
 
     def check(self):
         if self.blocked:
@@ -52,9 +54,39 @@ JSON.stringify([Number(info.thermalState), info.isLowPowerModeEnabled]);
 _THERMAL = ("nominal", "fair", "serious", "critical")
 
 
+def _loaded_sensors():
+    # Reading resource signals must never initialize MLX or Metal. Older
+    # optional extensions fall back to the existing macOS command probes.
+    if sys.platform == "darwin" and os.getenv("AXIOM_EXPERT_RESIDENCY") == "adaptive":
+        rows = sys.modules.get("axiom.runtime.metal_rows")
+        if rows is not None and rows.extension.cache_info().currsize:
+            return rows.extension()
+    return None
+
+
+def memory_sample():
+    sensors = _loaded_sensors()
+    if sensors is not None:
+        try:
+            free, used = sensors.memory()
+            if type(free) is int and 0 <= free <= 100 and type(used) is int and used >= 0:
+                return free, round(used / (1 << 20), 1)
+        except (AttributeError, RuntimeError, OSError, TypeError, ValueError, OverflowError):
+            pass
+    return _shell_memory_sample()
+
+
 def _power():
     if sys.platform != "darwin":
         return None, None
+    sensors = _loaded_sensors()
+    if sensors is not None:
+        try:
+            thermal, low = sensors.power()
+            if type(thermal) is int and 0 <= thermal < 4 and type(low) is bool:
+                return _THERMAL[thermal], low
+        except (AttributeError, RuntimeError, OSError, TypeError, ValueError):
+            pass
     try:
         result = subprocess.run(
             ["/usr/bin/osascript", "-l", "JavaScript", "-e", _PROCESS_INFO],
@@ -134,7 +166,9 @@ def plan_turn(max_tokens, *, mode="balanced", memory=(None, None), growth=0):
         f"swap: {f'{swap:.0f} MiB' if swap is not None else 'unavailable'}, "
         f"power: {mode}, auto profile: {profile}, prefill: {step} tokens"
     )
-    return Plan(max_tokens, step, ", ".join(reasons), status, profile, blocked, thermal is not None and low is not None)
+    power_known = thermal is not None and low is not None
+    signals_known = power_known and load is not None and free is not None and swap is not None
+    return Plan(max_tokens, step, ", ".join(reasons), status, profile, blocked, power_known, signals_known)
 
 
 class Planner:
@@ -155,7 +189,7 @@ class Planner:
         plan = plan_turn(max_tokens, mode=self.mode, memory=(free, swap), growth=growth)
         if os.getenv("AXIOM_EXPERT_RESIDENCY") == "adaptive":
             from axiom.runtime.scheduling import choose_policy, policy
-            policy.set(choose_policy(free, swap, growth, plan.reason, plan.blocked or not plan.power_known))
+            policy.set(choose_policy(free, swap, growth, plan.reason, plan.blocked or not plan.signals_known))
         return plan
 
     def before_load(self):

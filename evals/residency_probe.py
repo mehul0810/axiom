@@ -1,8 +1,6 @@
 """Matched post-request footprint probe for the pinned public 35B packet."""
 import argparse
-import ctypes
 import json
-import os
 from pathlib import Path
 from statistics import median
 import sys
@@ -12,21 +10,13 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend
 from axiom.runtime.moe import chat_options
+from axiom.runtime.hardware import footprint
 from axiom_models import check_snapshot, resolve_model_path
 from axiom_resources import Planner, model_session
 from evals import public
 from evals.open_public import mlx_rows, prompts_for
 
 POSITIONS = (22, 0, 9, 18, 30, 42, 64)
-
-
-def footprint():
-    # Darwin sys/resource.h rusage_info_v0 has a UUID and ten uint64s.
-    # ri_phys_footprint is the eighth uint64 after the 16-byte UUID.
-    buf = (ctypes.c_uint64 * 12)()
-    if ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage(os.getpid(), 0, ctypes.byref(buf)):
-        raise RuntimeError("macOS process footprint unavailable")
-    return buf[9]
 
 
 def probe(reference):

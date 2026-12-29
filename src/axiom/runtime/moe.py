@@ -36,7 +36,7 @@ def prepare(model, *, store=None):
     import mlx.nn as nn
     from mlx_lm.models.activations import swiglu
     from mlx_lm.models.cache import KVCache, ArraysCache
-    from .metal_rows import direct_prefill
+    from .metal_rows import compact_prefill, direct_prefill
     from mlx_lm.models.switch_layers import _gather_sort, _scatter_unsort
 
     layers = model.model.layers
@@ -74,8 +74,10 @@ def prepare(model, *, store=None):
             y = project(hidden, False) if project else self.down(hidden, indices, sorted_indices=ordered)
             if ordered:
                 y = _scatter_unsort(y, inverse, shape)
-            if project and ordered and not (store.adaptive and direct_prefill(indices.size)):
-                # Bound staged prefill weights to one layer at a time.
+            if project and ordered and not (store.adaptive and (
+                    direct_prefill(indices.size) or compact_prefill(indices.size))):
+                # Only the full-bank path needs an explicit barrier. Compact
+                # selection reads back the next layer's dependent routes.
                 mx.eval(y)
             return y.squeeze(-2)
 

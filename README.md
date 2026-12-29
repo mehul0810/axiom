@@ -7,6 +7,14 @@ Face or imported from disk. The starting model is the pretrained
 [backend comparison](model/qwen_eval/RESULTS.md). Optional runtimes let you
 generate PNGs and ask questions about images.
 
+[Axiom 5.8](evals/RUNTIME58.md) adds compact prompt staging, live Mac
+resource readings, bounded session reuse and opt-in, target-verified
+prompt lookup for the pinned 35B backend. Rebuild with `sh build_metal.sh`
+and set `AXIOM_EXPERT_RESIDENCY=adaptive` before launching chat or the daemon.
+For local chat, `./axiom chat --adaptive-route` can choose an installed
+Qwen3.5 model by task and device limits. Routing can change the answer.
+The saved model stays unchanged.
+
 [Axiom 5.7 on Qwen3.5-35B-A3B](evals/RUNTIME57.md) adds direct Metal
 prompt projections for eligible blocks and compiles recurrent decode
 steps on M1 Max. Rebuild the optional extension with `sh build_metal.sh`
@@ -365,7 +373,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 5.7.0.
+Restart open sessions and the shared daemon when upgrading to 5.8.0.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”

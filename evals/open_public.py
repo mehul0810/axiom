@@ -33,11 +33,14 @@ def prompts_for(tokenizer, prompts, cap=CAP):
 
 def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class, cap=CAP):
     import mlx.core as mx
+    from axiom.runtime.hardware import footprint
     processors = make_repetition_processors()
     # Both paths get the same greedy decoding, penalty and resource ceiling.
     # No answers, tool permissions or context can carry across public cases.
     for row in prompts:
+        requested = time.perf_counter()
         plan = planner(cap).check()
+        planned = time.perf_counter()
         step = plan.prefill_step_size
         ids = row["ids"]
         tokens, pieces, observed = [], [], []
@@ -46,11 +49,16 @@ def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class, cap=CAP
         mx.reset_peak_memory()
         start = time.perf_counter()
 
+        first_text = None
+
         def observe(*args, **kwargs):
+            nonlocal first_text
             observed.append((kwargs['prompt'], kwargs['prefill_step_size']))
             for response in generate(*args, **kwargs):
                 if not tokens:
                     times.append(time.perf_counter())
+                if first_text is None and response.text:
+                    first_text = time.perf_counter()
                 tokens.append(response.token)
                 yield response
 
@@ -83,11 +91,19 @@ def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class, cap=CAP
             raise ValueError("Unexpected model input")
         if not 1 <= len(tokens) <= cap:
             raise ValueError("Generation count outside the packet budget")
+        try:
+            physical = footprint() if sys.platform == "darwin" else None
+        except (OSError, AttributeError, RuntimeError):
+            physical = None
         yield dict(id=row["id"], answer="".join(pieces), finish_reason=finish,
                    prompt_ids_sha256=public.digest(ids), prompt_tokens=len(ids),
                    token_hash=public.digest(tokens), generation_tokens=len(tokens),
                    seconds=end-start, ttft=times[0]-start, step=actual_step,
                    planner_ceiling=step, checkpoint_tokens=len(prefix),
+                   planner_s=planned-requested, profile=plan.profile,
+                   request_to_text_s=first_text-requested if first_text is not None else None,
+                   request_s=end-requested, footprint_bytes=physical,
+                   lookup=dict(getattr(model, "axiom_lookup_stats", {})),
                    decode_tps=(len(tokens)-1)/(end-times[0]) if len(tokens)>1 else None,
                    peak_mlx_bytes=mx.get_peak_memory(), active_bytes=mx.get_active_memory(),
                    allocator_bytes=mx.get_cache_memory(),
@@ -159,13 +175,14 @@ def run(args):
                 from axiom.runtime import metal_rows
                 report["mapped_bytes"] = model.axiom_mapped_bytes
                 for source in (Path(metal_rows.__file__), Path(metal_rows.extension().__file__),
-                               Path(metal_rows.__file__).parent / "metal" / "gather.cpp"):
+                               Path(metal_rows.__file__).parent / "metal" / "gather.cpp",
+                               Path(metal_rows.__file__).parent / "metal" / "power.mm"):
                     report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
             if getattr(model, "axiom_mapped_layers", 0):
-                from axiom.runtime import scheduling
+                from axiom.runtime import scheduling, speculation
                 import axiom_resources
                 report.update(mapped_layers=model.axiom_mapped_layers, utility_qos=model.axiom_utility_qos)
-                for module in (scheduling, axiom_resources):
+                for module in (scheduling, speculation, axiom_resources):
                     source = Path(module.__file__)
                     report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
             prepared = list(prompts_for(tokenizer, prompts, cap))

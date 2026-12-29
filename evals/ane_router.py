@@ -6,7 +6,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "local/ane-build")]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 from axiom.runtime.backend import configure_offline_env, encode_chat, make_mlx_backend
 from axiom.runtime.moe import chat_options
@@ -38,6 +38,15 @@ def coreml_model(weights, tokens):
                       compute_units=ct.ComputeUnit.CPU_AND_NE, skip_model_load=True)
 
 
+def eligible_for_routing(result):
+    """A preferred device alone cannot establish correct or faster inference."""
+    candidate = result["CPU_AND_NE"]
+    return (candidate["preferred"] == ["MLNeuralEngineComputeDevice"]
+            and candidate["same_top8"] == result["samples"] > 0
+            and candidate["same_scores"] is True
+            and 0 < candidate["roundtrip_us"] < result["mlx_us"])
+
+
 def compare(gate, states, tokens):
     import coremltools as ct
     import mlx.core as mx
@@ -53,8 +62,11 @@ def compare(gate, states, tokens):
     mx.eval(parts)
     expected = [gate(x) for x in parts]
     mx.eval(expected)
-    inputs = [{"hidden": np.asarray(x.astype(mx.float16)).transpose(0, 2, 1)[:, :, None, :].copy()}
-              for x in parts]
+
+    def feed(x):
+        return {"hidden": np.asarray(x.astype(mx.float16)).transpose(0, 2, 1)[:, :, None, :].copy()}
+
+    inputs = [feed(x) for x in parts]
     result = {"tokens": tokens, "samples": rows, "mlx_us": elapsed_us(lambda: mx.eval(gate(parts[0])))}
     for units in (ct.ComputeUnit.CPU_ONLY, ct.ComputeUnit.CPU_AND_NE):
         model = ct.models.MLModel(package.get_spec(), weights_dir=package.weights_dir, compute_units=units)
@@ -68,6 +80,11 @@ def compare(gate, states, tokens):
 
         def predict(feed):
             return next(iter(model.predict(feed).values())).reshape(256, tokens).T
+
+        def roundtrip():
+            scores = predict(feed(parts[0]))
+            mx.eval(mx.array(scores).astype(mx.bfloat16))
+
         scores = np.concatenate([predict(feed) for feed in inputs])
         candidate = mx.array(scores).astype(mx.bfloat16)
         ref = mx.concatenate(expected, axis=1).reshape(rows, 256)
@@ -78,11 +95,14 @@ def compare(gate, states, tokens):
 
         same = mx.all(top(candidate) == top(ref), axis=-1)
         result[units.name] = dict(preferred=devices or ["unknown"], predict_us=elapsed_us(lambda: predict(inputs[0])),
+                                  roundtrip_us=elapsed_us(roundtrip),
                                   same_top8=mx.sum(same).item(), same_scores=mx.array_equal(ref, candidate).item())
+    result["eligible_for_routing"] = eligible_for_routing(result)
     return result
 
 
 def probe():
+    sys.path.insert(0, str(ROOT / "local/ane-build"))
     configure_offline_env()
     import mlx.core as mx
     import mlx.nn as nn

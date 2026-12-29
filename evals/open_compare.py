@@ -1,6 +1,7 @@
 """Compare public reports locally. Never execute or print model replies."""
 import argparse
 import json
+import math
 from pathlib import Path
 import re
 from statistics import median
@@ -116,6 +117,23 @@ def meets_57_target(result):
             and result["generation_seconds"] < result["reference_generation_s"])
 
 
+def timing_summary(rows):
+    """Separate generation, admission, and observable text. No reply content."""
+    def distribution(key):
+        values = sorted(r[key] for r in rows if r.get(key) is not None)
+        if not values:
+            return None
+        if any(not math.isfinite(x) or x < 0 for x in values):
+            raise ValueError(f"Invalid {key} measurement")
+        return dict(count=len(values), p50=median(values), p95=values[math.ceil(.95*len(values))-1])
+
+    result = {key: values for key in ("ttft", "planner_s", "request_to_text_s", "request_s", "footprint_bytes")
+              if (values := distribution(key))}
+    if all("request_s" in r for r in rows):
+        result["total_request_s"] = sum(r["request_s"] for r in rows)
+    return result
+
+
 def compare(reference, run):
     if reference["engine"] != "axiom" or run["engine"] not in ("axiom", "native", "llama"):
         raise ValueError("Expected an Axiom reference and a supported comparison engine")
@@ -151,6 +169,10 @@ def compare(reference, run):
     if gguf:
         result.update(internal_seconds=elapsed, wall_seconds=sum(r["wall_seconds"] for r in rows))
     else:
+        result["profile"] = timing_summary(rows)
+        if any(r.get("lookup") for r in rows):
+            result["lookup"] = {key: sum(r.get("lookup", {}).get(key, 0) for r in rows)
+                                for key in ("proposed", "accepted", "rejected", "discarded", "disabled")}
         result.update(generation_seconds=elapsed, peak_mlx_bytes=max(r["peak_mlx_bytes"] for r in rows))
         if all("ttft" in r for r in rows + base):
             result.update(first_token_s=sum(r["ttft"] for r in rows),
