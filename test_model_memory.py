@@ -2,15 +2,19 @@
 
 import contextlib
 import io
+import json
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import axiom_discovery as discovery
+import axiom_import as importer
 import axiom_memory as memory
 import axiom_model_manager as manager
 import axiom_models as registry
 import axiom_resources as resources
 import test_image_library
+import test_model_import
 import test_model_manager
 
 GIB = memory.GIB
@@ -37,6 +41,60 @@ class CapacityTests(unittest.TestCase):
         self.assertEqual(memory.kv_bytes_per_token({}), memory.FALLBACK_KV)
         with self.assertRaisesRegex(ValueError, "num_key_value_heads"):
             memory.kv_bytes_per_token({**config, "num_key_value_heads": -1})
+
+    @staticmethod
+    def hybrid(**changes):
+        text = dict(num_hidden_layers=40, full_attention_interval=4, num_attention_heads=16,
+                    head_dim=256, num_key_value_heads=2, linear_conv_kernel_dim=4,
+                    linear_num_key_heads=16, linear_num_value_heads=32,
+                    linear_key_head_dim=128, linear_value_head_dim=128,
+                    num_experts=256, num_experts_per_tok=8, max_position_embeddings=262144)
+        return {"model_type": "qwen3_5_moe", "text_config": {**text, **changes}}
+
+    def test_dense_and_sparse_hybrids_reserve_recurrent_and_decoder_state(self):
+        moe = memory.cache_budget(self.hybrid())
+        self.assertEqual((moe.full_layers, moe.linear_layers, moe.per_token), (10, 30, 20480))
+        self.assertEqual(moe.fixed, 30 * (4 * 32 * 128 * 128 + 2 * 3 * 8192))
+        self.assertEqual(moe.bytes_for(16384, "text"), 799866880)
+        self.assertEqual(moe.bytes_for(257, "vision"), moe.fixed + 512 * moe.per_token)
+        dense = self.hybrid(num_hidden_layers=64, num_key_value_heads=4, linear_num_value_heads=48)
+        dense["model_type"] = "qwen3_5"
+        self.assertEqual(memory.cache_budget(dense).bytes_for(16384, "text"), 2455371776)
+        self.ram.return_value = 32
+        plan = memory.plan_model(20418622319, "text", context=16384, cache=moe)
+        self.assertEqual(plan.required, 20418622319 + 2 * GIB + plan.cache_bytes)
+        self.assertEqual(plan.context, 16384)
+        self.ram.return_value = 16
+        with self.assertRaisesRegex(ValueError, "12 GiB budget"):
+            memory.plan_model(20418622319, "text", context=16384, cache=moe)
+
+    def test_hybrid_layout_is_validated_before_reducing_kv_estimate(self):
+        for change in (dict(layer_types=["linear_attention"] * 40), dict(full_attention_interval=0),
+                       dict(full_attention_interval=41), dict(linear_num_key_heads=3),
+                       dict(linear_conv_kernel_dim=False), dict(linear_conv_kernel_dim=1)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                memory.cache_budget(self.hybrid(**change))
+        partial = self.hybrid(linear_conv_kernel_dim=None)
+        self.assertEqual(memory.kv_bytes_per_token(partial), 40 * 2 * 256 * 4)
+        partial["model_type"] = "qwen3"
+        self.assertEqual(memory.cache_budget(partial).linear_layers, 0)
+
+    def test_managed_and_imported_models_use_same_layout_without_serializing_estimates(self):
+        case = self.library(test_model_manager.ModelLibraryTests)
+        config = json.dumps(self.hybrid()).encode()
+        case.files["config.json"] = config
+        manager.install(case.repo, alias="managed")
+        local = registry.LOCAL / "export"
+        test_model_import.write_files(local, {**case.files, "model.safetensors": test_image_library.tensor()})
+        importer.import_model(local, alias="copied")
+        for key in ("managed", "copied"):
+            self.assertNotIn("cache", registry._read_install(key))
+            _, _, spec = registry.resolve_model_path(key, capability="chat")
+            self.assertEqual(spec["max_context"], 16384)
+            row = next(row for row in registry.list_models() if row["key"] == key)
+            info = discovery._local(row, "text", (None, None), verify=True)
+            self.assertEqual(info["cache_bytes"], 799866880)
+            self.assertEqual(info["working_set_bytes"], info["size_bytes"] + 2 * GIB + 799866880)
 
     def test_budget_scales_down_context_without_increasing_model_limit(self):
         self.assertEqual(memory.plan_model(6 * GIB, "text", context=16384).context, 16384)

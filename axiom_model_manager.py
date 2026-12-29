@@ -124,12 +124,12 @@ def _inspect(folder, plan, kind, *, verified_config=None):
     context = text.get("max_position_embeddings", 8192) if isinstance(text, dict) else None
     if type(context) is not int or context < 512:
         raise ValueError("Invalid model context length.")
-    kv_bytes = memory.kv_bytes_per_token(config)
+    cache = memory.cache_budget(config)
     if verified_config is not None:
         # Discovery can describe the checked revision without writing display
         # metadata to install.json or downloading the same config twice.
         verified_config.update(config)
-    return {"max_context": min(context, 16384), "vision": supports_images, "kv_bytes": kv_bytes}
+    return {"max_context": min(context, 16384), "vision": supports_images, "cache": cache}
 
 
 def _preflight(plan, kind, *, verified_config=None):
@@ -176,7 +176,7 @@ def preview(repo, revision, kind, spec, *, width=512, height=512, requested=None
         properties = _preflight(plan, kind, verified_config=verified_config)
     context = min(spec.get("max_context", 16384), properties.get("max_context", 8192))
     capacity = memory.plan_model(plan["size"], requested or kind, context=context,
-                                 kv_bytes=properties.pop("kv_bytes", None), pixels=width * height)
+                                 cache=properties.pop("cache", None), pixels=width * height)
     return plan, properties, capacity
 
 
@@ -304,7 +304,7 @@ def repair(key, *, dry_run=False):
             # only the selected files and must have stayed stable during hashing.
             if recovery.inventory(dest, plan["files"], pinned)[0] != state:
                 raise ValueError("Model changed during inspection. Retry repair.")
-            kv_bytes = properties.pop("kv_bytes", None)
+            cache = properties.pop("cache", None)
             record = None if pinned else {**plan, **properties, "key": key, "kind": kind, "version": 1}
             # Compare JSON types too. In Python, a broken vision=1 equals True.
             if not damaged and json.dumps(entry, sort_keys=True) == json.dumps(record, sort_keys=True):
@@ -313,7 +313,7 @@ def repair(key, *, dry_run=False):
                 return key
 
             context = min(spec.get("max_context", 16384), properties.get("max_context", 8192))
-            capacity = memory.plan_model(plan["size"], kind, context=context, kv_bytes=kv_bytes,
+            capacity = memory.plan_model(plan["size"], kind, context=context, cache=cache,
                                          pixels=memory.MIN_PIXELS)
             scope = "256x256" if kind == "image" else f"{capacity.context} tokens"
             print(f"Estimated working set at {scope}: {capacity.describe()}.")

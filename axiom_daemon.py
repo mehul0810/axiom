@@ -190,6 +190,12 @@ class DaemonStream:
                 stream.close()
 
 
+def _release_moe_scratch():
+    # Return idle allocator blocks only. Weights and live KV tensors stay intact.
+    import mlx.core as mx
+    mx.clear_cache()
+
+
 class SharedModelServer:
     """Keep all model operations on the serving thread and controls on the listener."""
 
@@ -212,6 +218,7 @@ class SharedModelServer:
         self._state_lock = threading.Lock()
         self._model = self._tokenizer = None
         self._last_used = 0.0
+        self._scratch_pending = False
         self._stop = threading.Event()
         self._cancel = threading.Event()
         self._jobs = queue.Queue(maxsize=8)
@@ -227,6 +234,7 @@ class SharedModelServer:
         if self._session:
             self._session.clear()
         self._model = self._tokenizer = None
+        self._scratch_pending = False
         self._unloader()
         if self._slot is not None:
             self._slot.release()
@@ -242,9 +250,15 @@ class SharedModelServer:
                 with self._state_lock:
                     if self._active is not None or self._pending:
                         return False
-                expired = self.idle_timeout > 0 and time.monotonic() - self._last_used >= self.idle_timeout
+                idle = time.monotonic() - self._last_used
+                expired = self.idle_timeout > 0 and idle >= self.idle_timeout
                 if expired or (self._slot is not None and self._slot.idle_reason()):
                     return self._unload_locked()
+                # Keep allocator reuse during bursts. Trim once on the model
+                # thread after two quiet seconds, before the idle unload.
+                if self._scratch_pending and idle >= 2:
+                    _release_moe_scratch()
+                    self._scratch_pending = False
         return False
 
     def handle(self, request):
@@ -367,6 +381,7 @@ class SharedModelServer:
                     return cancelled_response()
                 if self._session:
                     options.update(cache_token=req.get("cache_token"), trimmed=bool(req.get("trimmed")))
+                self._scratch_pending = getattr(self._model, "model_type", None) == "qwen3_5_moe"
                 args = (self._model, self._tokenizer, messages, max_tokens)
                 if self._stream_generator is None:
                     stream = (self._generator(*args, **options),)

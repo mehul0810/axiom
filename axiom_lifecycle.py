@@ -286,7 +286,7 @@ def _check_defaults(key, archived, entry, spec, size, defaults):
         config = registry.read_object(folder / "config.json")
         context = min(model["max_context"], entry.get("max_context", model["max_context"]))
         memory.plan_model(entry.get("size", size), "vision" if "vision" in selected else "text",
-                          context=context, kv_bytes=memory.kv_bytes_per_token(config))
+                          context=context, cache=memory.cache_budget(config))
 
 
 def restore(archive_id, *, dry_run=False):

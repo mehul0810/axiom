@@ -1,6 +1,7 @@
 """Resolve public Hugging Face models, then fetch and verify one immutable snapshot."""
 
-from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack, contextmanager
 import hashlib
 import logging
 import os
@@ -12,6 +13,7 @@ import stat
 
 ENDPOINT = "https://huggingface.co"
 MAX_FILES = 256
+_PARALLEL_SHARD_BYTES = 64 * 1024**2
 MAX_BYTES = 128 * 1024**3
 # The pinned Hub client limits HTTP (non-Xet) transfers to 50 decimal GB per file.
 MAX_FILE_BYTES = 50_000_000_000
@@ -181,6 +183,10 @@ def plan_download(repo, revision=None, *, kind="text", info=None):
     return dict(repo=repo, revision=commit, files=files, size=size)
 
 
+def _identity(info):
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_nlink
+
+
 def _verify_file(directory, leaf, name, meta):
     size = meta["size"]
     expected = meta.get("sha256") or meta["blob_id"]
@@ -202,6 +208,9 @@ def _verify_file(directory, leaf, name, meta):
             remaining -= len(chunk)
         if stream.read(1) or digest.hexdigest() != expected:
             raise ValueError(f"Checksum mismatch for {name}.")
+        if _identity(os.fstat(fd)) != _identity(info):
+            raise ValueError(f"Model file changed during verification: {name}.")
+        return _identity(info)
 
 
 def verify_files(folder, files):
@@ -209,29 +218,57 @@ def verify_files(folder, files):
     manifest_size(files)
     directories = {name.partition("/")[0] for name in files if "/" in name}
     missing = set(files)
+    pending = {}
+    identities = []
 
-    def check(path, parent=None, prefix=""):
+    def collect(path, parent=None, prefix=""):
         fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
-        try:
-            with os.scandir(fd) as entries:
-                for entry in entries:
-                    name = prefix + entry.name
-                    if name in directories and entry.is_dir(follow_symlinks=False):
-                        check(entry.name, fd, name + "/")
-                    elif name in missing and entry.is_file(follow_symlinks=False):
-                        _verify_file(fd, entry.name, name, files[name])
-                        missing.remove(name)
-                    else:
-                        raise ValueError("Unexpected entry or symlink in model directory.")
-        finally:
-            os.close(fd)
+        stack.callback(os.close, fd)
+        identities.append((parent, path, _identity(os.fstat(fd))))
+        with os.scandir(fd) as entries:
+            for entry in entries:
+                name = prefix + entry.name
+                info = entry.stat(follow_symlinks=False)
+                if name in directories and stat.S_ISDIR(info.st_mode):
+                    collect(entry.name, fd, name + "/")
+                elif name in missing and stat.S_ISREG(info.st_mode) and info.st_nlink == 1:
+                    missing.remove(name)
+                    identity = _identity(info)
+                    identities.append((fd, entry.name, identity))
+                    pending[name] = fd, entry.name, files[name].copy(), identity
+                else:
+                    raise ValueError("Unexpected entry or symlink in model directory.")
+
+    def verify(name):
+        fd, leaf, meta, identity = pending[name]
+        if _verify_file(fd, leaf, name, meta) != identity:
+            raise ValueError(f"Model file replaced during verification: {name}.")
 
     try:
-        check(folder)
+        # Only the caller inventories names. Keep the directory handles valid
+        # until all readers have joined, even on checksum failure or interrupt.
+        with ExitStack() as stack:
+            collect(folder)
+            if missing:
+                raise ValueError(f"Missing model file {min(missing)}.")
+            shards = []
+            for name, (_, _, meta, _) in pending.items():
+                if name.endswith(".safetensors") and meta["size"] >= _PARALLEL_SHARD_BYTES:
+                    shards.append(name)
+                else:
+                    verify(name)
+            if len(shards) > 1:
+                shards.sort(key=lambda name: (-pending[name][2]["size"], name))
+                with ThreadPoolExecutor(max_workers=min(3, len(shards))) as pool:
+                    list(pool.map(verify, shards))
+            elif shards:
+                verify(shards[0])
+            # Reject an already-hashed peer changing while another reader ran.
+            for parent, path, identity in identities:
+                if _identity(os.stat(path, dir_fd=parent, follow_symlinks=False)) != identity:
+                    raise ValueError("Model directory changed during verification.")
     except OSError:
         raise ValueError("Cannot read model files. Check permissions and remove any links.") from None
-    if missing:
-        raise ValueError(f"Missing model file {min(missing)}.")
 
 
 def download_plan(plan, staging: Path, *, progress=None):

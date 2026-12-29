@@ -31,6 +31,28 @@ class AgentCacheTests(unittest.TestCase):
 
         self.enterContext(patch("axiom_cache._prefill", side_effect=prefill))
 
+    def test_action_reminder_preserves_evidence_and_rendered_prefix(self):
+        result = dict(role="user", content="Tool result: value")
+        events = [dict(role="assistant", content="read"), result]
+        first, kept = agent.make_prompt(self.tokenizer, "task", events)
+        second, _ = agent.make_prompt(self.tokenizer, "task", events * 2)
+        self.assertEqual(result["content"], "Tool result: value")
+        self.assertEqual(kept, events)
+        self.assertIn(b'"tool":"finish"', bytes(first[:-1]))
+        self.assertEqual(first[:-1], second[:len(first)-1])
+        with self.assertRaises(ValueError):
+            agent.parse_action('{"message":"value"}', "stop")
+
+    def test_optional_reminder_never_displaces_a_read_at_the_limit(self):
+        events = [dict(role="assistant", content="read"),
+                  dict(role="user", content="Tool result: " + "x" * 1500)]
+        original = agent.encode_chat(self.tokenizer, [dict(role="system", content=agent.SYSTEM),
+                                                     dict(role="user", content="Coding task: task"), *events])
+        ids, kept = agent.make_prompt(self.tokenizer, "task", events, output_tokens=384,
+                                      context_limit=len(original) + 384)
+        self.assertEqual(ids, original)
+        self.assertEqual(kept, events)
+
     def test_early_json_stop_reuses_only_within_one_task(self):
         with tempfile.TemporaryDirectory() as root, redirect_stdout(io.StringIO()):
             for _ in range(2):

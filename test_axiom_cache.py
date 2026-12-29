@@ -140,6 +140,22 @@ class CacheTests(unittest.TestCase):
         self.cache.clear()
         self.assertEqual(self.turn([1, 4]), 0)
 
+    def test_moe_only_reuses_complete_chunks_with_penalty_window(self):
+        self.model.model_type = "qwen3_5_moe"
+
+        def generate(*args, logits_processors, **kwargs):
+            yield from self.generate(*args, **kwargs)
+
+        for count, step, saved, reused in ((150, 2048, 0, 0), (275, 128, 128, 0),
+                                           (276, 128, 256, 128), (300, 256, 256, 0)):
+            ids = list(range(count))
+            with patch("axiom_cache.encode_chat", side_effect=AssertionError):
+                list(self.cache.stream(self.model, self.codec, generate, ids, 1, [],
+                                       prefill_step_size=step, logits_processors=[object()]))
+            self.cache.commit()
+            self.assertEqual(self.seen[-1], (ids[:saved], ids[saved:]))
+            self.assertEqual(self.cache.reused_tokens, reused)
+
     def test_model_and_tokenizer_identity(self):
         self.turn([1])
         self.model = SimpleNamespace(make_cache=list)

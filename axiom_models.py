@@ -364,7 +364,7 @@ def resolve_model_path(key=None, path=REGISTRY_PATH, *, capability=None):
         else:
             size = entry["size"]
         config = read_object(folder / "config.json")
-        capacity = memory.plan_model(size, kind, context=maximum, kv_bytes=memory.kv_bytes_per_token(config))
+        capacity = memory.plan_model(size, kind, context=maximum, cache=memory.cache_budget(config))
         if capacity.context < maximum:
             print(f"Memory budget limits {chosen} to {capacity.context} tokens ({capacity.describe()}).",
                   file=sys.stderr)

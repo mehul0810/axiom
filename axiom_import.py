@@ -248,7 +248,7 @@ def import_model(source, *, alias, kind=None, dry_run=False, width=None, height=
     kind, preview, properties, metadata = _inspect(path, inventory, names, kind)
     size = preview["size"]
     capacity = memory.plan_model(size, kind, context=properties.get("max_context", 8192),
-                                 kv_bytes=properties.pop("kv_bytes", None), pixels=width * height)
+                                 cache=properties.pop("cache", None), pixels=width * height)
     selected = {n: names[n] for n in preview["files"]}
     required = size + memory.GIB
     available = shutil.disk_usage(next(p for p in dest.parents if p.is_dir())).free

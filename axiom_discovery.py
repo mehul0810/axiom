@@ -113,7 +113,8 @@ def _capacity(size, capacity, kind, dimensions, download):
     disk = size + memory.GIB if download else 0
     free = shutil.disk_usage(next(p for p in (registry.LOCAL, *registry.LOCAL.parents) if p.is_dir())).free
     return dict(size_bytes=size, disk_required_bytes=disk, disk_free_bytes=free,
-                working_set_bytes=capacity.required, budget_gib=capacity.budget_gib,
+                working_set_bytes=capacity.required, cache_bytes=capacity.cache_bytes,
+                budget_gib=capacity.budget_gib,
                 assumed_memory=capacity.assumed, context=capacity.context,
                 dimensions=dimensions if kind == "image" else None,
                 fits_disk=free >= disk)
@@ -179,7 +180,7 @@ def _local(item, kind, dimensions, *, verify=False, ceiling=None):
     kind = kind or registry.model_kind(item)
     width, height = _check_kind(kind, item, dimensions)
     folder = registry._location(key, item)
-    config, kv_bytes = {}, None
+    config, cache = {}, None
     context = item.get("max_context", 8192)
     if item["installed"]:
         if verify:
@@ -195,9 +196,9 @@ def _local(item, kind, dimensions, *, verify=False, ceiling=None):
             context = min(context, entry.get("max_context", context))
         if kind != "image":
             config = registry.read_object(folder / "config.json")
-            kv_bytes = memory.kv_bytes_per_token(config)
+            cache = memory.cache_budget(config)
         status = "verified files" if verify else "installed"
-        if folder.parent == registry.MODELS_DIR and not item.get("pinned_eval"):
+        if not verify and folder.parent == registry.MODELS_DIR and not item.get("pinned_eval"):
             status = "legacy, unverified"
     else:
         if folder.exists() or (registry.LIBRARY / key).exists() or not item.get("approx_gb"):
@@ -210,7 +211,7 @@ def _local(item, kind, dimensions, *, verify=False, ceiling=None):
     if ceiling:
         context = min(context, ceiling)
     try:
-        capacity = memory.plan_model(size, kind, context=context, kv_bytes=kv_bytes, pixels=width * height)
+        capacity = memory.plan_model(size, kind, context=context, cache=cache, pixels=width * height)
     except ValueError as error:
         return {**row, "status": "preflight failed", "size_bytes": size, "reason": str(error)}
     row.update(_capacity(size, capacity, kind, (width, height), download=not item["installed"]))

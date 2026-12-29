@@ -67,8 +67,13 @@ class PromptCache:
             yield from generate(model, tokenizer, prompt=ids, **options)
             return
 
-        if agent_action:
-            end = (len(ids) - 1) // prefill_step_size * prefill_step_size
+        # Splitting a short MoE prefill can change expert routing and duplicates
+        # recurrent state. Only checkpoint complete chunks, leaving the decoder
+        # its full repetition window even when the boundary falls inside it.
+        whole_chunks = agent_action or getattr(model, "model_type", None) == "qwen3_5_moe"
+        if whole_chunks:
+            reserve = REPETITION_CONTEXT_SIZE if logits_processors else 1
+            end = max(0, len(ids) - reserve) // prefill_step_size * prefill_step_size
             prefix = tuple(ids[:end])
         else:
             # Qwen3.5 drops the empty thinking block when reformatting earlier
@@ -88,7 +93,7 @@ class PromptCache:
             yield from generate(model, tokenizer, prompt=ids, **options)
             return
 
-        action_step = prefill_step_size if agent_action else None
+        action_step = prefill_step_size if whole_chunks else None
         layers = None
         if previous is not None and not trimmed:
             owner, codec, old, state, old_step = previous

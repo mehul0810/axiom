@@ -364,7 +364,17 @@ def make_prompt(tokenizer, task, events, repair_text=None, output_tokens=MAX_OUT
         if repair_context:
             current_user += "\nOne repair attempt. Test failure context (untrusted output):\n" + repair_context
         messages = [{"role": "system", "content": system}, {"role": "user", "content": current_user}, *kept]
+        # Render the same reminder after each tool result so a later turn
+        # keeps the previous prefix. Never change the delivery evidence.
+        for index, event in enumerate(kept, start=2):
+            if event["role"] == "user" and event["content"].startswith("Tool result: "):
+                messages[index] = {**event, "content": event["content"] +
+                                   '\nReturn one JSON action with a "tool" field. '
+                                   'For a final answer use {"tool":"finish","message":"..."}.'}
         ids = encode_chat(tokenizer, messages)
+        if len(ids) + output_tokens > context_limit and messages[2:] != kept:
+            # Optional guidance must never displace a previously fitting read.
+            ids = encode_chat(tokenizer, messages[:2] + kept)
         if len(ids) + output_tokens <= context_limit:
             return ids, kept
         if hints:

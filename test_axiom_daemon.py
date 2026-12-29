@@ -33,6 +33,38 @@ class FakeConnection:
 
 
 class DaemonTests(unittest.TestCase):
+    def test_moe_releases_scratch_only_once_between_bursts(self):
+        model = SimpleNamespace(model_type="qwen3_5_moe")
+        server = daemon.SharedModelServer(lambda: (model, None), Mock(), None,
+                                          stream_generator=lambda *a, **k: [("ok", "stop")])
+        request = dict(op="generate", messages=MESSAGES)
+        with patch.object(daemon.time, "monotonic") as now, \
+                patch.object(daemon, "_release_moe_scratch") as release:
+            now.return_value = 100
+            server.handle(request)
+            now.return_value = 101
+            server.check_idle()
+            server.handle(request)
+            now.return_value = 102
+            server.check_idle()
+            now.return_value = 104
+            server._pending["next"] = None
+            server.check_idle()
+            release.assert_not_called()
+            server._pending.clear()
+            server.check_idle()
+            server.check_idle()
+            release.assert_called_once()
+            self.assertTrue(server.is_loaded())
+            server.handle(request)
+            now.return_value = 107
+            server.check_idle()
+            self.assertEqual(release.call_count, 2)
+            server.handle(request)
+            now.return_value = 230
+            self.assertTrue(server.check_idle())
+            self.assertEqual(release.call_count, 2)
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)

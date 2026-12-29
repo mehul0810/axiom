@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -212,6 +213,87 @@ class HubTests(unittest.TestCase):
         folder.symlink_to(self.root, target_is_directory=True)
         with self.assertRaises(ValueError):
             hub.verify_files(self.stage, files)
+
+    def _shards(self):
+        files = {}
+        for name in ("unet/a.safetensors", "unet/b.safetensors", "vae/c.safetensors",
+                     "vae/d.safetensors", "config.json"):
+            path = self.stage / name
+            path.parent.mkdir(exist_ok=True)
+            data = name.encode()
+            path.write_bytes(data)
+            files[name] = dict(size=len(data), sha256=hashlib.sha256(data).hexdigest())
+        return files
+
+    def test_large_shards_share_a_bounded_pool_and_check_every_file(self):
+        files = self._shards()
+        verify = hub._verify_file
+        barrier = threading.Barrier(3, timeout=5)
+        owner = threading.current_thread()
+        readers = set()
+        seen = []
+        lock = threading.Lock()
+
+        def record(fd, leaf, name, meta):
+            with lock:
+                seen.append(name)
+                if name.endswith(".safetensors"):
+                    readers.add(threading.current_thread())
+                else:
+                    self.assertIs(threading.current_thread(), owner)
+            if leaf in ("a.safetensors", "b.safetensors", "c.safetensors"):
+                barrier.wait()
+            return verify(fd, leaf, name, meta)
+
+        with patch.object(hub, "_PARALLEL_SHARD_BYTES", 1), patch.object(hub, "_verify_file", record):
+            hub.verify_files(self.stage, files)
+        self.assertCountEqual(seen, files.keys())
+        self.assertEqual(len(readers), 3)
+        self.assertFalse(any(thread.is_alive() for thread in readers))
+        with patch.object(hub, "ThreadPoolExecutor", side_effect=AssertionError("unexpected threads")):
+            hub.verify_files(self.stage, files)
+
+    def test_parallel_failure_joins_workers_before_closing_nested_directories(self):
+        files = self._shards()
+        verify = hub._verify_file
+        (self.stage / "unet/a.safetensors").write_bytes(b"x" * files["unet/a.safetensors"]["size"])
+        started = threading.Event()
+        failed = threading.Event()
+        finished = threading.Event()
+
+        def verify_in_order(fd, leaf, name, meta):
+            if name == "unet/b.safetensors":
+                started.set()
+                self.assertTrue(failed.wait(5))
+            if name == "unet/a.safetensors":
+                self.assertTrue(started.wait(5))
+                try:
+                    return verify(fd, leaf, name, meta)
+                finally:
+                    failed.set()
+            identity = verify(fd, leaf, name, meta)
+            if name == "unet/b.safetensors":
+                finished.set()
+            return identity
+
+        with patch.object(hub, "_PARALLEL_SHARD_BYTES", 1), patch.object(hub, "_verify_file", verify_in_order):
+            with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
+                hub.verify_files(self.stage, files)
+        self.assertTrue(finished.is_set())
+
+    def test_parallel_scan_rejects_replacement_of_already_verified_peer(self):
+        files = self._shards()
+        verify = hub._verify_file
+
+        def replace(fd, leaf, name, meta):
+            if name == "vae/c.safetensors":
+                path = self.stage / "config.json"
+                path.write_bytes(b"x" * files["config.json"]["size"])
+            return verify(fd, leaf, name, meta)
+
+        with patch.object(hub, "_PARALLEL_SHARD_BYTES", 1), patch.object(hub, "_verify_file", replace):
+            with self.assertRaisesRegex(ValueError, "changed"):
+                hub.verify_files(self.stage, files)
 
     def test_nonempty_or_linked_staging_rejected_before_transfer(self):
         plan = hub.plan_download(REPO)

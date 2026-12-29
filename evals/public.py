@@ -44,6 +44,20 @@ def infer(model, prompts):
     return json.loads(process.stdout)
 
 
+def grade(cases, rows):
+    if [r["id"] for r in rows] != [c["id"] for c in cases]:
+        raise ValueError("Missing, mismatched or reordered public results")
+    scores = dict.fromkeys(SUITES, 0)
+    for case, row in zip(cases, rows, strict=True):
+        if row["finish_reason"] not in ("stop", "length") or not isinstance(row["answer"], str):
+            raise ValueError("Invalid model completion")
+        suite = case["suite"]
+        passed = SUITES[suite].grade(case, row["answer"])
+        row.update(suite=suite, passed=passed, prompt_sha256=digest(case["prompt"]))
+        scores[suite] += int(passed)
+    return scores
+
+
 def compare(cases, *, expanded=False, check_only=False):
     suites = SUITES
     protocol = "axiom-public-expanded-v1" if expanded else "axiom-public-pilot-v1"
@@ -62,16 +76,9 @@ def compare(cases, *, expanded=False, check_only=False):
         print(f"Running {model}", file=sys.stderr, flush=True)
         run = infer(model, prompts)
         rows = run["cases"]
-        if run["model"] != model or [r["id"] for r in rows] != [c["id"] for c in cases]:
+        if run["model"] != model:
             raise ValueError("Missing, mismatched or reordered public results")
-        scores = dict.fromkeys(suites, 0)
-        for case, row in zip(cases, rows, strict=True):
-            if row["finish_reason"] not in ("stop", "length") or not isinstance(row["answer"], str):
-                raise ValueError("Invalid model completion")
-            suite = case["suite"]
-            passed = suites[suite].grade(case, row["answer"])
-            row.update(suite=suite, passed=passed, prompt_sha256=digest(case["prompt"]))
-            scores[suite] += int(passed)
+        scores = grade(cases, rows)
         run.update(role=ROLES[model], scores=scores, passed=sum(scores.values()))
         report["models"].append(run)
     return report
