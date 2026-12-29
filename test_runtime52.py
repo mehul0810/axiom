@@ -101,8 +101,10 @@ class MetalProjectionTests(unittest.TestCase):
                 load, release, _ = make_mlx_backend(path, **profile)
                 model, tokenizer = load()
                 try:
-                    if profile and os.getenv("AXIOM_EXPERT_RESIDENCY") == "demand":
+                    if profile and os.getenv("AXIOM_EXPERT_RESIDENCY") in ("demand", "metal"):
                         self.assertIn("expert_calls", model.axiom_stats())
+                        if os.getenv("AXIOM_EXPERT_RESIDENCY") == "metal":
+                            self.assertIn("metal_calls", model.axiom_stats())
                     if profile:
                         from mlx_lm.models.cache import KVCache
                         pages = [c for c in model.make_cache() if isinstance(c, KVCache)]

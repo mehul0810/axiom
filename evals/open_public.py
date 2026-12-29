@@ -155,6 +155,12 @@ def run(args):
             report.update(model_type=getattr(model, "model_type", None),
                           load_s=time.perf_counter()-start, device=mx.device_info()["device_name"],
                           loaded_bytes=mx.get_active_memory(), load_peak_bytes=mx.get_peak_memory())
+            if getattr(model, "axiom_mapped_bytes", 0):
+                from axiom.runtime import metal_rows
+                report["mapped_bytes"] = model.axiom_mapped_bytes
+                for source in (Path(metal_rows.__file__), Path(metal_rows.extension().__file__),
+                               Path(metal_rows.__file__).parent / "metal" / "gather.cpp"):
+                    report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
             prepared = list(prompts_for(tokenizer, prompts, cap))
             list(generate(model, tokenizer, prompt=encode_chat(tokenizer, [dict(role="user", content="Hi")]),
                           max_tokens=4))

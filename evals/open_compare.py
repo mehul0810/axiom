@@ -38,6 +38,21 @@ def residency_observed(run):
             and 0 < calls <= rows < 256 * calls)
 
 
+def metal_observed(run):
+    schedule = run.get("schedule", {})
+    digest = run.get("modules", {}).get("_axiom_gather.so", "")
+    return (residency_observed(run) and run.get("mapped_bytes", 0) > 0
+            and re.fullmatch("[0-9a-f]{64}", digest) is not None
+            and schedule.get("metal_calls") == schedule["expert_calls"])
+
+
+def meets_target(result):
+    rate = result.get("median_decode_tps")
+    return (result.get("metal") is True and result["count"] == 70
+            and result["changed_mlx_outputs"] == [] and rate is not None
+            and rate >= 70 and result["peak_mlx_bytes"] < 17.5 * 2**30)
+
+
 def compare(reference, run):
     if reference["engine"] != "axiom" or run["engine"] not in ("axiom", "native", "llama"):
         raise ValueError("Expected an Axiom reference and a supported comparison engine")
@@ -76,11 +91,16 @@ def compare(reference, run):
         result.update(generation_seconds=elapsed, peak_mlx_bytes=max(r["peak_mlx_bytes"] for r in rows))
     if not gguf and all("peak_rss_bytes" in row for row in rows):
         result["peak_rss_bytes"] = max(row["peak_rss_bytes"] for row in rows)
+    if metal_observed(run):
+        result.update(metal=True, mapped_bytes=run["mapped_bytes"])
+        result["peak_mlx_bytes"] = max(result["peak_mlx_bytes"], run["load_peak_bytes"])
+        result["meets_target"] = meets_target(result)
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-55-target", action="store_true")
     parser.add_argument("--require-residency", action="store_true")
     parser.add_argument("--require-adaptive", action="store_true")
     parser.add_argument("--require-packed", action="store_true")
@@ -88,8 +108,11 @@ if __name__ == "__main__":
     parser.add_argument("reports", nargs="+", type=Path)
     args = parser.parse_args()
     baseline = json.loads(args.reference.read_text())
+    if args.require_55_target and (not residency_observed(baseline)
+                                   or baseline["schedule"].get("metal_calls")):
+        parser.error("Use the 5.4 demand reference for the Metal target")
     failed = False
-    found = adaptive = residency = False
+    found = adaptive = residency = target = False
     for path in args.reports:
         run = json.loads(path.read_text())
         comparison = compare(baseline, run)
@@ -107,8 +130,11 @@ if __name__ == "__main__":
             gpu = [int(x) for x in re.findall(r'"Device Utilization %"=(\d+)', samples)]
             if gpu:
                 comparison["system_gpu"] = dict(samples=len(gpu), median_pct=median(gpu))
+        target |= meets_target(comparison)
         print(path.name, json.dumps(comparison))
         failed |= bool(comparison["changed_mlx_outputs"])
+    if args.require_55_target and not target:
+        parser.error("No matching 70-case Metal run reached 70 tok/s below 17.5 GiB")
     if args.require_residency and not residency:
         parser.error("No demand-loaded expert rows observed")
     if args.require_adaptive and not adaptive:

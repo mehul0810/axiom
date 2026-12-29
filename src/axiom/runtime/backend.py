@@ -55,9 +55,10 @@ def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
 
     def load_backend():
         store = None
-        if packed and os.getenv("AXIOM_EXPERT_RESIDENCY") == "demand":
+        mode = os.getenv("AXIOM_EXPERT_RESIDENCY")
+        if packed and mode in ("demand", "metal"):
             from .residency import ExpertStore
-            store = ExpertStore(model_path)
+            store = ExpertStore(model_path, metal=mode == "metal")
         model, tokenizer = load(
             str(model_path),
             lazy=packed,
@@ -67,6 +68,8 @@ def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
         _check_mlx_template(tokenizer)
         if packed:
             moe.prepare(model, store=store)
+            if store and store.metal:
+                model.axiom_mapped_bytes = store.mapped_bytes
         mx.eval(model.parameters())
         return model, tokenizer
 

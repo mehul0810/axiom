@@ -36,7 +36,7 @@ def identity(file):
 class ExpertStore:
     """One read-only mapping. macOS can reclaim clean pages without swap."""
 
-    def __init__(self, folder):
+    def __init__(self, folder, *, metal=False):
         self.path = Path(folder) / SHARD
         self.file = self.path.open("rb")
         weakref.finalize(self, self.file.close)
@@ -46,7 +46,9 @@ class ExpertStore:
             raise ValueError("Unexpected shard header")
         self.header = json.loads(self.file.read(length))
         self.start = self.file.tell()
-        self.mapping = mmap.mmap(self.file.fileno(), 0, access=mmap.ACCESS_READ)
+        self.metal = metal
+        self.mapped_bytes = 0
+        self.mapping = None if metal else mmap.mmap(self.file.fileno(), 0, access=mmap.ACCESS_READ)
 
     def arrays(self, layer, projection):
         import numpy as np
@@ -58,8 +60,11 @@ class ExpertStore:
             shape = (256, rows, cols // (8 if weight else 64))
             start = tensor_offset(self.header[prefix + field], shape, "U32" if weight else "BF16",
                                   self.initial[0] - self.start)
-            arrays.append(np.ndarray(shape, dtype="<u4" if weight else "<u2",
-                                     buffer=self.mapping, offset=self.start + start))
+            if self.metal:
+                arrays.append(self.start + start)
+            else:
+                arrays.append(np.ndarray(shape, dtype="<u4" if weight else "<u2",
+                                         buffer=self.mapping, offset=self.start + start))
         return arrays
 
     def layer(self, layer, counters):
@@ -68,6 +73,10 @@ class ExpertStore:
         import mlx.core as mx
         import numpy as np
         gate, up, down = [self.arrays(layer, name) for name in ("gate", "up", "down")]
+
+        if self.metal:
+            from .metal_rows import metal_layer
+            return metal_layer(self, gate + up + down, counters)
 
         def select(indices, ordered):
             # Keep the full bank dimension for MLX sorted prefill kernels.
