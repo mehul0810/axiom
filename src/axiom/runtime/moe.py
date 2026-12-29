@@ -18,11 +18,24 @@ def supported(revision, device, mx):
             and mx.device_info().get("device_name") == "Apple M1 Max")
 
 
+def cache_step(offset, incoming):
+    """Grow to a native 256-token page without overallocating the first page."""
+    end = offset + incoming
+    page = 64 if end <= 64 else 128 if end <= 128 else 256
+    return ((end + page - 1) // page) * page - offset
+
+
+def tight_prefill(active, budget):
+    # Reserve 512 MiB for temporary buffers before the planner's 75% mark.
+    return budget <= 0 or active <= 0 or (active + (512 << 20)) * 4 >= budget * 3
+
+
 def prepare(model):
     """Pack existing affine rows once, without dequantizing or writing weights."""
     import mlx.core as mx
     import mlx.nn as nn
     from mlx_lm.models.activations import swiglu
+    from mlx_lm.models.cache import KVCache, ArraysCache
     from mlx_lm.models.switch_layers import _gather_sort, _scatter_unsort
 
     layers = model.model.layers
@@ -70,25 +83,59 @@ def prepare(model):
                 gate, up = project(0), project(width)
             return self.down(swiglu(gate, up))
 
+    counters = dict(tight_blocks=0, sync_blocks=0, short_pages=0, medium_pages=0)
+
+    class AdaptiveKV(KVCache):
+        def update_and_fetch(self, keys, values):
+            incoming = keys.shape[2]
+            if self.keys is None or self.offset + incoming > self.keys.shape[2]:
+                # Stock growth assumes a fixed step when deciding whether
+                # to discard padding. Remove it before changing that step.
+                if self.keys is not None and self.offset < self.keys.shape[2]:
+                    self.keys, self.values = self.keys_and_values()
+                self.step = cache_step(self.offset, incoming)
+                if self.offset + self.step == 64:
+                    counters["short_pages"] += 1
+                elif self.offset + self.step == 128:
+                    counters["medium_pages"] += 1
+            return super().update_and_fetch(keys, values)
+
+    # This pinned hybrid uses non-rewindable recurrent state in the other
+    # layers. Only change allocation granularity, never trim or quantize KV.
+    layout = tuple(layer.is_linear for layer in layers)
+
+    def make_cache():
+        return [ArraysCache(size=2) if linear else AdaptiveKV() for linear in layout]
+
+    model.make_cache = make_cache
+    model.axiom_stats = counters.copy
+    model.axiom_adaptive_context = True
+    budget = mx.device_info().get("max_recommended_working_set_size") or 0
+
     class Boundary(nn.Module):
-        def __init__(self, layer):
+        def __init__(self, layer, block):
             super().__init__()
             self.layer = layer
             self.is_linear = layer.is_linear
+            self.block = block
 
         def __call__(self, x, mask=None, cache=None):
             output = self.layer(x, mask=mask, cache=cache)
-            # Short prompts already fit below the peak. Only synchronize
-            # larger prefill blocks, never individual decode tokens.
-            if x.shape[1] >= 96:
+            tokens = x.shape[1]
+            if tokens >= 96:
+                if self.block % 2:
+                    if not tight_prefill(mx.get_active_memory(), budget):
+                        return output
+                    counters["tight_blocks"] += 1
+                counters["sync_blocks"] += 1
                 mx.eval(output)
             return output
 
     for i, layer in enumerate(layers):
         layer.mlp.shared_expert = SharedPair(layer.mlp.shared_expert)
         layer.mlp.switch_mlp = ExpertPair(layer.mlp.switch_mlp)
-        if (i + 1) % 4 == 0 and i + 1 < len(layers):
-            layers[i] = Boundary(layer)
+        if (i + 1) % 2 == 0 and i + 1 < len(layers):
+            layers[i] = Boundary(layer, (i + 1) // 2)
         # Materialize and release one layer at a time during lazy loading.
         mx.eval(layer.parameters())
         mx.clear_cache()

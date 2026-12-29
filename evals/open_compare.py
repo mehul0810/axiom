@@ -21,6 +21,16 @@ def swap_summary(samples):
                 growth_mib=max(values) - values[0], samples=len(values))
 
 
+def adaptive_observed(run):
+    if run["engine"] != "axiom" or run.get("packed") is not True:
+        return False
+    schedule = run.get("schedule", {})
+    keys = ("sync_blocks", "tight_blocks", "short_pages", "medium_pages")
+    if not all(type(schedule.get(k)) is int and schedule[k] >= 0 for k in keys):
+        return False
+    return schedule["sync_blocks"] > 0 and schedule["short_pages"] + schedule["medium_pages"] > 0
+
+
 def compare(reference, run):
     if reference["engine"] != "axiom" or run["engine"] not in ("axiom", "native", "llama"):
         raise ValueError("Expected an Axiom reference and a supported comparison engine")
@@ -62,22 +72,34 @@ def compare(reference, run):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-adaptive", action="store_true")
     parser.add_argument("--require-packed", action="store_true")
     parser.add_argument("reference", type=Path)
     parser.add_argument("reports", nargs="+", type=Path)
     args = parser.parse_args()
     baseline = json.loads(args.reference.read_text())
     failed = False
-    found = False
+    found = adaptive = False
     for path in args.reports:
-        comparison = compare(baseline, json.loads(path.read_text()))
+        run = json.loads(path.read_text())
+        comparison = compare(baseline, run)
         if comparison["engine"] == "axiom" and comparison["packed"] is True:
             found = True
+            schedule = run.get("schedule", {})
+            if schedule:
+                comparison["schedule"] = schedule
+                adaptive |= adaptive_observed(run)
         swap = path.with_suffix(".swap")
         if swap.is_file():
-            comparison["system_swap"] = swap_summary(swap.read_text())
+            samples = swap.read_text()
+            comparison["system_swap"] = swap_summary(samples)
+            gpu = [int(x) for x in re.findall(r'"Device Utilization %"=(\d+)', samples)]
+            if gpu:
+                comparison["system_gpu"] = dict(samples=len(gpu), median_pct=median(gpu))
         print(path.name, json.dumps(comparison))
         failed |= bool(comparison["changed_mlx_outputs"])
+    if args.require_adaptive and not adaptive:
+        parser.error("No active adaptive schedule observed")
     if args.require_packed and not found:
         parser.error("No packed Axiom report found")
     raise SystemExit(int(failed))

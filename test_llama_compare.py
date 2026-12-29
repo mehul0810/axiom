@@ -95,8 +95,45 @@ class LlamaCompareTests(unittest.TestCase):
         self.row["ids"] = [1, 2]
         self.process.return_value = CompletedProcess([], 0, b"[1,2]", b"")
         self.planner.return_value.check.return_value.profile = "low"
+        self.planner.return_value.check.return_value.reason = "low power mode"
         with self.assertRaisesRegex(RuntimeError, "pressure"):
             self.rows()
+        self.process.assert_called_once()
+
+    def test_temporary_pressure_rechecks_before_generation(self):
+        from types import SimpleNamespace
+        self.process.side_effect = [CompletedProcess([], 0, b"[4,7,11]", b""), completion()]
+        self.planner.return_value.check.side_effect = [
+            SimpleNamespace(profile="low", reason="rising swap"),
+            SimpleNamespace(profile="low", reason="high swap use"),
+        ]
+        with patch.object(worker.time, "sleep") as sleep:
+            self.assertEqual(self.rows()[0]["micro_batch"], 128)
+        sleep.assert_called_once_with(10)
+        # Initial verification, tokenizer, post-wait recheck and completion.
+        self.assertEqual(self.runtime.call_count, 4)
+
+    def test_critical_pressure_during_wait_stops_immediately(self):
+        from types import SimpleNamespace
+        self.process.return_value = CompletedProcess([], 0, b"[4,7,11]", b"")
+        self.planner.return_value.check.side_effect = [
+            SimpleNamespace(profile="low", reason="rising swap"),
+            RuntimeError("critical memory pressure"),
+        ]
+        with patch.object(worker.time, "sleep") as sleep, patch.object(worker.sys, "stderr"):
+            with self.assertRaisesRegex(RuntimeError, "critical memory pressure"):
+                self.rows()
+        sleep.assert_called_once_with(10)
+        self.process.assert_called_once()
+
+    def test_persistent_pressure_never_generates(self):
+        plan = self.planner.return_value.check.return_value
+        plan.profile, plan.reason = "low", "rising swap"
+        self.process.return_value = CompletedProcess([], 0, b"[4,7,11]", b"")
+        with patch.object(worker.time, "sleep") as sleep, patch.object(worker.sys, "stderr"):
+            with self.assertRaisesRegex(RuntimeError, "rising swap"):
+                self.rows()
+        self.assertEqual(sleep.call_count, 18)
         self.process.assert_called_once()
 
     def test_stable_swap_uses_bounded_low_profile(self):

@@ -143,6 +143,27 @@ class ChatTests(unittest.TestCase):
         self.assertEqual(received[0]["prefill_step_size"], 128)
         self.assertEqual(received[0]["max_tokens"], 384)
 
+    def test_adaptive_low_profile_releases_checkpoint_and_keeps_prompt(self):
+        from unittest.mock import Mock
+        cache = Mock()
+        model = SimpleNamespace(axiom_adaptive_context=True)
+        seen = []
+
+        def generate(model, tokenizer, **options):
+            seen.append(options)
+            yield SimpleNamespace(text="ok", finish_reason="stop")
+
+        history = [dict(role="user", content="abc"), dict(role="assistant", content="xyz")]
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(axiom_chat, "make_repetition_processors", return_value=[]):
+            for checkpoint in (cache, None):
+                axiom_chat._stream_reply(model, Tokenizer(), generate, history, "hello",
+                                         384, "", checkpoint, None, profile_mode="low")
+        cache.clear.assert_called_once_with()
+        cache.stream.assert_not_called()
+        self.assertEqual(seen[0]["prompt"], seen[1]["prompt"])
+        self.assertEqual(seen[0]["max_tokens"], 384)
+        self.assertEqual(seen[0]["prefill_step_size"], 128)
+
     def test_cache_transaction_and_reset(self):
         class Cache:
             def __init__(self):

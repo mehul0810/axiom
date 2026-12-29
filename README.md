@@ -7,6 +7,9 @@ Face or imported from disk. The starting model is the pretrained
 [backend comparison](model/qwen_eval/RESULTS.md). Optional runtimes let you
 generate PNGs and ask questions about images.
 
+[Axiom 5.3 on Apple Silicon](evals/RUNTIME53.md) covers adaptive cache
+allocation, prefill scheduling and the matched 35B comparison.
+
 [Axiom 5.2 measurements and setup](evals/RUNTIME52.md) cover faster
 token decoding and the trade-off in prompt latency on M1 Max. The tested
 35B model uses packed expert projections in chat. The default remains 4B.
@@ -342,7 +345,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 5.2.0.
+Restart open sessions and the shared daemon when upgrading to 5.3.0.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”

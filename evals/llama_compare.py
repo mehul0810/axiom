@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import resource
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -92,6 +93,7 @@ def llama_rows(binary_dir: Path, gguf: Path, prompts: list[dict], cap: int, cont
     if _sha(model) != GGUF_SHA256:
         raise ValueError("Unexpected GGUF SHA-256.")
     common = ["--offline", "-m", str(model), "--no-escape"]
+    waits_left = 18  # Shared by the entire packet, outside completion timing.
     for row in prompts:
         ids = row["ids"]
         if (not isinstance(ids, list) or not ids or len(ids) + cap > context
@@ -115,8 +117,14 @@ def llama_rows(binary_dir: Path, gguf: Path, prompts: list[dict], cap: int, cont
             # Stable allocated swap can outlive the model. Match the normal
             # Axiom low-profile chunk limit then, but pause on rising swap,
             # low free memory, power or thermal pressure.
-            if plan.profile == "low" and plan.reason != "high swap use":
-                raise RuntimeError("Large GGUF evaluation paused under resource pressure.")
+            while plan.profile == "low" and plan.reason != "high swap use":
+                if not waits_left or not isinstance(plan.reason, str) or "low power mode" in plan.reason:
+                    raise RuntimeError(f"Large GGUF evaluation paused under resource pressure: {plan.reason}")
+                print(f"GGUF waiting 10s under pressure: {plan.reason}", file=sys.stderr, flush=True)
+                waits_left -= 1
+                time.sleep(10)
+                _verify_runtime(folder)
+                plan = planner(cap).check()
             if _identity(model) != identity:
                 raise ValueError("GGUF changed after verification.")
             batch, micro = (128, 128) if plan.profile == "low" else (512, 256)

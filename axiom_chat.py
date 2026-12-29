@@ -324,6 +324,11 @@ def _stream_reply(
     if getattr(plan, "blocked", ""):
         plan.check()
     chosen = select_context_profile(profile_mode, resource_plan=plan, model_max_context=model_max_context)
+    if (cache is not None and chosen["profile"] == "low"
+            and getattr(model, "axiom_adaptive_context", False) is True):
+        # Match the daemon under pressure. The original prompt remains intact.
+        cache.clear()
+        cache = None
     if plan is not None and plan.reason:
         print(f"Resource-aware prompt processing: {plan.reason} (profile={chosen['profile']}, {chosen['context']} tokens).")
     enable_thinking = choose_thinking(text, thinking_mode)

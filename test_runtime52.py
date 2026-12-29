@@ -101,6 +101,24 @@ class MetalProjectionTests(unittest.TestCase):
                 load, release, _ = make_mlx_backend(path, **profile)
                 model, tokenizer = load()
                 try:
+                    if profile:
+                        from mlx_lm.models.cache import KVCache
+                        pages = [c for c in model.make_cache() if isinstance(c, KVCache)]
+                        self.assertEqual(len(pages), 10)
+                        page = pages[0]
+                        for end, capacity in ((5, 64), (64, 64), (69, 128), (129, 256),
+                                              (256, 256), (257, 512), (640, 768)):
+                            block = mx.arange(page.offset, end).reshape(1, 1, -1, 1)
+                            keys, values = page.update_and_fetch(block, -block)
+                            self.assertEqual(page.keys.shape[2], capacity)
+                            self.assertEqual(page.offset, end)
+                            self.assertEqual(keys.flatten().tolist(), list(range(end)))
+                            self.assertEqual((-values).flatten().tolist(), list(range(end)))
+                        from copy import deepcopy
+                        fork = deepcopy(page)
+                        fork.update_and_fetch(block, -block)
+                        self.assertEqual(page.offset, 640)
+                        self.assertEqual(page.keys_and_values()[0].flatten().tolist(), list(range(640)))
                     ids = encode_chat(tokenizer, [dict(role="user", content="Blue sky. " * 200)])
                     for length in (1, 7, 8, 31, 32, 64, 95, 96, 97, 127, 128, 129, 512):
                         self.assertGreaterEqual(len(ids), length)

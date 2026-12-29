@@ -160,6 +160,7 @@ def run(args):
                           max_tokens=4))
             results = mlx_rows(model, tokenizer, generate, prepared, planner,
                                None if args.engine == "native" else DaemonStream, cap)
+            warmup = model.axiom_stats() if report["packed"] and hasattr(model, "axiom_stats") else {}
         for item, expected in zip(results, prepared, strict=True):
             if item["prompt_ids_sha256"] != public.digest(expected["ids"]):
                 raise ValueError("Input token mismatch")
@@ -167,6 +168,9 @@ def run(args):
             print(args.engine, len(rows), item["id"], item["generation_tokens"],
                   round(item["seconds"], 3), file=sys.stderr, flush=True)
         if args.engine != "llama":
+            if warmup:
+                totals = model.axiom_stats()
+                report["schedule"] = {key: totals[key] - value for key, value in warmup.items()}
             del model, tokenizer
             release()
     report["scores"] = public.grade(cases, rows)
