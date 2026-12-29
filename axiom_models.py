@@ -24,6 +24,14 @@ KEY = re.compile(r"[a-z0-9][a-z0-9_-]{0,79}")
 TEXT_TASKS = ("text", "chat", "code", "agent")
 
 
+# Preserve the frozen evaluation catalog. The original 9B setup predates
+# install.json. Pin its 11-file SHA-256 map only for the legacy layout.
+_LEGACY_PINS = {
+    "qwen35-9b": ("8b2b98c00a6b4d291155e4890773ca8f769aee53",
+                  "e50cb908a9bd6d2077f7012e40e623ecf59fe472f83f8473c63be2c562499b2a"),
+}
+
+
 def storage_roots():
     """Outputs must not invalidate active snapshots or their rollback copies."""
     return MODELS_DIR, LIBRARY, LOCAL / "model-archive"
@@ -217,7 +225,7 @@ def get_model(key=None, path=REGISTRY_PATH, *, capability=None):
 def _location(key, spec):
     if spec.get("pinned_eval"):
         return _directory(MODELS_DIR / key)
-    if key == "qwen35-9b" and not _manifest(key).exists():
+    if key in _LEGACY_PINS and not _manifest(key).exists():
         return _directory(MODELS_DIR / key)
     return _directory(LIBRARY / key / "snapshot")
 
@@ -240,6 +248,8 @@ def list_models(path=REGISTRY_PATH):
             folder = _location(key, spec)
             if folder.is_dir():
                 if folder.parent == MODELS_DIR:
+                    if key in _LEGACY_PINS:
+                        spec = {**spec, "revision": pinned_snapshot(key)[0]}
                     installed = (folder / "config.json").is_file() and any(folder.glob("model*.safetensors"))
                 else:
                     entry = _matching_install(key, spec)
@@ -260,7 +270,7 @@ def pinned_snapshot(key):
     if package not in sys.path:
         sys.path.insert(0, package)
     from speed import MODELS
-    return MODELS[key]
+    return _LEGACY_PINS[key] if key in _LEGACY_PINS else MODELS[key]
 
 
 def verify_pinned(key, folder):
@@ -268,12 +278,15 @@ def verify_pinned(key, folder):
     revision, expected = pinned_snapshot(key)
     import run
     from speed import canonical
+    if (folder / ".cache").is_symlink():
+        raise ValueError(f"Linked snapshot cache for {key}.")
     entries = [p for p in folder.iterdir() if p.name != ".cache"]
     if any(p.is_symlink() or not p.is_file() for p in entries):
         raise ValueError(f"Unexpected snapshot entry for {key}.")
     files = run.model_files(folder)
     if {p.name for p in entries} != set(files) or canonical(files) != expected:
         raise ValueError(f"Snapshot {key} does not match the pinned files at {revision}.")
+    return revision
 
 
 def _snapshot_id(folder):
@@ -327,14 +340,8 @@ def resolve_model_path(key=None, path=REGISTRY_PATH, *, capability=None):
     if not folder.is_dir():
         raise ValueError(f"Model {chosen} is not installed. Run ./axiom models download {chosen}.")
     identity = _snapshot_id(folder)
-    if spec.get("pinned_eval"):
-        verify_pinned(chosen, folder)
-    elif folder.parent == MODELS_DIR:
-        # Support pre-existing unpinned 9B installations without claiming integrity proof.
-        if not (folder / "config.json").is_file() or not any(folder.glob("model*.safetensors")):
-            raise ValueError(f"Incomplete local model: {chosen}.")
-        if any(p.is_symlink() for p in folder.iterdir()):
-            raise ValueError("Linked model files are not supported.")
+    if folder.parent == MODELS_DIR:
+        spec = {**spec, "revision": verify_pinned(chosen, folder)}
     else:
         entry = _matching_install(chosen, spec)
         hub.verify_files(folder, entry["files"])

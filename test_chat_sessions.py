@@ -235,7 +235,8 @@ class SessionTests(unittest.TestCase):
              contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(chat.main(), 0)
         self.assertEqual(len(refs), 2)
-        self.assertEqual(calls[0]["prefill_step_size"], 1024)
+        self.assertGreater(len(calls[0]["prompt"]), 8192)
+        self.assertEqual(calls[0]["prefill_step_size"], 512)
         self.assertEqual(calls[0]["logits_processors"], ["penalty"])
         data = self.store.load(self.store.list_threads()[0]["id"])
         self.assertEqual((data["cwd"], data["permission_mode"]), (str(self.root), "auto"))
@@ -250,6 +251,7 @@ class SessionTests(unittest.TestCase):
             yield SimpleNamespace(text="ok", finish_reason="stop")
 
         generate._axiom_daemon = True
+        generate.reset_session = Mock()
         generate.status = Mock(return_value={"model_key": "model", "loaded": True, "busy": False})
         generate.unload = Mock(return_value={"unloaded": True})
         factory = Mock(return_value=self.tok)
@@ -263,7 +265,7 @@ class SessionTests(unittest.TestCase):
              patch("axiom_daemon.ensure_daemon", return_value=True) as ensure, \
              patch("axiom_daemon.make_daemon_generate", return_value=generate) as backend, \
              patch("axiom_resources.plan_turn", return_value=SimpleNamespace(reason="", prefill_step_size=128)), \
-             patch("axiom_chat._read_input", side_effect=["hi", "/status", "/unload", "/quit"]), \
+             patch("axiom_chat._read_input", side_effect=["hi", "/status", "/unload", "/clear", "/quit"]), \
              contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(chat.main(), 0)
         ensure.assert_called_once_with(model="model", model_path=".", device="cpu", idle_timeout=120)
@@ -275,3 +277,4 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(calls[0]["prefill_step_size"], 128)
         generate.status.assert_called_once()
         generate.unload.assert_called_once()
+        self.assertEqual(generate.reset_session.call_count, 2)

@@ -92,6 +92,25 @@ class ImportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             registry.resolve_model_path("mine")
 
+    def test_import_fallback_preserves_independent_weights(self):
+        with patch.object(importer, "_clone_weight", return_value=False):
+            self.install()
+        self.assertFalse((self.source / WEIGHT).samefile(self.snapshot / WEIGHT))
+        (self.source / WEIGHT).write_bytes(b"changed")
+        self.assertEqual((self.snapshot / WEIGHT).read_bytes(), self.files[WEIGHT])
+
+    @unittest.skipUnless(sys.platform == "darwin", "macOS file cloning")
+    def test_clone_is_exclusive_and_independent(self):
+        target = self.root / WEIGHT
+        with (self.source / WEIGHT).open("rb") as source:
+            if not importer._clone_weight(source.fileno(), target):
+                self.skipTest("file clone unsupported on test volume")
+            self.assertFalse(importer._clone_weight(source.fileno(), target))
+        self.assertFalse(target.samefile(self.source / WEIGHT))
+        self.assertEqual(target.stat().st_mode & 0o777, 0o600)
+        target.write_bytes(b"changed")
+        self.assertEqual((self.source / WEIGHT).read_bytes(), self.files[WEIGHT])
+
     def test_partial_shard_is_rejected_before_renaming(self):
         (self.source / INDEX).unlink()
         shard = self.source / "custom-00001-of-00002.safetensors"

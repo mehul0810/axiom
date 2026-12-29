@@ -6,7 +6,7 @@ import sys
 from axiom_chat import CONTEXT, ROLE_MARKERS
 from axiom.runtime.backend import encode_chat
 from axiom_assist import add_model_selection, coding_guidance, repair_message, route_model
-from axiom_profiles import select_context_profile
+from axiom_profiles import prefill_size, select_context_profile
 from axiom_project import project_context
 from axiom_resources import Planner, add_power_option, model_session
 from axiom_review import review_changes
@@ -76,7 +76,7 @@ def _generate(args, model_info, original, hints, feedback):
                                context_limit=limit, hints=hints, feedback=feedback)
             pieces, finish = [], None
             stream = stream_generate(model, tokenizer, prompt=ids, max_tokens=args.max_tokens,
-                                     prefill_step_size=plan.prefill_step_size)
+                                     prefill_step_size=prefill_size(len(ids), plan.prefill_step_size))
             try:
                 for response in stream:
                     pieces.append(response.text)

@@ -1,7 +1,10 @@
 """Inspect local storage and retain a reversible snapshot for every model change."""
 
+from collections import Counter, defaultdict
 from contextlib import ExitStack, nullcontext
+import hashlib
 import json
+from pathlib import Path
 import os
 import re
 import secrets
@@ -35,7 +38,7 @@ def _archive(*, create=False, target=None):
     return path
 
 
-def _tree(path):
+def _tree(path, *, on_file=None):
     """Bound disk accounting and remember identities through verification and publication."""
     entries = {}
 
@@ -55,6 +58,8 @@ def _tree(path):
                         os.close(sub)
                 elif not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
                     raise ValueError("Unexpected link or special file in the model directory.")
+                elif on_file and info.st_size:
+                    on_file(fd, child.name, path / name, info)
 
     fd = os.open(registry._directory(path), _OPEN_DIR)
     try:
@@ -89,6 +94,8 @@ def _stored_row(folder, catalog, defaults, archived):
             revision = registry.pinned_snapshot(key)[0]
         elif folder.parent == registry.MODELS_DIR:
             state = "legacy"
+            if key in registry._LEGACY_PINS:
+                revision = registry.pinned_snapshot(key)[0]
         else:
             revision = registry._read_install(key, directory=folder)["revision"]
     tasks = [task for task, value in defaults.items() if key == value and not archived]
@@ -127,8 +134,47 @@ def storage():
                 free_bytes=shutil.disk_usage(base).free, skipped=skipped)
 
 
+def _duplicates(rows):
+    """Hash only size collisions in safe trees. Never infer reclaimable APFS blocks."""
+    sizes = Counter()
+    groups = defaultdict(list)
+
+    def count(fd, leaf, path, info):
+        sizes[info.st_size] += 1
+
+    def hash_candidate(fd, leaf, path, info):
+        if sizes[info.st_size] < 2:
+            return
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+        with os.fdopen(os.open(leaf, flags, dir_fd=fd), "rb") as stream:
+            opened = os.fstat(stream.fileno())
+            if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(opened, info):
+                raise ValueError("Model changed before hashing. Retry storage inspection.")
+            digest = hashlib.sha256()
+            remaining = info.st_size
+            while remaining:
+                chunk = stream.read(min(remaining, 4 * 1024**2))
+                if not chunk:
+                    raise ValueError("Model changed during hashing. Retry storage inspection.")
+                digest.update(chunk)
+                remaining -= len(chunk)
+            if os.fstat(stream.fileno()).st_ctime_ns != info.st_ctime_ns:
+                raise ValueError("Model changed during hashing. Retry storage inspection.")
+        groups[info.st_size, digest.hexdigest()].append(str(path))
+
+    for inspect in (count, hash_candidate):
+        for row in rows:
+            _tree(Path(row["path"]), on_file=inspect)
+    return [dict(bytes=size, sha256=digest, paths=sorted(paths))
+            for (size, digest), paths in sorted(groups.items(), reverse=True) if len(paths) > 1]
+
+
 def _show_storage(args):
     data = storage()
+    if args.duplicates:
+        data["duplicates"] = _duplicates(data["models"])
+        data["duplicate_bytes"] = sum(group["bytes"] * (len(group["paths"]) - 1)
+                                      for group in data["duplicates"])
     if args.json:
         print(json.dumps(data, indent=2))
         return
@@ -140,6 +186,12 @@ def _show_storage(args):
               f"{label:<29} {','.join(row['defaults']) or '-'}")
     print(f"Model files: {data['total_bytes']/memory.GIB:.3f} GiB including "
           f"{data['retained_bytes']/memory.GIB:.3f} GiB retained. Free: {data['free_bytes']/memory.GIB:.2f} GiB.")
+    if args.duplicates:
+        print(f"Duplicate logical bytes: {data['duplicate_bytes']} (physical savings unknown).")
+        for group in data["duplicates"]:
+            print(f"{group['bytes']} bytes each · SHA-256 {group['sha256']}")
+            for path in group["paths"]:
+                print(f"  {path!r}")
     if data["retained_bytes"]:
         print("Use ./axiom models restore ID for removed models and updates. Inspect repair backups manually.")
     if data["skipped"]:
@@ -149,7 +201,7 @@ def _show_storage(args):
 def _target(key, catalog):
     spec = catalog["models"].get(registry.validate_key(key), {})
     if key == "qwen35-9b" and registry._directory(registry.MODELS_DIR / key).exists():
-        raise ValueError("Cannot manage an unverified legacy installation. Inspect it manually.")
+        raise ValueError("Cannot manage a legacy installation in place. Inspect it manually.")
     parent = registry.MODELS_DIR if spec.get("pinned_eval") else registry.LIBRARY
     return spec, registry._directory(parent / key)
 
@@ -324,6 +376,8 @@ def add_commands(commands):
     storage_cmd = commands.add_parser("storage", help="report local model sizes, defaults and retained copies",
                                       allow_abbrev=False)
     storage_cmd.add_argument("--json", action="store_true")
+    storage_cmd.add_argument("--duplicates", action="store_true",
+                             help="read-only SHA-256 scan of equal-size files, including retained copies")
     storage_cmd.set_defaults(handler=_show_storage)
     for action, function, label, help_text in (
         ("remove", remove, "KEY", "move an installed model into the private archive without freeing disk space"),

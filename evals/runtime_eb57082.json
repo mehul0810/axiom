@@ -1,0 +1,123 @@
+{
+  "commit": "eb5708288477ec7da55e7e7428a223b773ba8281",
+  "models": {
+    "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c": {
+      "inventory": [
+        {
+          "prompt_hash": "f46aadebe80fe2c7f6c9719ab939eb80a73387c14a9763ddcdd79b8890c4fcea",
+          "tokens": [
+            20,
+            16,
+            248046
+          ],
+          "finish": "stop",
+          "answer": "51"
+        },
+        {
+          "prompt_hash": "3f8910d62aa328cba2cd5eeddf0ab1a12e07d3f724ffdbb708a2445f39f38e85",
+          "tokens": [
+            18,
+            15,
+            11,
+            18,
+            16,
+            11,
+            18,
+            17,
+            11,
+            18,
+            18,
+            11,
+            18,
+            19,
+            248046
+          ],
+          "finish": "stop",
+          "answer": "30,31,32,33,34"
+        }
+      ],
+      "short": [
+        {
+          "prompt_hash": "9dd3452cb6c4e3f9eb34812dbbb7546bf6c23f4eef39ddffa002222059d7a930",
+          "tokens": [
+            14778,
+            248046
+          ],
+          "finish": "stop",
+          "answer": "amber"
+        },
+        {
+          "prompt_hash": "b19b0b4f73b1ce1f39832236b335c0c0d3d6a607ea18e9274749f88d20df5347",
+          "tokens": [
+            1354,
+            9269,
+            248046
+          ],
+          "finish": "stop",
+          "answer": "AMBER"
+        }
+      ]
+    },
+    "8b2b98c00a6b4d291155e4890773ca8f769aee53": {
+      "inventory": [
+        {
+          "prompt_hash": "f46aadebe80fe2c7f6c9719ab939eb80a73387c14a9763ddcdd79b8890c4fcea",
+          "tokens": [
+            20,
+            16,
+            248046
+          ],
+          "finish": "stop",
+          "answer": "51"
+        },
+        {
+          "prompt_hash": "3f8910d62aa328cba2cd5eeddf0ab1a12e07d3f724ffdbb708a2445f39f38e85",
+          "tokens": [
+            18,
+            15,
+            11,
+            220,
+            18,
+            16,
+            11,
+            220,
+            18,
+            17,
+            11,
+            220,
+            18,
+            18,
+            11,
+            220,
+            18,
+            19,
+            248046
+          ],
+          "finish": "stop",
+          "answer": "30, 31, 32, 33, 34"
+        }
+      ],
+      "short": [
+        {
+          "prompt_hash": "9dd3452cb6c4e3f9eb34812dbbb7546bf6c23f4eef39ddffa002222059d7a930",
+          "tokens": [
+            14778,
+            248046
+          ],
+          "finish": "stop",
+          "answer": "amber"
+        },
+        {
+          "prompt_hash": "b19b0b4f73b1ce1f39832236b335c0c0d3d6a607ea18e9274749f88d20df5347",
+          "tokens": [
+            1354,
+            9269,
+            248046
+          ],
+          "finish": "stop",
+          "answer": "AMBER"
+        }
+      ]
+    }
+  }
+}

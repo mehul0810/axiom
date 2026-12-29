@@ -7,6 +7,9 @@ Face or imported from disk. The starting model is the pretrained
 [backend comparison](model/qwen_eval/RESULTS.md). Optional runtimes let you
 generate PNGs and ask questions about images.
 
+[Axiom 5.0 measurements and reproduction steps](evals/RUNTIME.md) cover
+the 4-bit Qwen3.5 4B and 9B models, including native MLX with prompt reuse.
+
 ## Quick Start
 
 Start on an Apple Silicon Mac with Python 3.11 or newer.
@@ -35,7 +38,14 @@ memory estimates for your task and inspect a model by its local name.
 ./axiom models recommend --for code
 ./axiom models info qwen35-4b
 ./axiom models storage
+./axiom models storage --duplicates
 ```
+
+The optional scan compares SHA-256 hashes only for files of matching size.
+It reports repeated logical bytes, including possible APFS clones. It leaves
+installed models and rollback snapshots untouched. Offline model imports can
+use APFS copy-on-write for compatible weight files. Both copies stay
+independent. Keep enough free space for a full copy on fallback.
 
 To explore public Hugging Face models, search by name and inspect a specific
 repository. Search results are suggestions. `info OWNER/REPO` checks the
@@ -231,6 +241,18 @@ running generation. An in-progress model load or
 backend step may finish, but a cancelled load never enters generation.
 Restart an existing daemon before using the updated lifecycle controls.
 
+The daemon keeps at most one in-memory prompt checkpoint. A follow-up
+needs the previous reply's single-use session token and identical prefix
+tokens. Switching clients evicts the old checkpoint. A thread change,
+`/clear`, interrupted generation or unload invalidates reuse. Short prompts
+(under 128 tokens), low-memory turns, tool-enabled daemon chat and repair
+requests bypass caching. No checkpoint is written to the thread database.
+
+The repository agent can reuse full prefill chunks inside one task.
+Incomplete and rejected actions cannot publish state. The agent preserves
+the original inference chunk boundaries because even a different split
+of identical tokens can change a generated action.
+
 Chat streams responses on the GPU by default. CPU inference
 (`--device cpu`) can be much slower. MLX startup may still require Metal.
 The reply limit defaults to 1,024 tokens. Set `--max-tokens` from 1 to 4,096,
@@ -312,7 +334,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 3.2.0.
+Restart open sessions and the shared daemon when upgrading to 5.0.0.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”

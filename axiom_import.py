@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import stat
+import sys
 import tempfile
 
 import axiom_hub as hub
@@ -89,6 +90,38 @@ def _scan(folder):
     return state
 
 
+def _clone_weight(fd, output):
+    """Clone a checked descriptor into private staging on APFS, or fall back to copying."""
+    if sys.platform != "darwin" or output.suffix != ".safetensors":
+        return False
+    import ctypes
+
+    # Never reopen an untrusted source path or clone file flags/custom attributes.
+    try:
+        libc = ctypes.CDLL(None)
+        clone = libc.fclonefileat
+        attributes = libc.flistxattr
+    except (AttributeError, OSError):
+        return False
+    attributes.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
+    attributes.restype = ctypes.c_ssize_t
+    names = ctypes.create_string_buffer(256)
+    size = attributes(fd, names, len(names), 0)
+    if size < 0 or names.raw[:size] not in (b"", b"com.apple.provenance\0") or os.fstat(fd).st_flags:
+        return False
+    clone.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint32]
+    clone.restype = ctypes.c_int
+    directory = os.open(output.parent, _DIRECTORY)
+    try:
+        # CLONE_NOOWNERCOPY, no ACL copy. The syscall requires an absent leaf.
+        if clone(fd, directory, os.fsencode(output.name), 0x0002) != 0:
+            return False
+        os.chmod(output.name, 0o600, dir_fd=directory, follow_symlinks=False)
+        return True
+    finally:
+        os.close(directory)
+
+
 def _copy(folder, inventory, names, destination):
     """Read only the inspected regular files, hashing the exact bytes copied."""
     files = {}
@@ -108,14 +141,15 @@ def _copy(folder, inventory, names, destination):
             info = os.fstat(fd)
             if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or _version(info) != expected:
                 raise ValueError(_CHANGED)
-            target = stack.enter_context(output.open("xb"))
+            target = None if _clone_weight(fd, output) else stack.enter_context(output.open("xb"))
             digest = hashlib.sha256()
             remaining = info.st_size
             while remaining:
                 chunk = stream.read(min(4 * 1024**2, remaining))
                 if not chunk:
                     raise ValueError(_CHANGED)
-                target.write(chunk)
+                if target is not None:
+                    target.write(chunk)
                 digest.update(chunk)
                 remaining -= len(chunk)
             if stream.read(1) or _version(os.fstat(fd)) != expected:

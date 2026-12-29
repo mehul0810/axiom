@@ -223,6 +223,57 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(outside.read_text(), "untouched")
         self.assertTrue((self.archive / archive_id).exists())
 
+    def test_legacy_9b_pin_rejects_mutation_extra_files_and_linked_metadata(self):
+        key = "qwen35-9b"
+        folder = models.MODELS_DIR / key
+        folder.mkdir(parents=True)
+        for name, contents in self.files.items():
+            (folder / name).write_bytes(contents)
+        with self.assertRaisesRegex(ValueError, "pinned files"):
+            models.resolve_model_path(key)
+        files = {name: hashlib.sha256(data).hexdigest() for name, data in self.files.items()}
+        digest = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        with patch.dict(models._LEGACY_PINS, {key: (CURRENT, digest)}):
+            self.assertIn(CURRENT, self.cli("verify", key))
+            self.assertEqual(library.storage()["models"][0]["revision"], CURRENT)
+            self.assertEqual(next(m["revision"] for m in models.list_models() if m["key"] == key), CURRENT)
+            _, _, spec = models.resolve_model_path(key)
+            (folder / ".cache").symlink_to(self.current)
+            with self.assertRaisesRegex(ValueError, "Linked"):
+                models.resolve_model_path(key)
+            (folder / ".cache").unlink()
+            (folder / "extra.json").write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "pinned files"):
+                models.resolve_model_path(key)
+            (folder / "extra.json").unlink()
+            (folder / WEIGHT).write_bytes(b"x" * len(self.files[WEIGHT]))
+            with self.assertRaisesRegex(ValueError, "changed"):
+                models.check_snapshot(folder, spec)
+            with self.assertRaisesRegex(ValueError, "pinned files"):
+                models.resolve_model_path(key)
+        self.fixture.api.assert_not_called()
+
+    def test_managed_9b_keeps_install_record_revision(self):
+        key = "qwen35-9b"
+        manager.install(key, revision=NEXT)
+        self.assertIn(NEXT, self.cli("verify", key))
+        self.assertEqual(models.resolve_model_path(key)[1], models.LIBRARY / key / "snapshot")
+
+    def test_duplicate_scan_counts_only_matching_bytes_and_skips_links(self):
+        folder = models.LIBRARY / ".repair-mine-12345678"
+        folder.mkdir(parents=True)
+        for name, payload in [("one", b"abc"), ("two", b"abc"), ("three", b"xyz")]:
+            (folder / name).write_bytes(payload)
+        (models.LIBRARY / "link").symlink_to(folder)
+        report = json.loads(self.cli("storage", "--duplicates", "--json"))
+        self.assertEqual((report["skipped"], report["total_bytes"], report["duplicate_bytes"]), (1, 9, 3))
+        self.assertEqual(report["duplicates"], [
+            dict(bytes=3, sha256=hashlib.sha256(b"abc").hexdigest(),
+                 paths=[str(folder / "one"), str(folder / "two")])])
+        self.assertNotIn("duplicates", json.loads(self.cli("storage", "--json")))
+        self.assertEqual((folder / "two").read_bytes(), b"abc")
+        self.fixture.api.assert_not_called()
+
     def test_storage_excludes_links_and_includes_repair_backups(self):
         self.install()
         backup = models.LIBRARY / ".repair-mine-12345678"

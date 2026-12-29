@@ -198,6 +198,14 @@ class CacheTests(unittest.TestCase):
         self.cache.commit()
         self.assertEqual(self.turn([1, 2, 3]), 0)
 
+    def test_adaptive_prefill_preserves_smaller_limits(self):
+        from axiom_profiles import prefill_size
+        self.assertEqual(prefill_size(1024, 1024), 1024)
+        self.assertEqual(prefill_size(1025, 2048), 512)
+        self.assertEqual(prefill_size(8192, 128), 128)
+        self.turn([1] * 1400)
+        self.assertEqual((self.step, self.generation_step), (512, 512))
+
     def test_chunk_policy(self):
         self.turn([1, 2], prefill_step_size=128)
         self.assertEqual((self.step, self.generation_step), (128, 128))

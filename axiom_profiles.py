@@ -33,3 +33,10 @@ def select_context_profile(requested="auto", resource_plan=None, model_max_conte
     if resource_plan is not None:
         step = min(step, getattr(resource_plan, "prefill_step_size", step))
     return {"profile": chosen, "context": ceiling, "prefill_step_size": step}
+
+
+def prefill_size(token_count, ceiling, *, preserve_chunks=False):
+    """Limit scratch memory on long prompts. Never raise the planner's limit."""
+    if type(ceiling) is not int or not 1 <= ceiling <= 2048:
+        raise ValueError("Invalid prefill step size.")
+    return min(512, ceiling) if token_count > 1024 and not preserve_chunks else ceiling

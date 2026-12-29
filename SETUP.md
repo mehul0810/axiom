@@ -272,8 +272,12 @@ retained directory to the original key in the same parent folder. Run
 Pinned catalog models can be restored even if missing. Other models need
 their original repository, kind and revision in `install.json`. If that
 identity is lost, Axiom will not guess a revision. Download a known public
-revision separately or restore your backup. Unexpected files, links and
-unverified legacy 9B directories require manual inspection.
+revision separately or restore your backup. The original `local/qwen-models/qwen35-9b` layout must match the pinned
+11-file revision `8b2b98c00a6b4d291155e4890773ca8f769aee53`.
+Run `./axiom models verify qwen35-9b` to check the bytes. Inventory shows
+the expected revision only. Unexpected files, links and mismatched legacy
+directories require manual inspection. Managed 9B installations continue
+to use their own verified installation records.
 
 ## Optional image and vision runtimes
 

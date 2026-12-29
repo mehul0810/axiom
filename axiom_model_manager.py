@@ -414,8 +414,6 @@ def main():
             repair(args.name, dry_run=args.dry_run)
         elif args.command == "verify":
             key, folder, spec = registry.resolve_model_path(args.name)
-            if folder.parent == registry.MODELS_DIR and not spec.get("pinned_eval"):
-                parser.exit(1, f"{key} is a legacy installation without checksums. File presence only.\n")
             print(f"Verified {key} ({spec['repo']} at {spec['revision']})\n{folder}")
         else:
             selected = registry.set_default(args.purpose, args.name if args.command == "use" else None)

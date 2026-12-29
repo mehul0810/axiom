@@ -9,6 +9,7 @@ import stat
 import sys
 
 from axiom_chat import ROLE_MARKERS
+from axiom_cache import PromptCache
 from axiom_assist import add_model_selection, coding_guidance, route_model
 
 CONTEXT = 8192
@@ -416,9 +417,24 @@ def delivered_read_names(read_snapshots, events, task):
     return delivered
 
 
-def infer_action(model, tokenizer, generate, ids, plan):
-    stream = generate(model, tokenizer, prompt=ids, max_tokens=MAX_OUTPUT_TOKENS,
-                      prefill_step_size=plan.prefill_step_size)
+def infer_action(model, tokenizer, generate, ids, plan, cache=None):
+    step = getattr(plan, "prefill_step_size", 2048)
+    if cache is None:
+        return _decode_action(generate(model, tokenizer, prompt=ids, max_tokens=MAX_OUTPUT_TOKENS,
+                                       prefill_step_size=step))
+    # A valid JSON action ends decoding before EOS. Only the immutable input
+    # prefix is reusable, never the action or a speculative tool result.
+    stream = cache.stream(model, tokenizer, generate, ids, MAX_OUTPUT_TOKENS, None,
+                          prefill_step_size=step, agent_action=True)
+    try:
+        action = _decode_action(stream)
+        cache.commit()
+        return action
+    finally:
+        cache.discard()
+
+
+def _decode_action(stream):
     pieces, finish = [], None
     try:
         for item in stream:
@@ -455,6 +471,7 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
         files = files[:60] + ["[file list capped]"]
     steps = 0
     repair_steps = 0
+    cache = PromptCache(context=context_limit)
     print(f"Axiom repository agent · {context_limit}-token context · one test repair allowed")
     while steps < max_steps:
         repairing = repaired
@@ -467,11 +484,16 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
             if getattr(plan, "blocked", ""):
                 plan.check()
         ceiling = select_context_profile("auto", plan, context_limit)["context"]
-        ids, events = make_prompt(tokenizer, task, events, repair_text=failure_context if repairing else None,
-                                 project_files=files, context_limit=ceiling, allow_create=allow_create, hints=hints)
+        ids, retained = make_prompt(tokenizer, task, events, repair_text=failure_context if repairing else None,
+                                    project_files=files, context_limit=ceiling, allow_create=allow_create,
+                                    hints=hints)
+        if cache.context != ceiling or retained != events:
+            cache.clear()
+            cache.context = ceiling
+        events = retained
         delivered_reads = delivered_read_names(read_snapshots, events, task)
         try:
-            action = infer_action(model, tokenizer, generate, ids, plan or type("Plan", (), {"prefill_step_size": 2048})())
+            action = infer_action(model, tokenizer, generate, ids, plan, cache)
         except ValueError as error:
             steps += 1
             print("Model action rejected:", model_safe_text(str(error))[:300])
@@ -605,6 +627,7 @@ def agent(model, tokenizer, generate, root, task, *, apply=False, test_args=None
                     print("Test still fails after the single repair attempt.")
                     return code
                 repaired = True
+                cache.clear()
                 retry_targets.clear()
                 read_snapshots.clear()
                 failure_context = f"Exit code {code}.\n{output[:1800]}"

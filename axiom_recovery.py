@@ -27,7 +27,7 @@ def source(key, spec):
         if spec.get("revision"):
             return dest, spec["repo"], spec["revision"], registry.model_kind(spec), None
         if key == "qwen35-9b" and (registry.MODELS_DIR / key).exists():
-            raise ValueError("Cannot repair an unverified legacy installation.")
+            raise ValueError("Cannot repair a legacy installation in place.")
         raise ValueError(f"No saved revision for {key}. Check the name or use ./axiom models download.")
     try:
         entry = registry.read_object(path)

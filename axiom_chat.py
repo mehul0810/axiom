@@ -26,7 +26,7 @@ from axiom_calculator import calculate
 from axiom_plans import solve
 from axiom_edits import replay_prompt
 from axiom_knowledge import lookup
-from axiom_profiles import select_context_profile, session_ceiling
+from axiom_profiles import prefill_size, select_context_profile, session_ceiling
 from axiom_resources import ModelSlot, Planner, add_power_option
 from axiom_reasoning import VisibleAnswer, check_calculation, choose_thinking
 from axiom_threads import ScriptSelectionError, ThreadStore
@@ -317,6 +317,7 @@ def _stream_reply(
     model, tokenizer, generate, history, text, max_tokens, summary, cache, planner,
     profile_mode="auto", model_max_context=CONTEXT, thinking_mode="off",
     tools_enabled=False, cwd=None, continuing=False, route=False, reason_fallback=False,
+    cache_disabled=False,
 ):
     plan = planner(max_tokens) if planner is not None else None
     if getattr(plan, "blocked", ""):
@@ -403,9 +404,14 @@ def _stream_reply(
     if cache is None:
         if getattr(generate, "_axiom_daemon", False):
             options["messages"] = messages
+            options["trimmed"] = bool(removed)
+            options["cache_disabled"] = cache_disabled or tools_enabled or chosen["profile"] == "low"
             options["enable_thinking"] = enable_thinking
             if getattr(planner, "mode", "") == "eco":
                 options["eco"] = True
+        if not getattr(generate, "_axiom_daemon", False):
+            options["prefill_step_size"] = prefill_size(len(ids), chosen["prefill_step_size"],
+                                                        preserve_chunks=cache_disabled or tools_enabled)
         stream = generate(model, tokenizer, prompt=ids, max_tokens=max_tokens, **options)
     else:
         stream = cache.stream(
@@ -577,6 +583,12 @@ def chat(
     reason_command = "/reason, " if reason_run or reason3 else ""
     print(f"{mem_label}. Commands: /calc, /solve, {reason_command}/lookup, /continue, /save, /check, /blender, /threads, "
           "/models, /status, /unload, /clear, /help, /quit")
+
+    def reset_prefix():
+        if cache is not None:
+            cache.clear()
+        if getattr(generate, "_axiom_daemon", False) and hasattr(generate, "reset_session"):
+            generate.reset_session()
 
     def unload_model(reason="Idle timeout"):
         nonlocal model, tokenizer
@@ -777,8 +789,7 @@ def chat(
     def propose_repair(prompt):
         # Never give a repair tool permissions, or persist its source in the
         # conversation, the prefix cache, or the last reply used by /save.
-        if cache is not None:
-            cache.clear()
+        reset_prefix()
         repair_history = []
         answer = ""
         try:
@@ -787,7 +798,7 @@ def chat(
                 fragment, finish, *_ = _stream_reply(
                     model, tokenizer, generate, repair_history, prompt, max_tokens, "", None, planner,
                     profile_mode=profile_mode, model_max_context=model_max_context,
-                    thinking_mode=thinking_mode, tools_enabled=False, cwd=thread_cwd, continuing=bool(step),
+                    thinking_mode=thinking_mode, tools_enabled=False, cwd=thread_cwd, continuing=bool(step), cache_disabled=True,
                 )
                 answer += fragment
                 if not fragment.strip() or is_repetitive(answer) or any(m in answer for m in ROLE_MARKERS):
@@ -900,8 +911,7 @@ def chat(
             last_truncated = False
             continuation_key = None
             last_script = None
-            if cache is not None:
-                cache.clear()
+            reset_prefix()
             print("Conversation cleared. Saved files remain on disk.")
             continue
         if text == "/help":
@@ -1014,8 +1024,7 @@ def chat(
                     activate(None, active_project())
                 else:
                     activate(target_id)
-                if cache is not None:
-                    cache.clear()
+                reset_prefix()
                 print(f"Switched to thread {thread_id} ({len(history)} messages).")
             except (OSError, ValueError, sqlite3.Error) as error:
                 print(error)
@@ -1114,13 +1123,16 @@ def chat(
                 continue
             text = CONTINUE_PROMPT
 
+        accepted = False
         try:
-            run_turn(text, is_continue=is_continue, allow_auto_continue=not (is_continue or reason), reason=reason)
+            accepted = run_turn(text, is_continue=is_continue, allow_auto_continue=not (is_continue or reason), reason=reason)
         except KeyboardInterrupt:
             print("\nGeneration stopped. The turn was not saved.")
         except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
             print(f"\nAxiom: {error}", file=sys.stderr)
         finally:
+            if not accepted:
+                reset_prefix()
             finish_generation()
 
 
@@ -1184,17 +1196,20 @@ def main():
             tokenizer = AutoTokenizer.from_pretrained(str(model_path), local_files_only=True, trust_remote_code=False)
             daemon_gen = make_daemon_generate(model=model_key, model_path=model_path, device=args.device)
             check_snapshot(model_path, model_spec)
-            return chat(
-                None, tokenizer, daemon_gen, args.max_tokens,
-                daemon_device=args.device, idle_timeout=args.idle_timeout,
-                cache=None, planner=planner, store=store, thread_id=args.thread, power=args.power,
-                auto_continue=not args.no_auto_continue,
-                profile_mode=args.profile, model_max_context=model_max_ctx,
-                thinking_mode=args.thinking, tools_enabled=args.tools,
-                permission_mode="auto" if args.auto else "ask",
-                model_key=model_key,
-                project=args.project,
-            )
+            try:
+                return chat(
+                    None, tokenizer, daemon_gen, args.max_tokens,
+                    daemon_device=args.device, idle_timeout=args.idle_timeout,
+                    cache=None, planner=planner, store=store, thread_id=args.thread, power=args.power,
+                    auto_continue=not args.no_auto_continue,
+                    profile_mode=args.profile, model_max_context=model_max_ctx,
+                    thinking_mode=args.thinking, tools_enabled=args.tools,
+                    permission_mode="auto" if args.auto else "ask",
+                    model_key=model_key,
+                    project=args.project,
+                )
+            finally:
+                daemon_gen.reset_session()
         load_backend, release_backend, stream_generate = make_mlx_backend(model_path, device=args.device)
         slot = ModelSlot()
         return chat(

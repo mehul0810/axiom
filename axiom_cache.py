@@ -8,6 +8,7 @@ _SRC = str(Path(__file__).resolve().parent / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
+from axiom_profiles import prefill_size
 from axiom.runtime.backend import REPETITION_CONTEXT_SIZE, encode_chat
 
 
@@ -50,13 +51,15 @@ class PromptCache:
         self._pending = None
 
     def stream(self, model, tokenizer, generate, ids, max_tokens, messages, *,
-               trimmed=False, prefill_step_size=2048, logits_processors=None, enable_thinking=False):
+               trimmed=False, prefill_step_size=2048, logits_processors=None, enable_thinking=False,
+               agent_action=False):
         previous = self._saved
         self.clear()
         if not ids or max_tokens < 1 or len(ids) + max_tokens > self.context:
             raise ValueError(f"Invalid prompt or response budget for the {self.context}-token context.")
-        if type(prefill_step_size) is not int or not 1 <= prefill_step_size <= 2048:
-            raise ValueError("Invalid prefill step size.")
+        # Tool actions must keep the original MLX chunk boundaries. Changing
+        # the shape of the last prefill can change greedy JSON tokens.
+        prefill_step_size = prefill_size(len(ids), prefill_step_size, preserve_chunks=agent_action)
         options = dict(max_tokens=max_tokens, prefill_step_size=prefill_step_size)
         if logits_processors is not None:
             options["logits_processors"] = logits_processors
@@ -64,14 +67,18 @@ class PromptCache:
             yield from generate(model, tokenizer, prompt=ids, **options)
             return
 
-        # Qwen3.5 drops the empty thinking block when reformatting earlier
-        # replies. ArraysCache cannot rewind, so stop *before* that header.
-        try:
-            prefix = tuple(encode_chat(tokenizer, messages, add_generation_prompt=False, enable_thinking=enable_thinking))
-        except ValueError:
-            # Only the optional prefix rendering failed. The validated full
-            # prompt still works. Never retry a stream that may have emitted text.
-            prefix = ()
+        if agent_action:
+            end = (len(ids) - 1) // prefill_step_size * prefill_step_size
+            prefix = tuple(ids[:end])
+        else:
+            # Qwen3.5 drops the empty thinking block when reformatting earlier
+            # replies. ArraysCache cannot rewind, so stop *before* that header.
+            try:
+                prefix = tuple(encode_chat(tokenizer, messages, add_generation_prompt=False, enable_thinking=enable_thinking))
+            except ValueError:
+                # Only the optional prefix rendering failed. The validated full
+                # prompt still works. Never retry a stream that may have emitted text.
+                prefix = ()
         if logits_processors:
             # MLX-LM passes only the decoder's input tokens to its processors.
             # Leave the whole penalty window in the suffix on cold and warm turns.
@@ -81,10 +88,12 @@ class PromptCache:
             yield from generate(model, tokenizer, prompt=ids, **options)
             return
 
+        action_step = prefill_step_size if agent_action else None
         layers = None
         if previous is not None and not trimmed:
-            owner, codec, old, state = previous
-            if owner is model and codec is tokenizer and prefix[:len(old)] == old:
+            owner, codec, old, state, old_step = previous
+            if (owner is model and codec is tokenizer and prefix[:len(old)] == old
+                    and old_step == action_step):
                 self.reused_tokens = len(old)
                 layers = state
             del state
@@ -96,8 +105,12 @@ class PromptCache:
         try:
             for response in stream:
                 finish = response.finish_reason
+                # The agent stops at a complete JSON value before EOS. Stage
+                # only the immutable input prefix, never a partial response.
+                if agent_action and self._pending is None:
+                    self._pending = (model, tokenizer, prefix, layers, action_step)
                 yield response
         finally:
             stream.close()
         if finish in ("stop", "length"):
-            self._pending = (model, tokenizer, prefix, layers)
+            self._pending = (model, tokenizer, prefix, layers, action_step)

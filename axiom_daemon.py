@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import queue
+import secrets
 import select
 import socket
 import stat
@@ -17,6 +18,8 @@ import threading
 import time
 from types import SimpleNamespace
 import uuid
+from axiom_cache import PromptCache
+from axiom.runtime.backend import encode_chat, reserve_answer_tokens
 from axiom_resources import ModelSlot, Planner, add_power_option
 from axiom_profiles import PROFILES
 
@@ -126,6 +129,67 @@ def _listener(path):
                 pass
 
 
+class DaemonStream:
+    """A single resident checkpoint, accessible only with the last reply's random token."""
+
+    def __init__(self, generate, processors, max_context):
+        self.generate = generate
+        self.processors = processors
+        self.max_context = max_context
+        self.cache = PromptCache(context=min(max_context, PROFILES["high"]["context"]))
+        self.clear()
+
+    def clear(self):
+        self.cache.clear()
+        self._token = None
+        self._thinking = None
+
+    def owns(self, token):
+        return (self._token is not None and isinstance(token, str) and token.isascii()
+                and secrets.compare_digest(token, self._token))
+
+    def commit(self):
+        if self._thinking is None:
+            return {}
+        self.cache.commit()
+        self._token = secrets.token_hex(32)
+        return {"cache_token": self._token, "reused_tokens": self.cache.reused_tokens}
+
+    def __call__(self, model, tokenizer, messages, max_tokens, enable_thinking=False,
+                 prefill_step_size=2048, context_limit=None, cache_token=None, trimmed=False):
+        from axiom_profiles import prefill_size
+
+        if trimmed or self._thinking != enable_thinking or not self.owns(cache_token):
+            self.clear()
+        self._token = None
+        ids = encode_chat(tokenizer, messages, enable_thinking=enable_thinking)
+        ceiling = min(self.max_context, context_limit or self.max_context)
+        if len(ids) + max_tokens > ceiling:
+            raise ValueError(f"Prompt and response exceed the daemon's {ceiling}-token context. "
+                             "Shorten the prompt or retry with --profile low.")
+        active = (reserve_answer_tokens(self.processors, tokenizer, ids, max_tokens)
+                  if enable_thinking else self.processors)
+        # Short requests cost more to split and checkpoint than to prefill.
+        # Legacy clients and low-memory turns never retain a checkpoint.
+        if (isinstance(cache_token, str) and cache_token and context_limit is None
+                and len(ids) >= 128 and len(ids) + max_tokens <= self.cache.context):
+            self._thinking = enable_thinking
+            stream = self.cache.stream(model, tokenizer, self.generate, ids, max_tokens, messages,
+                                       enable_thinking=enable_thinking, logits_processors=active,
+                                       prefill_step_size=prefill_step_size)
+        else:
+            self.clear()
+            stream = self.generate(model, tokenizer, prompt=ids, max_tokens=max_tokens,
+                                   logits_processors=active, prefill_step_size=prefill_size(
+                                       len(ids), prefill_step_size, preserve_chunks=not cache_token))
+        try:
+            for response in stream:
+                yield response.text, response.finish_reason
+        finally:
+            if hasattr(stream, "close"):
+                stream.close()
+
+
 class SharedModelServer:
     """Keep all model operations on the serving thread and controls on the listener."""
 
@@ -138,6 +202,7 @@ class SharedModelServer:
         self._unloader = unloader
         self._generator = generator
         self._stream_generator = stream_generator
+        self._session = stream_generator if isinstance(stream_generator, DaemonStream) else None
         self.idle_timeout = max(0, int(idle_timeout))
         self.model_key = model_key
         self.model_id = model_id
@@ -159,6 +224,8 @@ class SharedModelServer:
     def _unload_locked(self):
         if self._model is None and self._tokenizer is None:
             return False
+        if self._session:
+            self._session.clear()
         self._model = self._tokenizer = None
         self._unloader()
         if self._slot is not None:
@@ -220,6 +287,11 @@ class SharedModelServer:
                     if event is not None:
                         event.set()
             return {"ok": True, "shutdown": True}
+        if op == "forget":
+            with self._lock:
+                if self._session and self._session.owns(request.get("cache_token")):
+                    self._session.clear()
+                return {"ok": True}
         if op == "unload":
             with self._lock:
                 return {"ok": True, "unloaded": self._unload_locked()}
@@ -261,6 +333,7 @@ class SharedModelServer:
             def cancelled_response():
                 return {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
 
+            complete = False
             try:
                 if cancelled():
                     return cancelled_response()
@@ -292,6 +365,8 @@ class SharedModelServer:
                         options["prefill_step_size"] = min(options["prefill_step_size"], PROFILES["low"]["prefill_step_size"])
                 if cancelled():
                     return cancelled_response()
+                if self._session:
+                    options.update(cache_token=req.get("cache_token"), trimmed=bool(req.get("trimmed")))
                 args = (self._model, self._tokenizer, messages, max_tokens)
                 if self._stream_generator is None:
                     stream = (self._generator(*args, **options),)
@@ -316,6 +391,7 @@ class SharedModelServer:
                 finally:
                     if hasattr(stream, "close"):
                         stream.close()
+                complete = finish in ("stop", "length")
             finally:
                 with self._state_lock:
                     # Decide the terminal result atomically with closing cancellation.
@@ -325,11 +401,14 @@ class SharedModelServer:
                         self._pending[request_id] = None
                     self._last_used = time.monotonic()
                     self._active = None
+                if self._session and (was_cancelled or not complete):
+                    self._session.clear()
             if was_cancelled:
                 finish = "cancelled"
             if finish is None:
                 raise RuntimeError("Generation ended without a finish reason.")
-            return {"ok": True, "text": "".join(pieces), "finish_reason": finish, **self._identity}
+            meta = self._session.commit() if self._session and complete and not was_cancelled else {}
+            return {"ok": True, "text": "".join(pieces), "finish_reason": finish, **self._identity, **meta}
 
     def _dispatch(self, conn, raw):
         """Transfer only model operations to the inference queue."""
@@ -339,7 +418,7 @@ class SharedModelServer:
                 raise ValueError("Invalid request format.")
             _check_identity(self._identity, req.get("expected", {}))
             op = req.get("op")
-            if op in ("generate", "generate_stream", "unload"):
+            if op in ("generate", "generate_stream", "unload", "forget"):
                 with self._state_lock:
                     if self._stop.is_set():
                         raise RuntimeError("Daemon shutting down.")
@@ -347,7 +426,7 @@ class SharedModelServer:
                         raise RuntimeError("Daemon is busy. Retry unload after generation completes.")
                     if self._jobs.full():
                         raise RuntimeError("Daemon queue full. Try again shortly.")
-                    if op != "unload":
+                    if op in ("generate", "generate_stream"):
                         rid = req.setdefault("request_id", uuid.uuid4().hex)
                         if not _valid_request_id(rid) or rid in self._pending or self._active == rid:
                             raise ValueError("Invalid or duplicate request ID.")
@@ -414,7 +493,7 @@ class SharedModelServer:
             except Exception as exc:
                 response = {"ok": False, "error": str(exc)}
             finally:
-                if req["op"] != "unload":
+                if req["op"] in ("generate", "generate_stream"):
                     try:
                         if self._slot is not None and (self._slot.requested() or req.get("eco") is True
                                                        or getattr(self._planner, "mode", None) == "eco"):
@@ -427,7 +506,8 @@ class SharedModelServer:
             try:
                 _send(conn, response)
             except OSError:
-                pass
+                if self._session and "cache_token" in response:
+                    self._session.clear()
 
     def serve(self, socket_path=DEFAULT_SOCKET):
         with _listener(Path(socket_path)) as srv:
@@ -511,7 +591,21 @@ def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=N
             raise RuntimeError(response.get("error", "Daemon request failed."))
         return response
 
+    cache_token = "new"
+
+    def reset_session():
+        nonlocal cache_token
+        previous, cache_token = cache_token, "new"
+        if previous != "new":
+            try:
+                send_request({"op": "forget", "cache_token": previous, "expected": expected},
+                             socket_path, timeout=1)
+            except (OSError, ValueError, RuntimeError):
+                # Even if the server stopped, never reuse the old capability.
+                pass
+
     def daemon_generate(_model, _tokenizer, prompt, max_tokens, **kwargs):
+        nonlocal cache_token
         messages = kwargs.get("messages")
         if not messages:
             raise ValueError("Daemon generation requires messages.")
@@ -519,8 +613,11 @@ def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=N
         req = {
             "op": "generate_stream", "request_id": rid, "expected": expected,
             "messages": messages, "max_tokens": max_tokens,
+            "cache_token": None if kwargs.get("cache_disabled") else cache_token,
+            "trimmed": bool(kwargs.get("trimmed")),
             "enable_thinking": bool(kwargs.get("enable_thinking", False)),
         }
+        cache_token = "new"
         if "prefill_step_size" in kwargs:
             req["prefill_step_size"] = kwargs["prefill_step_size"]
         if kwargs.get("eco"):
@@ -541,7 +638,9 @@ def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=N
                             if not event.get("ok"):
                                 raise RuntimeError(event.get("error", "Daemon generation failed."))
                             _check_identity(event, expected)
-                            yield SimpleNamespace(text="", finish_reason=event["finish_reason"])
+                            cache_token = event.get("cache_token", "new")
+                            yield SimpleNamespace(text="", finish_reason=event["finish_reason"],
+                                                  reused_tokens=event.get("reused_tokens", 0))
                             return
                         else:
                             raise RuntimeError("Unknown daemon stream event.")
@@ -553,6 +652,7 @@ def make_daemon_generate(socket_path=DEFAULT_SOCKET, *, model=None, model_path=N
                     except (OSError, RuntimeError, ValueError):
                         pass
 
+    daemon_generate.reset_session = reset_session
     daemon_generate._axiom_daemon = True
     daemon_generate.status = lambda: control("status")
     daemon_generate.unload = lambda: control("unload")
@@ -568,10 +668,7 @@ def main():
     parser.add_argument("--socket", default=str(DEFAULT_SOCKET))
     args = parser.parse_args()
 
-    _src = str(ROOT / "src")
-    if _src not in sys.path:
-        sys.path.insert(0, _src)
-    from axiom.runtime.backend import encode_chat, make_mlx_backend, make_repetition_processors, reserve_answer_tokens
+    from axiom.runtime.backend import make_mlx_backend, make_repetition_processors
     from axiom_models import check_snapshot, guarded_loader, resolve_model_path
 
     try:
@@ -583,27 +680,11 @@ def main():
     except (ImportError, OSError, RuntimeError, ValueError) as error:
         parser.exit(2, f"Axiom daemon: {error}\n")
 
-    def iter_generator(model, tokenizer, messages, max_tokens, enable_thinking=False,
-                       prefill_step_size=2048, context_limit=None):
-        ids = encode_chat(tokenizer, messages, enable_thinking=enable_thinking)
-        ceiling = int(spec.get("max_context", 8192))
-        if context_limit:
-            ceiling = min(ceiling, context_limit)
-        if len(ids) + max_tokens > ceiling:
-            raise ValueError(f"Prompt and response exceed the daemon's {ceiling}-token context. "
-                             "Shorten the prompt or retry with --profile low.")
-        active = reserve_answer_tokens(processors, tokenizer, ids, max_tokens) if enable_thinking else processors
-        for r in stream_generate(
-            model, tokenizer, prompt=ids, max_tokens=max_tokens, logits_processors=active,
-            prefill_step_size=prefill_step_size,
-        ):
-            yield r.text, r.finish_reason
-
     print(f"Axiom shared daemon · model={key} ({model_id}) · socket={args.socket} · idle={args.idle_timeout}s", flush=True)
     SharedModelServer(
         _snapshot_loader(guarded_loader(loader, model_path, spec), model_path, model_id), unloader, None,
         idle_timeout=args.idle_timeout,
-        stream_generator=iter_generator,
+        stream_generator=DaemonStream(stream_generate, processors, int(spec.get("max_context", 8192))),
         model_key=key,
         model_id=model_id, device=args.device,
         slot=ModelSlot(), planner=Planner(args.power),

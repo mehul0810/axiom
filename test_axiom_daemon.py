@@ -7,6 +7,7 @@ import socket
 import tempfile
 import threading
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -47,9 +48,9 @@ class DaemonTests(unittest.TestCase):
         self.release.wait(3)
         yield "done", "stop"
 
-    def start(self, generate=None):
+    def start(self, generate=None, loader=None):
         server = daemon.SharedModelServer(
-            lambda: (object(), object()), lambda: None, None,
+            loader or (lambda: (object(), object())), lambda: None, None,
             stream_generator=generate or self.stream, model_key="a", model_id="revision1",
         )
         thread = threading.Thread(target=server.serve, args=(self.path,), daemon=True)
@@ -313,3 +314,94 @@ class DaemonTests(unittest.TestCase):
         thread.join(timeout=2)
         self.assertFalse(thread.is_alive())
         self.assertFalse(self.path.exists())
+
+    def cached_backend(self):
+        def render(messages, add_generation_prompt, **kwargs):
+            return [0] * 126 + [ord(c) for m in messages for c in m["content"]] + ([1000] if add_generation_prompt else [])
+
+        def prefill(model, layers, tokens, step):
+            checkpoint = list(layers or []) + list(tokens)
+            return checkpoint, checkpoint.copy()
+
+        def generate(model, tokenizer, prompt, **kwargs):
+            self.calls.append(kwargs)
+            yield SimpleNamespace(text="answer", finish_reason="stop")
+
+        fake = patch("axiom_cache._prefill", prefill)
+        fake.start()
+        self.addCleanup(fake.stop)
+        backend = daemon.DaemonStream(generate, None, 32768)
+        return backend, lambda: (SimpleNamespace(make_cache=list), SimpleNamespace(apply_chat_template=render))
+
+    def test_session_cache_over_socket(self):
+        backend, loader = self.cached_backend()
+        self.start(backend, loader)
+        first = daemon.make_daemon_generate(self.path)
+        other = daemon.make_daemon_generate(self.path)
+
+        def run(client, **kwargs):
+            events = list(client(None, None, [], 8, messages=MESSAGES, **kwargs))
+            self.assertEqual(events[0].text, "answer")
+            return events[-1].reused_tokens
+
+        self.assertEqual(run(first), 0)
+        self.assertEqual(run(first), 128)
+        self.assertEqual(run(other), 0)
+        first.reset_session()  # Stale capability cannot evict the other client.
+        self.assertEqual(run(other), 128)
+        other.reset_session()
+        self.assertIsNone(backend.cache._saved)
+        self.assertEqual(run(other), 0)
+        self.assertEqual(run(other, trimmed=True), 0)
+        self.assertEqual(run(other, enable_thinking=True), 0)
+        self.assertEqual(run(other, cache_disabled=True), 0)
+        self.assertIsNone(backend.cache._saved)
+        self.assertEqual(run(other), 0)
+        other.unload()
+        self.assertIsNone(backend.cache._saved)
+        self.assertEqual(run(other), 0)
+
+    def test_cache_token_expiry_context_limit_and_legacy_clients(self):
+        backend, loader = self.cached_backend()
+        server = daemon.SharedModelServer(loader, lambda: None, None, stream_generator=backend)
+
+        def run(token, **kwargs):
+            return server.handle(dict(op="generate", messages=MESSAGES, cache_token=token, **kwargs))
+
+        first = run("new")
+        second = run(first["cache_token"])
+        self.assertEqual(second["reused_tokens"], 128)
+        self.assertNotEqual(first["cache_token"], second["cache_token"])
+        self.assertEqual(run(first["cache_token"])["reused_tokens"], 0)
+        self.assertNotIn("cache_token", run(None))
+        self.assertIsNone(backend.cache._saved)
+        model, tokenizer = loader()
+        list(backend(model, tokenizer, [{"content": ""}], 8, cache_token="new"))
+        self.assertEqual(backend.commit(), {})
+        list(backend(model, tokenizer, MESSAGES, 8, context_limit=4096, cache_token="new"))
+        self.assertEqual(backend.commit(), {})
+        list(backend(model, tokenizer, [{"content": "x" * 17000}], 8, cache_token="new"))
+        self.assertEqual(backend.commit(), {})
+        self.assertEqual(self.calls[-1]["prefill_step_size"], 512)
+
+    def test_cancel_error_and_broken_pipe_drop_daemon_checkpoint(self):
+        backend, loader = self.cached_backend()
+        server = daemon.SharedModelServer(loader, lambda: None, None, stream_generator=backend)
+        req = dict(op="generate", messages=MESSAGES, cache_token="new")
+        req["cache_token"] = server.handle(req)["cache_token"]
+
+        def cancel(*args, **kwargs):
+            server.handle({"op": "cancel"})
+            yield SimpleNamespace(text="cancelled", finish_reason="stop")
+
+        with patch.object(backend, "generate", cancel):
+            self.assertEqual(server.handle(req)["finish_reason"], "cancelled")
+        self.assertIsNone(backend.cache._saved)
+        self.assertEqual(server.handle(req)["reused_tokens"], 0)
+        with patch.object(backend, "generate", side_effect=RuntimeError("error")):
+            with self.assertRaisesRegex(RuntimeError, "error"):
+                server.handle(req)
+        self.assertIsNone(backend.cache._saved)
+        with patch.object(daemon, "_send", side_effect=BrokenPipeError):
+            server._process(FakeConnection(), dict(req, request_id="gone"))
+        self.assertIsNone(backend.cache._saved)
