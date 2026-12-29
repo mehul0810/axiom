@@ -36,7 +36,7 @@ def identity(file):
 class ExpertStore:
     """One read-only mapping. macOS can reclaim clean pages without swap."""
 
-    def __init__(self, folder, *, metal=False):
+    def __init__(self, folder, *, metal=False, adaptive=False):
         self.path = Path(folder) / SHARD
         self.file = self.path.open("rb")
         weakref.finalize(self, self.file.close)
@@ -46,6 +46,11 @@ class ExpertStore:
             raise ValueError("Unexpected shard header")
         self.header = json.loads(self.file.read(length))
         self.start = self.file.tell()
+        self.adaptive = adaptive
+        self.first_layer = FIRST_LAYER
+        if adaptive:
+            from .scheduling import policy
+            self.first_layer = 40 - policy.get()[0]
         self.metal = metal
         self.mapped_bytes = 0
         self.mapping = None if metal else mmap.mmap(self.file.fileno(), 0, access=mmap.ACCESS_READ)

@@ -17,7 +17,10 @@ def swap_summary(samples):
     values = [float(x) for x in re.findall(r"\bused\s*=\s*(\d+(?:\.\d+)?)M\b", samples)]
     if len(values) < 2:
         raise ValueError("Need at least two system swap samples in MiB")
-    return dict(start_mib=values[0], peak_mib=max(values), end_mib=values[-1],
+    times = [int(t) for t in re.findall(r"^(\d+)$", samples, re.MULTILINE)]
+    gaps = [b - a for a, b in zip(times, times[1:])]
+    continuous = len(times) == len(values) and all(0 < gap <= 3 for gap in gaps)
+    return dict(continuous=continuous, span_s=sum(gaps), start_mib=values[0], peak_mib=max(values), end_mib=values[-1],
                 growth_mib=max(values) - values[0], samples=len(values))
 
 
@@ -46,11 +49,33 @@ def metal_observed(run):
             and schedule.get("metal_calls") == schedule["expert_calls"])
 
 
+def direct_observed(run):
+    schedule = run.get("schedule", {})
+    calls = schedule.get("direct_calls")
+    layers = run.get("mapped_layers")
+    # One mapped call per layer for each token after the first. Single-token
+    # prefill tails can contribute more calls, so this is a lower bound.
+    steps = sum(max(0, row["generation_tokens"] - 1) for row in run.get("rows", ()))
+    return (metal_observed(run) and layers in (7, 8)
+            and type(calls) is int and layers * max(1, steps) <= calls <= schedule["metal_calls"]
+            and calls % layers == 0
+            and 8 * calls <= schedule["expert_rows"])
+
+
 def meets_target(result):
     rate = result.get("median_decode_tps")
     return (result.get("metal") is True and result["count"] == 70
             and result["changed_mlx_outputs"] == [] and rate is not None
             and rate >= 70 and result["peak_mlx_bytes"] < 17.5 * 2**30)
+
+
+def meets_56_target(result):
+    swap = result.get("system_swap", {})
+    minimum_span = result.get("minimum_span_s")
+    return (result.get("direct") is True and meets_target(result)
+            and minimum_span is not None and 0 < minimum_span <= swap.get("span_s", 0) + 3
+            and swap.get("continuous") is True and swap.get("growth_mib") == 0
+            and result["median_decode_tps"] >= 80 and result["peak_mlx_bytes"] < 16 * 2**30)
 
 
 def compare(reference, run):
@@ -95,11 +120,18 @@ def compare(reference, run):
         result.update(metal=True, mapped_bytes=run["mapped_bytes"])
         result["peak_mlx_bytes"] = max(result["peak_mlx_bytes"], run["load_peak_bytes"])
         result["meets_target"] = meets_target(result)
+    if direct_observed(run):
+        # Reject truncated sampling even when the remaining samples are contiguous.
+        result.update(direct=True, mapped_layers=run["mapped_layers"],
+                      minimum_span_s=run["verification_s"] + run["load_s"] + elapsed,
+                      utility_qos=run["utility_qos"], process_cpu_s=run["process_cpu_s"])
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-56-target", action="store_true")
+    parser.add_argument("--require-direct", action="store_true")
     parser.add_argument("--require-55-target", action="store_true")
     parser.add_argument("--require-residency", action="store_true")
     parser.add_argument("--require-adaptive", action="store_true")
@@ -111,6 +143,10 @@ if __name__ == "__main__":
     if args.require_55_target and (not residency_observed(baseline)
                                    or baseline["schedule"].get("metal_calls")):
         parser.error("Use the 5.4 demand reference for the Metal target")
+    if (args.require_direct or args.require_56_target) and (
+            not metal_observed(baseline) or baseline["schedule"].get("direct_calls")):
+        parser.error("Use a 5.5 Metal reference")
+    direct = target56 = False
     failed = False
     found = adaptive = residency = target = False
     for path in args.reports:
@@ -130,9 +166,17 @@ if __name__ == "__main__":
             gpu = [int(x) for x in re.findall(r'"Device Utilization %"=(\d+)', samples)]
             if gpu:
                 comparison["system_gpu"] = dict(samples=len(gpu), median_pct=median(gpu))
+        direct |= comparison.get("direct", False) and comparison["count"] == 70
         target |= meets_target(comparison)
+        if comparison.get("direct"):
+            comparison["meets_56_target"] = meets_56_target(comparison)
+            target56 |= comparison["meets_56_target"]
         print(path.name, json.dumps(comparison))
         failed |= bool(comparison["changed_mlx_outputs"])
+    if args.require_56_target and not target56:
+        parser.error("No matching 70-case direct run reached 80 tok/s below 16 GiB MLX with continuous sampling and zero swap growth")
+    if args.require_direct and not direct:
+        parser.error("No 70-case fused Metal report")
     if args.require_55_target and not target:
         parser.error("No matching 70-case Metal run reached 70 tok/s below 17.5 GiB")
     if args.require_residency and not residency:

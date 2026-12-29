@@ -53,7 +53,7 @@ const char* source = R"MSL(
 #include <metal_stdlib>
 using namespace metal;
 kernel void axiom_expert_rows(device const uint* ids [[buffer(0)]],
-                              device uint* out [[buffer(1)]],
+                              device uint4* out [[buffer(1)]],
                               device const uint* src0 [[buffer(2)]],
                               device const uint* src1 [[buffer(3)]],
                               device const uint* src2 [[buffer(4)]],
@@ -67,25 +67,94 @@ kernel void axiom_expert_rows(device const uint* ids [[buffer(0)]],
                               constant uint& count [[buffer(12)]],
                               uint2 gid [[thread_position_in_grid]]) {
     device const uint* src[] = {src0, src1, src2, src3, src4, src5, src6, src7, src8};
-    // One thread copies a packed word from each projection. Quantized
+    // One thread copies four packed words per projection. Quantized
     // weights use 131072 words per expert, scales and biases 8192 each.
-    uint j = gid.x, slot = gid.y;
+    uint j = gid.x * 4, slot = gid.y;
     uint field = j < 131072 ? 0 : (j < 139264 ? 1 : 2);
     uint width = field == 0 ? 131072 : 8192;
     uint pos = field == 0 ? j : (j-131072)%8192;
     uint base = (j-pos)*count;
     // The pinned router produces [0, 256). Bound all source accesses.
-    uint id = ids[slot] & 255;
+    uint route = ids[slot];
+    uint id = route & 255;
     for (uint kind=0;kind<3;kind++) {
         uint k = kind*3+field;
         uint byte = offsets[k];
         uint index = (byte>>2)+id*width+pos;
         uint shift = (byte&3)*8;
-        uint value = src[k][index] >> shift;
-        if (shift) value |= src[k][index+1] << (32-shift);
+        // A masked-out row is unreachable in the sorted matrix product.
+        // Zero it without fetching the corresponding file-backed weights.
+        uint4 value = 0;
+        if (route < 256) {
+            device const uint* p = src[k] + index;
+            uint4 first = uint4(p[0], p[1], p[2], p[3]);
+            value = first >> shift;
+            if (shift) value |= uint4(first.yzw, p[4]) << (32-shift);
+        }
         // Gate and up are interleaved per slot, down follows both.
         uint dst = kind < 2 ? base*2 + (slot*2+kind)*width : 294912*count+base+slot*width;
-        out[dst+pos] = value;
+        out[(dst+pos)/4] = value;
+    }
+}
+
+// Single-token affine 4-bit matrix-vector products. Keep the same block
+// and reduction order as the pinned MLX-LM projections (16 inputs/lane).
+inline float bf(device const uchar* a, uint index) {
+    return as_type<float>((uint(a[index * 2]) << 16) | (uint(a[index * 2 + 1]) << 24));
+}
+
+kernel void axiom_direct(device const uint* ids [[buffer(0)]],
+                         device bfloat* out [[buffer(1)]],
+                         device const uchar* gw [[buffer(2)]],
+                         device const uchar* gs [[buffer(3)]],
+                         device const uchar* gb [[buffer(4)]],
+                         device const uchar* uw [[buffer(5)]],
+                         device const uchar* us [[buffer(6)]],
+                         device const uchar* ub [[buffer(7)]],
+                         device const uchar* dw [[buffer(8)]],
+                         device const uchar* ds [[buffer(9)]],
+                         device const uchar* db [[buffer(10)]],
+                         constant uint* offsets [[buffer(11)]],
+                         constant uint& cols [[buffer(12)]],
+                         device const bfloat* x [[buffer(13)]],
+                         uint2 group [[threadgroup_position_in_grid]],
+                         uint simd [[simdgroup_index_in_threadgroup]],
+                         uint lane [[thread_index_in_simdgroup]]) {
+    uint row = group.x * 8 + simd * 4;
+    uint route = group.y;
+    uint expert = ids[route] & 255;
+    bool down = cols == 512;
+    bool up = row >= 512;
+    uint bank = down ? 6 : (up ? 3 : 0);
+    device const uchar* w = (down ? dw : up ? uw : gw) + offsets[bank];
+    device const uchar* s = (down ? ds : up ? us : gs) + offsets[bank + 1];
+    device const uchar* b = (down ? db : up ? ub : gb) + offsets[bank + 2];
+    uint base = expert * 1048576 + (down ? row : row % 512) * cols;
+    float sums[4] = {};
+    for (uint block = 0; block < cols; block += 512) {
+        uint k = block + lane * 16;
+        device const bfloat* values = x + (down ? route * cols : 0) + k;
+        float a[16], total = 0;
+        for (uint j = 0; j < 16; j += 4) {
+            total += float(values[j]) + float(values[j+1]) + float(values[j+2]) + float(values[j+3]);
+            for (uint t = 0; t < 4; ++t)
+                a[j+t] = float(values[j+t]) / float(1u << (4*t));
+        }
+        for (uint r = 0; r < 4; ++r) {
+            uint start = base + r * cols + k;
+            device const uchar* q = w + start/2;
+            float dot = 0;
+            for (uint j = 0; j < 16; j += 4) {
+                uint packed = uint(q[j/2]) | (uint(q[j/2+1]) << 8);
+                dot += a[j] * (packed & 15) + a[j+1] * (packed & 240)
+                     + a[j+2] * (packed & 3840) + a[j+3] * (packed & 61440);
+            }
+            sums[r] += bf(s, start/64) * dot + total * bf(b, start/64);
+        }
+    }
+    for (uint r = 0; r < 4; ++r) {
+        float v = simd_sum(sums[r]);
+        if (!lane) out[route * (down ? 2048 : 1024) + row + r] = bfloat(v);
     }
 }
 )MSL";
@@ -102,25 +171,45 @@ struct Gather final: mx::UnaryPrimitive {
         auto lib = dev.get_library("axiom_expert_rows", [] { return std::string(source); });
         auto& enc = mx::metal::get_command_encoder(stream());
         out.set_data(mx::allocator::malloc(out.nbytes()));
-        enc.set_compute_pipeline_state(dev.get_kernel("axiom_expert_rows",lib));
+        bool direct = inputs.size() == 2;
+        enc.set_compute_pipeline_state(dev.get_kernel(direct ? "axiom_direct" : "axiom_expert_rows", lib));
         enc.set_input_array(inputs[0],0);
         enc.set_output_array(out,1);
         for(int i=0;i<9;i++) enc.set_buffer(bank->views[i].get(),2+i);
         enc.set_bytes(bank->offsets,9,11);
         unsigned count = inputs[0].size();
-        enc.set_bytes(count,12);
+        if (direct) {
+            unsigned cols = inputs[1].shape(-1);
+            enc.set_bytes(cols, 12);
+            enc.set_input_array(inputs[1], 13);
+        } else {
+            enc.set_bytes(count, 12);
+        }
         // An async decode may outlive its model after cancellation.
         auto command = enc.get_command_buffer();
         if (!command->retainedReferences()) {
             auto keep = bank;
             command->addCompletedHandler(^(MTL::CommandBuffer*) { (void)keep; });
         }
-        enc.dispatch_threads(MTL::Size(stride,count,1),MTL::Size(256,1,1));
+        if (direct)
+            enc.dispatch_threadgroups(MTL::Size(out.shape(-1)/8, count, 1), MTL::Size(64,1,1));
+        else
+            enc.dispatch_threads(MTL::Size(stride/4,count,1),MTL::Size(256,1,1));
     }
 };
 struct Rows {
     std::shared_ptr<Bank> bank;
     Rows(int fd,const std::vector<size_t>& starts):bank(std::make_shared<Bank>(fd,starts)) {}
+    mx::array direct(const mx::array& ids, const mx::array& x) {
+        if (ids.dtype() != mx::uint32 || ids.size() != 8 || x.dtype() != mx::bfloat16 ||
+            !x.ndim() || !((x.shape(-1) == 2048 && x.size() == 2048) ||
+                           (x.shape(-1) == 512 && x.size() == 4096)))
+            throw std::invalid_argument("Unexpected 35B decode projection");
+        auto stream = mx::default_stream(mx::Device::gpu);
+        return mx::array({1,1,8,1,x.shape(-1) == 512 ? 2048 : 1024}, mx::bfloat16,
+            std::make_shared<Gather>(stream,bank),
+            {mx::contiguous(ids,false,stream),mx::contiguous(x,false,stream)});
+    }
     mx::array gather(const mx::array& ids) {
         if (ids.dtype()!=mx::uint32 || ids.size()==0 || ids.size()>experts)
             throw std::invalid_argument("Expected 1-256 uint32 routes");
@@ -134,5 +223,6 @@ NB_MODULE(_axiom_gather,m) {
     nb::class_<Rows>(m, "Rows")
         .def(nb::init<int, const std::vector<size_t>&>())
         .def_prop_ro("mapped_bytes", [](const Rows& r) { return r.bank->mapped_bytes; })
+        .def("direct", &Rows::direct)
         .def("gather", &Rows::gather);
 }

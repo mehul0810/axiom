@@ -35,6 +35,7 @@ class Plan:
     status: str
     profile: str = "normal"
     blocked: str = ""
+    power_known: bool = False
 
     def check(self):
         if self.blocked:
@@ -133,7 +134,7 @@ def plan_turn(max_tokens, *, mode="balanced", memory=(None, None), growth=0):
         f"swap: {f'{swap:.0f} MiB' if swap is not None else 'unavailable'}, "
         f"power: {mode}, auto profile: {profile}, prefill: {step} tokens"
     )
-    return Plan(max_tokens, step, ", ".join(reasons), status, profile, blocked)
+    return Plan(max_tokens, step, ", ".join(reasons), status, profile, blocked, thermal is not None and low is not None)
 
 
 class Planner:
@@ -151,7 +152,11 @@ class Planner:
         if swap is not None:
             self.samples.append((now, swap))
             growth = swap - min(mb for _, mb in self.samples)
-        return plan_turn(max_tokens, mode=self.mode, memory=(free, swap), growth=growth)
+        plan = plan_turn(max_tokens, mode=self.mode, memory=(free, swap), growth=growth)
+        if os.getenv("AXIOM_EXPERT_RESIDENCY") == "adaptive":
+            from axiom.runtime.scheduling import choose_policy, policy
+            policy.set(choose_policy(free, swap, growth, plan.reason, plan.blocked or not plan.power_known))
+        return plan
 
     def before_load(self):
         plan = self(0)

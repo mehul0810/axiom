@@ -12,6 +12,7 @@ from unittest.mock import Mock, patch
 import weakref
 
 import axiom_chat as chat
+from axiom_resources import Plan
 from axiom_threads import ThreadStore
 
 
@@ -230,7 +231,7 @@ class SessionTests(unittest.TestCase):
              patch.object(chat, "resolve_model_path", return_value=("model", ".", {"max_context": 16384})), \
              patch.object(chat, "make_mlx_backend", return_value=(load, lambda: None, generate)), \
              patch.object(chat, "make_repetition_processors", return_value=["penalty"]), \
-             patch("axiom_resources.plan_turn", return_value=SimpleNamespace(reason="", prefill_step_size=2048)), \
+             patch("axiom_resources.plan_turn", side_effect=lambda n, **kw: Plan(n, 2048, "", "")), \
              patch("axiom_chat._read_input", side_effect=["q"*9000, "/unload", "hello", "/quit"]), \
              contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(chat.main(), 0)
@@ -264,7 +265,7 @@ class SessionTests(unittest.TestCase):
              patch.object(chat, "make_repetition_processors", side_effect=AssertionError("local MLX import")), \
              patch("axiom_daemon.ensure_daemon", return_value=True) as ensure, \
              patch("axiom_daemon.make_daemon_generate", return_value=generate) as backend, \
-             patch("axiom_resources.plan_turn", return_value=SimpleNamespace(reason="", prefill_step_size=128)), \
+             patch("axiom_resources.plan_turn", side_effect=lambda n, **kw: Plan(n, 128, "", "")), \
              patch("axiom_chat._read_input", side_effect=["hi", "/status", "/unload", "/clear", "/quit"]), \
              contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(chat.main(), 0)

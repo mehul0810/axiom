@@ -348,6 +348,7 @@ class SharedModelServer:
                 return {"ok": True, "text": "", "finish_reason": "cancelled", **self._identity}
 
             complete = False
+            priority_token = None
             try:
                 if cancelled():
                     return cancelled_response()
@@ -381,6 +382,9 @@ class SharedModelServer:
                     return cancelled_response()
                 if self._session:
                     options.update(cache_token=req.get("cache_token"), trimmed=bool(req.get("trimmed")))
+                if req.get("eco") is True and getattr(self._model, "axiom_mapped_layers", 0):
+                    from axiom.runtime.scheduling import policy
+                    priority_token = policy.set((policy.get()[0], False))
                 self._scratch_pending = getattr(self._model, "model_type", None) == "qwen3_5_moe"
                 args = (self._model, self._tokenizer, messages, max_tokens)
                 if self._stream_generator is None:
@@ -408,6 +412,8 @@ class SharedModelServer:
                         stream.close()
                 complete = finish in ("stop", "length")
             finally:
+                if priority_token is not None:
+                    policy.reset(priority_token)
                 with self._state_lock:
                     # Decide the terminal result atomically with closing cancellation.
                     # Keep the ID reserved until _process finishes model cleanup.

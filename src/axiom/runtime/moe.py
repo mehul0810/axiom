@@ -143,15 +143,39 @@ def prepare(model, *, store=None):
                 mx.eval(output)
             return output
 
-    from .residency import FIRST_LAYER
     if store:
         counters.update(expert_calls=0, expert_rows=0)
-    for i, layer in enumerate(layers):
-        layer.mlp.shared_expert = SharedPair(layer.mlp.shared_expert)
-        select = store.layer(i, counters) if store and i >= FIRST_LAYER else None
-        layer.mlp.switch_mlp = ExpertPair(layer.mlp.switch_mlp, select)
-        if (i + 1) % 2 == 0 and i + 1 < len(layers):
-            layers[i] = Boundary(layer, (i + 1) // 2)
-        # Materialize and release one layer at a time during lazy loading.
-        mx.eval(layer.parameters())
-        mx.clear_cache()
+    def install(layers, store, prepared):
+        for i, layer in enumerate(layers):
+            layer.mlp.shared_expert = SharedPair(layer.mlp.shared_expert)
+            select = None
+            if store and i >= store.first_layer:
+                select = prepared.result()[0][i] if prepared else store.layer(i, counters)
+            layer.mlp.switch_mlp = ExpertPair(layer.mlp.switch_mlp, select)
+            if (i + 1) % 2 == 0 and i + 1 < len(layers):
+                layers[i] = Boundary(layer, (i + 1) // 2)
+            # Materialize and release one layer at a time during lazy loading.
+            mx.eval(layer.parameters())
+            mx.clear_cache()
+
+    if store and store.adaptive:
+        from concurrent.futures import ThreadPoolExecutor
+        from .scheduling import utility_worker
+        counters.update(priority_requests=0, direct_calls=0)
+
+        def note_priority(raised):
+            counters["priority_requests"] += int(raised)
+
+        def prepare_banks():
+            utility = utility_worker()
+            banks = {i: store.layer(i, counters) for i in range(store.first_layer, len(layers))}
+            return banks, utility
+
+        model.axiom_note_priority = note_priority
+        model.axiom_mapped_layers = len(layers) - store.first_layer
+        with ThreadPoolExecutor(max_workers=1, thread_name_prefix="axiom-map") as worker:
+            prepared = worker.submit(prepare_banks)
+            install(layers, store, prepared)
+            model.axiom_utility_qos = prepared.result()[1]
+    else:
+        install(layers, store, None)

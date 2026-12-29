@@ -161,12 +161,20 @@ def run(args):
                 for source in (Path(metal_rows.__file__), Path(metal_rows.extension().__file__),
                                Path(metal_rows.__file__).parent / "metal" / "gather.cpp"):
                     report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
+            if getattr(model, "axiom_mapped_layers", 0):
+                from axiom.runtime import scheduling
+                import axiom_resources
+                report.update(mapped_layers=model.axiom_mapped_layers, utility_qos=model.axiom_utility_qos)
+                for module in (scheduling, axiom_resources):
+                    source = Path(module.__file__)
+                    report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
             prepared = list(prompts_for(tokenizer, prompts, cap))
             list(generate(model, tokenizer, prompt=encode_chat(tokenizer, [dict(role="user", content="Hi")]),
                           max_tokens=4))
             results = mlx_rows(model, tokenizer, generate, prepared, planner,
                                None if args.engine == "native" else DaemonStream, cap)
             warmup = model.axiom_stats() if report["packed"] and hasattr(model, "axiom_stats") else {}
+        cpu_start = time.process_time()
         for item, expected in zip(results, prepared, strict=True):
             if item["prompt_ids_sha256"] != public.digest(expected["ids"]):
                 raise ValueError("Input token mismatch")
@@ -174,6 +182,7 @@ def run(args):
             print(args.engine, len(rows), item["id"], item["generation_tokens"],
                   round(item["seconds"], 3), file=sys.stderr, flush=True)
         if args.engine != "llama":
+            report["process_cpu_s"] = time.process_time() - cpu_start
             if warmup:
                 totals = model.axiom_stats()
                 report["schedule"] = {key: totals[key] - value for key, value in warmup.items()}

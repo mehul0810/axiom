@@ -52,13 +52,14 @@ def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
 
     from . import moe
     packed = moe.supported(inference_revision, device, mx)
+    mode = os.getenv("AXIOM_EXPERT_RESIDENCY")
+    adaptive = packed and mode == "adaptive"
 
     def load_backend():
         store = None
-        mode = os.getenv("AXIOM_EXPERT_RESIDENCY")
-        if packed and mode in ("demand", "metal"):
+        if packed and mode in ("demand", "metal", "adaptive"):
             from .residency import ExpertStore
-            store = ExpertStore(model_path, metal=mode == "metal")
+            store = ExpertStore(model_path, metal=mode != "demand", adaptive=adaptive)
         model, tokenizer = load(
             str(model_path),
             lazy=packed,
@@ -78,7 +79,13 @@ def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
         if hasattr(mx, "clear_cache"):
             mx.clear_cache()
 
-    return load_backend, release_backend, stream_generate
+    def scheduled_generate(model, *args, **kwargs):
+        from .scheduling import request_priority
+        with request_priority() as raised:
+            model.axiom_note_priority(raised)
+            yield from stream_generate(model, *args, **kwargs)
+
+    return load_backend, release_backend, scheduled_generate if adaptive else stream_generate
 
 
 def make_repetition_processors(penalty=1.08):

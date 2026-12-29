@@ -7,6 +7,12 @@ Face or imported from disk. The starting model is the pretrained
 [backend comparison](model/qwen_eval/RESULTS.md). Optional runtimes let you
 generate PNGs and ask questions about images.
 
+[Axiom 5.6 adaptive execution](evals/RUNTIME56.md) adds direct 4-bit
+expert projections and scoped CPU scheduling for the managed 35B model
+on M1 Max. Rebuild the optional extension with `sh build_metal.sh` before
+using `AXIOM_EXPERT_RESIDENCY=adaptive`. The Core ML router remains an
+offline experiment.
+
 [Axiom 5.5 Metal expert loading](evals/RUNTIME55.md) moves expert selection
 and staging onto the GPU for the verified 35B model on M1 Max. Follow the
 optional build instructions before using `AXIOM_EXPERT_RESIDENCY=metal`.
@@ -355,7 +361,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 5.5.0.
+Restart open sessions and the shared daemon when upgrading to 5.6.0.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”

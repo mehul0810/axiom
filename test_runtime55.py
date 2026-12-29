@@ -34,7 +34,7 @@ class TargetTests(unittest.TestCase):
 
 
 @unittest.skipUnless(os.getenv("AXIOM_TEST_MOE_GPU") == "1" and
-                     os.getenv("AXIOM_EXPERT_RESIDENCY") == "metal", "requires built Metal extension")
+                     os.getenv("AXIOM_EXPERT_RESIDENCY") in ("metal", "adaptive"), "requires built Metal extension")
 class GatherTests(unittest.TestCase):
     def test_sparse_duplicate_and_unaligned_rows(self):
         import mlx.core as mx
