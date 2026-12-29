@@ -31,6 +31,13 @@ def adaptive_observed(run):
     return schedule["sync_blocks"] > 0 and schedule["short_pages"] + schedule["medium_pages"] > 0
 
 
+def residency_observed(run):
+    schedule = run.get("schedule", {})
+    calls, rows = schedule.get("expert_calls"), schedule.get("expert_rows")
+    return (adaptive_observed(run) and type(calls) is int and type(rows) is int
+            and 0 < calls <= rows < 256 * calls)
+
+
 def compare(reference, run):
     if reference["engine"] != "axiom" or run["engine"] not in ("axiom", "native", "llama"):
         raise ValueError("Expected an Axiom reference and a supported comparison engine")
@@ -67,11 +74,14 @@ def compare(reference, run):
         result.update(internal_seconds=elapsed, wall_seconds=sum(r["wall_seconds"] for r in rows))
     else:
         result.update(generation_seconds=elapsed, peak_mlx_bytes=max(r["peak_mlx_bytes"] for r in rows))
+    if not gguf and all("peak_rss_bytes" in row for row in rows):
+        result["peak_rss_bytes"] = max(row["peak_rss_bytes"] for row in rows)
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-residency", action="store_true")
     parser.add_argument("--require-adaptive", action="store_true")
     parser.add_argument("--require-packed", action="store_true")
     parser.add_argument("reference", type=Path)
@@ -79,7 +89,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     baseline = json.loads(args.reference.read_text())
     failed = False
-    found = adaptive = False
+    found = adaptive = residency = False
     for path in args.reports:
         run = json.loads(path.read_text())
         comparison = compare(baseline, run)
@@ -89,6 +99,7 @@ if __name__ == "__main__":
             if schedule:
                 comparison["schedule"] = schedule
                 adaptive |= adaptive_observed(run)
+                residency |= residency_observed(run)
         swap = path.with_suffix(".swap")
         if swap.is_file():
             samples = swap.read_text()
@@ -98,6 +109,8 @@ if __name__ == "__main__":
                 comparison["system_gpu"] = dict(samples=len(gpu), median_pct=median(gpu))
         print(path.name, json.dumps(comparison))
         failed |= bool(comparison["changed_mlx_outputs"])
+    if args.require_residency and not residency:
+        parser.error("No demand-loaded expert rows observed")
     if args.require_adaptive and not adaptive:
         parser.error("No active adaptive schedule observed")
     if args.require_packed and not found:

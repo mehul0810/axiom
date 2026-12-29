@@ -30,7 +30,7 @@ def tight_prefill(active, budget):
     return budget <= 0 or active <= 0 or (active + (512 << 20)) * 4 >= budget * 3
 
 
-def prepare(model):
+def prepare(model, *, store=None):
     """Pack existing affine rows once, without dequantizing or writing weights."""
     import mlx.core as mx
     import mlx.nn as nn
@@ -52,6 +52,13 @@ def prepare(model):
             mx.eval(self.pair.parameters())
 
     class ExpertPair(Pair):
+        def __init__(self, mlp, select=None):
+            if select is None:
+                super().__init__(mlp)
+            else:
+                nn.Module.__init__(self)
+            self.select = select
+
         def __call__(self, x, indices):
             # Preserve MLX-LM 0.32.2's expert ordering and inverse permutation.
             shape = indices.shape
@@ -59,11 +66,16 @@ def prepare(model):
             ordered = indices.size >= 64
             if ordered:
                 x, indices, inverse = _gather_sort(x, indices)
-            both = self.pair(x, indices, sorted_indices=ordered)
+            project = self.select(indices, ordered) if self.select else None
+            both = project(x, True) if project else self.pair(x, indices, sorted_indices=ordered)
             gate, up = mx.split(both, 2, axis=-1)
-            y = self.down(swiglu(gate, up), indices, sorted_indices=ordered)
+            hidden = swiglu(gate, up)
+            y = project(hidden, False) if project else self.down(hidden, indices, sorted_indices=ordered)
             if ordered:
                 y = _scatter_unsort(y, inverse, shape)
+            if project and ordered:
+                # Bound staged prefill weights to one layer at a time.
+                mx.eval(y)
             return y.squeeze(-2)
 
     class SharedPair(Pair):
@@ -131,9 +143,13 @@ def prepare(model):
                 mx.eval(output)
             return output
 
+    from .residency import FIRST_LAYER
+    if store:
+        counters.update(expert_calls=0, expert_rows=0)
     for i, layer in enumerate(layers):
         layer.mlp.shared_expert = SharedPair(layer.mlp.shared_expert)
-        layer.mlp.switch_mlp = ExpertPair(layer.mlp.switch_mlp)
+        select = store.layer(i, counters) if store and i >= FIRST_LAYER else None
+        layer.mlp.switch_mlp = ExpertPair(layer.mlp.switch_mlp, select)
         if (i + 1) % 2 == 0 and i + 1 < len(layers):
             layers[i] = Boundary(layer, (i + 1) // 2)
         # Materialize and release one layer at a time during lazy loading.

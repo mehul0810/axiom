@@ -140,8 +140,8 @@ def run(args):
                 for module in (axiom_cache, axiom_daemon):
                     source = Path(module.__file__)
                     report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
-            from axiom.runtime import backend, moe
-            for module in (backend, moe):
+            from axiom.runtime import backend, moe, residency
+            for module in (backend, moe, residency):
                 source = Path(module.__file__)
                 report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
             options = moe.chat_options(spec) if args.engine == "axiom" and not args.unpacked else {}
