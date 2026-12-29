@@ -57,8 +57,12 @@ class GatherTests(unittest.TestCase):
             expected = [np.concatenate((g[ids], u[ids]), axis=1) for g, u in zip(gate, up)]
             expected.extend(d[ids] for d in down)
             result = bank.gather(mx.array(ids, dtype=mx.uint32))
-            mx.async_eval(result)
+            parts = [bank.projection(mx.array(ids, dtype=mx.uint32), pair) for pair in (True, False)]
+            self.assertEqual([p.size * 3 // result.size for p in parts], [2, 1])
+            staged = mx.concatenate(parts)
+            mx.async_eval(result, staged)
             del bank
             mx.synchronize()
+            np.testing.assert_array_equal(np.asarray(staged), np.asarray(result))
             np.testing.assert_array_equal(np.asarray(result),
                                           np.concatenate([a.view(np.uint32).ravel() for a in expected]))

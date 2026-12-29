@@ -20,6 +20,23 @@ from evals import public
 from evals.public_worker import CAP, CONTEXT
 
 
+def lifetime_peak_bytes():
+    """Darwin rusage_info_v4, ri_lifetime_max_phys_footprint, including load."""
+    if sys.platform != "darwin":
+        return None
+    import ctypes
+    import os
+    try:
+        data = (ctypes.c_uint64 * 37)()
+        call = ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage
+        # A 16-byte UUID precedes the 35 words. The 29th is lifetime peak.
+        if call(os.getpid(), 4, ctypes.byref(data)) == 0 and data[30] > 0:
+            return data[30]
+    except (OSError, AttributeError):
+        pass
+    return None
+
+
 def prompts_for(tokenizer, prompts, cap=CAP):
     for row in prompts:
         messages = [{"role": "user", "content": row["prompt"]}]
@@ -182,12 +199,20 @@ def run(args):
                 from axiom.runtime import scheduling, speculation
                 import axiom_resources
                 report.update(mapped_layers=model.axiom_mapped_layers, utility_qos=model.axiom_utility_qos)
+                runtime = Path(scheduling.__file__).parent
+                for source in (runtime / "ane.m", runtime / "ane.py", runtime / "orchestration.py",
+                               runtime / "draft.py", ROOT / "evals/draft_features.py",
+                               ROOT / "evals/build_ane.py", ROOT / "local/ane59/score"):
+                    if source.is_file():
+                        report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
                 for module in (scheduling, speculation, axiom_resources):
                     source = Path(module.__file__)
                     report["modules"][source.name] = hashlib.sha256(source.read_bytes()).hexdigest()
             prepared = list(prompts_for(tokenizer, prompts, cap))
             list(generate(model, tokenizer, prompt=encode_chat(tokenizer, [dict(role="user", content="Hi")]),
                           max_tokens=4))
+            if getattr(model, "axiom_mapped_bytes", 0) and hasattr(metal_rows.extension(), "metal_info"):
+                report["metal_backend"] = metal_rows.extension().metal_info()
             results = mlx_rows(model, tokenizer, generate, prepared, planner,
                                None if args.engine == "native" else DaemonStream, cap)
             warmup = model.axiom_stats() if report["packed"] and hasattr(model, "axiom_stats") else {}
@@ -200,6 +225,8 @@ def run(args):
                   round(item["seconds"], 3), file=sys.stderr, flush=True)
         if args.engine != "llama":
             report["process_cpu_s"] = time.process_time() - cpu_start
+            report["peak_physical_bytes"] = lifetime_peak_bytes()
+            report["peak_process_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             if warmup:
                 totals = model.axiom_stats()
                 report["schedule"] = {key: totals[key] - value for key, value in warmup.items()}

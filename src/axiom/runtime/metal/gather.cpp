@@ -7,6 +7,8 @@
 #include <mlx/backend/metal/device.h>
 #include <mlx/ops.h>
 #include <mlx/utils.h>
+#include <cstdlib>
+#include <cstring>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/sysctl.h>
@@ -17,6 +19,7 @@ namespace mx = mlx::core;
 namespace {
 constexpr unsigned experts = 256, weights = 131072, params = 8192;
 constexpr unsigned stride = weights + 2 * params;
+constexpr unsigned gather_threads = 256, direct_threads = 64;
 struct Bank {
     std::vector<NS::SharedPtr<MTL::Buffer>> views;
     unsigned offsets[9];
@@ -66,6 +69,7 @@ kernel void axiom_expert_rows(device const uint* ids [[buffer(0)]],
                               device const uint* src8 [[buffer(10)]],
                               constant uint* offsets [[buffer(11)]],
                               constant uint& count [[buffer(12)]],
+                              constant uint& parts [[buffer(13)]],
                               uint2 gid [[thread_position_in_grid]]) {
     device const uint* src[] = {src0, src1, src2, src3, src4, src5, src6, src7, src8};
     // One thread copies four packed words per projection. Quantized
@@ -78,7 +82,8 @@ kernel void axiom_expert_rows(device const uint* ids [[buffer(0)]],
     // The pinned router produces [0, 256). Bound all source accesses.
     uint route = ids[slot];
     uint id = route & 255;
-    for (uint kind=0;kind<3;kind++) {
+    // Bit 0 selects gate/up, bit 1 down. The legacy gather asks for both.
+    for (uint kind=(parts & 1) ? 0 : 2; kind < ((parts & 2) ? 3 : 2); ++kind) {
         uint k = kind*3+field;
         uint byte = offsets[k];
         uint index = (byte>>2)+id*width+pos;
@@ -93,7 +98,7 @@ kernel void axiom_expert_rows(device const uint* ids [[buffer(0)]],
             if (shift) value |= uint4(first.yzw, p[4]) << (32-shift);
         }
         // Gate and up are interleaved per slot, down follows both.
-        uint dst = kind < 2 ? base*2 + (slot*2+kind)*width : 294912*count+base+slot*width;
+        uint dst = kind < 2 ? base*2 + (slot*2+kind)*width : (parts == 3 ? 294912*count : 0)+base+slot*width;
         out[(dst+pos)/4] = value;
     }
 }
@@ -161,20 +166,93 @@ kernel void axiom_direct(device const uint* ids [[buffer(0)]],
 }
 )MSL";
 
+// One GPU for the pinned MLX backend. Keep only the two pipelines, never a
+// second set of weights, a second queue or a second copy of MLX's library.
+struct ExpertPipelines {
+    NS::SharedPtr<MTL::ComputePipelineState> gather, direct;
+    bool supported = false;
+    const char* fallback = "macos";
+
+    explicit ExpertPipelines(MTL::Device* device) {
+        if (__builtin_available(macOS 26.0, *)) {
+            supported = device->supportsFamily(MTL::GPUFamilyMetal4);
+        } else {
+            return;
+        }
+        fallback = "gpu-family";
+        if (!supported) return;
+        const char* requested = std::getenv("AXIOM_METAL4");
+        if (requested && !std::strcmp(requested, "0")) {
+            fallback = "disabled";
+            return;
+        }
+
+        auto pool = NS::TransferPtr(NS::AutoreleasePool::alloc()->init());
+        auto config = NS::TransferPtr(MTL4::CompilerDescriptor::alloc()->init());
+        NS::Error* error = nullptr;
+        auto compiler = NS::TransferPtr(device->newCompiler(config.get(), &error));
+        fallback = "compiler";
+        if (!compiler) return;
+
+        auto options = NS::TransferPtr(MTL::CompileOptions::alloc()->init());
+        options->setLanguageVersion(MTL::LanguageVersion4_0);
+        options->setMathMode(MTL::MathModeSafe);  // Match MLX 0.33.0.
+        auto desc = NS::TransferPtr(MTL4::LibraryDescriptor::alloc()->init());
+        desc->setOptions(options.get());
+        desc->setSource(NS::String::string(source, NS::UTF8StringEncoding));
+        auto library = NS::TransferPtr(compiler->newLibrary(desc.get(), &error));
+        fallback = "library";
+        if (!library) return;
+
+        auto build = [&](const char* name, unsigned threads) {
+            auto fn = NS::TransferPtr(MTL4::LibraryFunctionDescriptor::alloc()->init());
+            fn->setLibrary(library.get());
+            fn->setName(NS::String::string(name, NS::UTF8StringEncoding));
+            auto spec = NS::TransferPtr(MTL4::ComputePipelineDescriptor::alloc()->init());
+            spec->setComputeFunctionDescriptor(fn.get());
+            spec->setRequiredThreadsPerThreadgroup(MTL::Size(threads, 1, 1));
+            return NS::TransferPtr(compiler->newComputePipelineState(spec.get(), nullptr, &error));
+        };
+        // Publish both or neither. The direct kernel assumes two 32-lane groups.
+        fallback = "pipeline";
+        auto staged = build("axiom_expert_rows", gather_threads);
+        if (!staged || staged->maxTotalThreadsPerThreadgroup() < gather_threads) return;
+        auto routed = build("axiom_direct", direct_threads);
+        if (!routed || routed->threadExecutionWidth() != 32 ||
+            routed->maxTotalThreadsPerThreadgroup() < direct_threads) return;
+        gather = std::move(staged);
+        direct = std::move(routed);
+        fallback = "";
+    }
+
+    MTL::ComputePipelineState* select(mx::metal::Device& dev, bool routed) const {
+        if (direct) return routed ? direct.get() : gather.get();
+        auto lib = dev.get_library("axiom_expert_rows", [] { return std::string(source); });
+        return dev.get_kernel(routed ? "axiom_direct" : "axiom_expert_rows", lib);
+    }
+};
+
+const ExpertPipelines& pipelines(mx::metal::Device& dev) {
+    static const ExpertPipelines selected(dev.mtl_device());
+    return selected;
+}
+
 struct Gather final: mx::UnaryPrimitive {
     std::shared_ptr<Bank> bank;
-    Gather(mx::Stream s,std::shared_ptr<Bank> b): UnaryPrimitive(s), bank(std::move(b)) {}
+    unsigned parts;
+    Gather(mx::Stream s, std::shared_ptr<Bank> b, unsigned mask = 3):
+        UnaryPrimitive(s), bank(std::move(b)), parts(mask) {}
     const char* name() const override { return "AxiomExpertRows"; }
     void eval_cpu(const std::vector<mx::array>&,mx::array&) override {
         throw std::runtime_error("Metal required");
     }
     void eval_gpu(const std::vector<mx::array>& inputs,mx::array& out) override {
         auto& dev = mx::metal::device(device());
-        auto lib = dev.get_library("axiom_expert_rows", [] { return std::string(source); });
+        bool direct = inputs.size() == 2;
+        auto pipeline = pipelines(dev).select(dev, direct);
         auto& enc = mx::metal::get_command_encoder(stream());
         out.set_data(mx::allocator::malloc(out.nbytes()));
-        bool direct = inputs.size() == 2;
-        enc.set_compute_pipeline_state(dev.get_kernel(direct ? "axiom_direct" : "axiom_expert_rows", lib));
+        enc.set_compute_pipeline_state(pipeline);
         enc.set_input_array(inputs[0],0);
         enc.set_output_array(out,1);
         for(int i=0;i<9;i++) enc.set_buffer(bank->views[i].get(),2+i);
@@ -188,6 +266,7 @@ struct Gather final: mx::UnaryPrimitive {
             enc.set_bytes(per_route, 14);
         } else {
             enc.set_bytes(count, 12);
+            enc.set_bytes(parts, 13);
         }
         // An async decode may outlive its model after cancellation.
         auto command = enc.get_command_buffer();
@@ -196,9 +275,9 @@ struct Gather final: mx::UnaryPrimitive {
             command->addCompletedHandler(^(MTL::CommandBuffer*) { (void)keep; });
         }
         if (direct)
-            enc.dispatch_threadgroups(MTL::Size(out.shape(-1)/8, count, 1), MTL::Size(64,1,1));
+            enc.dispatch_threadgroups(MTL::Size(out.shape(-1)/8, count, 1), MTL::Size(direct_threads,1,1));
         else
-            enc.dispatch_threads(MTL::Size(stride/4,count,1),MTL::Size(256,1,1));
+            enc.dispatch_threads(MTL::Size(stride/4,count,1),MTL::Size(gather_threads,1,1));
     }
 };
 struct Rows {
@@ -225,17 +304,31 @@ struct Rows {
             std::make_shared<Gather>(stream,bank),
             {mx::contiguous(ids,false,stream),mx::contiguous(x,false,stream)});
     }
-    mx::array gather(const mx::array& ids) {
+    mx::array gather(const mx::array& ids) { return stage(ids, 3); }
+    mx::array projection(const mx::array& ids, bool pair) { return stage(ids, pair ? 1 : 2); }
+private:
+    mx::array stage(const mx::array& ids, unsigned parts) {
         if (ids.dtype()!=mx::uint32 || ids.size()==0 || ids.size()>experts)
             throw std::invalid_argument("Expected 1-256 uint32 routes");
         auto stream=mx::default_stream(mx::Device::gpu);
-        return mx::array({int(ids.size()*3*stride)},mx::uint32,
-            std::make_shared<Gather>(stream,bank),{mx::contiguous(ids,false,stream)});
+        unsigned projections = (parts & 1 ? 2 : 0) + (parts & 2 ? 1 : 0);
+        return mx::array({int(ids.size()*projections*stride)},mx::uint32,
+            std::make_shared<Gather>(stream,bank,parts),{mx::contiguous(ids,false,stream)});
     }
 };
 }
 int axiom_power(bool& low);
 NB_MODULE(_axiom_gather,m) {
+    m.def("metal_info", [] {
+        const auto& p = pipelines(mx::metal::device(mx::Device::gpu));
+        nb::dict info;
+        info["metal4_supported"] = p.supported;
+        info["compiler"] = p.direct ? "metal4" : "mlx";
+        info["msl"] = p.direct ? "4.0" : "mlx-default";
+        info["submission"] = "mlx";
+        info["fallback"] = p.fallback;
+        return info;
+    });
     m.def("memory", [] {
         int level = -1;
         xsw_usage swap{};
@@ -257,5 +350,6 @@ NB_MODULE(_axiom_gather,m) {
         .def_prop_ro("mapped_bytes", [](const Rows& r) { return r.bank->mapped_bytes; })
         .def("prefill", &Rows::prefill)
         .def("direct", &Rows::direct)
+        .def("projection", &Rows::projection)
         .def("gather", &Rows::gather);
 }

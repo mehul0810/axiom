@@ -87,9 +87,22 @@ def make_mlx_backend(model_path, device="gpu", *, inference_revision=None):
 
     def scheduled_generate(model, *args, **kwargs):
         from .scheduling import request_priority
-        with request_priority() as raised:
+        from .orchestration import allow_draft, scratch_budget
+        with request_priority() as raised, scratch_budget(mx):
             model.axiom_note_priority(raised)
-            if allow_lookup(kwargs.get("prefill_step_size", 2048)):
+            step = kwargs.get("prefill_step_size", 2048)
+            if allow_draft(mx, model, step):
+                from .ane import DraftScorer
+                from .speculation import ane_stream
+                with DraftScorer() as rank:
+                    stream = ane_stream(stream_generate, rank, model, *args, **kwargs)
+                    yield from buffered_decode(mx, stream)
+                    if rank.failed:
+                        model.axiom_lookup_stats["scorer_failed"] = True
+                    if rank.peak_bytes:
+                        model.axiom_lookup_stats["scorer_peak_bytes"] = rank.peak_bytes
+                return
+            elif allow_lookup(step):
                 from .speculation import lookup_stream
                 stream = lookup_stream(stream_generate, model, *args, **kwargs)
             else:

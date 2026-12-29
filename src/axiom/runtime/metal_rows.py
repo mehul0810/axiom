@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .residency import identity, routes
 from .scheduling import policy
+from .orchestration import compact_staging
 
 
 @lru_cache(maxsize=1)
@@ -28,23 +29,21 @@ def direct_prefill(routes):
 def compact_prefill(route_count):
     # The matrix kernel already applies at 4 routes/expert, even for the
     # full bank. Remapping a smaller batch could cross that threshold.
-    # Compaction requires a CPU synchronization. Use it only on the
-    # constrained, non-interactive policy. Stable historical swap alone
-    # still permits GPU-only staging.
+    # Compact only under pressure or an explicit scratch constraint.
     return (4 * 256 <= route_count <= 512 * 8 and route_count % 8 == 0
-            and policy.get() == (8, False))
+            and (policy.get() == (8, False) or compact_staging.get()))
 
 
 def metal_layer(store, offsets, counters):
     import mlx.core as mx
 
     bank = extension().Rows(store.file.fileno(), offsets)
-    if store.adaptive and not hasattr(bank, "prefill"):
+    if store.adaptive and not hasattr(bank, "projection"):
         raise RuntimeError("Rebuild the extension with sh build_metal.sh")
     store.mapped_bytes += bank.mapped_bytes
     counters["metal_calls"] = 0
     if store.adaptive:
-        counters.update(compact_calls=0, staged_rows_saved=0)
+        counters.update(compact_calls=0, staged_rows_saved=0, split_calls=0)
 
     def select(indices, ordered):
         if identity(store.file) != store.initial:
@@ -80,17 +79,27 @@ def metal_layer(store, offsets, counters):
             # The sentinel skips reads for experts absent from this block.
             used = mx.zeros((count,), dtype=mx.uint32).at[indices].add(1)
             ids = mx.where(used > 0, dense, mx.array(256, dtype=mx.uint32))
-        data = bank.gather(ids)
-        # Split the flat U32 workspace into paired and down projection
-        # weights, BF16 scales and BF16 biases (two values per word).
+        # Gate/up and down occupy 288 and 144 MiB for a full bank.
+        # On wide adaptive blocks, retire the pair before gathering down.
         weights, params = 131072, 8192
-        pair = 2 * (weights + 2 * params)
-        cuts = [count * n for n in (2 * weights, pair - 2 * params, pair,
-                                    pair + weights, pair + weights + params)]
-        groups = mx.split(data, cuts)
+        split = store.adaptive and ordered
+        if split:
+            counters["split_calls"] += 1
+        else:
+            end = 2 * (weights + 2 * params)
+            cuts = [count * n for n in (2 * weights, end - 2 * params, end,
+                                        end + weights, end + weights + params)]
+            groups = mx.split(bank.gather(ids), cuts)
 
         def project(x, pair):
-            w, s, b = groups[:3] if pair else groups[3:]
+            if split:
+                if not pair:
+                    mx.eval(x)
+                width = count * (2 if pair else 1)
+                data = bank.projection(ids, pair)
+                w, s, b = mx.split(data, [width * weights, width * (weights + params)])
+            else:
+                w, s, b = groups[:3] if pair else groups[3:]
             rows = 1024 if pair else 2048
             return mx.gather_qmm(x, w.reshape(count, rows, -1),
                                  s.view(mx.bfloat16).reshape(count, rows, -1),

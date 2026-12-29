@@ -50,7 +50,8 @@ class ExpertStore:
         self.first_layer = FIRST_LAYER
         if adaptive:
             from .scheduling import policy
-            self.first_layer = 40 - policy.get()[0]
+            # Leave the extra bank file-backed for a speculative cache fork.
+            self.first_layer = 40 - (8 if os.getenv("AXIOM_SPECULATION") == "ane" else policy.get()[0])
         self.metal = metal
         self.mapped_bytes = 0
         self.mapping = None if metal else mmap.mmap(self.file.fileno(), 0, access=mmap.ACCESS_READ)

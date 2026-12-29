@@ -7,6 +7,14 @@ Face or imported from disk. The starting model is the pretrained
 [backend comparison](model/qwen_eval/RESULTS.md). Optional runtimes let you
 generate PNGs and ask questions about images.
 
+[Axiom 5.9](evals/RUNTIME59.md) reduces expert staging memory and selects
+the Metal 4 compiler when available on the adaptive M1 Max backend.
+Rebuild with `sh build_metal.sh` and restart open sessions. The agent can
+rerank tied project hints using local English sentence embeddings.
+Optional Core ML scorers support context selection and verified
+one-token proposals. See the [build instructions and limits](evals/RUNTIME59.md)
+before enabling either scorer.
+
 [Axiom 5.8](evals/RUNTIME58.md) adds compact prompt staging, live Mac
 resource readings, bounded session reuse and opt-in, target-verified
 prompt lookup for the pinned 35B backend. Rebuild with `sh build_metal.sh`
@@ -373,7 +381,7 @@ the Axiom installation. Use `/threads` to find a thread ID and
 messages, summary, derived title and script selection, and clears its prompt
 cache. It keeps the project and permission settings and leaves files on disk.
 
-Restart open sessions and the shared daemon when upgrading to 5.8.0.
+Restart open sessions and the shared daemon when upgrading to 5.9.0.
 For short follow-ups, Axiom can use recent user messages to recognize
 list edits, corrections and code-word mappings. It uses up to six recent
 messages to select these hints. Starting a message with “New topic”

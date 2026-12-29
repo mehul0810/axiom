@@ -134,6 +134,55 @@ def timing_summary(rows):
     return result
 
 
+def runtime_peaks(run):
+    """Keep distinct accounting domains. The helper is concurrent only for drafts."""
+    rows = run["rows"]
+    lookups = [r.get("lookup", {}) for r in rows]
+    if any(r.get("scorer_failed") for r in lookups):
+        return None
+    child = max((r.get("scorer_peak_bytes", 0) for r in lookups), default=0)
+    peaks = dict(physical=run.get("peak_physical_bytes"), rss=run.get("peak_process_rss_bytes"),
+                 load=run.get("load_peak_bytes"), loaded=run.get("loaded_bytes"), mapped=run.get("mapped_bytes"))
+    mlx = [run.get("load_peak_bytes"), *(r.get("peak_mlx_bytes") for r in rows)]
+    if (not rows or type(child) is not int or child < 0
+            or not all(type(n) is int and n > 0 for n in [*peaks.values(), *mlx])):
+        return None
+    peaks["mlx"] = max(mlx)
+    peaks["physical"] += child
+    return peaks
+
+
+def reference_58(run):
+    # The reference uses the 5.8 runtime with only measurement instrumentation.
+    modules = run.get("modules", {})
+    return (not run.get("metal_backend") and "split_calls" not in run.get("schedule", {})
+            and modules.get("metal_rows.py") == "92541060002e1465e21a60036aa4fffe2624d3ecb484fd2802eef6d997d70b5e"
+            and modules.get("moe.py") == "d3567948c271971053bdc9845094c32aead7525681961b6657a1015fb40332a0"
+            and modules.get("backend.py") == "c7cd29aa886c44512418e60de806fd0f88fd5ce680950645c5987dfdbc90cbec"
+            and modules.get("gather.cpp") == "5653ea3c5a8b0d7042421a3ae1731ccd42c92a6390ba75133b7f9d748887f88b"
+            and direct_observed(run) and recurrent_observed(run) and prefill_observed(run))
+
+
+def split_observed(run):
+    blocks = 0
+    for row in run["rows"]:
+        full, tail = divmod(row["prompt_tokens"] - 1, row["step"])
+        blocks += full * (row["step"] >= 128) + (tail >= 128)
+    return blocks > 0 and run["schedule"].get("split_calls") == blocks * run["mapped_layers"]
+
+
+def memory_check(reference, run, comparison):
+    """Run after compare() has checked the packet, model, prompt hashes and steps."""
+    before, after = runtime_peaks(reference), runtime_peaks(run)
+    if (not before or not after or comparison["count"] != 70
+            or comparison["changed_mlx_outputs"] != [] or not reference_58(reference)
+            or not comparison.get("direct") or not comparison.get("fused_prefill")
+            or not comparison.get("recurrent") or not run.get("metal_backend")
+            or not split_observed(run)):
+        return None
+    return {key: after[key] - before[key] for key in before}
+
+
 def compare(reference, run):
     if reference["engine"] != "axiom" or run["engine"] not in ("axiom", "native", "llama"):
         raise ValueError("Expected an Axiom reference and a supported comparison engine")
@@ -196,6 +245,7 @@ def compare(reference, run):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-59-memory", action="store_true")
     parser.add_argument("--require-57-target", action="store_true")
     parser.add_argument("--require-56-target", action="store_true")
     parser.add_argument("--require-direct", action="store_true")
@@ -220,7 +270,7 @@ if __name__ == "__main__":
         span = baseline["verification_s"] + baseline["load_s"] + sum(r["seconds"] for r in baseline["rows"])
         if not samples["continuous"] or samples["span_s"] + 3 < span:
             parser.error("Interrupted 5.6 reference")
-    direct = target56 = target57 = False
+    memory = direct = target56 = target57 = False
     failed = False
     found = adaptive = residency = target = False
     for path in args.reports:
@@ -228,6 +278,14 @@ if __name__ == "__main__":
         comparison = compare(baseline, run)
         if comparison["engine"] == "axiom" and comparison["packed"] is True:
             found = True
+            if args.require_59_memory or run.get("metal_backend"):
+                comparison["metal_backend"] = run.get("metal_backend")
+                comparison["peak_bytes"] = runtime_peaks(run)
+                delta = memory_check(baseline, run, comparison)
+                comparison["peak_delta_bytes"] = delta
+                if args.require_59_memory and (not delta or any(v > 0 for v in delta.values())):
+                    failed = True
+                memory |= bool(delta and all(v <= 0 for v in delta.values()))
             schedule = run.get("schedule", {})
             if schedule:
                 comparison["schedule"] = schedule
@@ -250,6 +308,8 @@ if __name__ == "__main__":
                 target57 |= comparison["meets_57_target"]
         print(path.name, json.dumps(comparison))
         failed |= bool(comparison["changed_mlx_outputs"])
+    if args.require_59_memory and not memory:
+        parser.error("No matched 70-case split run preserved outputs and all measured memory peaks")
     if args.require_57_target and not target57:
         parser.error("No exact 70-case run reached 85 tok/s below 16 GiB with faster first tokens and generation, continuous sampling and zero swap growth")
     if args.require_56_target and not target56:

@@ -44,18 +44,31 @@ def prepare(model, *, store=None):
         raise ValueError("Expected the verified 40-layer Qwen3.5 MoE model.")
 
     class Pair(nn.Module):
-        def __init__(self, mlp):
+        def __init__(self, mlp, *, coalesce=False):
             super().__init__()
             self.pair = mlp.gate_proj
             self.down = mlp.down_proj
             for key in ("weight", "scales", "biases"):
-                self.pair[key] = mx.concatenate([self.pair[key], mlp.up_proj[key]], axis=-2)
+                pair = mx.concatenate([self.pair[key], mlp.up_proj[key]], axis=-2)
+                if coalesce:
+                    # Keep all three resident projections in one allocation.
+                    # Both contiguous views retain the original affine layouts.
+                    # Release the reader's down buffer with this layer instead
+                    # of keeping every CPU-filled buffer until first inference.
+                    down = self.down[key]
+                    flat = mx.concatenate([pair.reshape(-1), down.reshape(-1)])
+                    left, right = mx.split(flat, [pair.size])
+                    pair, self.down[key] = left.reshape(pair.shape), right.reshape(down.shape)
+                    # Retire the packed temporary before staging scales/biases.
+                    if key == "weight":
+                        mx.eval(pair, self.down[key])
+                self.pair[key] = pair
             mx.eval(self.pair.parameters())
 
     class ExpertPair(Pair):
         def __init__(self, mlp, select=None):
             if select is None:
-                super().__init__(mlp)
+                super().__init__(mlp, coalesce=bool(store and store.adaptive))
             else:
                 nn.Module.__init__(self)
             self.select = select

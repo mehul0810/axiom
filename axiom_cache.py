@@ -1,5 +1,6 @@
 """Single-session prefill reuse for MLX-LM's hybrid Qwen3.5 text model."""
 
+from contextlib import nullcontext
 from copy import deepcopy
 import os
 from pathlib import Path
@@ -54,7 +55,10 @@ def _prefill(model, layers, tokens, step):
     import mlx.core as mx
     from mlx_lm.generate import generation_stream
 
-    with mx.stream(generation_stream):
+    from axiom.runtime.orchestration import scratch_budget
+
+    budget = scratch_budget(mx) if getattr(model, "axiom_mapped_layers", 0) else nullcontext()
+    with budget, mx.stream(generation_stream):
         if layers is None:
             layers = model.make_cache()
         for start in range(0, len(tokens), step):
