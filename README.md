@@ -7,6 +7,10 @@ Face or imported from disk. The starting model is the pretrained
 [backend comparison](model/qwen_eval/RESULTS.md). Optional runtimes let you
 generate PNGs and ask questions about images.
 
+[Axiom 5.10](evals/BENCHMARKS.md) adds offline dataset checks, resumable
+public evaluations and paired quality and performance reports. Start with
+`./axiom bench catalog` and `./axiom bench development` to preview coverage.
+
 [Axiom 5.9](evals/RUNTIME59.md) reduces expert staging memory and selects
 the Metal 4 compiler when available on the adaptive M1 Max backend.
 Rebuild with `sh build_metal.sh` and restart open sessions. The agent can

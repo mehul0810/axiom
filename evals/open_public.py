@@ -48,7 +48,7 @@ def prompts_for(tokenizer, prompts, cap=CAP):
                                              clean_up_tokenization_spaces=False))
 
 
-def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class, cap=CAP):
+def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class, cap=CAP, context=CONTEXT):
     import mlx.core as mx
     from axiom.runtime.hardware import footprint
     processors = make_repetition_processors()
@@ -60,6 +60,8 @@ def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class, cap=CAP
         planned = time.perf_counter()
         step = plan.prefill_step_size
         ids = row["ids"]
+        if plan.profile == "low" and len(ids) + cap > CONTEXT:
+            raise ValueError("Low resource profile exceeds safe input budget")
         tokens, pieces, observed = [], [], []
         worker = None
         mx.synchronize()
@@ -81,10 +83,10 @@ def mlx_rows(model, tokenizer, generate, prompts, planner, worker_class, cap=CAP
 
         times = []
         if worker_class:
-            worker = worker_class(observe, processors, CONTEXT)
+            worker = worker_class(observe, processors, context)
             for piece, finish in worker(model, tokenizer, row["messages"], cap,
                                         prefill_step_size=step, cache_token="new",
-                                        context_limit=CONTEXT if plan.profile == "low" else None):
+                                        context_limit=min(context, CONTEXT) if plan.profile == "low" else None):
                 pieces.append(piece)
         else:
             if encode_chat(tokenizer, row["messages"]) != ids:

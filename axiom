@@ -35,6 +35,9 @@ case "${1-}" in
         exec "$chat_python" -B "$axiom_dir/tuning/train.py" "$@"
     fi
     if [ "$command" = bench ]; then
+        case "${1-}" in
+          catalog|development|full|compare|report|smoke|score|--help|-h) exec "$chat_python" -B "$axiom_dir/evals/benchmark.py" "$@" ;;
+        esac
         exec "$chat_python" -B "$axiom_dir/evals/workflows.py" "$@"
     fi
     exec "$chat_python" -B "$axiom_dir/axiom_${command}.py" "$@"
